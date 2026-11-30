@@ -44,6 +44,9 @@ en zonder label bovenaan, zodat hij met één klik te kopiëren is.
 
 - **Verhaal:** het moment zoals de gebruiker het aan Viggo vertelde: waar, wanneer, wie, wat
   er gezegd werd, wat de gebruiker dacht. Hooguit 800 tekens. Cato gebruikt het als bron.
+  Maakte Hanna het haakje in een geplande taak, dan staat als laatste regel
+  `Brug naar: [onderwerp]`: het onderwerp van die week waar de post vanuit het moment naartoe
+  gaat. Cato gebruikt de brug voor de opbouw van de caption.
 - **Slidetekst:** per slide één regel `Slide [n] · [layouttype]: [tekst]`. Terugval voor het
   voorstel van Daan in de Design Studio; Daan gebruikt het als hij het design opnieuw maakt.
 - **Rapport van Koen:** het laatste rapport, één regel per check en de uitslag.

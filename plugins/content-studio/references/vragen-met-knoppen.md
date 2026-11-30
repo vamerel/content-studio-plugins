@@ -21,7 +21,8 @@ plaats van te typen.
 |---|---|---|
 | Na een voorstel of overzicht | "Zal ik dit zo opslaan?" | Ja, opslaan · Aanpassen |
 | Caption is goedgekeurd (Cato) | "Welke status mag ik erbij zetten?" | Design · Concept · Video, met het voorstel eerst: Design bij een carrousel of losse post, Video bij een reel. Alleen de statussen die in je Content Calendar staan |
-| Haakjes of verhalen klaar | "Zal ik dit aan Hanna geven?" | Ja, naar Hanna · Nee |
+| Haakjes klaar | "Zal ik dit aan Hanna geven?" | Ja, naar Hanna · Nee |
+| Verhaal opgeslagen (Viggo) | "Wanneer maakt Hanna er haakjes van?" | Hanna maakt nu haakjes · Wacht tot maandag |
 | Een vraag met twee routes | de vraag zelf | per route één knop |
 
 **Geen vraagtool?** Bijvoorbeeld in een geplande taak, of de tool is er niet. Stel de vraag dan

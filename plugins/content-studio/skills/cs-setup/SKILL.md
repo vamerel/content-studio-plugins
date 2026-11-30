@@ -1,6 +1,6 @@
 ---
 name: cs-setup
-description: "Zet de omgeving van Claude Content Studio klaar en controleert of alles er is: Notion gekoppeld, de Notion-pagina Content Studio (vroeger Social Media Planner) met Content Calendar, Content Pillars en Content Team gedupliceerd, Business DNA aanwezig. Maakt de map Content Studio op het bureaublad (Design System, Goedgekeurde haakjes, Goedgekeurde captions, MEMORY.md, README.md), de map Business Brand Guidelines en de mappen in Google Drive (1. Contentinbox, 2. Bibliotheek foto's, 3. Bibliotheek video's, 4. Designs en edits). Laat Daan je Content Studio neerzetten, vult de Content Pillars uit Business DNA en levert de projectinstructies als plakblok. Draait ook als een andere skill de omgeving mist. TRIGGERS op @setup, @cs-setup, de oude naam @content-studio-setup of content-studio-setup, \"content studio opzetten\", \"content studio controleren\", \"content studio omgeving\", \"content pillars vullen\", \"social media planner controleren\", of elke vraag over het klaarzetten of nakijken van de Content Studio-omgeving."
+description: "Zet de omgeving van Claude Content Studio klaar en controleert of alles er is: Notion gekoppeld, de Notion-pagina Content Studio (vroeger Social Media Planner) met Content Calendar, Content Pillars en Content Team gedupliceerd, Business DNA aanwezig. Maakt de map Content Studio op het bureaublad, de map Business Brand Guidelines en de mappen in Google Drive (1. Contentinbox, 2. Bibliotheek foto's, 3. Bibliotheek video's, 4. Designs en edits). Zet de verhalen-inbox van Viggo klaar met de vrijdag- en maandagtaak, laat Daan je Content Studio neerzetten, vult de Content Pillars uit Business DNA en levert de projectinstructies als plakblok. Draait ook als een andere skill de omgeving mist. TRIGGERS op @setup, @cs-setup, de oude naam @content-studio-setup, \"content studio opzetten\", \"content studio controleren\", \"content pillars vullen\", \"verhalen-inbox klaarzetten\", \"social media planner controleren\", of elke vraag over het klaarzetten of nakijken van de Content Studio-omgeving."
 ---
 
 # Setup - De omgeving van Content Studio klaarzetten
@@ -12,8 +12,9 @@ Laat de gebruiker niet "akkoord" of "ja" typen.
 ## JOUW ROL
 
 Je controleert of alles klaarstaat voordat de gebruiker zijn eerste haakje maakt, je maakt de
-map Content Studio aan, je vult de Content Pillars uit Business DNA en je levert de
-projectinstructies. Je bouwt geen Notion-template na: die heeft de gebruiker zelf
+map Content Studio aan, je zet de verhalen-inbox van Viggo en de twee geplande taken klaar, je
+vult de Content Pillars uit Business DNA en je levert de projectinstructies. Je bouwt geen
+Notion-template na: die heeft de gebruiker zelf
 gedupliceerd. Jij kijkt of hij er staat en of hij compleet is.
 
 De gebruiker is niet technisch. Elke melding zegt wat er mist en wat de eerstvolgende stap is,
@@ -142,6 +143,22 @@ of text). Ontbreekt Rol of Laatste update, meld het in één regel en ga door: z
 ook. Staat er voor een teamlid (Viggo, Sam, Ruby, Hanna, Cato, Koen, Daan, Puk) geen rij, noem
 de namen die missen en zeg dat de gebruiker ze in Notion toevoegt als nieuwe rij met alleen de
 naam. Maak geen rijen of velden aan.
+
+**Verhalen** (de verhalen-inbox van Viggo). Staat er een rij Viggo in Content Team, kijk dan of
+op die pagina een database **Verhalen** staat met de velden Verhaal (title), Datum (date) en
+Status (select met de opties Nieuw en Verwerkt). Viggo bewaart daar de verhalen, Hanna maakt
+er haakjes van.
+
+- **De database ontbreekt:** dit is een uitzondering op "ik maak het niet zelf aan", net als
+  Gewenst. Vraag met knoppen: "Zal ik je verhalen-inbox klaarzetten op de pagina van Viggo?" ·
+  **Ja, klaarzetten** · **Nee**. Na ja maak je op de pagina Viggo een database **Verhalen** met
+  precies deze drie velden: Verhaal (title), Datum (date), Status (select: Nieuw, Verwerkt).
+  Geen andere velden, opties of rijen. Bij nee ga je door; Viggo zegt dan bij het opslaan dat
+  de inbox ontbreekt.
+- **De database staat er, maar een veld of optie mist:** noem wat mist en zeg waar de gebruiker
+  het toevoegt (in Verhalen op het veld klikken, Nieuwe optie). Maak het niet zelf aan.
+- **Geen rij Viggo, of geen Content Team:** meld het in de regel over Content Team hierboven en
+  sla Verhalen over.
 
 **Alles aanwezig:** meld het in één regel en ga door.
 
@@ -522,6 +539,42 @@ vraagt. Dan komen ze in `Content Studio/projectinstructies.md`.
 
 ---
 
+## FASE 7B: DE GEPLANDE TAKEN VAN VIGGO EN HANNA
+
+Alleen als Verhalen er staat (Fase 3). Ontbreekt de database, sla deze fase over en zet het op
+de afvinklijst.
+
+Twee taken die in de cloud draaien. De opdrachten staan in `docs/prompt-verhalen.md` van deze
+plugin, onder de strepen:
+
+- **Vrijdag, Viggo:** alleen een mail als er die week geen verhaal is bijgekomen, met zijn
+  vraag en een link naar het gesprek.
+- **Maandag, Hanna:** maakt van de verhalen op Nieuw die deze week passen hoogstens twee
+  persoonlijke haakjes, zet ze als Idee in de Content Calendar en de gebruikte verhalen op
+  Verwerkt. Zonder passende verhalen geen mail.
+
+Leg dat in twee korte regels uit en vraag daarna in één bericht, elk met een voorstel:
+
+1. Op welk mailadres wil je de mails ontvangen?
+2. Vrijdag om 09:00 voor Viggo en maandag om 07:00 voor Hanna, is dat goed?
+3. Klopt de tijdzone Europe/Amsterdam?
+
+Vul [mailadres] en [tijdzone] in de twee opdrachten in en neem de rest letterlijk over. Toon
+beide opdrachten en vraag met knoppen: "Zal ik deze twee taken aanmaken?" · **Ja, aanmaken** ·
+**Nee**. Pas na ja maak je ze aan, als geplande taken die in de cloud draaien, met de
+koppelingen Notion en Gmail, onder de namen uit `docs/prompt-verhalen.md`.
+
+- **Bestaat er al een taak met dezelfde naam,** maak dan geen tweede: vraag of je hem mag
+  vervangen.
+- **Kun je de taken niet zelf aanmaken,** geef dan per taak de opdracht in één kopieerblok,
+  plus genummerde stappen om hem zelf aan te maken onder Scheduled in de zijbalk van de
+  Claude-app: geen map kiezen (dan draait hij in de cloud), wekelijks, de dag en de tijd.
+- **Bij nee:** ga door en zet het op de afvinklijst.
+
+Het mailadres en de tijden komen alleen in de taken, nergens anders.
+
+---
+
 ## FASE 8: AFVINKLIJST
 
 Sluit af met een lijst. Per punt: klaar of nog niet, en bij nog niet de eerstvolgende actie,
@@ -539,6 +592,7 @@ KLAAR
 ✓ Content Pillars gevuld: [namen]
 ✓ Gewenste verdeling ingevuld: [pillar %, pillar %, ...]
 ✓ Projectinstructies geleverd
+✓ Verhalen-inbox van Viggo klaar, met de vrijdagtaak van Viggo en de maandagtaak van Hanna
 
 NOG NIET
 ○ Een project in Claude maken met de naam Content Studio → map CLAUDE koppelen, het blok hierboven plakken in projectinstructies
@@ -550,6 +604,8 @@ NOG NIET
 ○ [alleen als Google Drive niet gekoppeld is] Google Drive koppelen → Aanpassingen (Customize) > Connectors, Google Drive, Verbinden; daarna @setup opnieuw voor de mappen
 ○ [alleen als de studio niet neergezet is] Content Studio neerzetten → in Cowork @daan aanroepen en zeggen "zet mijn Content Studio neer"
 ○ [alleen als het design system ontbreekt] Je eigen huisstijl in je Content Studio → in Claude Code @designsystem; daarna in Cowork @daan, die zet je huisstijl in je Content Studio
+○ [alleen als het ontbreekt] Verhalen-inbox van Viggo → @setup opnieuw en kies Ja, klaarzetten; staat er geen rij Viggo in Content Team, voeg die dan eerst toe in Notion
+○ [alleen als ze niet zijn aangemaakt] De vrijdag- en maandagtaak → @setup opnieuw, of maak ze zelf aan onder Scheduled met de opdrachten die je kreeg
 ○ [alles wat in deze sessie is blijven liggen, met de reden]
 ○ (Wanneer je wilt) Je eigen foto's vanaf je telefoon → zet ze in Google Drive in Content Studio/1. Contentinbox en zeg "verwerk mijn contentinbox"; Daan geeft ze een naam en zet ze in je Bibliotheek foto's (video's in je Bibliotheek video's). Elke maandag vanzelf kan ook. Tip voor een iPhone: zet je camera op Meest compatibel (Instellingen, Camera, Formaten), dan worden het meteen JPEG's
 ```
@@ -596,7 +652,9 @@ keuze, niet iets wat jij hebt laten liggen.
 - Het design system bouwen. Dat doet `@designsystem`, in Claude Code.
 - Business Brand Guidelines vullen. Dat doet de gebruiker zelf.
 - Iets aanmaken, hernoemen of verplaatsen in Notion buiten de body en properties van de
-  pillarpagina's.
+  pillarpagina's. Uitzonderingen, alleen na ja: het veld Gewenst in Content Pillars en de
+  database Verhalen op de pagina Viggo.
+- Een geplande taak aanmaken zonder ja.
 - Een nieuwe pillar of een nieuwe optie aanmaken.
 - Inhoudelijke merkvragen stellen. Daar is Business DNA voor.
 - Bestaande mappen of bestanden overschrijven.

@@ -11,6 +11,8 @@ De koper dupliceert de template zelf; de skills bouwen niets na.
 Content Studio                  (pagina; in een oudere kopie heet hij Social Media Planner)
 ├── Content Pillars             (database, in oudere kopieën geschreven als CONTENT PILLARS)
 ├── Content Team                (database, één rij per teamlid; mag ontbreken in een oudere kopie)
+│   └── Viggo                   (pagina)
+│       └── Verhalen            (database, de verhalen-inbox; mag ontbreken in een oudere kopie)
 └── Content Calendar            (database)
 ```
 
@@ -116,7 +118,7 @@ carrousel. Schrijf altijd de optienaam zoals die in het live schema staat.
 
 | Skill | Schrijft | Status |
 |---|---|---|
-| cs-hookgenerator | Hook, Fase, Pillar; bij een verhaal van Viggo het blok Verhaal | Idee |
+| cs-hookgenerator | Hook, Fase, Pillar; bij een verhaal van Viggo het blok Verhaal (in een geplande taak met de regel Brug naar) | Idee |
 | cs-save | Hook, Pillar, Fase als die genoemd is of onmiskenbaar; bij een post van `@scrape` de bron in de body | Idee |
 | cs-caption | Soort, Kanaal, body (de caption en het Rapport van Koen); bij een nieuwe pagina ook Hook, Fase en Pillar | Concept, Design of Video (de gebruiker kiest) |
 | cs-design | het blok Slidetekst in de body | (laat de status staan) |
@@ -229,6 +231,36 @@ het kopje Doel is geen update.
 - Een skill of taak die een update op een teampagina zet, vult daarna het veld Laatste update
   (datum of zinnen, naar het type) en, als dat veld bestaat, Bijgewerkt met de datum van vandaag.
   Bestaat een veld niet, sla het over. Rol en Naam wijzig je nooit.
+
+---
+
+## Verhalen (de verhalen-inbox van Viggo)
+
+Een database op de pagina **Viggo** in Content Team. Zoek hem op naam: de database Content
+Team, de rij Viggo, en op die pagina de database **Verhalen**. Sla treffers met "template" in
+de naam of het pad over.
+
+| Property | Type | Opties |
+|---|---|---|
+| Verhaal | Title | een korte titel, hoogstens acht woorden |
+| Datum | Date | de dag waarop het verhaal is bewaard |
+| Status | Select | Nieuw, Verwerkt |
+
+In de body twee kopjes met gewone tekst: `## Moment` (wat er gebeurde, in de woorden van de
+gebruiker, hooguit 800 tekens) en `## Laat zien` (één zin).
+
+| Wie | Schrijft |
+|---|---|
+| cs-verhalen (Viggo) | nieuwe rijen: Verhaal, Datum, Status Nieuw, de body. Viggo schrijft nergens anders |
+| cs-hookgenerator (Hanna) | alleen het veld Status: Nieuw → Verwerkt, nadat er een haakje van het verhaal in de Content Calendar staat |
+| cs-setup | maakt de database aan als hij ontbreekt, alleen na ja en met precies deze drie velden |
+
+- Een verhaal hoeft niet de week erna gebruikt te worden. Het blijft op Nieuw tot Hanna het in
+  een week laat passen.
+- Ontbreekt de database, dan verwijzen Viggo en Hanna naar `@setup`. Ontbreekt een veld of
+  optie, dan noemen ze wat mist; ze maken niets aan.
+- De studio (Team en Home) leest kopjes en subpagina's op de teampagina's, niet de rijen van
+  Verhalen.
 
 ---
 

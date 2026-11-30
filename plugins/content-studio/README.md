@@ -20,16 +20,16 @@ De afspraken tussen de skills en de studio staan in `references/content-studio-a
 
 | Wie | Skill | Aanroepen met | Doet |
 |---|---|---|---|
-| Viggo | `cs-verhalen` | `@viggo`, `@verhalen` | haalt uit je week de momenten die een post waard zijn, stelt hoogstens drie vragen per verhaal, kijkt of het al verteld is, geeft door aan Hanna |
+| Viggo | `cs-verhalen` | `@viggo`, `@verhalen`, "Viggo, sla dit op" | haalt uit je week de momenten die een post waard zijn en bewaart ze in de verhalen-inbox (database Verhalen op zijn pagina in Content Team); snel opslaan met hoogstens één vraag, anders hoogstens drie vragen per verhaal; daarna Hanna nu of maandag |
 | Sam | `cs-speuren` | `@sam`, `@speuren` | zoekt via Apify populaire posts in je niche, analyseert opening, opbouw, wat weggegeven wordt en het einde, geeft patronen door aan Hanna |
 | Ruby | `cs-analyse` | `@ruby`, `@analyse` | cijfers van je eigen posts via Composio, per 1.000 weergaven, per pillar, fase (Persoonlijk apart) en soort; geeft door aan Hanna |
-| Hanna | `cs-hookgenerator` | `@hanna`, `@haakjes` | vijf haakjes voor één probleem, één per fase; een verhaal van Viggo wordt één tot drie haakjes met Fase Persoonlijk; Koen controleert; na akkoord op Idee |
+| Hanna | `cs-hookgenerator` | `@hanna`, `@haakjes` | vijf haakjes voor één probleem, één per fase; eerst persoonlijke haakjes van de verhalen op Nieuw, daarna die verhalen op Verwerkt; Koen controleert; na akkoord op Idee. In de maandagtaak (modus gepland) alleen verhalen die in de week passen, met een bruggetje |
 | Cato | `cs-caption` | `@cato`, `@caption` | de caption volgens HVVA, hoogstens drie vragen met voorstel, Koen controleert als laatste stap; na akkoord vraagt ze welke status de post krijgt: Concept, Design of Video |
 | Koen | `cs-controle` + agent `koen` | `@koen`, `@controle` | vijf checks (haakje, uniek, feiten, klank, klantreis), keurt feiten nooit af; controleert ook de slides in Drive en stelt aanvullingen voor het design system voor |
 | Daan | `cs-design` | `@daan`, `@design`, `@inbox` | zet Content Studio neer en vult de huisstijl, zet voor posts op Design en Video de slides klaar (templates, tekst, foto's uit de Bibliotheek foto's), verwerkt de contentinbox |
 | Puk | `cs-publiceren-metricool` | `@puk`, `@publiceren-metricool` | route A: elke ochtend Klaar naar Gepland, alles op Gepland in Metricool, Metricool gelijk houden aan Notion, gisteren geplaatst op Live |
 | Puk | `cs-publiceren` | `@puk`, `@publiceren` | route B: elke ochtend Klaar naar Gepland, op je postmomenten de post van dat moment via Composio op Instagram, meteen op Live |
-| | `cs-setup` | `@setup` | omgeving controleren, mappen maken (ook in Google Drive), Content Studio laten neerzetten, Content Pillars vullen, projectinstructies |
+| | `cs-setup` | `@setup` | omgeving controleren, mappen maken (ook in Google Drive), verhalen-inbox en de vrijdag- en maandagtaak klaarzetten, Content Studio laten neerzetten, Content Pillars vullen, projectinstructies |
 | | `cs-save` | `@save` | een idee of opgehaalde post bewaren als Idee |
 | | `cs-scrape` | `@scrape` | een post van Instagram, LinkedIn of YouTube ophalen via Apify |
 
@@ -44,7 +44,9 @@ trigger in de beschrijvingen, zodat bestaande geplande taken de skills blijven v
   Google Drive (veld Design) en de link naar de post op Instagram (veld URL) staan in de Content
   Calendar. Een oudere kalender met het veld Drive of Canva in plaats van Design werkt ook: dan
   komt de Drive-link in dat veld. In Content Team heeft elk teamlid een eigen pagina met zijn
-  updates. Cijfers staan niet in Notion.
+  updates. Op de pagina van Viggo staat de database Verhalen, de verhalen-inbox: Viggo schrijft
+  er nieuwe verhalen in (Status Nieuw), Hanna zet alleen de Status op Verwerkt. Cijfers staan
+  niet in Notion.
 - **De status zegt wie aan de beurt is:** Idee (Hanna klaar, Cato aan de beurt), Concept (nog
   bijschaven), Design of Video (klaar om te designen of eerst filmen; staat in de Design
   Studio), Klaar (slides in Drive), Gepland (Puk, in de ochtendronde), Bezig en Live (Puk),
@@ -111,7 +113,7 @@ content-studio/
 ├── references/                    gedeeld door de skills
 │   ├── content-studio.html        het artifact Content Studio (gebouwd, niet met de hand aanpassen)
 │   ├── content-studio-afspraken.md  database, huisstijl.json, Drive-mappen en Notion: de afspraak met de studio
-│   ├── notion-schema.md           de twee databases, naamvarianten, statussen, Fase Persoonlijk
+│   ├── notion-schema.md           de databases, naamvarianten, statussen, Fase Persoonlijk, Verhalen
 │   ├── pagina-opbouw.md           de body van een kalenderpagina
 │   ├── koen-aanroepen.md          hoe een skill Koen laat meekijken
 │   ├── memory-regels.md           MEMORY.md: secties, grens van tien regels, wel en niet
@@ -127,7 +129,8 @@ content-studio/
     ├── geplande-taken.md          prompt voor de taken van route B (Composio)
     ├── prompt-haakjesmail.md      prompt voor de taak Elke week haakjes in je inbox
     ├── prompt-contentmedewerker.md  prompt voor de zondagtaak: tien haakjes en een update van het team
-    └── prompt-contentinbox.md     prompt voor de weektaak: Daan verwerkt de contentinbox
+    ├── prompt-contentinbox.md     prompt voor de weektaak: Daan verwerkt de contentinbox
+    └── prompt-verhalen.md         de vrijdagtaak van Viggo en de maandagtaak van Hanna (cs-setup zet ze klaar)
 ```
 
 Let op bij publiceren: `publiceer-marketplace.ps1` neemt de map `agents/` mee, en niet de map
