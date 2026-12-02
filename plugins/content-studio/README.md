@@ -50,7 +50,9 @@ trigger in de beschrijvingen, zodat bestaande geplande taken de skills blijven v
 - **De status zegt wie aan de beurt is:** Idee (Hanna klaar, Cato aan de beurt), Concept (nog
   bijschaven), Design of Video (klaar om te designen of eerst filmen; staat in de Design
   Studio), Klaar (slides in Drive), Gepland (Puk, in de ochtendronde), Bezig en Live (Puk),
-  daarna leest Ruby de cijfers terug.
+  daarna leest Ruby de cijfers terug. Een post op Klaar of Gepland zonder link in het veld
+  Design staat ook in de Design Studio. Een post die je zelf plaatst, zet Puk vanzelf op Live,
+  ook vanaf Video of Design.
 - **De pagina van een post** begint met de caption in één codeblok. Daaronder alleen
   ingeklapte blokken: Verhaal, Slidetekst en Rapport van Koen. Puk en Content Studio lezen de
   caption uit het codeblok.

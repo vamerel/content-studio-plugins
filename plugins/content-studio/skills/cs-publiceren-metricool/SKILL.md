@@ -162,7 +162,9 @@ ontbreekt, en stop. Plan nooit in met een halve omgeving.
    afbeelding voor iedereen met de link.
 5. **Gmail-connector** beschikbaar om te mailen.
 
-Composio is voor deze skill niet nodig.
+Composio is voor het inplannen niet nodig. Alleen het onderdeel Zelf geplaatste posts koppelen
+gebruikt Composio, als daar een actieve Instagram-koppeling is. Ontbreekt die, dan sla je dat
+onderdeel over en stop je niet.
 
 In modus `avondcheck` is stap 4 alleen nodig voor het inplannen van vroege posts van
 morgen (zie Modus avondcheck). Ontbreekt Google Drive, dan slaat de avondcheck dat over en
@@ -286,6 +288,36 @@ de gebruiker de rij zelf op Live kan zetten. Zet hem niet terug op Gepland of Be
 
 ---
 
+## Zelf geplaatste posts koppelen
+
+Doe dit direct na Bevestigen, in de modus inplannen en de avondcheck (in de proefrun alleen
+rapporteren). Zo komen ook posts die de gebruiker zelf plaatste (reels uit Edits, posts met
+Instagram-muziek) op Live in Notion, ook als de status nog op Video of Design stond. De
+gebruiker hoeft de status van een zelf geplaatste post nooit zelf aan te passen.
+
+1. Zoek de Instagram-tools via Composio en controleer dat de verbinding actief is. Geen
+   actieve koppeling: sla dit onderdeel over en zet onder Aandacht nodig één regel dat zelf
+   geplaatste posts niet automatisch op Live komen zolang Instagram niet in Composio gekoppeld
+   is.
+2. Haal met `INSTAGRAM_GET_USER_INFO` het `ig_user_id` op en daarna de posts van de laatste
+   drie dagen met `INSTAGRAM_GET_IG_USER_MEDIA` (velden
+   `id,caption,permalink,timestamp,media_product_type`).
+3. Sla posts over waarvan de permalink al in het postlinkveld van een rij staat.
+4. Zoek voor elke overgebleven post een rij met Kanaal Instagram en Status Design, Video,
+   Klaar, Gepland of Bezig waarvan de caption (de tekst in het codeblok) met dezelfde eerste
+   zestig tekens begint, of waarvan de Hook gelijk is aan de eerste regel van de caption.
+   Vergelijk hoofdletterongevoelig, zonder emoji's en zonder leestekens aan het eind.
+5. **Precies één match:** zet die rij op Live en zet de permalink in het postlinkveld. Wijkt de
+   datum van de post af van de Publicatiedatum, zet dan de datum van de post erin. Laat het
+   Drive-linkveld staan zoals het is, ook als het leeg is: dan kan de gebruiker de reelomslag
+   nog maken. Noem de post in de mail onder Live gegaan. Stond de rij op Bezig, dan was hij
+   ook in Metricool ingepland: zeg in de mail dat de post al live staat en dat de gebruiker
+   hem uit Metricool haalt, zodat hij niet twee keer geplaatst wordt.
+6. **Geen match of meer dan één:** niets wijzigen. Noem de post in de mail onder Aandacht
+   nodig, met de link, zodat de gebruiker hem zelf kan koppelen.
+
+---
+
 ## Modus inplannen
 
 Bedoeld voor de ochtendronde van Puk (standaard 07:00). Notion is leidend: na deze run staat
@@ -293,12 +325,21 @@ in Metricool precies wat er in Notion op Gepland en Bezig staat, ook voor de dag
 
 ### 1. Bevestigen
 
-Doe eerst het onderdeel Bevestigen hierboven. Zo komen de posts die gisteren live gingen op
-Live, met de Instagram-link.
+Doe eerst het onderdeel Bevestigen hierboven en daarna Zelf geplaatste posts koppelen. Zo
+komen de posts die gisteren live gingen op Live, met de Instagram-link, ook de posts die de
+gebruiker zelf plaatste.
 
 ### 2. Klaar naar Gepland
 
-Zoek de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
+Zoek eerst de rijen met Kanaal Instagram en Status `Design` of `Video` waarvan het linkveld
+gevuld is: het design of de reelomslag is er al, ook als de gebruiker de link zelf invulde.
+Is zo'n rij compleet (zie hieronder), zet hem dan meteen op **Gepland**. Heeft hij een caption
+in een codeblok maar nog geen Publicatiedatum, zet hem op **Klaar**. Zonder caption blijft hij
+staan. De status volgt zo wat er is ingevuld: linkveld leeg is nog een design nodig, design en
+caption is Klaar, en met een datum erbij Gepland. Puk zet een status alleen vooruit: nooit
+terug, en nooit vanaf Idee, Concept, Fout of Live.
+
+Zoek daarna de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
 compleet is:
 
 - een Publicatiedatum;
@@ -436,6 +477,7 @@ Bedoeld voor de avondtaak: standaard om 20:00. Hij bevestigt wat er overdag live
 plant vroege posts van morgen in.
 
 1. Doe **Bevestigen**. Dit zet de posts die overdag live gingen op Live, met de Instagram-link.
+   Doe daarna **Zelf geplaatste posts koppelen**, voor de posts die de gebruiker zelf plaatste.
 2. **Vroege posts van morgen.** De ochtendtaak start om `Ochtendrun` (standaard 07:00). Een
    post van morgen met een tijdstip eerder dan Ochtendrun plus 30 minuten haalt die taak niet
    meer. Plan die posts nu in, op dezelfde manier als in Modus inplannen (stap 5 en 6), met
@@ -612,7 +654,7 @@ Open in Notion
 3. Plaats je video in Instagram of Edits.
 4. Voeg de reelomslag toe.
 5. Plak je caption.
-6. Zet de status in Notion daarna op Live en plak de link van de reel in het veld [naam van het postlinkveld, meestal URL].
+6. De status hoef je niet aan te passen: Puk zet de reel in de avondcheck of de volgende ochtend op Live, met de link.
 ```
 
 Staat er geen Drive-link, laat dan stap 2 weg en zeg dat de reelomslag nog niet in Drive

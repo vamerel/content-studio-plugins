@@ -160,7 +160,8 @@ ontbreekt, en stop. Publiceer nooit met een halve omgeving.
 
 In modus `avondcheck` zijn stap 3 en 4 alleen nodig voor de controles; een avondcheck mag
 doorgaan zonder Instagram, maar meldt dan bovenaan de mail dat de koppeling ontbreekt en dat
-de post morgen niet live kan. In modus `ochtend` is stap 4 (Composio) niet nodig.
+de post morgen niet live kan. In modus `ochtend` is stap 4 (Composio) alleen nodig voor Zelf
+geplaatste posts koppelen; ontbreekt hij, dan sla je dat onderdeel over en ga je verder.
 
 ---
 
@@ -251,18 +252,22 @@ Doe deze controles in deze volgorde. Faalt er één, dan gaat de post niet live.
 
 ## Zelf geplaatste posts koppelen
 
-Doe dit aan het begin van de modus publiceren en van de avondcheck. Zo komen ook posts die
-de gebruiker zelf plaatste (reels uit Edits, posts met Instagram-muziek) op Live in Notion.
+Doe dit aan het begin van de modus ochtend, de modus publiceren en de avondcheck. Zo komen
+ook posts die de gebruiker zelf plaatste (reels uit Edits, posts met Instagram-muziek) op Live
+in Notion, ook als de status nog niet op Gepland stond. De gebruiker hoeft de status van een
+zelf geplaatste post nooit zelf aan te passen.
 
 1. Haal de posts van de laatste drie dagen op met `INSTAGRAM_GET_IG_USER_MEDIA` (velden
    `id,caption,permalink,timestamp,media_product_type`).
 2. Sla posts over waarvan de permalink al in het postlinkveld van een rij staat.
-3. Zoek voor elke overgebleven post een rij met Kanaal Instagram en Status Gepland of Klaar
-   waarvan de caption (de tekst in het codeblok) met dezelfde eerste zestig tekens begint,
+3. Zoek voor elke overgebleven post een rij met Kanaal Instagram en Status Design, Video,
+   Klaar, Gepland of Bezig (een reel die nog op Video staat, telt dus ook mee) waarvan de caption (de tekst in het codeblok) met dezelfde eerste zestig tekens begint,
    of waarvan de Hook gelijk is aan de eerste regel van de caption. Vergelijk
    hoofdletterongevoelig, zonder emoji's en zonder leestekens aan het eind.
 4. **Precies één match:** zet die rij op Live en zet de permalink in het postlinkveld. Wijkt de
-   datum van de post af van de Publicatiedatum, zet dan de datum van de post erin.
+   datum van de post af van de Publicatiedatum, zet dan de datum van de post erin. Laat het
+   Drive-linkveld staan zoals het is, ook als het leeg is: dan kan de gebruiker de reelomslag
+   nog maken (zie hieronder). Noem de post in de mail onder Live gegaan.
 5. **Geen match of meer dan één:** niets wijzigen. Noem de post in de avondmail onder
    Aandacht nodig, met de link, zodat de gebruiker hem zelf kan koppelen.
 
@@ -281,9 +286,20 @@ Tijdzone: Europe/Amsterdam
 Niemand kijkt mee: geen vragen, alles wat aandacht nodig heeft gaat in de mail. Cijfers doet
 de ochtendronde niet: die haalt Content Studio zelf op.
 
+Doe eerst **Zelf geplaatste posts koppelen** (zie boven), zodat wat gisteren of vanochtend
+zelf geplaatst is al op Live staat voordat je verder kijkt.
+
 ### 1. Klaar naar Gepland
 
-Zoek de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
+Zoek eerst de rijen met Kanaal Instagram en Status `Design` of `Video` waarvan het linkveld
+gevuld is: het design of de reelomslag is er al, ook als de gebruiker de link zelf invulde.
+Is zo'n rij compleet (zie hieronder), zet hem dan meteen op **Gepland**. Heeft hij een caption
+in een codeblok maar nog geen Publicatiedatum, zet hem op **Klaar**. Zonder caption blijft hij
+staan. De status volgt zo wat er is ingevuld: linkveld leeg is nog een design nodig, design en
+caption is Klaar, en met een datum erbij Gepland. Puk zet een status alleen vooruit: nooit
+terug, en nooit vanaf Idee, Concept, Fout of Live.
+
+Zoek daarna de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
 compleet is:
 
 - een Publicatiedatum;
@@ -512,6 +528,11 @@ Meer niet. Bij een post met één afbeelding laat je "[n] slides" weg.
 Alleen de kopjes die inhoud hebben, vetgedrukt, in deze volgorde:
 
 ```
+<b>Live gegaan</b>
+🪝 [haakje]
+Zelf geplaatst en nu op Live in Notion
+Bekijk je post op Instagram
+
 <b>Gepland</b>
 🪝 [haakje]
 [Soort], [dag en datum] om [postmoment]

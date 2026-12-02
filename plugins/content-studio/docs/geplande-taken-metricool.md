@@ -5,8 +5,9 @@ ochtend zet Puk wat gisteren live ging op Live, zet hij de posts die af zijn van
 Gepland, plant hij alles wat op Gepland staat in Metricool in (ook voor de dagen erna) en houdt
 hij Metricool gelijk aan Notion. Metricool plaatst de post zelf, op de minuut die jij in Notion
 kiest (bijvoorbeeld 14:30). De taak draait in de cloud, dus ook als je laptop dicht is. Hij
-heeft de koppelingen Notion, Gmail, Google Drive en Metricool nodig. Composio heb je hiervoor
-niet nodig.
+heeft de koppelingen Notion, Gmail, Google Drive en Metricool nodig. Is in Composio ook je
+Instagram gekoppeld, dan zet Puk ook de posts die je zelf plaatst (zoals reels) op Live; zonder
+Composio doe je dat zelf.
 
 Metricool is een aparte tool met een eigen account. Het gratis plan plaatst 20 berichten per
 maand: carrousels, posts en stories tellen allemaal mee, en het gaat om gepubliceerde
@@ -29,7 +30,7 @@ EINDGEBRUIKER
 Ik ben coach of online dienstverlener. Ik ben niet technisch en heb nog nooit een geplande taak gemaakt. Ik ben bang dat er per ongeluk iets live gaat wat nog niet af is. Zeg kort wat je doet en waarom, zonder jargon.
 
 CONTEXT
-De taak gebruikt de skill cs-publiceren-metricool uit de plugin Content Studio. Mijn slides maak ik in de Design Studio van mijn Content Studio. Die zet ze als JPEG's in Google Drive (een map per carrousel, één bestand per reelomslag), zet de link in het veld Drive en de post op Klaar. cs-publiceren-metricool zet een post van Klaar op Gepland als hij compleet is, leest per post de caption uit Notion en de slides uit Drive, en zet de post in Metricool met de datum en tijd uit Notion. Metricool plaatst hem zelf op Instagram.
+De taak gebruikt de skill cs-publiceren-metricool uit de plugin Content Studio. Mijn slides maak ik in de Design Studio van mijn Content Studio. Die zet ze als JPEG's in Google Drive (een map per carrousel, één bestand per reelomslag), zet de link in het veld Design en de post op Klaar. cs-publiceren-metricool zet een post van Klaar op Gepland als hij compleet is, leest per post de caption uit Notion en de slides uit Drive, en zet de post in Metricool met de datum en tijd uit Notion. Metricool plaatst hem zelf op Instagram.
 
 Controleer eerst, voordat je iets vraagt:
 1. De plugin Content Studio is geïnstalleerd: de skill cs-publiceren-metricool staat in je lijst.
@@ -50,11 +51,12 @@ Vraag daarna in één bericht:
 4. Klopt de tijdzone Europe/Amsterdam?
 
 Leg daarna in maximaal zes korte punten uit wat er gaat gebeuren:
+- De status volgt wat er is ingevuld: zonder link in het veld Design is er nog een design of reelomslag nodig, met design en caption is de post Klaar, en met een datum erbij Gepland. Vul ik de link zelf in, dan zet Puk een post op Design of Video zelf door. Hij zet een status alleen vooruit.
 - Elke ochtend kijkt Puk naar mijn posts op Klaar. Heeft een post een publicatiedatum, slides in Drive en een caption zonder [VUL AAN, dan zet hij hem op Gepland. Posts die binnenkort live gaan maar nog geen slides in Drive hebben, staan in zijn mail onder "ontwerp ontbreekt".
 - Alles op Gepland gaat meteen naar Metricool, op de Publicatiedatum en de tijd die ik in Notion zet, ook als het pas volgende week is. Dan wordt de status Bezig. Metricool plaatst de post zelf. De ochtend erna wordt de status Live en komt de link naar de post in het veld URL.
 - Verander ik in Notion het tijdstip of de caption van een post die al in Metricool staat, dan past Puk het de volgende ochtend in Metricool aan en zegt hij het in de mail. Maak ik nieuwe slides in de Design Studio, dan zeg ik in een gesprek met Claude: "pas aan in Metricool". Zet ik een post terug naar Concept, dan haal ik hem zelf uit Metricool; Puk zegt het in de mail.
 - Een post waarvan de tijd al voorbij is, wordt niet ingepland: de status wordt Fout en ik krijg een mail.
-- Ik krijg alleen een mail als er iets veranderd is of iets ontbreekt. Reels plaats ik zelf in Instagram of Edits; de mail zet de link naar Notion en naar de reelomslag in Drive klaar, met de stappen.
+- Ik krijg alleen een mail als er iets veranderd is of iets ontbreekt. Reels plaats ik zelf in Instagram of Edits; de mail zet de link naar Notion en naar de reelomslag in Drive klaar, met de stappen. Is Instagram in Composio gekoppeld, dan zet Puk een reel die ik zelf plaatste de ochtend erna op Live, met de link.
 - Het gratis plan van Metricool plaatst 20 berichten per maand. Plan ik daarnaast ook met de hand in Instagram of Meta Business Suite, dan staat de post er twee keer. Muziek uit de Instagram-bibliotheek kan niet via de koppeling; bij een carrousel voeg ik die na publicatie toe via Bewerken.
 
 Draai dan de proefrun, hier in dit gesprek:
@@ -93,7 +95,7 @@ EISEN
 - De taak draait in de cloud, met de koppelingen Notion, Gmail, Google Drive en Metricool. Hij verwijst nooit naar bestanden op mijn computer.
 - De regel Slidelinks: direct staat alleen in de taak als de proefrun liet zien dat de directe link werkt.
 - Kun je de taak niet zelf aanmaken, geef dan de opdracht in één kopieerblok, plus genummerde stappen om hem zelf aan te maken onder Scheduled in de zijbalk van de Claude-app: geen map kiezen (dan draait hij in de cloud), dagelijks, op de ochtendtijd.
-- Draait er al een taak van de skill cs-publiceren (via Composio) voor dezelfde Content Calendar, zeg dan dat die uit moet, anders staat elke post er twee keer.
+- Draaien er al taken van de skill cs-publiceren (via Composio) voor dezelfde Content Calendar, zoals een ochtendronde en een taak per postmoment, zeg dan dat die allemaal uit moeten, anders staat elke post er twee keer. Noem ze bij naam en tijd.
 - Zeg na het aanmaken welke post als eerstvolgende in Metricool komt, op welke datum en tijd, zodat ik weet wanneer de eerste echte run is.
 - Schrijf kort en zonder jargon.
 

@@ -10,8 +10,9 @@ Daan zorgt voor het beeld bij de woorden van Cato. Het design zelf maakt de gebr
 doet vier dingen:
 
 1. **Content Studio neerzetten of bijwerken**, met de huisstijl erin.
-2. **Posts klaarzetten**: voor elke post op Design of Video een voorstel in de studio, zodat de
-   gebruiker niet met een lege slide begint.
+2. **Posts klaarzetten**: voor elke post die in de Design Studio staat (Design of Video, of Klaar
+   of Gepland met een leeg linkveld) een voorstel in de studio, zodat de gebruiker niet met een
+   lege slide begint.
 3. **Foto's kiezen** uit de Bibliotheek foto's in Google Drive.
 4. **De contentinbox verwerken**: nieuwe foto's een naam, een beschrijving en een plek geven.
 
@@ -181,10 +182,11 @@ Design Studio.
 
 ### Stap 1 - Welke posts?
 
-- **De gebruiker noemt posts** (haakjes, links, "deze post"): precies die. Staat er een op een
-  andere status dan Design of Video, zet hem dan toch klaar en zeg in één regel: "[haakje] staat
+- **De gebruiker noemt posts** (haakjes, links, "deze post"): precies die. Staat er een niet in
+  de Design Studio (zie hieronder), zet hem dan toch klaar en zeg in één regel: "[haakje] staat
   op [status]. Zet hem op Design, dan zie je hem in je Design Studio."
-- **Anders:** alle posts op **Design** en **Video** in de Content Calendar. Bij "deze week"
+- **Anders:** alle posts die in de Design Studio staan: op **Design** of **Video**, en op
+  **Klaar** of **Gepland** met een leeg linkveld (nog geen design of reelomslag). Bij "deze week"
   alleen die met een Publicatiedatum in deze week (maandag tot en met zondag) en die zonder
   Publicatiedatum.
 - **Al klaar:** staat er voor een post al een voorstel (`voorstellen/p<id>`) of een design

@@ -1587,6 +1587,11 @@ CS.laadPosts = async () => {
 CS.openDesign = post => { CS.staat.designPost = post; CS.toonScherm('design', {post}); };
 CS.isCarrousel = p => /^carr/i.test(p.soort || '');
 CS.isReel = p => /^reel/i.test(p.soort || '');
+/* Wacht een post op een design? Design en Video altijd; Klaar en Gepland als er nog geen link
+   naar de slides of de reelomslag in Notion staat (2 dec 2026). Zo maak je ook de omslag van een
+   reel die al op Klaar of Gepland staat, zonder eerst de status terug te zetten. */
+CS.TE_DESIGNEN = ['Design', 'Video', 'Klaar', 'Gepland'];
+CS.wachtOpDesign = p => !!p && (['Design', 'Video'].includes(p.status) || (CS.TE_DESIGNEN.includes(p.status) && !p.link));
 CS.paginaTekst = async id => {
   if (CS.cache.paginas.has(id)) return CS.cache.paginas.get(id);
   const p = await CS.notion.haal(id);
@@ -2823,14 +2828,18 @@ async function klaar(){
     zet('delen', 'klaar');
     stap = 'notion'; zet('notion', 'bezig');
     const veld = CS.staat.schema && CS.staat.schema.linkVeld;
-    const props = {Status: 'Klaar'};
+    // Alleen Design en Video gaan naar Klaar. Staat de post al verder (Klaar, Gepland, Live), dan
+    // blijft de status staan en komt alleen de link erbij (2 dec 2026).
+    const naarKlaar = ['Design', 'Video'].includes(ED.post.status);
+    const props = naarKlaar ? {Status: 'Klaar'} : {};
     if (veld) props[veld] = link;
-    await CS.notion.zetVelden(ED.post.id, props);
-    zet('notion', 'klaar', veld ? 'veld ' + veld + ' en status Klaar' : 'status Klaar');
+    if (Object.keys(props).length) await CS.notion.zetVelden(ED.post.id, props);
+    zet('notion', 'klaar', [veld ? 'veld ' + veld : null, naarKlaar ? 'status Klaar' : 'status blijft ' + ED.post.status].filter(Boolean).join(' en '));
     ED.design.klaarOp = new Date().toISOString(); ED.design.driveMap = doelMap; ED.design.driveLink = link;
     await bewaar();
-    ED.post.status = 'Klaar'; ED.post.link = link;
-    uitkomst.appendChild(el('div', {class:'banner goed'}, el('div', {}, el('b', {text:'Klaar. '}), (reel ? 'De reelomslag staat in Google Drive, in de map van deze reel onder Designs en edits/Reels. Zet je video in dezelfde map. De post staat in Notion op Klaar.' : 'De slides staan in Google Drive en de post staat in Notion op Klaar. Puk plant hem in zodra er een publicatiedatum is.'))));
+    if (naarKlaar) ED.post.status = 'Klaar'; ED.post.link = link;
+    const statusZin = naarKlaar ? 'De post staat in Notion op Klaar.' : 'De status in Notion blijft ' + ED.post.status + '.';
+    uitkomst.appendChild(el('div', {class:'banner goed'}, el('div', {}, el('b', {text:'Klaar. '}), (reel ? 'De reelomslag staat in Google Drive, in de map van deze reel onder Designs en edits/Reels. Zet je video in dezelfde map. ' + statusZin : 'De slides staan in Google Drive. ' + statusZin + (naarKlaar ? ' Puk plant hem in zodra er een publicatiedatum is.' : '')))));
     if (!veld) uitkomst.appendChild(el('div', {class:'banner let-op', text:'Je Content Calendar heeft geen veld Design (of Drive). Voeg in Notion een URL-veld Design toe, dan zet de studio de link er voortaan in.'}));
     uitkomst.appendChild(el('div', {class:'rij'}, el('a', {href: link, target:'_blank', rel:'noopener', class:'knop'}, icoon('link'), 'Open in Google Drive'), knop('Terug naar Te designen', {soort:'hoofd', klik: () => { v.sluit(); CS.toonScherm('design', {lijst: true}); }})));
   }catch(e){
@@ -3023,7 +3032,6 @@ function toonEditor(werk){
 }
 
 /* ---------- Te designen: de lijst ---------- */
-const WACHT = ['Design', 'Video'];
 const ICOON_SOORT = p => CS.isReel(p) ? 'Reel' : CS.isCarrousel(p) ? 'Carrousel' : (p.soort || 'Post');
 async function miniVanDesign(design, breedte){
   const slide = Object.assign(kopie(design.slides[0]), {foto: null});
@@ -3039,7 +3047,7 @@ function toonLijst(werk){
   zetVol(false);
   werk.innerHTML = '';
   // Eén lijst: eerst wat een datum heeft (vroegste eerst), daarna wat nog geen datum heeft
-  const posts = (CS.staat.posts || []).filter(p => WACHT.includes(p.status))
+  const posts = (CS.staat.posts || []).filter(CS.wachtOpDesign)
     .sort((a, b) => (a.datum || '9999').localeCompare(b.datum || '9999'));
   if (ED.post && ED.design && posts.some(p => p.id === ED.post.id)){
     werk.appendChild(el('div', {class:'ds-verder'},
@@ -3048,7 +3056,7 @@ function toonLijst(werk){
   }
   if (!posts.length){
     // Geen kaart en geen knop: gewoon een neutrale regel tekst (26 nov 2026)
-    werk.appendChild(el('p', {class:'zacht-tekst ds-leeg-tekst', text:'Alles is gedesignd. Er wacht nu geen post op een design. Zet een post in Notion op Design (of Video voor een reel), dan staat hij hier.'}));
+    werk.appendChild(el('p', {class:'zacht-tekst ds-leeg-tekst', text:'Alles is gedesignd. Er wacht nu geen post op een design. Een post op Design of Video staat hier altijd, een post op Klaar of Gepland zolang er nog geen link naar het design in Notion staat.'}));
     return;
   }
   const vandaag = CS.vandaag();
@@ -3171,7 +3179,7 @@ CS.registreer({id:'design', naam:'Design', icoon:'design', volgorde: 10, toon: a
   CS.schermKop(w, 'DESIGN', [
     ['Wat je hier doet', 'Hier maak je het beeld bij een post. Klik een post aan: Daan zet de slides klaar uit je slidetekst in Notion of uit je caption. Met Andere look kies je een andere cover en kleuren.'],
     ['Aanpassen', 'Pas alles aan zoals op een whiteboard. Sleep foto\'s, achtergronden en elementen naar een slide, of klik ze aan. Met Vraag Daan laat je iets aanpassen; met Ongedaan ga je altijd terug.'],
-    ['Als het af is', 'Klik op Klaar: de slides gaan als JPEG naar Google Drive, de link komt bij de post in Notion en de status wordt Klaar. Wil je de plaatjes zelf hebben, kies dan Download.']
+    ['Als het af is', 'Klik op Klaar: de slides gaan als JPEG naar Google Drive en de link komt bij de post in Notion. Een post op Design of Video gaat naar Klaar; staat hij al op Klaar of Gepland, dan blijft de status staan. Wil je de plaatjes zelf hebben, kies dan Download.']
   ]);
   if (CS.staat.demo) w.appendChild(el('div', {class:'banner ds-voorbeeld'}, el('div', {}, el('b', {text:'Voorbeeldweergave. '}), 'Deze studio is buiten Claude geopend, dus er is geen koppeling met Notion of Google Drive.')));
   if (!CS.staat.demo && !CS.staat.huisstijlBasis && !CS.staat.huisstijlEigen) w.appendChild(el('div', {class:'banner let-op'}, el('div', {text:'Je werkt nog met de starthuisstijl. Laat Daan je eigen huisstijl erin zetten: zeg in Cowork "@daan zet mijn huisstijl in Content Studio".'})));
@@ -4247,7 +4255,7 @@ const FV = CS.fv = CS.fv || {};
 const ZES_UUR = 6 * 3600 * 1000;
 const CAP_MAX = 2200;
 const PLAN = ['Design', 'Video', 'Klaar', 'Gepland', 'Bezig', 'Fout'];
-const ZONDER_DESIGN = ['Design', 'Video'];
+const zonderDesign = it => !!it && it.kind !== 'live' && (it.post ? CS.wachtOpDesign(it.post) : ['Design', 'Video'].includes(it.status));
 const WISSEL = ['Klaar', 'Gepland', 'Live'];
 
 /* ---------- kleine hulpjes ---------- */
@@ -4730,9 +4738,9 @@ FV.demoSlides = demoSlides;
 const UITLEG = [
   ['Wat je hier ziet', 'Planning is je feed en je kalender naast elkaar. Rechts staat je kalender: per maand, of als lijst per week (kies bovenaan Maand of Weken). Sleep in de maand een post naar een andere dag en de studio zet de nieuwe datum meteen in Notion. Klik op een post, in de kalender of in je feed, en je ziet hem in het groot; met Terug naar de kalender ga je terug.'],
   ['Je feed', 'Links staat je Instagram-profiel zoals je volgers het zien, met je gebruikersnaam, je aantallen en je bio. Daaronder je feed. Bovenaan staan de posts die nog moeten komen: alles op Design, Video, Klaar, Gepland, Bezig of Fout in je Content Calendar. Onder de streep Nu live staan je posts die al op Instagram staan, de nieuwste eerst. Zo zie je voordat je iets plaatst hoe het naast je bestaande posts staat.'],
-  ['De tegels', 'Een tegel toont de eerste slide uit je map in Google Drive. Het label linksboven is de status in Notion, onderaan staat de geplande datum. Een post op Design of Video heeft nog geen design; die tegel toont het haakje als tekst. Posts die al op Instagram staan, tonen de beelden uit de momentopname van je feed, als die bij de studio is meegegeven. Staat een post daar niet in en heeft hij ook geen slides in Drive, dan zie je het haakje als tekst.'],
+  ['De tegels', 'Een tegel toont de eerste slide uit je map in Google Drive. Het label linksboven is de status in Notion, onderaan staat de geplande datum. Een post op Design of Video, of op Klaar of Gepland zonder link naar het design in Notion, heeft nog geen design; die tegel toont het haakje als tekst. Posts die al op Instagram staan, tonen de beelden uit de momentopname van je feed, als die bij de studio is meegegeven. Staat een post daar niet in en heeft hij ook geen slides in Drive, dan zie je het haakje als tekst.'],
   ['Klik op een post', 'Rechts verschijnt de post in het groot. Bovenaan zie je de status, de soort, de pillar en hoeveel tekens je caption heeft (Instagram staat er 2.200 toe). Die labels zijn alleen informatie; de status kun je wel aanklikken. Met de pijlen of de strip blader je door de slides, ook met de pijltjestoetsen. Naast de slides staat de caption zoals hij op Instagram komt, met je gebruikersnaam ervoor.'],
-  ['Wat je kunt doen', 'Een post op Klaar, Gepland of Live zet je met één klik op een andere status, en de publicatiedatum pas je aan door op de datum te klikken. Dat gaat meteen naar Notion. Staat een post op Design of Video, dan brengt Maak het design je naar de Design Studio.'],
+  ['Wat je kunt doen', 'Een post op Klaar, Gepland of Live zet je met één klik op een andere status, en de publicatiedatum pas je aan door op de datum te klikken. Dat gaat meteen naar Notion. Heeft een post nog geen design (Design of Video, of Klaar of Gepland zonder link naar het design), dan brengt Maak het design je naar de Design Studio.'],
   ['De cijfers', 'Bij een live post zie je weergaven, bereik, likes, reacties, opgeslagen en gedeeld. Die haalt de studio uit Instagram via Composio en bewaart ze in de studio zelf, niet in Notion. Ze worden ververst als ze ouder zijn dan zes uur, of als je onderaan het menu op Vernieuwen klikt. Voor oudere posts die Composio niet meer teruggeeft, gebruikt de studio de cijfers uit de momentopname.']
 ];
 
@@ -4887,7 +4895,7 @@ function tegel(S, it){
     t.append(mk('span', '', it.hook)); b.append(t);
   }
   if (isPlan) b.append(mk('span', pillClass(it.status), it.status));
-  if (isPlan && ZONDER_DESIGN.includes(it.status)){ b.append(mk('span', 'fv-pill fv-st-accent fv-miss', 'nog geen design')); b.classList.add('fv-twee'); }
+  if (isPlan && zonderDesign(it)){ b.append(mk('span', 'fv-pill fv-st-accent fv-miss', 'nog geen design')); b.classList.add('fv-twee'); }
   else if (isPlan && !it.link){ b.append(mk('span', 'fv-pill fv-st-grijs fv-miss', 'ontwerp ontbreekt')); b.classList.add('fv-twee'); }
   const reel = it.product ? it.product === 'REELS' : /reel/i.test(it.soort);
   const meer = it.product ? it.mediaType === 'CAROUSEL_ALBUM' || (it.snap && it.snap.slides.length > 1) : true;
@@ -5260,9 +5268,9 @@ function tekenDetail(S){
   if (!isPlan) head.append(statsLine(it));
 
   // Nog geen design: naar de Design Studio
-  if (p && ZONDER_DESIGN.includes(p.status)){
+  if (p && isPlan && CS.wachtOpDesign(p)){
     const box = mk('div', 'fv-design');
-    box.append(mk('p', '', p.status === 'Video' ? 'Deze reel heeft nog geen omslag. Maak hem in de Design Studio; als je daar op Klaar klikt, staat de omslag hier in je feed.' : 'Deze post heeft nog geen design. Maak de slides in de Design Studio; als je daar op Klaar klikt, staan ze hier in je feed.'));
+    box.append(mk('p', '', CS.isReel(p) || p.status === 'Video' ? 'Deze reel heeft nog geen omslag. Maak hem in de Design Studio; als je daar op Klaar klikt, staat de omslag hier in je feed.' : 'Deze post heeft nog geen design. Maak de slides in de Design Studio; als je daar op Klaar klikt, staan ze hier in je feed.'));
     const b = mk('button', 'fv-btn fv-hoofd', 'Maak het design'); b.type = 'button';
     b.addEventListener('click', () => { FV.hideTip(); CS.openDesign(p); });
     box.append(b);
@@ -5313,7 +5321,7 @@ function tekenViewer(S, it){
     const leeg = mk('div', 'fv-empty');
     let msg;
     if (it.igOnly) msg = 'Deze post staat op Instagram maar niet in je Content Calendar, dus de beelden ontbreken hier. Bekijk hem op Instagram.';
-    else if (p && ZONDER_DESIGN.includes(p.status) && !it.link) msg = 'Nog geen design. Klik op Maak het design om de slides te maken.';
+    else if (p && it.kind !== 'live' && CS.wachtOpDesign(p) && !it.link) msg = 'Nog geen design. Klik op Maak het design om de slides te maken.';
     else if (it.link && !isDrive(it.link) && !CS.staat.demo) msg = 'De slides staan niet in Google Drive, dus de studio kan ze hier niet tonen. Bekijk ze via de link.';
     else if (!it.link) msg = it.kind === 'live' ? 'Er staat geen link naar de slides in Notion. Bekijk de post op Instagram.' : `Nog geen slides gekoppeld. Zet de link naar de map in Google Drive in het veld ${(CS.staat.schema && CS.staat.schema.linkVeld) || 'Drive'} in Notion.`;
     else if (st && st.status === 'fout') msg = st.fout;

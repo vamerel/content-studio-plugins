@@ -280,13 +280,18 @@ Content Studio/
 ## 7. Notion
 
 - Statussen in de Content Calendar: Idee, Concept, Design, Video, Klaar, Gepland, Bezig, Fout, Live.
-- De Design Studio toont posts op **Design** en **Video**. Soort bepaalt de maat: een optie die met
-  `Carr` begint is een carrousel, `Reel` is een reelomslag. Klaar zet de status op **Klaar**.
+- De Design Studio toont een post op **Design** of **Video** altijd, en een post op **Klaar** of **Gepland** zolang het linkveld leeg is (nog geen design of reelomslag). Soort bepaalt de maat: een optie die met
+  `Carr` begint is een carrousel, `Reel` is een reelomslag. Klaar zet de link in het linkveld;
+  alleen een post op Design of Video gaat daarbij naar **Klaar**, een post op Klaar of Gepland
+  houdt zijn status. Feed View toont bij dezelfde posts Maak het design.
 - Het linkveld heet **Design** (huidige template). Bestaat dat veld niet, dan gebruikt alles het
   veld **Drive**, en bestaat dat ook niet het veld **Canva** (oudere
   kalenders). Lees altijd het live schema; maak nooit velden of opties aan.
 - De ochtendronde van Puk zet een post van Klaar op **Gepland** als hij compleet is: een
-  Publicatiedatum, een Drive-link, een caption en geen `[VUL AAN`.
+  Publicatiedatum, een Drive-link, een caption en geen `[VUL AAN`. Een post op Design of Video
+  met een gevuld linkveld gaat in dezelfde ronde naar Klaar (design en caption) of meteen naar
+  Gepland (ook een datum). Puk zet een status alleen vooruit, nooit vanaf Idee, Concept, Fout
+  of Live.
 - Lezen gebeurt met `notion-query-data-sources` in modus `view`, op een weergave zonder filters
   van de database. Modus `rows` en SQL vallen onder een limiet per werkruimte (Merel liep daar op
   17 november 2026 tegen aan); modus `view` niet. De weergaven staan in `instellingen/koppelingen`

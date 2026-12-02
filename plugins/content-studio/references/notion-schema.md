@@ -70,8 +70,10 @@ optie of property aan.
 
 **Statussen Design en Video.** Een post op Design of Video staat in de Design Studio (een
 scherm in Content Studio): Design voor een carrousel of losse post, Video voor een reel (eerst
-filmen, dan de omslag). Klaar in de Design Studio zet de slides in Drive, de link in het
-linkveld en de status op Klaar. Let op: **Design** is zowel een status als (in de huidige
+filmen, dan de omslag). Ook een post op Klaar of Gepland staat er, zolang het linkveld leeg
+is: zo maak je de omslag van een reel die al verder is, zonder de status terug te zetten.
+Klaar in de Design Studio zet de slides in Drive en de link in het linkveld; de status gaat
+alleen van Design of Video naar Klaar, een post op Klaar of Gepland houdt zijn status. Let op: **Design** is zowel een status als (in de huidige
 template) de naam van het linkveld. Uit de context is altijd duidelijk welke je bedoelt; noem in
 meldingen "het veld Design" of "de status Design".
 
@@ -125,7 +127,7 @@ carrousel. Schrijf altijd de optienaam zoals die in het live schema staat.
 | Content Studio (Design Studio) | het Drive-linkveld | Klaar |
 | Content Studio (Feed View) | alleen als de gebruiker het kiest | Klaar, Gepland of Live |
 | cs-controle | alleen na ja: het blok Rapport van Koen | (laat de status staan) |
-| ochtendronde (cs-publiceren modus ochtend, cs-publiceren-metricool modus inplannen) | alleen de status | Klaar → Gepland als de post compleet is |
+| ochtendronde (cs-publiceren modus ochtend, cs-publiceren-metricool modus inplannen) | alleen de status | Klaar → Gepland als de post compleet is; Design of Video met een gevuld linkveld → Klaar (met caption) of Gepland (compleet) |
 | cs-publiceren | Status, en na publicatie de postlink | Gepland → Bezig → Live, of Fout |
 | cs-publiceren-metricool | Status, en zodra Metricool geplaatst heeft de postlink | Gepland → Bezig (staat in Metricool) → Live (Metricool bevestigt), of Fout |
 
