@@ -50,7 +50,7 @@ Vraag daarna in één bericht:
 3. Op welk mailadres wil ik de mails ontvangen?
 4. Klopt de tijdzone Europe/Amsterdam?
 
-Leg daarna in maximaal zes korte punten uit wat er gaat gebeuren:
+Leg daarna in maximaal zeven korte punten uit wat er gaat gebeuren:
 - De status volgt wat er is ingevuld: zonder link in het veld Design is er nog een design of reelomslag nodig, met design en caption is de post Klaar, en met een datum erbij Gepland. Vul ik de link zelf in, dan zet Puk een post op Design of Video zelf door. Hij zet een status alleen vooruit.
 - Elke ochtend kijkt Puk naar mijn posts op Klaar. Heeft een post een publicatiedatum, slides in Drive en een caption zonder [VUL AAN, dan zet hij hem op Gepland. Posts die binnenkort live gaan maar nog geen slides in Drive hebben, staan in zijn mail onder "ontwerp ontbreekt".
 - Alles op Gepland gaat meteen naar Metricool, op de Publicatiedatum en de tijd die ik in Notion zet, ook als het pas volgende week is. Dan wordt de status Bezig. Metricool plaatst de post zelf. De ochtend erna wordt de status Live en komt de link naar de post in het veld URL.

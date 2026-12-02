@@ -338,10 +338,42 @@ Ontbreken ze daar, gebruik dan het blok TEKENLIMIETEN in `design-system.md`. Ze 
 
 ### Reelomslag en losse post
 
-Eén zin op de omslag of het beeld, meestal de eerste regel van de caption, in de rol `kop` van
-het template `reelomslag` (bij een losse post: `cover`). Limiet uit de huisstijl, met tien
-tekens marge. Is hij langer, laat hem dan zo: de gebruiker kort hem in de studio in. De omslag
-krijgt een foto volgens **3. Foto's kiezen**, net als een cover.
+**Reelomslag.** De kop is **het haakje** (het Hook-veld), letterlijk. Niet de eerste regel van
+de caption: bij een reel is dat vaak een andere zin. Daan maakt de hele omslag: template, thema,
+foto en tekst.
+
+- **Template kiezen.** Kies uit de reeltemplates van de huisstijl (soort `reelomslag`) en de
+  basisbibliotheek, die de studio altijd meelevert:
+  - `basis-reel-foto`: foto, kop in hoofdletters links boven, handschriftregel eronder;
+  - `basis-reel-textuur`: textuur, kop gecentreerd, handschriftregel in de accentkleur;
+  - `basis-reel-tegenover`: foto, twee begrippen tegenover elkaar (kop met twee regels), een
+    groot handgeschreven `beeldwoord` (bijvoorbeeld `vs.`) ertussen en een `label` in een balk;
+  - `basis-reel-serie`: textuur, een groot `beeldwoord` in handschrift (bijvoorbeeld
+    `AUTO\nMATION`), met de seriekop (bijvoorbeeld `Automatiseringstip #1`) en een `tekst`;
+  - `basis-reel-band`: foto met een band in het midden.
+  Wissel af met de vorige reels (stap 2). Een vergelijking in het haakje past bij
+  `tegenover`, een terugkerende reeks bij `serie`, een persoonlijk moment bij `foto`.
+- **Opmaak in de kop.** `*woord*` zet een woord in de accentkleur, `**woord**` maakt het vet.
+  Op `basis-reel-foto`: het laatste woord of de laatste woorden in `*accent*`. Op
+  `basis-reel-textuur`: het tweede deel van de zin in `**vet**`. Verander de woorden zelf niet.
+- **Handschriftregel** (rol `ondertitel`): een korte zin uit de caption (tot ongeveer dertig
+  tekens) die op het haakje antwoordt of het afmaakt. Letterlijk, niet verzinnen. Past er geen,
+  laat het vak leeg.
+- **Foto of textuur.** Een template met een fotovak krijgt een foto volgens **3. Foto's kiezen**.
+  Kies een foto waar boven vrije ruimte is voor de tekst. Een textuurtemplate krijgt een thema
+  met textuur.
+- **Veilige zone.** De reeltemplates houden boven en onder 250 px en rechts 150 px vrij voor de
+  knoppen van Instagram. Verplaats geen vakken.
+
+Limiet uit de huisstijl, met tien tekens marge. Is het haakje langer, laat het dan zo: de
+gebruiker kort het in de studio in.
+
+**Losse post.** Eén zin, de eerste regel van de caption, in de rol `kop` van `cover`, met een
+foto volgens **3. Foto's kiezen**.
+
+**In de studio zelf.** Klikt de gebruiker in de Design Studio op een reel zonder voorstel, dan
+maakt de studio de omslag met dezelfde regels (haakje als kop, template, thema en foto gekozen
+door Daan). Een voorstel uit Cowork gaat altijd voor.
 
 ---
 

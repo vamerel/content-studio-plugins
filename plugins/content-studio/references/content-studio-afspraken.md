@@ -124,10 +124,16 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
   `cta` (formaat `carrousel`, 1080x1350) en `reelomslag` (formaat `reel`, 1080x1920). Extra
   templates mogen erbij (bijvoorbeeld `kopslide`, `statement`).
 - **Rollen van vakken:** `kop`, `ondertitel`, `tekst`, `quote`, `naam` (bij een quote), `lijst`
-  (één regel per punt), `nummer` (bij een stap), `actie` (bij de CTA), `afzender`, `foto`, `logo`.
+  (één regel per punt), `nummer` (bij een stap), `actie` (bij de CTA), `afzender`, `foto`, `logo`,
+  `beeldwoord` (een groot woord in handschrift op een reelomslag, bijvoorbeeld `vs.`) en `label`
+  (een korte regel in een balk).
 - **Velden van een tekstvak:** `font` (`kop`, `tekst` of `accent`), `grootte` (lettergrootte als
   deel van de slidebreedte), `kleur`, `uitlijning` (`links`, `midden`, `rechts`), `hoofdletters`
-  (true/false), `maxTekens`.
+  (true/false), `maxTekens`. Optioneel: `gewicht`, `regelafstand`, `letterafstand`, `hoek`, `voor`
+  (boven de andere vakken), `onder` (id van een vak: dit vak staat er vlak onder, met `afstand` als
+  deel van de hoogte) en `balk` (kleurrol van een balk achter de tekst).
+- **Opmaak in een tekst (2 dec 2026):** `*woord*` zet een woord in de accentkleur van het thema,
+  `**woord**` maakt het vet. De sterretjes zie je niet op de slide.
 - **Velden van een fotovak:** `uitsnede` (`vullen` of `passen`); van een logovak: `logo` (id).
 - **Vlakken** zijn gekleurde rechthoeken achter de tekst: `x, y, b, h, kleur, dekking`.
 - **Bestanden** (`bestand`) zijn paden vanaf de map Design System. Daan uploadt ze als asset en
@@ -139,9 +145,11 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
   `stap`, `cta`, `reelomslag`). Het raster met varianten in de Design Studio toont bij een carrousel
   alleen covers: templates met `type: "cover"`, of zonder type met `cover`, `kopslide` of
   `statement` in de id of naam.
-- **Basisbibliotheek (19 nov 2026):** de studio levert zelf 23 rustige layouts mee, 3 tot 5 per type
+- **Basisbibliotheek (19 nov 2026):** de studio levert zelf 25 rustige layouts mee, 3 tot 5 per type
   (foto vol, foto half, grote kop, kleurvlak, foto opzij, citaat met naam, lijst met nummers, groot
-  getal, afsluiter op kleur, reelomslag met band of kop boven). Ze hebben een id met `basis-`,
+  getal, afsluiter op kleur). Sinds 2 dec 2026 vijf reelomslagen: op foto met tekst boven, op textuur
+  in het midden, tegenover elkaar, serie met beeldwoord, en band in het midden. Hun tekst staat
+  binnen de veilige zone van Instagram (boven en onder 250 px, rechts 150 px vrij). Ze hebben een id met `basis-`,
   `bron: "basis"` en een `type`, en werken alleen met kleurrollen, zodat ze in elke huisstijl passen.
   De studio zet ze achter de eigen templates van de gebruiker (bij een gelijke id wint het eigen
   template). Ze staan niet in `huisstijl.json` en worden nooit in `huisstijl/eigen` bewaard; zet ze
