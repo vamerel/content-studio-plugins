@@ -93,7 +93,7 @@ Google Drive/
     ├── 1. Contentinbox/           de gebruiker zet er foto's en video's in; Daan (@inbox) verwerkt ze
     │   ├── Origineel/             iPhone-foto's (HEIC) na het omzetten door de studio
     │   └── Niet bruikbaar/
-    ├── 2. Bibliotheek foto's/     Portret, Aan het werk, Werkplek, Onderweg, Met anderen, Details
+    ├── 2. Bibliotheek foto's/     Portret, Aan het werk, Werkplek, Onderweg, Met anderen, Details, Brandfoto's
     ├── 3. Bibliotheek video's/    video's uit de contentinbox, met naam en beschrijving
     └── 4. Designs en edits/
         ├── Carrousels/            per post een map JJJJ-MM-DD - haakje met 01.jpg, 02.jpg ...

@@ -54,7 +54,8 @@ Content Studio/
 │   ├── Werkplek/
 │   ├── Onderweg/
 │   ├── Met anderen/
-│   └── Details/
+│   ├── Details/
+│   └── Brandfoto's/           de fotoshoots; vult Daan uit Business Brand Guidelines
 └── 3. Bibliotheek video's/
 ```
 
@@ -63,7 +64,7 @@ Content Studio/
 > "Ik vind je [Contentinbox / Bibliotheek foto's] niet in Google Drive. Zeg @setup, die maakt de
 > mappen voor Content Studio in je Drive aan."
 
-Stop dan. Ontbreekt alleen `3. Bibliotheek video's` of een van de vaste submappen hierboven, maak
+Stop dan. Ontbreekt alleen `3. Bibliotheek video's` of een van de vaste submappen hierboven (ook `Brandfoto's`), maak
 die dan aan met `create_file` (`title` de naam, `mimeType` `application/vnd.google-apps.folder`,
 `parentId` de bovenliggende map). Dat mag ook in een geplande taak. Andere mappen maak je niet
 zelf.
@@ -129,7 +130,9 @@ laat je met rust.
    - **Onderweg:** buiten, reizen, wandelen, in de trein of de auto;
    - **Met anderen:** meer mensen in beeld;
    - **Details:** handen, voorwerpen, close-ups.
-   Twijfel je, kies dan wat het meest in beeld is. Past een foto echt nergens:
+   Twijfel je, kies dan wat het meest in beeld is. Een foto uit de contentinbox gaat nooit naar
+   `Brandfoto's`, ook niet als hij er verzorgd uitziet: die map is voor de fotoshoots, zodat Daan
+   kan wisselen tussen een brandfoto en een eigen foto. Past een foto echt nergens:
    - **in een gesprek:** stel na het verwerken één vraag met knoppen: "[n] foto's passen in geen
      van je mappen. Zal ik een map [naam] maken?" met **Ja, maak de map** en **Nee, kies zelf**.
      Maak de map pas na ja, met `create_file` in de Bibliotheek foto's, en verplaats de foto's

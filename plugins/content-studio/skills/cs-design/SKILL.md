@@ -147,6 +147,17 @@ opnieuw.
 Weigert de batch omdat een document intussen veranderd is, lees dan opnieuw en schrijf nog één
 keer.
 
+**Brandfoto's in Google Drive.** Zoek in de Bibliotheek foto's de submap `Brandfoto's`
+(`parentId = '<fotobibliotheek>'`). Is hij er en leeg, of staan er minder foto's in dan in
+`Business Brand Guidelines/brandfotos` (in een nieuwere opbouw `Bronnen/Business Brand
+Guidelines/brandfotos`), zet de ontbrekende brandfoto's er dan in: per foto `create_file` met
+`parentId` de map Brandfoto's, de inhoud als bestandsverwijzing
+(`sha256:<hex>:<absoluut pad>`), en de naam en beschrijving zoals `references/contentinbox.md`
+ze voorschrijft (de beschrijving uit `Design System/fotos.md` als die foto erin staat). Sla een
+foto over die er onder dezelfde oorspronkelijke naam al staat. Lukt uploaden niet, of is de map
+er niet, zeg dan één keer: "Zet je brandfoto's in Google Drive in Content Studio/2. Bibliotheek
+foto's/Brandfoto's, dan kan ik ze kiezen." Niets verwijderen of verplaatsen.
+
 **Openen.** Artifact-tool, action `open`, `url` de link. In de chat alleen: "Je Content Studio
 staat klaar: [link]" (of "is bijgewerkt"), plus de regels over de huisstijl of ontbrekende
 mappen als die van toepassing zijn.
@@ -178,7 +189,18 @@ Design Studio.
    op Design, Video, Klaar, Gepland, Bezig en Live, gesorteerd op Publicatiedatum, met Hook en
    Soort. Lees met `notion-query-data-sources` in modus `rows`, met een filter op Status.
 7. **Uit de database van de studio** (ArtifactData, `list`): de collecties `designs` en
-   `voorstellen`. Daaruit zie je per post het thema, de templates en de foto's.
+   `voorstellen`, en het document `instellingen/designkeuzes` (wat voor de laatste posts is
+   gekozen, ook in de studio zelf). Daaruit zie je per post het thema, de templates, de foto's,
+   het ritme en of de cover een brandfoto of een eigen foto had.
+8. **De eigen carrousels van de gebruiker** in `Design System/assets/templates/carrousels/`:
+   dat is je voorbeeld. Kijk per ritme in `ritmes` naar minstens één carrousel uit
+   `voorbeelden`: welke slides op een foto staan, hoe donker de foto is, welke op textuur of
+   effen, waar de accenten zitten. Ontwerp zoals de gebruiker dat zou doen, niet zoals een standaard.
+   **Fotoslides ontbreken?** Staat in `applications/carrousels.md` dat de gebruiker tekst op
+   een foto zet (een doorlopende foto, afwisselend textuur en foto), maar heeft `huisstijl.json`
+   geen fotovarianten of geen `ritmes`, zeg dan één keer: "Je design system heeft nog geen
+   templates voor tekst op een foto, terwijl je posts die wel hebben. Bouw je design system
+   opnieuw met @designsystem in Claude Code, dan kan ik ze gebruiken." Ga door met wat er is.
 
 ### Stap 1 - Welke posts?
 
@@ -214,7 +236,29 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
    een datum. Van een buur kijk je eerst naar zijn design (`designs/`), dan naar zijn voorstel
    (`voorstellen/`), dan naar zijn regel `Layout:`. Weet je van een buur niets, dan telt hij
    niet mee.
-2. **Thema en templates kiezen**, zonder er iets over te zeggen:
+2. **Het ritme kiezen** (alleen bij een carrousel), zonder er iets over te zeggen. Het ritme
+   bepaalt hoe de tussenslides eruitzien: allemaal op een textuur, effen, op één doorlopende
+   foto, afwisselend foto en textuur, of elke slide een andere foto. Je kiest als ontwerper:
+   - **wat bij de post past:** leg waar de post over gaat naast `wanneer` van elk ritme. Een
+     verhaal over een klant of over de gebruiker zelf vraagt om een ritme met foto's; veel
+     tekst, een opsomming of stappen om rust (textuur of effen), of om afwisselend, met de
+     opsomming op een slide zonder foto;
+   - **wat de feed nodig heeft:** niet hetzelfde ritme als de vorige carrousel. Passen er meer,
+     kies dan het langst niet gebruikte;
+   - **wat kan:** een ritme met foto's alleen als er fotovarianten zijn (zie hieronder) en er
+     genoeg foto's over zijn (zie **3. Foto's kiezen**). Anders het volgende ritme;
+   - geen `ritmes` in de huisstijl: het ritme is `textuur` zonder fotoslides.
+   Bekijk een carrousel uit `voorbeelden` van het gekozen ritme en houd die aan.
+3. **Thema en templates kiezen**, zonder er iets over te zeggen:
+   - **per ritme:**
+     - `foto` `geen`: de gewone templates;
+     - `een`: elke tussenslide op de fotovariant van zijn type (het template met dat `type`
+       en een fotovak over de hele slide, meestal `<type>-foto`), allemaal met dezelfde foto.
+       Heeft een type geen fotovariant, dan het gewone template;
+     - `afwisselend`: na de cover om en om een fotoslide en een slide zonder foto, zoals in het
+       voorbeeld. Een opsomming, stappen of een quote zet je liefst op een slide zonder foto;
+     - `elke`: elke tussenslide op een fotovariant, elk met een andere foto;
+     - het thema komt uit `themas` van het ritme;
    - kies een ander thema dan de vorige post en de vorige van dezelfde soort. Heeft de
      huisstijl meer covertemplates (bijvoorbeeld `cover` en een eigen variant), kies dan een
      andere cover dan de vorige carrousel;
@@ -223,25 +267,26 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
    - **binnen een reeks** telt de post die je net in deze reeks deed als de vorige post. Kies
      dus per post opnieuw, met de posts ervoor meegeteld;
    - heeft de huisstijl maar één thema, dan is er niets te kiezen.
-3. **De tekst over de slides verdelen**, volgens **Regels bij een carrousel** en
-   **Tekenlimieten** hieronder. Bij een reelomslag: **Reelomslag en losse post**.
-4. **Foto's kiezen** volgens **3. Foto's kiezen**: voor elk vak met de rol `foto` in het
-   gekozen template.
-5. **Het voorstel** volgens sectie 5 van de afspraak: `haakje` (de Hook), `soort`, `notion` (het
-   page-id), `thema`, `slides` met per slide `template`, `teksten` per rol en `foto`
+4. **De tekst over de slides verdelen**, volgens **Regels bij een carrousel** en
+   **Tekenlimieten** hieronder. Bij een reelomslag: **Reelomslag en losse post**. Verdeel eerst
+   de tekst en zet daarna per slide het template volgens het ritme.
+5. **Foto's kiezen** volgens **3. Foto's kiezen**: voor elk vak met de rol `foto` in het
+   gekozen template, dus ook voor elke fotoslide.
+6. **Het voorstel** volgens sectie 5 van de afspraak: `haakje` (de Hook), `soort`, `notion` (het
+   page-id), `thema`, bij een carrousel `ritme` (het id), `slides` met per slide `template`, `teksten` per rol en `foto`
    (`{"driveId": "...", "naam": "..."}` of `null`), `door` `"Daan"` en `gemaaktOp` (nu, ISO
    8601). Schrijf nooit `aanpassingen`. De rol `afzender` krijgt de `afzender` uit de huisstijl.
    Een vak dat niet uit de caption kan komen (bijvoorbeeld een handgeschreven regel op de
    cover), laat je leeg; dat vult de gebruiker in de studio.
-6. **De terugval in Notion:** zet onder de caption op de Notion-pagina een ingeklapt blok
+7. **De terugval in Notion:** zet onder de caption op de Notion-pagina een ingeklapt blok
    **Slidetekst** met per slide één regel `Slide [n] · [naam van het template]: [tekst]`, als
    gewone tekst, zonder codeblok. Staat het blok er al, vervang het. Zie
    `references/pagina-opbouw.md`. Verander verder niets op de pagina: niet de status, niet de
    Soort, niet de Hook, niet de caption.
-7. **Vastleggen:** werk het logboek bij (zie **3. Foto's kiezen**) vóór je de volgende post
-   kiest, zodat die geen foto van deze post krijgt. Zet in `goedgekeurde-captions.md` onder het
-   haakje van deze post de regel `Layout: [thema] · [covertemplate] · foto's [cover: naam,
-   slides: namen, of: -]`. Staat er al een regel `Layout:`, vervang die. Staat de caption er
+8. **Vastleggen:** werk het logboek bij (zie **3. Foto's kiezen**) vóór je de volgende post
+   kiest, zodat die geen foto en geen ritme van deze post overneemt. Zet in
+   `goedgekeurde-captions.md` onder het haakje van deze post de regel `Layout: [thema] ·
+   [covertemplate] · ritme [id of -] · foto's [cover: naam, slides: namen, of: -]`. Staat er al een regel `Layout:`, vervang die. Staat de caption er
    niet in, sla dit over.
 
 ### Stap 3 - Wegschrijven en openen
@@ -249,6 +294,10 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
 1. Schrijf alle voorstellen in één keer: ArtifactData, action `batch`, per post een `set` in
    collection `voorstellen`, doc_id `p` plus het id van de Notion-pagina zonder streepjes, met
    `if_version` als het document al bestond. Meer dan 50 writes: verdeel ze over meer batches.
+   Zet in dezelfde batch `instellingen/designkeuzes` (`set`): per post bovenaan een regel met
+   `post`, `haakje`, `soort`, `ritme`, `cover` (`{driveId, soort}`, soort `brand` of `eigen`),
+   `slides` (de driveId's) en `datum`, de rest eronder, hoogstens 12. Zo kiest ook de studio
+   daarna niet hetzelfde.
    Weigert de batch omdat een document intussen veranderd is, lees dan opnieuw en schrijf nog
    één keer.
 2. Open de studio: Artifact-tool, action `open`, `url` de link.
@@ -394,10 +443,27 @@ omslag en op elke slide waar het template een fotovak heeft.
   id. Vind je hem niet, zet dan `"driveId": null` met de naam, en zeg één keer: "Je brandfoto's
   staan nog niet in je Bibliotheek foto's in Google Drive. Zet ze in Content Studio/2. Bibliotheek foto's,
   dan laat de studio ze zien."
+- **Brandfoto of eigen foto.** De submap `Brandfoto's` in de Bibliotheek foto's bevat de
+  fotoshoots: verzorgd, met ruimte voor tekst. De andere submappen bevatten de eigen foto's uit
+  de contentinbox: echter, uit het dagelijks werk. Wissel per post op de cover of omslag: was
+  de vorige post (in het logboek, kolom soort) een brandfoto, kies dan nu een eigen foto, en
+  andersom. Past er van die soort geen foto bij het haakje, of is er geen over, kies dan de
+  andere soort. Heeft de gebruiker geen eigen foto's, dan alleen brandfoto's, en andersom.
+- **Fotoslides per ritme** (zie stap 2):
+  - `een` (doorlopende foto): één foto voor alle fotoslides, rustig en met veel vrije ruimte,
+    zodat de tekst erop leesbaar blijft. Liefst een andere dan de cover; uit dezelfde shoot mag;
+  - `afwisselend`: foto's die bij elkaar horen, uit dezelfde shoot of dezelfde dag (zelfde
+    plek, zelfde kleding of licht in naam en beschrijving). Het moet als één verhaal voelen;
+  - `elke`: per slide een andere foto die past bij de tekst op die slide: een slide over een
+    klant krijgt een foto aan het werk, een slide over de gebruiker zelf een portret;
+  - leg de rest van de serie naast het voorbeeld uit `voorbeelden`: zelfde soort beeld, zelfde
+    afstand tot de persoon.
 - **Logboek:** `Content Studio/fotogebruik.md`. Bestaat het niet, maak het dan aan met de kop
   `# Fotogebruik` en de regel "Bijgehouden door Daan (cs-design). Nieuwste bovenaan." Per post
   één regel:
-  `[jjjj-mm-dd] · [Carrousel / Reelomslag] · [haakje] · cover [naam] · slides [namen of -]`.
+  `[jjjj-mm-dd] · [Carrousel / Reelomslag] · [haakje] · cover [naam] ([brand / eigen]) · ritme [id of -] · slides [namen of -]`.
+  Een doorlopende foto noem je bij slides één keer. Oudere regels zonder soort of ritme tellen
+  gewoon mee: zoek de soort dan op aan de map van de foto.
 - **Niet te kiezen:** de foto op een cover of omslag mag niet voorkomen in de laatste **negen**
   regels van het logboek, op welke plek ook: dat is wat je in drie rijen van de feed naast
   elkaar ziet. Een foto op een tussenslide of de CTA mag niet voorkomen in de laatste **drie**
@@ -414,7 +480,9 @@ omslag en op elke slide waar het template een fotovak heeft.
   dan eerst (**4. Contentinbox**) en kies ook daaruit.
 - **Te weinig foto's over:** hergebruik er geen. Zet `"foto": null` en zeg in één regel: "Voor
   [haakje] is geen foto meer over die niet in je laatste negen posts zat. Kies er een in de
-  studio, of zet nieuwe foto's in je Contentinbox."
+  studio, of zet nieuwe foto's in je Contentinbox." Voor de fotoslides kies je dan eerst een
+  ritme met minder foto's (`een` in plaats van `elke`, of een ritme zonder foto's), voordat je
+  een fotovak leeg laat.
 - **Opnieuw voor dezelfde post:** staat het haakje al bovenaan in het logboek, houd dan dezelfde
   foto's aan en vervang die regel; voeg geen nieuwe toe.
 
@@ -469,8 +537,12 @@ voor de sectie `## Design System` voor. Pas na ja wegschrijven.
 - Per post of per keer een nieuwe Content Studio publiceren. Er is één studio per gebruiker, op
   één link.
 - Een voorstel maken voor een post met een regel `[VUL AAN` in de caption.
-- Hetzelfde thema, dezelfde cover of dezelfde foto kiezen als de buren in de feed, terwijl er
-  een andere is.
+- Hetzelfde thema, dezelfde cover, hetzelfde ritme of dezelfde foto kiezen als de buren in de
+  feed, terwijl er een andere is.
+- Twee posts achter elkaar met een brandfoto op de cover, of twee met een eigen foto, terwijl
+  de andere soort er is.
+- Een carrousel met alleen gewone tussenslides, terwijl de gebruiker in de eigen carrousels
+  foto's tussen de slides zet en de fotovarianten er zijn.
 - Een foto kiezen die in het logboek binnen het venster staat.
 - Een opsomming, een vraag met antwoord of een aankondiging met dubbele punt over twee slides
   splitsen.

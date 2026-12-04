@@ -308,6 +308,29 @@ Noteer ten slotte per slide de **kleurcombinatie**: welke kleur de achtergrond h
 een textuur is), welke de kop, welke de lopende tekst en welke het accent. Tel hoe vaak elke
 combinatie voorkomt. Daar komen in stap 8 de kleurthema's uit.
 
+**Foto onder de tekst.** Kijk per tussenslide wat er onder de tekst ligt: een effen kleur, een
+textuur, of een foto. Ligt er een foto onder, noteer dan hoe: de tekst direct op de verdonkerde
+foto (schat hoe donker: licht 0,4, middel 0,55, donker 0,7), of de tekst in een vlak of kader
+op de foto (waar, welke kleur of textuur). Een tekstslide op een foto is een **fotovariant**
+van dat layouttype (`tekst` op een foto wordt `tekst-foto`), geen ander type. Sla dit nooit
+over: staat een foto onder de tekst en maak je er geen template voor, dan kan Daan die stijl
+nooit maken.
+
+**Ritme per carrousel.** Kijk ten slotte per carrousel naar de tussenslides samen en noteer
+het **ritme**: welke achtergrond ze houden en waar de foto's staan. Herken je aan:
+
+| Ritme (`id`) | Herken je aan |
+|---|---|
+| Eén textuur (`textuur`) | alle tussenslides op dezelfde textuur, geen foto |
+| Effen (`effen`) | alle tussenslides op een effen kleur, geen foto |
+| Eén doorlopende foto (`doorlopende-foto`) | dezelfde foto op alle tussenslides, verdonkerd of met een vlak |
+| Afwisselend (`afwisselend`) | fotoslides en textuur- of effen slides wisselen elkaar af |
+| Elke slide een foto (`elke-slide-foto`) | elke tussenslide een andere foto |
+
+Noteer per carrousel het ritme, welke thema's erin staan, en waar de post over gaat (een
+klantverhaal, een persoonlijk verhaal, uitleg, een aanbod). Neem alleen ritmes op die op
+minstens één post staan; verzin er geen.
+
 De elementen van Instagram uit stap 1 (teller, geluidsicoon,
 telefoonscherm, balken) laat je buiten elke meting: ze zijn geen tekst, geen kleur en geen
 layout. Meet de slide alsof ze er niet staan.
@@ -498,7 +521,9 @@ Design Studio ook bij:
   met de post waarop je hem meet. Komt een type niet in haar materiaal voor, zeg dan letterlijk:
   "[Type]: komt niet in je posts voor. Ik zet er een standaardtemplate in, in jouw fonts,
   kleuren en marges. Pas hem aan zodra je zo'n slide hebt gemaakt." Bij stap is dat meestal
-  het geval.
+  het geval. Noem ook elke fotovariant ("Tekstslide op foto, verdonkerd, zoals op ...").
+- **Ritmes:** één regel per ritme: hoe de tussenslides eruitzien, op welke posts, en waar die
+  posts over gaan. Daan wisselt ertussen.
 
 Vraag concreet:
 
@@ -965,6 +990,15 @@ lettergrootte op drie.
   wit", `bestand` als `logo/<bestandsnaam>`. De variant zie je aan het bestand zelf: wit is voor
   een donkere achtergrond, zwart en donker voor een lichte. Alleen varianten die er zijn. Geen
   logo: een lege lijst.
+  Een vormelement dat een template als beeld nodig heeft (een pijl, een aanhalingsteken, een
+  bolletje, een profielbalk) komt ook in deze lijst, want een logovak verwijst naar een id uit
+  `logos`. Zet het bestand in `assets/templates/elementen/` en geef het `"soort": "element"`,
+  met een `id` zonder `logo-` ervoor (`pijl`, `aanhalingsteken`). De studio toont het dan onder
+  Elementen en niet bij je logo's. Het vak voor een vormelement is zo groot als op de
+  voorbeelden: meet het daar, en sluit het bestand zelf strak om de vorm af (geen witruimte
+  eromheen). Een pijl die naar de volgende slide of een stap wijst, is een accent en geen
+  blikvanger: hooguit ongeveer een tiende van de slidehoogte, tenzij hij op de voorbeelden echt
+  groter is.
 - **achtergronden:** elk bestand in `assets/templates/achtergronden/`, met als `id` de
   bestandsnaam zonder extensie, een `naam` die zegt wat het is ("Groene textuur") en bij
   `bestand` het pad. Geen texturen: een lege lijst.
@@ -1011,7 +1045,23 @@ lettergrootte op drie.
   - **Reelomslag** (`formaat` `reel`): alle tekstvakken binnen de veilige zone, dus `y`
     minstens 0,13, `y + h` hoogstens 0,87 en `x + b` hoogstens 0,86.
   - Volgorde: `cover`, `tekst`, `quote`, `lijst`, `stap`, `cta`, `reelomslag`. Daarna eigen
-    types uit stap 3 (bijvoorbeeld `statement` voor de grote vorm) en de kopslide-varianten.
+    types uit stap 3 (bijvoorbeeld `statement` voor de grote vorm), de kopslide-varianten en
+    de fotovarianten.
+  - **Fotovarianten.** Staat een layouttype in stap 3 ook op een foto, maak dan naast het
+    gewone template een fotovariant met id `<type>-foto` (`tekst-foto`, `lijst-foto`,
+    `quote-foto`) en `"type": "<type>"`. Het eerste vak is een fotovak over de hele slide
+    (`x 0, y 0, b 1, h 1`, `uitsnede` `vullen`). Daarna, bij tekst direct op de foto, een vlak
+    over de hele slide in de donkerste kleur uit `kleuren` met de `dekking` uit stap 3 (de
+    verdonkering). Bij tekst in een vlak op de foto: dat vlak op de gemeten plek, met de kleur
+    van het vlak. De tekstvakken zijn die van het gewone template, met `kleur` `kop` en `tekst`
+    zoals op de posts (meestal wit). Zet de fotovariant direct na het laatste gewone template.
+- **ritmes:** uit stap 3, een lijst met per ritme dat op de posts staat: `id` (uit de tabel in
+  stap 3), `naam`, `foto` (`geen`, `een` voor één foto op alle fotoslides, `afwisselend` voor
+  fotoslides tussen textuur- of effen slides, `elke` voor een andere foto per tussenslide),
+  `themas` (de thema-id's die in die carrousels staan), `voorbeelden` (de mapnamen van de
+  carrousels uit Brand Guidelines met dit ritme) en `wanneer` (één zin, uit waar die posts over
+  gaan, bijvoorbeeld "klantverhalen en persoonlijke verhalen"). Een ritme met een foto kan
+  alleen als er fotovarianten zijn. Geen carrousels: een lege lijst.
 
 **Komt een type niet in het materiaal voor** (bij `stap` meestal), maak dan een
 standaardtemplate. Neem `x`, `b`, de startlijn, de onderrand, de fonts, de groottes en de
@@ -1120,6 +1170,29 @@ Voorbeeld: een merk met een groene textuur, een licht thema en een oranje thema.
     }
   ]
 }
+```
+
+Een fotovariant en de ritmes, voor een merk dat tekstslides ook op een verdonkerde foto zet
+(in `templates` na de gewone templates, `ritmes` als eigen sleutel):
+
+```json
+{
+  "id": "tekst-foto", "naam": "Tekstslide op foto", "type": "tekst", "formaat": "carrousel",
+  "vlakken": [{"x": 0, "y": 0, "b": 1, "h": 1, "kleur": "zwart", "dekking": 0.6}],
+  "vakken": [
+    {"id": "foto", "rol": "foto", "x": 0, "y": 0, "b": 1, "h": 1, "uitsnede": "vullen"},
+    {"id": "kop", "rol": "kop", "x": 0.1, "y": 0.25, "b": 0.66, "h": 0.11, "font": "kop", "grootte": 0.042, "kleur": "kop", "uitlijning": "links", "hoofdletters": true, "maxTekens": 75},
+    {"id": "tekst", "rol": "tekst", "x": 0.1, "y": 0.38, "b": 0.66, "h": 0.42, "font": "tekst", "grootte": 0.022, "kleur": "tekst", "uitlijning": "links", "hoofdletters": true, "maxTekens": 335}
+  ]
+}
+```
+
+```json
+"ritmes": [
+  {"id": "textuur", "naam": "Eén textuur", "foto": "geen", "themas": ["donker", "oranje"], "voorbeelden": ["2026-06-23-een-geautomatiseerde-klantreis-je-hoort"], "wanneer": "uitleg en aanbod"},
+  {"id": "doorlopende-foto", "naam": "Eén doorlopende verdonkerde foto", "foto": "een", "themas": ["donker"], "voorbeelden": ["2026-06-30-ik-kan-wel-zeggen-dat"], "wanneer": "klantverhalen en persoonlijke verhalen"},
+  {"id": "afwisselend", "naam": "Afwisselend textuur en foto", "foto": "afwisselend", "themas": ["donker", "oranje"], "voorbeelden": ["2026-06-18-nieuw-aanbod-tech-support-membership"], "wanneer": "een aanbod met een persoonlijke kant"}
+]
 ```
 
 ### Kopiëren
@@ -1277,6 +1350,15 @@ kiezen), leg je in één zin aan de gebruiker voor. Meld de controle zelf niet.
 Kijk daarna nog zelf, zonder script, of de getallen kloppen met de rest van de map: dezelfde
 kleuren als in design-system.md, dezelfde limieten als in het blok TEKENLIMIETEN, en het
 `maxTekens` van elk vak gelijk aan de limiet voor die rol.
+
+**Dekking: kan de studio elke slide maken?** Loop tot slot elke slide van elke carrousel en
+reelomslag uit Brand Guidelines langs en noem bij elke slide het template (en het thema) dat
+hem maakt. Let op wat onder de tekst ligt: een slide met tekst op een foto heeft een
+fotovariant nodig, een slide met een kader op een foto een fotovariant met dat vlak. Is er een
+slide die geen enkel template kan maken, maak het template er dan bij en draai de controle
+opnieuw. Kijk ook of elk ritme in `ritmes` kan: een ritme met een foto heeft fotovarianten
+nodig, en elk thema in `themas` moet bestaan. Wat je echt niet kunt maken (een element dat de
+studio niet kent), noem je in de slotmelding in één regel, met de slide erbij.
 
 ---
 

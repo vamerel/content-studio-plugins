@@ -366,10 +366,14 @@ Sla de rest van deze fase dan over, zet het op de afvinklijst en ga door.
 ```
 Content Studio/
 ├── 1. Contentinbox/          met Origineel en Niet bruikbaar
-├── 2. Bibliotheek foto's/    met Portret, Aan het werk, Werkplek, Onderweg, Met anderen en Details
+├── 2. Bibliotheek foto's/    met Portret, Aan het werk, Werkplek, Onderweg, Met anderen, Details en Brandfoto's
 ├── 3. Bibliotheek video's/
 └── 4. Designs en edits/      met Carrousels en Reels
 ```
+
+`Brandfoto's` is voor de fotoshoots uit `Business Brand Guidelines/brandfotos`: Daan zet ze er
+in als hij de studio neerzet, zodat hij per post kan wisselen tussen een brandfoto en een eigen
+foto. De contentinbox zet er nooit iets in.
 
 De nummers zorgen dat Google Drive de mappen in deze volgorde toont. Staat er al ergens een map
 waarvan de naam eindigt op `contentinbox` (van een eerdere versie), gebruik die dan als

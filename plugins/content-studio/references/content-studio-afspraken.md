@@ -56,9 +56,10 @@ niet kan openen, ziet ook de database niet. Paden: collectie/document.
 | Document | Wie schrijft | Inhoud |
 |---|---|---|
 | `huisstijl/basis` | Daan | `{versie, bijgewerkt, huisstijl}`; `huisstijl` volgt sectie 4, met per bestand ook `asset` (de url van het geüploade asset) |
-| `huisstijl/eigen` | de studio | dezelfde vorm; wat de gebruiker onder Instellingen aanpaste. Bestaat dit document, dan gebruikt de studio dit. "Terug naar mijn design system" verwijdert het |
+| `huisstijl/eigen` | de studio | `{versie: 2, bijgewerkt, wijzigingen}`: alleen wat de gebruiker in Brandkit veranderde, ten opzichte van `huisstijl/basis`. De studio legt de wijzigingen over de basis heen, zodat alles wat Daan later in de basis zet doorkomt. Templates uit de basis staan er nooit in; alleen eigen templates (Bewaar als template). Een oude volledige kopie (versie 1, met `huisstijl`) zet de studio bij het laden om. "Terug naar design system" verwijdert het document. Daan schrijft dit document nooit |
 | `instellingen/profiel` | de studio | `{naam, foto}` (`foto` = asset-url) |
 | `instellingen/koppelingen` | Daan, setup, de studio | `{kalender, kalenderDb, kalenderView, pillars, pillarsDb, pillarsView, team, teamDb, teamView, analysesPagina, drive: {contentStudio, contentinbox, fotobibliotheek, videobibliotheek, designs, carrousels, reels}, instagramId}`. `kalender`, `pillars` en `team` zijn `collection://...`-adressen; `analysesPagina` en de Drive-waarden zijn id's |
+| `instellingen/designkeuzes` | de studio, Daan | wat Daan voor de laatste posts koos, nieuwste eerst, hoogstens 12: `{laatste: [{post, haakje, soort, ritme, cover: {driveId, soort}, slides: [driveId], datum}], bijgewerkt}`. `cover.soort` is `brand` (uit de map Brandfoto's) of `eigen`. Zo kiest Daan geen foto, ritme of soort foto die de buren in de feed al hebben (3 dec 2026) |
 | `instellingen/doel` | de studio | het doel van de gebruiker: `{doel, maanddoel: {id: n}, tekst, cijfer, getal, fases, uitleg}` |
 | `analyses/afgevinkt` | de studio | de focuspunten van Ruby die de gebruiker afvinkte |
 | `voorstellen/p<notion-id zonder streepjes>` | Daan | voorstel voor een post op Design of Video, zie sectie 5 |
@@ -145,6 +146,21 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
   `stap`, `cta`, `reelomslag`). Het raster met varianten in de Design Studio toont bij een carrousel
   alleen covers: templates met `type: "cover"`, of zonder type met `cover`, `kopslide` of
   `statement` in de id of naam.
+- **Fotovarianten (3 dec 2026):** een tussenslide die op de posts op een foto staat, heeft een
+  eigen template met id `<type>-foto` (`tekst-foto`, `lijst-foto`) en `type` het gewone type. Het
+  eerste vak is een fotovak over de hele slide; een vlak in een donkere kleur met een `dekking`
+  verdonkert de foto (of een vlak op de gemeten plek, als de tekst in een kader op de foto staat).
+  Een slide is een **fotoslide** als zijn template een fotovak over de hele slide heeft.
+- **Ritmes (3 dec 2026, optioneel):** `ritmes` is een lijst met hoe de gebruiker de tussenslides
+  van een carrousel opbouwt, uit haar eigen posts:
+  `{"id", "naam", "foto", "themas", "voorbeelden", "wanneer"}`. `id` is `textuur`, `effen`,
+  `doorlopende-foto`, `afwisselend` of `elke-slide-foto`. `foto` is `geen` (geen fotoslides),
+  `een` (alle tussenslides fotoslides met dezelfde foto), `afwisselend` (fotoslides en slides
+  zonder foto om en om, elke fotoslide een eigen foto, liefst uit dezelfde reeks) of `elke`
+  (elke tussenslide een fotoslide met een andere foto). `themas` zijn de thema-id's die bij het
+  ritme horen, `voorbeelden` de mapnamen van haar carrousels in `assets/templates/carrousels/`,
+  `wanneer` één zin over het soort post. Ontbreekt `ritmes`, dan geldt één ritme: `textuur`
+  zonder fotoslides.
 - **Basisbibliotheek (19 nov 2026):** de studio levert zelf 25 rustige layouts mee, 3 tot 5 per type
   (foto vol, foto half, grote kop, kleurvlak, foto opzij, citaat met naam, lijst met nummers, groot
   getal, afsluiter op kleur). Sinds 2 dec 2026 vijf reelomslagen: op foto met tekst boven, op textuur
@@ -175,6 +191,9 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
 
 `soort` is `carrousel` of `reelomslag`. `aanpassingen` is wat de gebruiker in de editor verschoof
 of veranderde, per vak-id. Daan schrijft nooit `aanpassingen`.
+Een carrousel kan ook `"ritme": "<id uit ritmes>"` hebben (3 dec 2026): het ritme dat Daan
+koos. De slides staan dan al op de fotovarianten met hun foto's; `ritme` is alleen ter
+informatie en voor de volgende keuze.
 
 ### Velden die de Design Studio erbij zet (vanaf 17 november 2026, fase 1)
 
@@ -231,6 +250,10 @@ slide: `x` en `b` van de breedte, `y` en `h` van de hoogte.
   - `achter: true`: het element staat achter de tekst van het template (maar boven de foto).
   - `groep`: elementen met dezelfde `groep` staan op meerdere slides ("op alle slides") en
     veranderen samen mee.
+- **Vormelementen in `logos`:** een beeld dat een template nodig heeft maar geen logo is (pijl,
+  aanhalingsteken, bolletje, profielbalk) staat ook in `logos`, met `"soort": "element"` en het
+  bestand in `assets/templates/elementen/`. De studio herkent een element aan een van die twee en
+  toont het in Brandkit en in de Design Studio onder Elementen, niet bij de logo's.
 - **Volgorde van tekenen**: achtergrondkleur, textuur, foto en overlay, elementen met `achter`,
   vlakken van het template, logo van het template, tekstvakken, de andere elementen, tekstvakken
   met `voor`.
@@ -247,6 +270,7 @@ Content Studio/
 │   ├── Origineel/                iPhone-foto's (HEIC) nadat de studio er een JPEG van maakte
 │   └── Niet bruikbaar/
 ├── 2. Bibliotheek foto's/
+│   ├── Brandfoto's/              foto's van een fotoshoot; de contentinbox zet hier nooit iets in
 │   ├── Portret/
 │   ├── Aan het werk/
 │   ├── Werkplek/
@@ -278,6 +302,10 @@ Content Studio/
 - **Fotonamen:** `wie-wat-waar-stemming-jjjj-mm-dd-nn.jpg`, kleine letters, koppeltekens, zoals
   `merel-laptop-cafe-lachend-2026-11-14-01.jpg`. De beschrijving (vrij voor tekst, staand of
   liggend, persoon links/midden/rechts) staat in het veld Beschrijving van het bestand in Drive.
+- **Brandfoto's en eigen foto's:** een foto in `Brandfoto's` is een **brandfoto** (een
+  fotoshoot), een foto in een van de andere submappen een **eigen foto** (zelf gemaakt, via de
+  contentinbox). Daan wisselt ertussen. Brandfoto's kunnen een andere naam hebben dan het
+  patroon hieronder; de beschrijving volgt wel dezelfde vorm.
 - **Delen:** de map van een carrousel of reel deelt de studio met `anyoneWithLink`, rol `reader`.
   De link in Notion is de link naar die map (bij een oudere reel: naar het bestand).
 - **Links voor Instagram:** per slide `https://lh3.googleusercontent.com/d/<id>`, met als terugval

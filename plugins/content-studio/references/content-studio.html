@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="5">
+<meta name="content-studio-versie" content="7">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -419,6 +419,9 @@ button.info,.info-houder,.fv-info{display:none!important}
 .beelden-rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .beeld-kaart{position:relative;margin:0;width:auto;aspect-ratio:4/3;background:var(--vlak-2);border-radius:12px;display:grid;place-items:center;padding:12px}
 .beeld-kaart img{width:100%;height:100%;object-fit:contain;background:none;padding:0;border-radius:6px}
+.beelden-rij.klein{grid-template-columns:repeat(auto-fill,76px);gap:10px}
+.beelden-rij.klein .beeld-kaart{width:76px;height:76px;aspect-ratio:auto;padding:12px;border-radius:10px;overflow:hidden}
+.beelden-rij.klein .beeld-kaart img{width:52px;height:52px;min-height:0}
 .beeld-weg{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--tekst);color:var(--vlak);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s;padding:0}
 .beeld-weg svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
 .beeld-kaart:hover .beeld-weg,.beeld-weg:focus-visible{opacity:1}
@@ -1445,7 +1448,8 @@ CS.drive = {
     videobibliotheek: ["3. Bibliotheek video's"],
     designs: ['4. Designs en edits'],
     carrousels: ['Carrousels'],
-    reels: ['Reels']
+    reels: ['Reels'],
+    brandfotos: ["Brandfoto's"]
   },
   async upload(titel, ouder, base64, mime = 'image/jpeg'){
     return payload(await roep('Google Drive', 'create_file', {title: titel, parentId: ouder, base64Content: base64, contentMimeType: mime, disableConversionToGoogleType: true}));
@@ -1487,7 +1491,72 @@ CS.dbZet = async (pad, data) => { if (!CS.staat.db) return false; await CS.staat
 CS.dbWeg = async pad => { if (!CS.staat.db) return false; try{ await CS.staat.db.doc(pad).delete(); }catch(e){} return true; };
 
 /* ---------- huisstijl ---------- */
+/* huisstijlEigen is in het geheugen altijd de volledige huisstijl: de basis van Daan plus de wijzigingen uit Brandkit */
 CS.huisstijl = () => CS.staat.huisstijlEigen || CS.staat.huisstijlBasis || CS.STANDAARD_HUISSTIJL;
+
+/* In huisstijl/eigen staan alleen de wijzigingen ten opzichte van de basis (versie 2, 3 dec 2026).
+   Zo komt alles wat Daan later in de basis zet gewoon door. Templates uit de basis komen altijd vers uit
+   de basis; alleen eigen templates (Bewaar als template) staan in de wijzigingen. */
+const ID_LIJSTEN = ['kleuren', 'logos', 'achtergronden', 'themas', 'templates'];
+const gelijk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+CS.verschilHuisstijl = (basis, hs) => {
+  const w = {};
+  for (const k of Object.keys(hs || {})){
+    if (k === 'versie' || k === 'bijgewerkt') continue;
+    const a = basis[k], b = hs[k];
+    if (gelijk(a, b)) continue;
+    if (a === undefined && (isObj(b) ? !Object.keys(b).length : (Array.isArray(b) && !b.length))) continue; // leeg erbij is geen wijziging
+    if (ID_LIJSTEN.includes(k) && Array.isArray(b)){
+      const oud = new Map((a || []).map(x => [x.id, x]));
+      const ids = new Set(b.map(x => x.id));
+      // een template uit de basis wordt nooit bewaard: dat blijft altijd de versie van Daan
+      const anders = b.filter(x => k === 'templates' ? !oud.has(x.id) : (!oud.has(x.id) || !gelijk(oud.get(x.id), x)));
+      const weg = k === 'templates' ? [] : (a || []).filter(x => !ids.has(x.id)).map(x => x.id);
+      if (anders.length || weg.length) w[k] = {anders, weg};
+    } else if (isObj(a) && isObj(b)){
+      const deel = {};
+      for (const s of Object.keys(b)) if (!gelijk(a[s], b[s])) deel[s] = b[s];
+      for (const s of Object.keys(a)) if (!(s in b)) deel[s] = null;
+      if (Object.keys(deel).length) w[k] = {deel};
+    } else w[k] = {waarde: b};
+  }
+  return w;
+};
+CS.voegHuisstijlSamen = (basis, w) => {
+  const hs = JSON.parse(JSON.stringify(basis));
+  for (const [k, v] of Object.entries(w || {})){
+    if (!isObj(v)) continue;
+    if ('waarde' in v) hs[k] = v.waarde;
+    else if (v.deel){
+      hs[k] = Object.assign({}, isObj(hs[k]) ? hs[k] : {});
+      for (const [s, x] of Object.entries(v.deel)) if (x === null) delete hs[k][s]; else hs[k][s] = x;
+    } else if (v.anders || v.weg){
+      const weg = new Set(v.weg || []);
+      const basisIds = new Set((hs[k] || []).map(x => x.id));
+      const anders = (v.anders || []).filter(x => !(k === 'templates' && basisIds.has(x.id)));
+      const perId = new Map(anders.map(x => [x.id, x]));
+      const lijst = (hs[k] || []).filter(x => !weg.has(x.id)).map(x => perId.has(x.id) ? perId.get(x.id) : x);
+      const nu = new Set(lijst.map(x => x.id));
+      hs[k] = lijst.concat(anders.filter(x => !nu.has(x.id)));
+    }
+  }
+  return hs;
+};
+CS.basisHuisstijl = () => CS.staat.huisstijlBasis || CS.STANDAARD_HUISSTIJL;
+/* Bewaar een aangepaste huisstijl: alleen het verschil met de basis gaat de database in */
+CS.bewaarEigenHuisstijl = async hs => {
+  if (CS.zonderBasisTemplates) hs = CS.zonderBasisTemplates(hs); // de basisbibliotheek komt altijd vers uit de studio
+  const basis = CS.basisHuisstijl();
+  const w = CS.verschilHuisstijl(basis, hs);
+  if (!Object.keys(w).length){
+    CS.staat.huisstijlEigen = null;
+    if (!CS.staat.demo) await CS.dbWeg('huisstijl/eigen');
+    return;
+  }
+  CS.staat.huisstijlEigen = CS.voegHuisstijlSamen(basis, w);
+  if (!CS.staat.demo) await CS.dbZet('huisstijl/eigen', {versie: 2, bijgewerkt: new Date().toISOString(), wijzigingen: w});
+};
 CS.kleurHex = (hs, waarde, thema) => {
   if (!waarde) return '#000000';
   if (/^#/.test(waarde)) return waarde;
@@ -1498,6 +1567,11 @@ CS.kleurHex = (hs, waarde, thema) => {
 };
 CS.thema = (hs, id) => (hs.themas || []).find(t => t.id === (id || hs.standaardThema)) || (hs.themas || [])[0];
 CS.template = (hs, id) => (hs.templates || []).find(t => t.id === id);
+/* In logos staan ook vormelementen uit de templates (pijl, aanhalingsteken, bolletje, profielbalk).
+   Die zijn geen logo: ze hebben soort "element" of staan in assets/templates/elementen/. */
+CS.isElementBeeld = l => !!l && (l.soort === 'element' || /(^|\/)elementen\//.test(l.bestand || ''));
+CS.echteLogos = hs => (hs.logos || []).filter(l => !CS.isElementBeeld(l));
+CS.vormElementen = hs => (hs.logos || []).filter(l => CS.isElementBeeld(l));
 CS.fontFamilie = (hs, rol) => { const f = (hs.fonts || {})[rol] || (hs.fonts || {}).tekst || {familie:'Inter'}; return f.familie; };
 CS.fontGewicht = (hs, rol) => { const f = (hs.fonts || {})[rol] || {}; return f.gewicht || (rol === 'kop' ? 700 : 400); };
 const geladenFonts = new Set();
@@ -1688,7 +1762,19 @@ CS.gebruik = async naam => {
 CS.laadInstellingen = async () => {
   const [basis, eigen, profiel, koppelingen] = await Promise.all([CS.dbHaal('huisstijl/basis'), CS.dbHaal('huisstijl/eigen'), CS.dbHaal('instellingen/profiel'), CS.dbHaal('instellingen/koppelingen')]);
   CS.staat.huisstijlBasis = basis && basis.huisstijl ? basis.huisstijl : null;
-  CS.staat.huisstijlEigen = eigen && eigen.huisstijl ? eigen.huisstijl : null;
+  // Versie 2 bewaart alleen wijzigingen. Een oude volledige kopie (versie 1) wordt hier omgezet naar wijzigingen,
+  // zodat de templates en alles wat Daan later neerzet toch uit de basis komen.
+  CS.staat.huisstijlEigen = null;
+  if (eigen && (eigen.wijzigingen || eigen.huisstijl)){
+    const b = CS.basisHuisstijl();
+    let w = eigen.wijzigingen;
+    if (!w){
+      w = CS.verschilHuisstijl(b, CS.zonderBasisTemplates ? CS.zonderBasisTemplates(eigen.huisstijl) : eigen.huisstijl);
+      // wat in een oude kopie ontbreekt, is meestal later door Daan toegevoegd: dat geldt niet als weggehaald
+      for (const k of Object.keys(w)) if (w[k].weg){ w[k].weg = []; if (!w[k].anders.length) delete w[k]; }
+    }
+    if (Object.keys(w).length) CS.staat.huisstijlEigen = CS.voegHuisstijlSamen(b, w);
+  }
   CS.staat.profiel = profiel || {};
   CS.staat.koppelingen = koppelingen || {};
 };
@@ -2520,8 +2606,7 @@ async function bewaarAlsTemplate(){
         return Object.assign(vak, a);
       });
       hs.templates.push(nieuw);
-      CS.staat.huisstijlEigen = hs;
-      if (!CS.staat.demo) await CS.dbZet('huisstijl/eigen', {versie: 1, bijgewerkt: new Date().toISOString(), huisstijl: hs});
+      await CS.bewaarEigenHuisstijl(hs);
       slide.template = nieuw.id; slide.aanpassingen = {};
       v.sluit(); onthoud(true); await DS.tekenAlles(); DS.toonTab && DS.toonTab(); melding('Template bewaard: ' + nieuw.naam);
     }})]);
@@ -2738,7 +2823,7 @@ async function maakSlidesUitCaption(post, caption, soort, zonderDaan){
 Haakje: ${post.haakje}
 Caption:
 """${caption}"""
-Templates (gebruik alleen deze id's en rollen, en blijf onder maxTekens): ${JSON.stringify(templateUitleg(hs, {soort}))}
+Templates (gebruik alleen deze id's en rollen, en blijf onder maxTekens): ${JSON.stringify(templateUitleg(hs, {soort}).filter(t => !CS.isFotoVariant(hs, CS.template(hs, t.id))))}
 ${soort === 'reelomslag' ? '' : 'Regels: slide 1 is een cover met het haakje (of een kortere versie) als kop. De laatste slide is een cta. Een opsomming in de caption wordt een lijstslide. Een sterke losse zin mag een quote worden. Een stappenplan mag stap-slides krijgen. Verdeel de tekst; laat niets belangrijks weg en voeg niets toe.'}
 ${SCHRIJFREGELS}
 Geef alleen JSON terug: {"slides":[{"template":"<id>","teksten":{"<rol>":"<tekst>"}}]}`;
@@ -2761,7 +2846,7 @@ function textuurThema(hs, voorkeur){
 async function daanOmslag(post, caption, kopTekst){
   const hs = CS.huisstijl();
   const tpls = templatesVoor(hs, {soort:'reelomslag'});
-  const fotos = schud(await haalFotoKeuzes()).slice(0, 40);
+  const {wens, fotos} = await coverKeuzes();
   const kop = kopTekst || post.haakje || '';
   if (CS.staat.sample){
     const prompt = `Je bent Daan, de designer van Content Studio. Ontwerp de omslag van een Instagram-reel (1080 x 1920), zo af dat de maker hem meteen kan gebruiken.
@@ -2770,7 +2855,8 @@ Caption:
 """${caption || ''}"""
 Templates (gebruik alleen deze id's en rollen, en blijf onder maxTekens): ${JSON.stringify(templateUitleg(hs, {soort:'reelomslag'}))}
 Thema's: ${JSON.stringify((hs.themas || []).map(t => ({id: t.id, naam: t.naam, textuur: !!t.achtergrondafbeelding})))}
-Foto's uit de Bibliotheek: ${JSON.stringify(fotos.map(f => ({id: f.driveId, naam: f.naam, beschrijving: f.beschrijving || ''})))}
+Foto's uit de Bibliotheek: ${JSON.stringify(fotos.map(f => ({id: f.driveId, naam: f.naam, beschrijving: f.beschrijving || '', soort: f.soort})))}
+${SOORT_UITLEG(wens)}
 Regels:
 - De kop is de tekst voor de kop, letterlijk. Alleen bij het template Tegenover elkaar of Serie mag hij korter, met woorden letterlijk uit die tekst of de caption.
 - Zet in de kop een woord of een paar woorden tussen *sterretjes*: die komen in de accentkleur (bij voorkeur het laatste woord). Bij het template Op textuur zet je in plaats daarvan het laatste deel van de kop tussen **dubbele sterretjes**: dat wordt vet.
@@ -2802,10 +2888,51 @@ Geef alleen JSON terug: {"template":"<id>","thema":"<id>","foto":"<id of null>",
   if (opFoto){ slide.foto = fotoVoorSlide(fotos[0]); slide.fotoPositie = {px:0.5, py:0.5, zoom:1}; }
   return {slides: [slide], thema: opFoto ? hs.standaardThema : textuurThema(hs, /oranje/i), door: 'studio'};
 }
+/* ---------- Wat Daan eerder koos (3 dec 2026) ----------
+   instellingen/designkeuzes: de laatste posts, nieuwste eerst, met ritme en foto's. Zo kiest Daan
+   niet dezelfde foto, hetzelfde ritme of steeds dezelfde soort foto als de buren in de feed. */
+async function laadKeuzes(){
+  if (ED.keuzes) return ED.keuzes;
+  if (CS.staat.demo) return (ED.keuzes = []);
+  try{ const d = await CS.dbHaal('instellingen/designkeuzes'); ED.keuzes = d && Array.isArray(d.laatste) ? d.laatste : []; }
+  catch(e){ ED.keuzes = []; }
+  return ED.keuzes;
+}
+async function bewaarKeuze(design){
+  if (!design || !design.notion) return;
+  const keuzes = await haalFotoKeuzes();
+  const cover = design.slides[0] && design.slides[0].foto;
+  const regel = {post: design.notion, haakje: design.haakje || '', soort: design.soort, ritme: design.ritme || null,
+    cover: cover ? {driveId: cover.driveId, soort: (keuzes.find(f => f.driveId === cover.driveId) || {}).soort || null} : null,
+    slides: [...new Set(design.slides.slice(1).map(s => s.foto && s.foto.driveId).filter(Boolean))],
+    datum: new Date().toISOString().slice(0, 10)};
+  ED.keuzes = [regel].concat((await laadKeuzes()).filter(k => k.post !== design.notion)).slice(0, 12);
+  if (!CS.staat.demo){ try{ await CS.dbZet('instellingen/designkeuzes', {laatste: ED.keuzes, bijgewerkt: new Date().toISOString()}); }catch(e){ console.warn('Designkeuzes niet bewaard', e); } }
+}
+/* Een foto op een cover mag niet in de laatste negen posts staan, een foto op een tussenslide niet in de laatste drie */
+function vrijeFotos(fotos, keuzes, plek){
+  const weg = new Set();
+  for (const k of keuzes.slice(0, plek === 'cover' ? 9 : 3)){ if (k.cover) weg.add(k.cover.driveId); for (const id of k.slides || []) weg.add(id); }
+  const vrij = fotos.filter(f => !weg.has(f.driveId));
+  return vrij.length ? vrij : fotos;
+}
+/* Afwisselen: was de vorige cover een brandfoto, dan nu een eigen foto, en andersom */
+function gewensteSoort(keuzes, fotos){
+  const vorige = keuzes.find(k => k.cover && k.cover.soort);
+  const wens = vorige ? (vorige.cover.soort === 'brand' ? 'eigen' : 'brand') : null;
+  return wens && fotos.some(f => f.soort === wens) ? wens : null;
+}
+async function coverKeuzes(){
+  const keuzes = await laadKeuzes();
+  const vrij = vrijeFotos(await haalFotoKeuzes(), keuzes, 'cover');
+  const wens = gewensteSoort(keuzes, vrij);
+  return {wens, fotos: schud(vrij).sort((a, b) => (b.soort === wens) - (a.soort === wens)).slice(0, 40)};
+}
+const SOORT_UITLEG = wens => wens ? `Foto's met soort "brand" komen uit een fotoshoot, met soort "eigen" uit het dagelijks werk. Kies deze keer bij voorkeur een foto met soort "${wens}", zodat de feed afwisselt.` : '';
 async function geefCoverFoto(post, caption, design){
   const hs = CS.huisstijl(); const cover = design.slides[0];
   if (!cover || cover.foto || !heeftFotoVak(hs, cover, design)) return;
-  const fotos = schud(await haalFotoKeuzes()).slice(0, 40);
+  const {wens, fotos} = await coverKeuzes();
   if (!fotos.length) return;
   let f = fotos[0];
   if (CS.staat.sample){
@@ -2813,12 +2940,95 @@ async function geefCoverFoto(post, caption, design){
       const r = await CS.staat.sample(`Je bent Daan, de designer van Content Studio. Kies de foto voor de cover van een Instagram-carrousel.
 Haakje: ${post.haakje}
 Caption (begin): ${String(caption || '').slice(0, 600)}
-Foto's: ${JSON.stringify(fotos.map(x => ({id: x.driveId, naam: x.naam, beschrijving: x.beschrijving || ''})))}
-Kies de foto die het best bij het onderwerp en de stemming past en ruimte heeft voor de kop. Geef alleen JSON terug: {"foto":"<id>"}`, {modelTier: 'default'});
+Foto's: ${JSON.stringify(fotos.map(x => ({id: x.driveId, naam: x.naam, beschrijving: x.beschrijving || '', soort: x.soort})))}
+Kies de foto die het best bij het onderwerp en de stemming past en ruimte heeft voor de kop. ${SOORT_UITLEG(wens)} Geef alleen JSON terug: {"foto":"<id>"}`, {modelTier: 'default'});
       f = fotos.find(x => x.driveId === haalJson(r.text).foto) || f;
     }catch(e){ console.warn('Daan kon geen foto kiezen', e); }
   }
   cover.foto = fotoVoorSlide(f); cover.fotoPositie = {px:0.5, py:0.5, zoom:1};
+}
+/* ---------- Het ritme van een carrousel (3 dec 2026) ----------
+   Hoe de tussenslides eruitzien: op textuur, effen, op één doorlopende foto, afwisselend foto en
+   textuur, of elke slide een eigen foto (huisstijl.ritmes, uit het design system). Daan kiest het
+   ritme dat bij de post past en anders is dan de vorige carrousel, en zet de fotovarianten
+   (een template met hetzelfde type en een foto over de hele slide) met de foto's. */
+const volleFoto = t => !!t && (t.vakken || []).some(v => v.rol === 'foto' && v.x <= 0.01 && v.y <= 0.01 && v.b >= 0.99 && v.h >= 0.99);
+CS.isFotoVariant = (hs, t) => !!t && !!t.type && t.id !== t.type && volleFoto(t) && (hs.templates || []).some(x => x !== t && (x.type === t.type || x.id === t.type) && !volleFoto(x));
+function fotoVariant(hs, tplId){
+  const tpl = CS.template(hs, tplId); if (!tpl) return null;
+  if (volleFoto(tpl)) return tpl;
+  const type = tpl.type || tpl.id;
+  return templatesVoor(hs, {soort:'carrousel'}).find(t => t.id !== tpl.id && t.type === type && volleFoto(t)) || null;
+}
+async function geefRitme(post, caption, design){
+  const hs = CS.huisstijl();
+  const ritmes = (hs.ritmes || []).filter(r => r && r.id);
+  const midden = design.slides.slice(1, -1);
+  if (!ritmes.length || !midden.length) return;
+  const keuzes = await laadKeuzes();
+  const vorige = (keuzes.find(k => k.soort === 'carrousel' && k.post !== design.notion && k.ritme) || {}).ritme || null;
+  const opCover = new Set(design.slides.map(s => s.foto && s.foto.driveId).filter(Boolean));
+  const vrij = vrijeFotos(await haalFotoKeuzes(), keuzes, 'slide').filter(f => !opCover.has(f.driveId));
+  const metVariant = midden.some(s => fotoVariant(hs, s.template));
+  const mogelijk = ritmes.filter(r => (r.foto || 'geen') === 'geen' || (metVariant && vrij.length >= (r.foto === 'een' ? 1 : 2)));
+  if (!mogelijk.length) return;
+  let keuze = null;
+  if (CS.staat.sample){
+    try{
+      const r = await CS.staat.sample(`Je bent Daan, de designer van Content Studio. Kies het ritme van een Instagram-carrousel: hoe de tussenslides eruitzien, zoals de maker dat in de eigen carrousels doet.
+Haakje: ${post.haakje}
+Caption (begin): ${String(caption || '').slice(0, 900)}
+Tussenslides: ${JSON.stringify(midden.map((s, i) => ({slide: i + 2, template: s.template, tekst: Object.values(s.teksten || {}).join(' ').slice(0, 160)})))}
+Ritmes: ${JSON.stringify(mogelijk.map(x => ({id: x.id, naam: x.naam, foto: x.foto || 'geen', themas: x.themas || [], wanneer: x.wanneer || ''})))}
+Ritme van de vorige carrousel: ${vorige || 'onbekend'}
+Foto's: ${JSON.stringify(schud(vrij).slice(0, 40).map(f => ({id: f.driveId, naam: f.naam, beschrijving: f.beschrijving || '', soort: f.soort})))}
+Regels:
+- Kies het ritme dat past bij waar de post over gaat (zie wanneer). Een verhaal over een klant of over de maker zelf vraagt om foto's; veel uitleg, een opsomming of stappen om rust.
+- Kies niet hetzelfde ritme als de vorige carrousel, tenzij er geen ander past.
+- foto "een": één rustige foto met veel vrije ruimte, op alle tussenslides. foto "afwisselend": om en om een slide met en zonder foto, met foto's die bij elkaar horen (dezelfde shoot, plek of dag). foto "elke": elke tussenslide een eigen foto die past bij de tekst op die slide.
+- Een opsomming, stappen of een quote zet je liefst op een slide zonder foto.
+- Het thema kies je uit de themas van het ritme.
+Geef alleen JSON terug: {"ritme":"<id>","thema":"<id of null>","fotos":{"<slidenummer>":"<foto-id>"}}. Noem in fotos alleen de slides die een foto krijgen.`, {modelTier: 'default'});
+      keuze = haalJson(r.text);
+    }catch(e){ console.warn('Daan kon geen ritme kiezen', e); keuze = null; }
+  }
+  let ritme = keuze && mogelijk.find(x => x.id === keuze.ritme);
+  if (!ritme){
+    // Zonder Daan: het langst niet gebruikte ritme, niet dat van de vorige carrousel
+    const laatst = id => { const i = keuzes.findIndex(k => k.ritme === id); return i < 0 ? Infinity : i; };
+    ritme = mogelijk.filter(x => x.id !== vorige).sort((a, b) => laatst(b.id) - laatst(a.id))[0] || mogelijk[0]; keuze = null;
+  }
+  design.ritme = ritme.id;
+  const bestaat = id => (hs.themas || []).some(t => t.id === id);
+  const thema = keuze && bestaat(keuze.thema) && (!(ritme.themas || []).length || ritme.themas.includes(keuze.thema)) ? keuze.thema : (ritme.themas || []).find(bestaat);
+  if (thema){ design.thema = thema; for (const s of design.slides) delete s.thema; }
+  const soortFoto = ritme.foto || 'geen';
+  if (soortFoto === 'geen') return;
+  const gevraagd = (keuze && keuze.fotos && typeof keuze.fotos === 'object') ? keuze.fotos : {};
+  const gebruikt = new Set(); const pool = schud(vrij);
+  const pak = id => {
+    let f = id && vrij.find(x => x.driveId === id && !gebruikt.has(x.driveId));
+    if (!f) f = pool.find(x => !gebruikt.has(x.driveId)) || null;
+    if (f) gebruikt.add(f.driveId);
+    return f;
+  };
+  const gedeeld = soortFoto === 'een' ? pak(Object.values(gevraagd)[0]) : null;
+  let beurt = true;
+  midden.forEach((s, i) => {
+    const nr = String(i + 2);
+    const variant = fotoVariant(hs, s.template);
+    let krijgt = true;
+    if (soortFoto === 'afwisselend'){
+      if (Object.keys(gevraagd).length) krijgt = !!gevraagd[nr];
+      else if (/lijst|stap|quote/.test(String((CS.template(hs, s.template) || {}).type || s.template))) krijgt = false;
+      else { krijgt = beurt; beurt = !beurt; }
+    }
+    if (!krijgt || !variant) return;
+    const f = gedeeld || pak(gevraagd[nr]);
+    if (!f) return; // geen foto meer over: deze slide blijft zonder foto, binnen een post nooit twee keer dezelfde
+    if (variant.id !== s.template) herverdeel(s, variant.id);
+    s.foto = fotoVoorSlide(f); s.fotoPositie = {px:0.5, py:0.5, zoom:1};
+  });
 }
 async function captionVan(post){
   if (CS.staat.demo) return CS.DEMO.caption;
@@ -3039,7 +3249,9 @@ async function nieuwDesign(post, soort){
   if (soort === 'reelomslag'){
     const r = await daanOmslag(post, caption, regels.length ? regels[0].tekst : '');
     if (r.door === 'studio' && CS.staat.sample) melding('Daan was niet bereikbaar. De studio zette het haakje op je omslag.');
-    return Object.assign(basis, {thema: r.thema, slides: r.slides, door: r.door});
+    const omslag = Object.assign(basis, {thema: r.thema, slides: r.slides, door: r.door});
+    await bewaarKeuze(omslag);
+    return omslag;
   }
   let design = null;
   if (regels.length){
@@ -3053,6 +3265,8 @@ async function nieuwDesign(post, soort){
     design = Object.assign(basis, {thema: CS.huisstijl().standaardThema, slides: r.slides, door: r.door});
   }
   await geefCoverFoto(post, caption, design);
+  await geefRitme(post, caption, design);
+  await bewaarKeuze(design);
   return design;
 }
 const DEMO_SLIDETEKST = {voorbeeld2: [
@@ -3093,7 +3307,7 @@ async function begin(post, werk, keuze){
     toonEditor(werk);
   }catch(e){ console.error(e); werk.innerHTML = ''; werk.appendChild(el('div', {class:'banner fout', text: CS.foutTekst(e)})); }
 }
-DS.begin = begin;
+DS.begin = begin; DS.nieuwDesign = nieuwDesign;
 
 /* De knoppenbalk bovenaan de editor: overal hetzelfde knopje met een icoon en een klein label */
 function bk(icoonNaam, label, klik, opties = {}){
@@ -3261,12 +3475,17 @@ async function kiesPost(post, werk){
 let fotoKeuzes = null;
 async function haalFotoKeuzes(){
   if (fotoKeuzes) return fotoKeuzes;
-  if (CS.staat.demo) return (fotoKeuzes = CS.DEMO.fotos().map(f => ({driveId: f.id, naam: f.title, beschrijving: f.description || '', demo: true})));
+  if (CS.staat.demo) return (fotoKeuzes = CS.DEMO.fotos().map((f, i) => ({driveId: f.id, naam: f.title, beschrijving: f.description || '', soort: i % 2 ? 'eigen' : 'brand', demo: true})));
   try{
     const lib = await DS.bibliotheekId();
     if (!lib) return (fotoKeuzes = []);
-    const lijst = await CS.drive.zoek(`'${lib}' in ancestors and mimeType contains 'image/' and trashed = false`, 80);
-    fotoKeuzes = lijst.map(f => ({driveId: f.id, naam: f.title, beschrijving: f.description || ''}));
+    const lijst = await CS.drive.zoek(`'${lib}' in ancestors and mimeType contains 'image/' and trashed = false`, 150);
+    let brand = new Set();
+    try{
+      const map = await CS.drive.vindMap(CS.drive.namen.brandfotos, lib, false);
+      if (map) brand = new Set((await CS.drive.zoek(`'${map}' in parents and mimeType contains 'image/' and trashed = false`, 150)).map(f => f.id));
+    }catch(e){}
+    fotoKeuzes = lijst.map(f => ({driveId: f.id, naam: f.title, beschrijving: f.description || '', soort: brand.has(f.id) ? 'brand' : 'eigen'}));
   }catch(e){ fotoKeuzes = []; }
   return fotoKeuzes;
 }
@@ -3608,12 +3827,18 @@ function hoektekstElement(tekst){
 function tabExtra(p){
   const hs = CS.huisstijl(); const {b: W, h: H} = DS.maat(ED.design);
   // logo's
-  const logos = el('div', {class:'ds-logo-raster'});
-  for (const l of hs.logos || []){
-    const beeld = el('div', {class:'ds-logo-beeld ' + logoAchtergrond(l)}, el('span', {class:'klein-tekst', text: l.naam}));
-    logos.appendChild(sleepbaar(el('button', {type:'button', class:'ds-logo', title: l.naam, 'aria-label': 'Logo toevoegen: ' + l.naam, onclick: async () => DS.voegToe(await logoElement(l))}, beeld), {soort:'element', maak: () => logoElement(l)}));
-    if (l.asset) DS.assetBeeld(l.asset).then(u => { beeld.innerHTML = ''; beeld.appendChild(el('img', {src: u, alt: ''})); }).catch(() => {});
-  }
+  // logo's en vormelementen (pijl, aanhalingsteken ...) in twee aparte rasters
+  const beeldRaster = (lijst, label) => {
+    const raster = el('div', {class:'ds-logo-raster'});
+    for (const l of lijst){
+      const beeld = el('div', {class:'ds-logo-beeld ' + logoAchtergrond(l)}, el('span', {class:'klein-tekst', text: l.naam}));
+      raster.appendChild(sleepbaar(el('button', {type:'button', class:'ds-logo', title: l.naam, 'aria-label': label + ' toevoegen: ' + l.naam, onclick: async () => DS.voegToe(await logoElement(l))}, beeld), {soort:'element', maak: () => logoElement(l)}));
+      if (l.asset) DS.assetBeeld(l.asset).then(u => { beeld.innerHTML = ''; beeld.appendChild(el('img', {src: u, alt: ''})); }).catch(() => {});
+    }
+    return raster;
+  };
+  const echteLogos = CS.echteLogos(hs), vormen = CS.vormElementen(hs);
+  const logos = beeldRaster(echteLogos, 'Logo'), vormRaster = beeldRaster(vormen, 'Element');
   // hoekteksten
   const plekken = el('div', {class:'ds-plekken', role:'radiogroup', 'aria-label':'Plek van de hoektekst'},
     ['linksboven','bovenmidden','rechtsboven','linksonder','ondermidden','rechtsonder'].map(k => el('button', {type:'button', role:'radio', class:'ds-plek ' + k, 'aria-checked': String(ED.hoekPlek === k), title: DS.HOEKEN[k], 'aria-label': DS.HOEKEN[k],
@@ -3641,7 +3866,8 @@ function tabExtra(p){
   const cirkelH = 0.24 * W / H;
   const emoji = t => { const g = 0.12; return {soort:'emoji', tekst: t, grootte: g, x: 0.5 - g * 0.6, y: 0.5 - g * 0.6 * W / H, b: g * 1.2, h: g * 1.2 * W / H, hoek: 0}; };
   p.append(...[
-    (hs.logos || []).length ? blok('Logo\'s', logos) : null,
+    echteLogos.length ? blok('Logo\'s', logos) : null,
+    vormen.length ? blok('Elementen', vormRaster) : null,
     blok('Hoektekst',
       el('div', {class:'ds-plek-rij'}, plekken, el('span', {class:'klein-tekst zacht-tekst', text: DS.HOEKEN[ED.hoekPlek]})),
       el('div', {class:'ds-chips'}, voorbeelden.map(t => chip(t, false)), eigen.filter(t => !voorbeelden.includes(t)).map(t => chip(t, true))),
@@ -4295,10 +4521,13 @@ function fotoBalk(){
 }
 function logoBalk(p){
   const hs = CS.huisstijl();
-  const keuze = el('select', {'aria-label':'Welk logo', class:'ds-wb-select', onchange: e => pasAan(x => { x.logo = e.target.value; })},
-    (hs.logos || []).map(l => el('option', {value: l.id, selected: (p.logo || '') === l.id || null, text: l.naam})));
+  // een logo wissel je voor een ander logo, een vormelement (pijl, bolletje) voor een ander element
+  const isEl = CS.isElementBeeld((hs.logos || []).find(l => l.id === p.logo));
+  const lijst = isEl ? CS.vormElementen(hs) : CS.echteLogos(hs);
+  const keuze = el('select', {'aria-label': isEl ? 'Welk element' : 'Welk logo', class:'ds-wb-select', onchange: e => pasAan(x => { x.logo = e.target.value; })},
+    lijst.map(l => el('option', {value: l.id, selected: (p.logo || '') === l.id || null, text: l.naam})));
   const factor = f => pasAan(x => { const b = x.b || p.b, h = x.h || p.h; x.x = (x.x !== undefined ? x.x : p.x) - b * (f - 1) / 2; x.y = (x.y !== undefined ? x.y : p.y) - h * (f - 1) / 2; x.b = b * f; x.h = h * f; });
-  return [naam('Logo'), (hs.logos || []).length > 1 ? keuze : null, grootteKnoppen(p, factor), ...algemeen(p, {laag: p.bron === 'el'})].filter(Boolean);
+  return [naam(isEl ? 'Element' : 'Logo'), lijst.length > 1 ? keuze : null, grootteKnoppen(p, factor), ...algemeen(p, {laag: p.bron === 'el'})].filter(Boolean);
 }
 function vormBalk(p){
   const hs = CS.huisstijl(); const slide = ED.design.slides[ED.sel.slide];
@@ -6573,10 +6802,8 @@ async function toonLid(lid, d){
 const kopie = x => JSON.parse(JSON.stringify(x));
 let concept = null; // huisstijl in bewerking
 async function bewaarEigen(hs){
-  if (CS.zonderBasisTemplates) hs = CS.zonderBasisTemplates(hs); // de basisbibliotheek komt altijd vers uit de studio
-  CS.staat.huisstijlEigen = hs;
-  if (!CS.staat.demo) await CS.dbZet('huisstijl/eigen', {versie: 1, bijgewerkt: new Date().toISOString(), huisstijl: hs});
-  await CS.laadFonts(hs);
+  await CS.bewaarEigenHuisstijl(hs); // alleen wat je verandert; templates en de rest blijven uit je design system komen
+  await CS.laadFonts(CS.huisstijl());
 }
 CS.voegKleurToe = async hex => {
   const hs = kopie(CS.huisstijl());
@@ -6614,7 +6841,7 @@ CS.registreer({id:'brandkit', naam:'Brandkit', icoon:'brandkit', volgorde: 50, t
   CS.schermKop(w, 'BRANDKIT', [
     ['Studio', 'Hier kies je welke kleur uit je huisstijl de studio zelf krijgt: de achtergrond, de balk links, de knoppen, en de hoofd- en tweede kleur van titels en accenten. Laat je een rol op Standaard staan, dan kiest de studio zelf uit je kleurthema.'],
     ['Huisstijl', 'Hier staat de huisstijl die Daan uit je design system in je studio zette: je kleuren, fonts, logo, achtergronden, kleurthema’s en templates. Pas je hier iets aan en klik op Opslaan in dat blok, dan geldt het voor elk volgend design. Met Terug naar mijn design system zet je alles terug zoals Daan het neerzette.'],
-    ['Templates', 'Elk slidetype heeft een template. Een eigen template maak je in de Design Studio: zet een slide neer zoals je hem wilt en kies Bewaar als template. Wil je je templates opnieuw laten meten, vraag Daan dan je design system bij te werken.'],
+    ['Templates', 'Elk slidetype heeft een template. Je templates komen altijd uit je design system: laat je Daan dat bijwerken, dan zie je de nieuwe templates hier meteen, ook als je hier eerder iets aanpaste. Een eigen template maak je in de Design Studio: zet een slide neer zoals je hem wilt en kies Bewaar als template.'],
     ['Koppelingen', 'Content Studio werkt met Notion, Google Drive en Composio. Staat er bij een koppeling let op, klik dan op Beheren rechtsboven in dat blok, of koppel hem in Claude onder Instellingen, Connectors.']
   ]);
   const kolom = el('div', {class:'instel'});
@@ -6750,21 +6977,25 @@ function tekenHuisstijl(kolom){
   // logo en achtergronden
   hs.logos = hs.logos || []; hs.achtergronden = hs.achtergronden || [];
   // Alle beelden even groot, zonder naam eronder; weghalen met het rondje met kruisje als je erop wijst
-  const beeldBlok = (lijst, soort) => {
-    const vak = el('div', {class:'beelden-rij'});
+  // Logo's en vormelementen staan samen in hs.logos (de templates verwijzen er zo naar); hier tonen we ze apart
+  const TEKST = {logo: ['Logo toevoegen', 'Nog geen logo.', 'logo-'], element: ['Element toevoegen', 'Nog geen elementen.', 'element-'], achtergrond: ['Achtergrond toevoegen', 'Nog geen achtergronden.', 'achtergrond-']};
+  const beeldBlok = (lijst, soort, toon) => {
+    const hoort = toon || (() => true);
+    const vak = el('div', {class:'beelden-rij' + (soort === 'element' ? ' klein' : '')});
     const teken = () => {
       vak.innerHTML = '';
-      lijst.forEach((x, i) => vak.appendChild(el('figure', {class:'beeld-kaart', title: x.naam || null},
+      lijst.forEach((x, i) => { if (!hoort(x)) return; vak.appendChild(el('figure', {class:'beeld-kaart', title: x.naam || null},
         x.asset ? el('img', {src: x.asset, alt: x.naam || ''}) : el('div', {class:'zacht-tekst klein-tekst', text: 'nog niet geüpload'}),
-        el('button', {type:'button', class:'beeld-weg', 'aria-label': (x.naam || 'Beeld') + ' weghalen', onclick: () => { lijst.splice(i, 1); teken(); }}, CS.icoon('sluit')))));
-      if (!lijst.length) vak.appendChild(el('p', {class:'zacht-tekst klein-tekst', text: soort === 'logo' ? 'Nog geen logo.' : 'Nog geen achtergronden.'}));
+        el('button', {type:'button', class:'beeld-weg', 'aria-label': (x.naam || 'Beeld') + ' weghalen', onclick: () => { lijst.splice(i, 1); teken(); }}, CS.icoon('sluit')))); });
+      if (!lijst.some(hoort)) vak.appendChild(el('p', {class:'zacht-tekst klein-tekst', text: TEKST[soort][1]}));
     };
     teken();
-    const toevoegen = bestandKnop(soort === 'logo' ? 'Logo toevoegen' : 'Achtergrond toevoegen', 'image/*', async r => { lijst.push({id: (soort === 'logo' ? 'logo-' : 'achtergrond-') + Date.now().toString(36), naam: r.naam.replace(/\.\w+$/, ''), asset: r.url}); teken(); });
+    const toevoegen = bestandKnop(TEKST[soort][0], 'image/*', async r => { lijst.push(Object.assign({id: TEKST[soort][2] + Date.now().toString(36), naam: r.naam.replace(/\.\w+$/, ''), asset: r.url}, soort === 'element' ? {soort: 'element'} : {})); teken(); });
     return {vak, toevoegen};
   };
-  const lb = beeldBlok(hs.logos, 'logo'), ab = beeldBlok(hs.achtergronden, 'achtergrond');
+  const lb = beeldBlok(hs.logos, 'logo', l => !CS.isElementBeeld(l)), eb = beeldBlok(hs.logos, 'element', CS.isElementBeeld), ab = beeldBlok(hs.achtergronden, 'achtergrond');
   kolom.appendChild(blok('Logo', null, [lb.vak], slaHuisstijlOp, null, lb.toevoegen, true));
+  kolom.appendChild(blok('Elementen', 'Vormen uit je templates, zoals een pijl, een aanhalingsteken of een bolletje.', [eb.vak], slaHuisstijlOp, null, eb.toevoegen, true));
   kolom.appendChild(blok('Achtergronden', null, [ab.vak], slaHuisstijlOp, null, ab.toevoegen, true));
   // thema's: per thema een voorbeeld (Aa op de achtergrond, tekst en accent) met de vier rollen eronder
   const themaRaster = el('div', {class:'thema-raster'});
