@@ -234,6 +234,62 @@ het kopje Doel is geen update.
   (datum of zinnen, naar het type) en, als dat veld bestaat, Bijgewerkt met de datum van vandaag.
   Bestaat een veld niet, sla het over. Rol en Naam wijzig je nooit.
 
+### Voor de planning (onder Hanna)
+
+Een subpagina **Voor de planning** op de pagina van Hanna. De Content Studio maakt hem aan en
+schrijft hem helemaal opnieuw als de gebruiker in Planning bij Afspraken iets bewaart; de bron
+staat in de studio zelf. Skills en taken lezen hem alleen.
+
+```
+[één regel uitleg: de studio houdt deze pagina bij]
+## Ritme
+Ik plan per week. | Ik plan per maand. Hanna maakt op de laatste zondag ...
+## Komt er iets speciaals aan?
+[vrije tekst van de gebruiker, of: Niets bijzonders.]
+## Momenten
+- [jjjj-mm-dd]: [naam] (feestdag)     (feestdagen die aan staan en eigen data, komende tien weken)
+## Series
+- [naam]: elke week | om de [n] weken op [dag], [soort], sinds [jjjj-mm-dd]. [uitleg]
+## Niet meer zo
+- [jjjj-mm-dd]: [reden] (bij het haakje "...")
+Bijgewerkt door je Content Studio op [jjjj-mm-dd].
+```
+
+| Wie | Doet |
+|---|---|
+| Content Studio | maakt en vervangt de pagina; schrijft niets anders op de pagina van Hanna |
+| `cs-hookgenerator` (Hanna), zondagtaak | lezen hem in Fase 0, stap 8 en stap 1 van de prompt |
+
+Ontbreekt de pagina, dan gaat alles zoals voorheen: per week, zonder momenten of series.
+
+### Te doen (onder Hanna)
+
+Een subpagina **Te doen** op de pagina van Hanna: de to-dolijst van de gebruiker. Hier staat
+wat alleen zij kan doen. De Content Studio toont de lijst op Home; afvinken daar vinkt de regel
+hier af. Filmen staat er niet op: de studio zet een reel op Video zelf op de lijst.
+
+```
+Je to-dolijst. Je Content Studio laat hem zien op Home. Vink af in de studio of hier.
+
+- [ ] Toestemming · Vraag Janne of je haar verhaal en haar naam mag gebruiken · post: [haakje] · voor 2027-01-10
+- [ ] Eigen verhaal · Vul je eigen verhaal aan: wat gebeurde er op die eerste werkdag? · post: [haakje] · voor 2027-01-11
+- [ ] Vraag · Welke drie tools gebruik je elke dag?
+- [x] Toestemming · Vraag Sanne of je de screenshot van haar bericht mag delen · post: [haakje]
+```
+
+- Eén to-do per regel, een Notion-to-do (`- [ ]`). Delen gescheiden door ` · `: eerst de soort
+  (**Toestemming**, **Eigen verhaal** of **Vraag**), dan wat ze moet doen, dan zo mogelijk
+  `post: [het haakje, letterlijk zoals in Hook]` en `voor [jjjj-mm-dd]`.
+- Nieuwe to-do's komen onderaan. Een afgevinkte regel laat je staan; haal hem pas weg als hij
+  ouder is dan vier weken.
+
+| Wie | Doet |
+|---|---|
+| `cs-caption` (Cato) | zet er na het akkoord Toestemming en Eigen verhaal op; maakt de pagina aan als hij er niet is |
+| `cs-hookgenerator` (Hanna), `cs-verhalen` (Viggo) | mogen er een Vraag op zetten als ze iets van de gebruiker nodig hebben |
+| Content Studio | leest de lijst en vinkt af; schrijft verder niets |
+| zondagtaak | leest de open to-do's en zet ze onder Doe dit deze week in de mail |
+
 ---
 
 ## Verhalen (de verhalen-inbox van Viggo)

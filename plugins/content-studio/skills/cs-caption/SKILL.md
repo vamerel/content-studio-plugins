@@ -84,6 +84,9 @@ Is alles er, meld dat dan niet. Ga door.
    het teruggeven van stemcorrecties. Die gebruik je in stap 4 en fase 8.
 6. Voor Koen, in stap 4b: uit de Content Calendar de Hooks van alle rijen, en uit Business DNA
    de Business Copybank als die er is (feiten over het bedrijf, klanten en resultaten).
+7. `Content Studio/wat-werkt.md`, als het er is: de formats op de planken Proven en To try en
+   de captionpatronen. Die gebruik je in stap 1b en stap 3. Is het er niet, sla stap 1b over
+   en meld niets.
 
 **Stijlvoorbeelden en eerdere posts zijn alleen voor de stijl.** Je leest ze voor ritme,
 openingen, zinslengte en manier van afsluiten. Je neemt er geen zin uit over, ook niet een
@@ -130,10 +133,29 @@ Vraag het vooraan, niet aan het eind:
 > "Wordt dit een carrousel, een reel of een losse post?"
 
 Blijkt het al uit het gesprek, dan vraag je het niet. Bij een reel schrijf je straks de
-caption plus één zin voor de omslag. Bij een losse post de caption plus één zin voor het
+caption plus het reelscript (stap 3c): de tekst die de gebruiker in beeld vertelt. Bij een losse post de caption plus één zin voor het
 beeld. Bij een carrousel de caption plus de slidetekst.
 
 Vraag in hetzelfde bericht het kanaal (Instagram of LinkedIn), tenzij dat al bekend is.
+
+---
+
+## Stap 1b - Format kiezen
+
+Alleen als `wat-werkt.md` er is en er een format van deze soort op Proven of To try staat. Zie
+`references/wat-werkt.md`.
+
+- **Standaard een proven format** van deze soort dat bij het onderwerp past. Passen er meer,
+  kies dan het format dat in de laatste captions in `goedgekeurde-captions.md` het langst niet
+  voorkwam (de regel `Format:`).
+- **Een to try-format** kies je als het bij het onderwerp past, nog geen twee regels `Getest:`
+  heeft, en er in de laatste drie captions geen to try-format zat. Zo wordt elk to try-format
+  getest zonder dat de feed een proefveld wordt.
+- **Past geen enkel format**, kies er dan geen. Dat is prima.
+
+Zeg in één regel welk format je volgt, zonder vraag: "Ik volg je format [naam] (proven)."
+Wil de gebruiker een ander format of geen, dan volg je dat. Je past `wat-werkt.md` zelf nooit
+aan; dat doen Ruby en Sam, na akkoord.
 
 ---
 
@@ -164,6 +186,11 @@ Eén haakje, geen drie.
 **Staat er op de pagina een blok Verhaal** (van Viggo, via Hanna), dan is dat de bron. Het
 moment daarin is wat de caption vertelt. Vraag dan alleen wat er nog ontbreekt (zie
 hieronder).
+
+**Staat er op de pagina een kopje Briefing** (de gebruiker voegde de post toe in de Content
+Studio, met Nieuwe post), dan is dat de bron: waar de post over gaat, met het moment of het
+voorbeeld dat de gebruiker gaf. Pillar en Fase zijn dan nog leeg; kies ze met de gebruiker.
+Laat de briefing op de pagina staan, onder het codeblok met de caption.
 
 Anders vraag je waar de caption over gaat: welk verhaal, welk voorbeeld, welk inzicht. Eén
 vraag. Inspreken mag.
@@ -218,6 +245,13 @@ elementen moet erin zitten, in deze volgorde, ook als het skelet ze anders benoe
 Niet elk element weegt even zwaar. Bij Unaware draagt Herkenning de post, bij Fully Aware
 Vertrouwen en Actie. Maar alle vier zijn aanwezig, altijd.
 
+**Met een format uit stap 1b:** HVVA blijft de volgorde van de caption. Het Recept van het
+format bepaalt wat de post laat zien: de slides (die verdeelt Daan) of de beats van de reel.
+Zorg dat de caption de inhoud draagt die het recept nodig heeft; vraagt het recept om drie
+stappen, dan staan die drie stappen in de caption. De **captionpatronen** uit `wat-werkt.md`
+(bijvoorbeeld een vraag als afsluiter) volg je als ze niet botsen met `## Caption` in
+MEMORY.md of met het social-kanaaldocument; die gaan voor.
+
 Regels:
 
 - **Lees eerst de Stijlvoorbeelden** uit Tone of Voice - Social content - voorbeelden, vóór je schrijft. Dat zijn
@@ -255,6 +289,55 @@ Pas aan tot het klopt. Correcties op de stem gelden voor de rest van de caption;
 voor fase 8. Schrijf daarna de volledige caption en ga naar stap 4.
 
 Staan er drie of meer goedgekeurde captions, sla dit over.
+
+---
+
+## Stap 3c - Reelscript (alleen bij een reel)
+
+Bij een reel schrijf je onder de caption het **reelscript**: letterlijk de tekst die de
+gebruiker in de camera vertelt, per beat, met wat er in beeld komt. Zij filmt het zelf; jij
+monteert niets.
+
+- **Bron is de caption.** Het script vertelt hetzelfde verhaal in spreektaal: kortere zinnen,
+  geen opsommingstekens, geen hashtags, geen emoji's. Geen feit of detail dat niet in de
+  caption, het Verhaal of de Briefing staat.
+- **Vier tot zeven beats**, samen 20 tot 45 seconden (ongeveer 60 tot 110 woorden). Volgt de
+  post een format met een Recept, dan volgen de beats dat recept.
+- **Beat 1 is het haakje**, letterlijk of bijna letterlijk: dat moet binnen drie seconden
+  gezegd zijn. De laatste beat is de afsluiter van de caption (vraag of actie).
+- **Beeld** is kort en filmbaar met een telefoon: waar ze staat of zit, wat ze laat zien.
+  Gebruik wat er in de bronnen staat (haar werkplek, een scherm, een klant zonder gezicht).
+- Dezelfde stem- en schrijfregels als de caption, ook de zwarte lijst.
+
+Per beat één regel, in deze vorm; de studio leest hem zo:
+
+```
+[eerste regel mag een korte opmerking zijn, zoals: Ongeveer 30 seconden, staand gefilmd.]
+1 · Beeld: [wat er in beeld is] · Zeg: [wat ze letterlijk zegt]
+2 · Beeld: ... · Zeg: ...
+```
+
+---
+
+## Stap 3d - Wat alleen de gebruiker kan doen
+
+Kijk na het schrijven of er iets is dat alleen de gebruiker kan regelen. Zo ja, dan wordt dat
+een to-do op haar to-dolijst in de Content Studio (de pagina **Te doen** onder Hanna, zie
+`references/notion-schema.md`). Je zet ze er pas op na het akkoord, in 7b.
+
+- **Toestemming:** de caption of het script noemt, citeert of laat iets zien van een klant of
+  een ander bij naam of herkenbaar: een verhaal, een resultaat, een bericht, een review, een
+  screenshot. Staat in de bronnen al dat die persoon akkoord gaf, dan niet. De to-do zegt wie
+  ze wat vraagt: "Vraag Janne of je haar verhaal en haar naam mag gebruiken".
+- **Eigen verhaal:** een detail dat de post draagt, ontbreekt in de bronnen en de gebruiker gaf
+  het niet in stap 2. Verzin het niet. Zet op die plek in de caption `[Jouw verhaal: ...]` met
+  in een paar woorden wat er moet komen, en maak een to-do: "Vul je eigen verhaal aan: wat
+  gebeurde er op die eerste werkdag?". Noem dit bij het tonen in stap 5 in één regel.
+- **Filmen** zet je er niet op: de studio zet een reel op Video zelf op de to-dolijst, met het
+  script erbij.
+
+Geef elke to-do een **voor**-datum als de post een publicatiedatum heeft: voor toestemming drie
+dagen ervoor, voor een eigen verhaal twee dagen ervoor.
 
 ---
 
@@ -297,9 +380,10 @@ je toont het rapport en vraagt wat de gebruiker wil.
 
 ## Stap 5 - Caption tonen en aanpassen
 
-Toon de caption, met het aantal tekens, en daaronder het rapport van Koen. Staat er bij
-feiten een Let op, stel de vraag van Koen dan letterlijk. Geen slidetekst en geen
-verdere uitleg. Pas aan op verzoek tot de gebruiker tevreden is; bij een inhoudelijke
+Toon de caption, met het aantal tekens, bij een reel daaronder het reelscript, en daaronder
+het rapport van Koen. Staat er bij feiten een Let op, stel de vraag van Koen dan letterlijk.
+Heb je to-do's uit stap 3d, zet ze dan in één korte lijst onder het rapport. Geen slidetekst
+en geen verdere uitleg. Pas aan op verzoek tot de gebruiker tevreden is; bij een inhoudelijke
 wijziging kijkt Koen opnieuw.
 
 Is het haakje veranderd en kwam het van Hanna, zeg dat dan in één regel: "Koen keurde het
@@ -314,6 +398,9 @@ Vraag, letterlijk en zonder toelichting:
 > "Ben je akkoord? Als je ja zegt, doe ik dit:
 > 1. De caption opnemen in Goedgekeurde captions in je lokale map
 > 2. De caption opnemen in je Content Calendar in Notion, met de status die je daarna kiest"
+
+Bij een reel staat er bij punt 2: ", met het reelscript eronder". Heb je to-do's uit stap 3d,
+voeg dan toe: "3. [n] to-do's op je to-dolijst in de Content Studio zetten".
 
 Voeg onder die vraag alleen regels toe als ze van toepassing zijn:
 
@@ -372,9 +459,13 @@ De laatste twintig, nieuwste bovenaan. Stijlreferentie voor volgende sessies.
 
 ## [jjjj-mm-dd] · [fase] · [soort] · [kanaal]
 Haakje: [de eerste regel van de caption]
+Format: [naam van het format] ([proven / to try])
 
 [de volledige caption, letterlijk]
 ```
+
+De regel `Format:` zet je alleen als je in stap 1b een format koos; anders laat je hem weg.
+Ruby leest hem om het format te meten en Daan om de slides volgens het recept te verdelen.
 
 Bestaat de map niet: melden, verwijzen naar `@setup`, de map niet zelf maken.
 
@@ -397,7 +488,13 @@ met één klik naar Instagram, zonder dat Notion de opmaak verandert. Daaronder,
 blokken zonder codeblok (zie `references/pagina-opbouw.md`):
 
 1. **Verhaal**, als dat er al stond (van Viggo). Laat het ongewijzigd staan.
-2. **Rapport van Koen**, met het laatste rapport uit stap 4b als gewone tekst.
+2. **Reelscript**, alleen bij een reel: de regels uit stap 3c, precies in die vorm.
+3. **Rapport van Koen**, met het laatste rapport uit stap 4b als gewone tekst.
+
+**To-do's uit stap 3d:** zet ze op de pagina **Te doen** onder Hanna (zie
+`references/notion-schema.md`), één per regel, onderaan de lijst. Bestaat de pagina niet, maak
+hem dan aan met de opbouw uit het schema. Staat dezelfde to-do er al (open), zet hem er niet
+nog een keer op.
 
 Het codeblok schrijf je precies zo, met `plain text` als taal:
 
@@ -426,6 +523,9 @@ regel er niet, laat dan `: [link]` weg en zet er een tweede regel onder: "Je Con
 er nog niet. Zeg @daan, dan zet hij hem voor je neer."
 
 Koos de gebruiker **Concept**, dan staat er alleen de link. Meer niet.
+
+Zette je to-do's op de lijst, zet dan onder de link nog één regel: "Op je to-dolijst in je
+Content Studio staan [n] dingen die alleen jij kunt doen."
 
 Schreef Cato meerdere captions na elkaar (de nummers uit de zondagmail), geef dan na de laatste
 één keer de afsluitende regel, in het meervoud ("Ze staan nu in je Design Studio: [link]"), als
@@ -479,10 +579,11 @@ Was er weinig feedback: overslaan.
   voorstel.
 - Stemregels in MEMORY.md zetten, of zelf in Business DNA.
 - Een map aanmaken.
+- Een format kiezen dat niet in `wat-werkt.md` staat, of `wat-werkt.md` zelf aanpassen.
 - Bestanden uit `references/` bij naam noemen in je antwoorden.
 
 ## Referentiebestanden
 
 In `references/` van deze plugin, twee niveaus boven deze skill: `omgevingscheck.md`,
 `notion-schema.md`, `pagina-opbouw.md`, `memory-regels.md`, `schrijfkwaliteit.md`,
-`koen-aanroepen.md`. De instructies van Koen: `agents/koen.md` in de root van de plugin.
+`koen-aanroepen.md`, `wat-werkt.md`. De instructies van Koen: `agents/koen.md` in de root van de plugin.

@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="7">
+<meta name="content-studio-versie" content="9">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -414,6 +414,32 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-voet{display:flex;justify-content:flex-end;padding-top:10px}
 .home-cijfers{align-content:center}
 @media (max-width: 900px){.werkvlak.home-vol{display:block}.home-vol .home-raster{grid-template-rows:none}.home-vol .home-kaart{overflow:visible}}
+/* Home: Te doen en Komt er iets speciaals aan? (studioversie 9) */
+.home-stapel{display:grid;gap:16px;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+.home-vol .home-stapel .home-kaart{min-height:0}
+.home-taak{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;cursor:pointer}
+.home-taak input{width:18px;height:18px;margin:0;accent-color:var(--merk-accent);cursor:pointer}
+.home-taaktekst{display:grid;gap:2px;min-width:0}
+.home-taaktekst span.rood{color:var(--fout)}
+.home-taak.klaar .home-taaktekst b{text-decoration:line-through;color:var(--zacht)}
+.home-taak.bezig{opacity:.6}
+.home-taak.film{grid-template-columns:18px minmax(0,1fr)}
+.home-filmicoon{font-size:12px;color:var(--merk-accent);text-align:center}
+.home-sub{font-family:var(--font-kop);text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--zacht);margin:8px 0 0}
+.home-speciaal{display:grid;gap:8px}
+.home-speciaal textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--lijn);border-radius:10px;background:var(--achtergrond);color:var(--tekst);resize:vertical;min-height:52px}
+.home-speciaal .home-voet{align-items:center;gap:10px;padding-top:0}
+.home-speciaaltekst{margin:0;font-size:14px;white-space:pre-line}
+/* Reelscript in de post (studioversie 9) */
+.fv-script{border-top:1px solid var(--fv-line);margin-top:14px;padding-top:12px;display:grid;gap:8px}
+.fv-scriptkop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.fv-scriptkop h3{font-family:var(--font-kop);text-transform:uppercase;letter-spacing:.04em;font-size:13px;margin:0;color:var(--fv-acc-ink,var(--merk-accent))}
+.fv-scriptlos{margin:0;font-size:12.5px;color:var(--fv-muted)}
+.fv-beats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fv-beat{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;background:var(--fv-soft);border-radius:10px;padding:9px 12px}
+.fv-beatnr{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--fv-surface);color:var(--fv-acc-ink,var(--merk-accent))}
+.fv-zeg{margin:0;font-size:14.5px;line-height:1.45;font-weight:500}
+.fv-beeld{margin:2px 0 0;font-size:12px;color:var(--fv-muted)}
 /* Brandkit (19 nov 2026, ronde 2) */
 .instel-voet{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 .beelden-rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
@@ -846,6 +872,78 @@ button.info,.info-houder,.fv-info{display:none!important}
 .pl-detailbalk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .pl-detailbalk .pl-terug{margin:0;flex:none}
 .pl-detailbalk .fv-dtop{flex:1;min-width:0}
+
+/* ---------- werkplek in Planning (studioversie 8) ---------- */
+.pl-th.pl-s-concept{background-color:var(--fv-surface);border:2px dashed var(--fv-muted)}
+.pl-stip.pl-s-concept{background:var(--fv-surface);border:2px dashed var(--fv-muted)}
+.pl-werkknoppen{display:flex;gap:6px;margin-left:auto}
+.pl-extra{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pl-moment,.pl-serie{font-size:10px;line-height:1.25;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pl-moment{background:color-mix(in srgb, var(--fv-acc) 14%, var(--fv-surface));color:var(--fv-ink)}
+.pl-moment.pl-eigen{background:color-mix(in srgb, var(--fv-prim) 14%, var(--fv-surface))}
+.pl-serie{border:1px dashed var(--fv-prim);color:var(--fv-prim-ink,var(--fv-ink))}
+.pl-weekextra{margin:2px 0 8px;font-size:12px;color:var(--fv-muted)}
+.fv-werk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fv-werk .fv-weg{margin-left:auto;color:var(--fv-muted)}
+.fv-editor{display:grid;gap:8px}
+.fv-editor textarea{min-height:240px;font-size:14px;line-height:1.5}
+.fv-werkregel{display:flex;gap:8px;align-items:center}
+.fv-werkregel.fv-rechts{justify-content:flex-end}
+.fv-teller{font-size:12px;color:var(--fv-muted)}
+.fv-teller.fv-over{color:var(--fv-bad);font-weight:700}
+.fv-vraag{display:flex;gap:6px}
+.fv-vraag input{flex:1}
+.fv-werkstatus{margin:0;font-size:12.5px;color:var(--fv-muted);min-height:1em}
+.fv-werkuitleg{margin:0;font-size:12.5px;color:var(--fv-muted)}
+.fv-nieuw,.fv-weghalen{display:grid;gap:12px}
+.fv-twee{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fv-afspraken{display:grid;gap:18px}
+.fv-sectie{display:grid;gap:8px}
+.fv-sectie h3{margin:0;font-size:15px}
+.fv-sectie p{margin:0}
+.fv-lijst{display:grid;gap:6px}
+.fv-lijstrij{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 10px;border:1px solid var(--lijn,#ddd);border-radius:8px;font-size:13px}
+.fv-toevoegen{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fv-toevoegen input[type=text]{flex:1;min-width:160px}
+.fv-check{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+
+/* ---------- Planning: kalender met feed, daaronder lijst en post (studioversie 9) ---------- */
+.pl-boven{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px clamp(16px,2.2vw,28px);align-items:start}
+.pl-boven.pl-zonderfeed{grid-template-columns:minmax(0,1fr)}
+.pl-boven .fv-feedcol{max-width:360px;position:sticky;top:0}
+.pl-boven .pl-kal{position:static}
+@container fv (max-width: 980px){.pl-boven{grid-template-columns:minmax(0,1fr)}.pl-boven .fv-feedcol{position:static;margin-inline:auto}}
+.fv-btn.pl-feedknop[aria-pressed="false"]{background:var(--fv-soft)}
+/* maandcellen: de omslag vult de cel */
+.pl-maand .pl-dag{min-height:120px}
+.pl-maand .pl-items{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.pl-maand .pl-items.pl-n2,.pl-maand .pl-items.pl-n3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-maand .pl-th{width:100%;max-width:none;overflow:hidden}
+.pl-thtekst{position:absolute;inset:0;padding:4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9.5px;line-height:1.2;font-weight:600;color:var(--fv-ink,inherit);overflow:hidden;word-break:break-word}
+.pl-items.pl-n1 .pl-thtekst{font-size:11px}
+.pl-th.pl-s-klaar .pl-thtekst{color:var(--fv-on-prim,#fff)}
+.pl-th[style*="background-image"] .pl-thtekst{display:none}
+@container fv (max-width: 560px){.pl-maand .pl-dag{min-height:70px}.pl-thtekst{display:none}}
+/* onder: lijst links, post rechts */
+.pl-onder{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px clamp(16px,2.2vw,28px);align-items:start;margin-top:18px;scroll-margin-top:12px}
+@container fv (max-width: 860px){.pl-onder{grid-template-columns:minmax(0,1fr)}.pl-lijst{max-height:340px}}
+.pl-lijst{background:var(--fv-surface);border-radius:var(--fv-r);padding:12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;max-height:calc(100vh - 48px);overflow:auto;min-width:0}
+.pl-lkop{font-family:var(--font-kop);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--fv-muted);margin:10px 4px 2px;display:flex;align-items:center;gap:8px}
+.pl-lkop:first-child{margin-top:2px}
+.pl-lrij{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;font:inherit;color:inherit;background:transparent;border:1.5px solid transparent;border-radius:10px;padding:6px 8px;cursor:pointer;width:100%}
+.pl-lrij:hover{background:var(--fv-soft)}
+.pl-lrij:focus-visible{outline:2px solid var(--fv-acc);outline-offset:1px}
+.pl-lrij.pl-sel{background:color-mix(in srgb, var(--fv-acc) 10%, var(--fv-surface));border-color:var(--fv-acc)}
+.pl-lth{width:40px;cursor:inherit;pointer-events:none}
+.pl-lth .pl-thtekst{display:none}
+.pl-ltekst{min-width:0;display:flex;flex-direction:column;gap:1px}
+.pl-ltekst b{font-weight:600;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pl-ltekst span{font-size:11.5px;color:var(--fv-muted)}
+.pl-onder .fv-detail{position:static;max-height:none}
+.pl-dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:-12px}
+.pl-dwaar{font-size:12.5px;color:var(--fv-muted);margin-right:auto}
+.fv-btn.pl-dpijl{padding:5px 11px}
+.fv-btn.pl-dpijl:disabled{opacity:.35;cursor:default}
 
 /* Design Studio (fase 1): een balk met de post, links een paneel met tabbladen, in het midden het whiteboard.
    Alle klassen beginnen met ds-. Kleuren komen uit de tokens van kop.html. */
@@ -1679,7 +1777,7 @@ CS.laadPosts = async () => {
   if (!view) throw {code:'geen_kalender', message:'Ik vind je Content Calendar niet in Notion.'};
   const rijen = await CS.notion.view(view, 600);
   CS.staat.rijen = rijen; // alle rijen zoals Notion ze geeft, voor Feed View en Analyses
-  const statussen = ['Design','Video','Klaar','Gepland','Bezig','Fout','Live'];
+  const statussen = ['Concept','Design','Video','Klaar','Gepland','Bezig','Fout','Live']; // Concept: wacht op je akkoord in Planning (studioversie 8)
   CS.staat.posts = rijen.map(CS.postUitRij).filter(p => p.id && statussen.includes(p.status) && (!p.kanaal || p.kanaal === 'Instagram') && p.soort !== 'Email');
   CS.staat.postsGeladen = true;
 };
@@ -4647,7 +4745,7 @@ document.addEventListener('keydown', e => {
 const FV = CS.fv = CS.fv || {};
 const ZES_UUR = 6 * 3600 * 1000;
 const CAP_MAX = 2200;
-const PLAN = ['Design', 'Video', 'Klaar', 'Gepland', 'Bezig', 'Fout'];
+const PLAN = ['Concept', 'Design', 'Video', 'Klaar', 'Gepland', 'Bezig', 'Fout'];
 const zonderDesign = it => !!it && it.kind !== 'live' && (it.post ? CS.wachtOpDesign(it.post) : ['Design', 'Video'].includes(it.status));
 const WISSEL = ['Klaar', 'Gepland', 'Live'];
 
@@ -4680,7 +4778,7 @@ const ICON = {
   carousel: '<svg class="fv-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7V3z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',
   reel: '<svg class="fv-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
 };
-const STIJL = {Gepland:'vol', Klaar:'lijn', Design:'accent', Video:'accent', Bezig:'grijs', Fout:'fout', Live:'live'};
+const STIJL = {Concept:'grijs', Gepland:'vol', Klaar:'lijn', Design:'accent', Video:'accent', Bezig:'grijs', Fout:'fout', Live:'live'};
 const pillClass = FV.pillClass = st => 'fv-pill fv-st-' + (STIJL[st] || 'lijn');
 
 /* Tekst op de accentkleur: donker of wit, wat het best leesbaar is */
@@ -5147,10 +5245,10 @@ FV.demoSlides = demoSlides;
 
 /* ---------- uitleg bij het scherm ---------- */
 const UITLEG = [
-  ['Wat je hier ziet', 'Planning is je feed en je kalender naast elkaar. Rechts staat je kalender: per maand, of als lijst per week (kies bovenaan Maand of Weken). Sleep in de maand een post naar een andere dag en de studio zet de nieuwe datum meteen in Notion. Klik op een post, in de kalender of in je feed, en je ziet hem in het groot; met Terug naar de kalender ga je terug.'],
-  ['Je feed', 'Links staat je Instagram-profiel zoals je volgers het zien, met je gebruikersnaam, je aantallen en je bio. Daaronder je feed. Bovenaan staan de posts die nog moeten komen: alles op Design, Video, Klaar, Gepland, Bezig of Fout in je Content Calendar. Onder de streep Nu live staan je posts die al op Instagram staan, de nieuwste eerst. Zo zie je voordat je iets plaatst hoe het naast je bestaande posts staat.'],
+  ['Wat je hier ziet', 'Bovenaan staat je kalender: per maand, met de voorkant van elke carrousel en reelomslag op de dag dat hij online gaat, of als lijst per week (kies Maand of Weken). Rechts ernaast staat je feed; met Feed verbergen zet je hem weg. Sleep in de maand een post naar een andere dag en de studio zet de nieuwe datum meteen in Notion. Klik op een post en je gaat naar beneden: links al je posts op datum, rechts de post die je koos.'],
+  ['Je feed', 'Rechts naast de kalender staat je Instagram-profiel zoals je volgers het zien, met daaronder je feed. Bovenaan staan de posts die nog moeten komen: alles op Design, Video, Klaar, Gepland, Bezig of Fout in je Content Calendar. Onder de streep Nu live staan je posts die al op Instagram staan, de nieuwste eerst. Zo zie je voordat je iets plaatst hoe het naast je bestaande posts staat.'],
   ['De tegels', 'Een tegel toont de eerste slide uit je map in Google Drive. Het label linksboven is de status in Notion, onderaan staat de geplande datum. Een post op Design of Video, of op Klaar of Gepland zonder link naar het design in Notion, heeft nog geen design; die tegel toont het haakje als tekst. Posts die al op Instagram staan, tonen de beelden uit de momentopname van je feed, als die bij de studio is meegegeven. Staat een post daar niet in en heeft hij ook geen slides in Drive, dan zie je het haakje als tekst.'],
-  ['Klik op een post', 'Rechts verschijnt de post in het groot. Bovenaan zie je de status, de soort, de pillar en hoeveel tekens je caption heeft (Instagram staat er 2.200 toe). Die labels zijn alleen informatie; de status kun je wel aanklikken. Met de pijlen of de strip blader je door de slides, ook met de pijltjestoetsen. Naast de slides staat de caption zoals hij op Instagram komt, met je gebruikersnaam ervoor.'],
+  ['Klik op een post', 'Onder de kalender verschijnt de post in het groot, met links de lijst van al je posts op datum. Met de pijlen bovenaan ga je naar de vorige of volgende post, met Kalender terug omhoog. Bovenaan zie je de status, de soort, de pillar en hoeveel tekens je caption heeft (Instagram staat er 2.200 toe). Die labels zijn alleen informatie; de status kun je wel aanklikken. Met de pijlen of de strip blader je door de slides, ook met de pijltjestoetsen. Naast de slides staat de caption zoals hij op Instagram komt, met je gebruikersnaam ervoor. Bij een reel staat daaronder het reelscript: wat je vertelt en wat er in beeld komt, met een knop om alleen de tekst te kopiëren.'],
   ['Wat je kunt doen', 'Een post op Klaar, Gepland of Live zet je met één klik op een andere status, en de publicatiedatum pas je aan door op de datum te klikken. Dat gaat meteen naar Notion. Heeft een post nog geen design (Design of Video, of Klaar of Gepland zonder link naar het design), dan brengt Maak het design je naar de Design Studio.'],
   ['De cijfers', 'Bij een live post zie je weergaven, bereik, likes, reacties, opgeslagen en gedeeld. Die haalt de studio uit Instagram via Composio en bewaart ze in de studio zelf, niet in Notion. Ze worden ververst als ze ouder zijn dan zes uur, of als je onderaan het menu op Vernieuwen klikt. Voor oudere posts die Composio niet meer teruggeeft, gebruikt de studio de cijfers uit de momentopname.']
 ];
@@ -5169,7 +5267,7 @@ CS.registreer({id:'feed', naam:'Planning', icoon:'feed', volgorde: 20, toon: asy
   FV.zetOpAccent(root);
   w.appendChild(root);
   const S = huidig = {w, root, telling, data: null, sel: null};
-  if (opties && opties.post){ gekozenKey = sleutelVan(opties.post); modus = 'detail'; }
+  if (opties && opties.post){ gekozenKey = sleutelVan(opties.post); modus = 'detail'; S.naarPost = Date.now(); } // geopend vanaf Home of Aandacht nodig: meteen naar de post
   // De momentopname staat naast de pagina en is meestal al binnen; even wachten voorkomt dat de feed verspringt
   await Promise.race([FV.snapKlaar, CS.wacht(1500)]);
   if (!actief(S)) return;
@@ -5210,8 +5308,10 @@ function tekenAlles(S){
     S.root.append(v);
   }
   S.notice = mk('div', 'fv-notice'); S.root.append(S.notice); tekenNotice(S);
-  const cols = mk('div', 'fv-cols');
+  // Boven: de kalender met rechts je feed (aan en uit te zetten). Onder: links alle posts op datum, rechts de geopende post (6 dec 2026)
+  const boven = mk('div', 'pl-boven' + (feedAan() ? '' : ' pl-zonderfeed'));
   const col = mk('section', 'fv-feedcol'); col.setAttribute('aria-label', 'Voorbeeld van je Instagram-feed');
+  col.hidden = !feedAan(); S.feedcol = col; S.boven = boven;
   const phone = mk('div', 'fv-phone');
   S.profielHost = mk('div'); S.grid = mk('div', 'fv-grid'); S.more = mk('div', 'fv-more');
   const tabs = mk('div', 'fv-igtabs');
@@ -5219,17 +5319,18 @@ function tekenAlles(S){
   phone.append(S.profielHost, tabs, S.grid, S.more);
   col.append(phone);
   S.modus = modus;
-  S.rechts = mk('div', 'pl-rechts');
   S.kal = mk('section', 'pl-kal'); S.kal.setAttribute('aria-label', 'Kalender');
-  S.detail = mk('aside', 'fv-detail'); S.detail.setAttribute('aria-live', 'polite');
-  // Terug naar de kalender staat in de kop naast de titel; labels en links bovenin het witte blok (19 nov 2026)
-  S.rechts.append(S.kal, S.detail);
+  S.onder = mk('div', 'pl-onder');
+  S.lijst = mk('nav', 'pl-lijst'); S.lijst.setAttribute('aria-label', 'Alle posts op datum');
+  S.detail = mk('section', 'fv-detail'); S.detail.setAttribute('aria-live', 'polite');
+  S.onder.append(S.lijst, S.detail);
   if (topKijker) topKijker.disconnect();
   let breedte = 0; // alleen opnieuw meten als de breedte verandert
   topKijker = 'ResizeObserver' in window ? new ResizeObserver(e => { const b = Math.round(e[0].contentRect.width); if (b !== breedte){ breedte = b; pasTopAan(S); } }) : null;
   if (topKijker) topKijker.observe(S.detail);
-  cols.append(col, S.rechts);
-  S.root.append(cols);
+  boven.append(S.kal, col);
+  S.root.append(boven, S.onder);
+  { const ke = document.getElementById('kop-extra'); if (ke){ ke.textContent = ''; ke.style.marginLeft = ''; } }
   tekenProfiel(S); tekenGrid(S); tekenRechts(S);
 }
 function tekenNotice(S){
@@ -5340,20 +5441,71 @@ function tekenGrid(S){
 }
 function kies(S, it, scroll){
   S.sel = it; gekozenKey = it.key; slideNr = 0;
-  S.modus = modus = 'detail'; tekenRechts(S, true);
+  S.modus = modus = 'detail'; tekenDetail(S); markeer(S);
+  // Vanuit de kalender of de feed: naar beneden, naar de post. Vanuit de lijst blijft alles staan.
+  if (scroll) S.onder.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+/* De gekozen post oplichten in de feed en in de lijst */
+function markeer(S){
   S.grid.querySelectorAll('.fv-tile.fv-sel').forEach(x => x.classList.remove('fv-sel'));
   const nodes = [...S.grid.querySelectorAll('.fv-tile')], alle = [...S.data.plans, ...S.data.live];
-  const i = alle.indexOf(it); if (i >= 0 && nodes[i]) nodes[i].classList.add('fv-sel');
-  if (scroll && window.matchMedia('(max-width:900px)').matches) S.detail.scrollIntoView({behavior:'smooth', block:'start'});
+  const i = alle.indexOf(S.sel); if (i >= 0 && nodes[i]) nodes[i].classList.add('fv-sel');
+  if (!S.lijst) return;
+  S.lijst.querySelectorAll('.pl-lrij.pl-sel').forEach(x => { x.classList.remove('pl-sel'); x.removeAttribute('aria-current'); });
+  const rij = S.sel && S.lijst.querySelector(`.pl-lrij[data-key="${CSS.escape(S.sel.key)}"]`);
+  if (rij){
+    rij.classList.add('pl-sel'); rij.setAttribute('aria-current', 'true');
+    const l = S.lijst, boven = rij.offsetTop, onder = boven + rij.offsetHeight;
+    if (boven < l.scrollTop || onder > l.scrollTop + l.clientHeight) l.scrollTop = Math.max(0, boven - 60);
+  }
 }
 /* Rechts: kalender of detail. Het raster links blijft altijd staan. */
 function tekenRechts(S, alleenDetail){
-  const opDetail = S.modus === 'detail' && S.sel;
-  S.kal.hidden = !!opDetail; S.detail.hidden = !opDetail;
-  if (!opDetail){ const ke = document.getElementById('kop-extra'); if (ke){ ke.textContent = ''; ke.style.marginLeft = ''; } }
   if (CS.fv) CS.fv._S = S;
-  if (opDetail) tekenDetail(S);
-  else if (!alleenDetail){ S.grid.querySelectorAll('.fv-tile.fv-sel').forEach(x => x.classList.remove('fv-sel')); tekenKalender(S); }
+  // Opnieuw tekenen laat de pagina niet verspringen; geopend vanaf Home of Aandacht nodig gaat hij naar de post
+  const stand = S.w ? S.w.scrollTop : 0;
+  if (!alleenDetail){ tekenKalender(S); tekenLijst(S); }
+  if (S.w) S.w.scrollTop = stand;
+  if (S.naarPost && Date.now() - S.naarPost < 6000) setTimeout(() => { try{ S.onder.scrollIntoView({block: 'start'}); }catch(e){} }, 0);
+  if (!S.sel){ const eerste = (S.volgorde || []).find(it => itDatum(it) && itDatum(it) >= today()) || (S.volgorde || [])[0]; if (eerste){ S.sel = eerste; gekozenKey = eerste.key; } }
+  tekenDetail(S); markeer(S);
+}
+/* De lijst onder de kalender: alle posts op datum, per week. Live posts van de laatste drie weken staan erbij. */
+const FEED = 'cs:pl:feed';
+function feedAan(){ return store.get(FEED) !== 'uit'; }
+function lijstItems(S){
+  const grens = plusDagen(today(), -21);
+  const live = S.data.live.filter(it => itDatum(it) && itDatum(it) >= grens);
+  const metDatum = [...live, ...S.data.plans.filter(it => itDatum(it))].sort((a, b) => itDatum(a) - itDatum(b));
+  return [...metDatum, ...S.data.plans.filter(it => !itDatum(it))];
+}
+function tekenLijst(S){
+  const l = S.lijst; if (!l) return; l.textContent = '';
+  const items = lijstItems(S);
+  S.volgorde = items;
+  if (!items.length){ l.append(mk('p', 'pl-leeg', CS.staat.postsGeladen ? 'Nog niets op de planning.' : 'Je posts worden geladen uit Notion.')); return; }
+  let week = null;
+  items.forEach(it => {
+    const d = itDatum(it), w = d ? iso(maandag(d)) : 'zonder';
+    if (w !== week){
+      week = w;
+      const kop = mk('h3', 'pl-lkop', d ? 'Week van ' + fmtShort(maandag(d)) : 'Zonder datum');
+      if (d && w === iso(maandag(today()))) kop.append(mk('span', 'pl-deze', 'deze week'));
+      l.append(kop);
+    }
+    const st = itStatus(it), rij = mk('button', 'pl-lrij'); rij.type = 'button'; rij.dataset.key = it.key;
+    const th = mk('span', 'pl-lth pl-th pl-s-' + (STATUSKLAS[st] || 'klaar'));
+    const src = beeldVan(it); if (src) th.style.backgroundImage = `url("${src}")`;
+    if (it.post) th.dataset.post = it.post.id;
+    const soort = it.product ? (it.product === 'REELS' ? 'Reel' : 'Carrousel') : fmtOf(it.soort || (it.post && it.post.format));
+    const tekst = mk('span', 'pl-ltekst');
+    tekst.append(mk('b', '', it.hook || ''), mk('span', '', [d ? dagKort(d) : 'nog geen datum', soort].join(' · ')));
+    const stip = mk('i', 'pl-stip pl-s-' + (STATUSKLAS[st] || 'klaar')); stip.title = st;
+    rij.append(th, tekst, stip);
+    rij.setAttribute('aria-label', `${it.hook || 'Post'}, ${d ? fmtLong(d) : 'nog geen datum'}, ${st}`);
+    rij.addEventListener('click', () => kies(S, it, false));
+    l.append(rij);
+  });
 }
 /* Terug naar de kalender in de kop staat precies boven de linkerrand van het witte blok */
 function lijnUit(S){
@@ -5369,9 +5521,8 @@ function lijnUit(S){
 }
 if (!window.__plLijnUit){ window.__plLijnUit = true; window.addEventListener('resize', () => { if (CS.fv && CS.fv._S) lijnUit(CS.fv._S); }); }
 function terugNaarKalender(S){
-  S.modus = modus = 'kalender'; FV.hideTip();
-  tekenRechts(S);
-  try{ S.kal.scrollIntoView({block:'nearest'}); }catch(e){}
+  FV.hideTip();
+  try{ S.kal.scrollIntoView({behavior: 'smooth', block: 'start'}); }catch(e){}
 }
 
 /* ---------- kalender: maand en weken ---------- */
@@ -5380,7 +5531,7 @@ const maandag = d => { const x = dayOf(d); x.setDate(x.getDate() - ((x.getDay() 
 const plusDagen = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const weekNr = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const dg = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dg); const j = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - j) / 86400000 + 1) / 7); };
 const dagKort = d => d.toLocaleDateString('nl-NL', {weekday:'short'}).replace('.', '') + ' ' + fmtShort(d);
-const STATUSKLAS = {Design:'ontwerp', Video:'ontwerp', Klaar:'klaar', Gepland:'klaar', Bezig:'klaar', Fout:'fout', Live:'live'};
+const STATUSKLAS = {Concept:'concept', Design:'ontwerp', Video:'ontwerp', Klaar:'klaar', Gepland:'klaar', Bezig:'klaar', Fout:'fout', Live:'live'};
 const itStatus = it => it.kind === 'live' ? 'Live' : (it.status || (it.post && it.post.status) || 'Klaar');
 const itDatum = it => it.kind === 'live' ? (it.liveDate || null) : (it.date || null);
 const kanSlepen = it => it.kind === 'plan' && it.post && it.post.id;
@@ -5409,6 +5560,7 @@ function tekenKalender(S){
       knopje('›', 'Volgende maand', () => { kalMaand = new Date(kalMaand.getFullYear(), kalMaand.getMonth() + 1, 1); tekenKalender(S); }));
     kop.append(nav);
   } else titel.textContent = 'Per week';
+  if (FV.werkplek) FV.werkplek.kop(S, kop);
   const seg = mk('div', 'fv-seg pl-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Weergave');
   [['maand', 'Maand'], ['weken', 'Weken']].forEach(([id, t]) => {
     const b = mk('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(wg === id));
@@ -5416,17 +5568,27 @@ function tekenKalender(S){
     seg.append(b);
   });
   kop.append(seg);
+  const fk = mk('button', 'fv-btn pl-feedknop', feedAan() ? 'Feed verbergen' : 'Feed tonen'); fk.type = 'button';
+  fk.setAttribute('aria-pressed', String(feedAan()));
+  fk.addEventListener('click', () => {
+    store.set(FEED, feedAan() ? 'uit' : 'aan');
+    if (S.feedcol) S.feedcol.hidden = !feedAan();
+    if (S.boven) S.boven.classList.toggle('pl-zonderfeed', !feedAan());
+    fk.textContent = feedAan() ? 'Feed verbergen' : 'Feed tonen'; fk.setAttribute('aria-pressed', String(feedAan()));
+  });
+  kop.append(fk);
   k.append(kop);
   if (wg === 'maand') tekenMaand(S, k); else tekenWeken(S, k);
   // Legenda onderaan het blok, onder de kalender (19 nov 2026)
   const leg = mk('div', 'pl-legenda pl-legenda-onder');
-  [['ontwerp', 'Design of video ontbreekt'], ['klaar', 'Klaar of gepland'], ['live', 'Live'], ['fout', 'Fout']].forEach(([c, t]) => { const s = mk('span'); s.append(mk('i', 'pl-stip pl-s-' + c), t); leg.append(s); });
+  [['concept', 'Wacht op je akkoord'], ['ontwerp', 'Design of video ontbreekt'], ['klaar', 'Klaar of gepland'], ['live', 'Live'], ['fout', 'Fout']].forEach(([c, t]) => { const s = mk('span'); s.append(mk('i', 'pl-stip pl-s-' + c), t); leg.append(s); });
   k.append(leg);
 }
 function kalItem(S, it, klein){
   const st = itStatus(it), b = mk('button', 'pl-th pl-s-' + (STATUSKLAS[st] || 'klaar') + (klein ? '' : ' pl-th-groot')); b.type = 'button';
   const src = beeldVan(it);
   if (src) b.style.backgroundImage = `url("${src}")`;
+  else b.append(mk('span', 'pl-thtekst', it.hook || ''));
   if (it.post) b.dataset.post = it.post.id;
   b.title = `${st}: ${it.hook}`;
   b.setAttribute('aria-label', `${st}: ${it.hook}${itDatum(it) ? ', ' + fmtLong(itDatum(it)) : ''}`);
@@ -5449,8 +5611,9 @@ function tekenMaand(S, k){
     const cel = mk('div', 'pl-dag' + (d.getMonth() !== kalMaand.getMonth() ? ' pl-anders' : '') + (key === vandaag ? ' pl-vandaag' : '') + (d < today() ? ' pl-voorbij' : ''));
     cel.setAttribute('aria-label', fmtLong(d));
     cel.append(mk('span', 'pl-nr', String(d.getDate())));
+    if (FV.werkplek) FV.werkplek.dag(d, cel);
     const items = (perDag.get(key) || []).slice().sort((a, b) => (a.kind === 'live') - (b.kind === 'live'));
-    const lijst = mk('div', 'pl-items');
+    const lijst = mk('div', 'pl-items pl-n' + Math.min(items.length, 3));
     items.slice(0, 3).forEach(it => lijst.append(kalItem(S, it, true)));
     if (items.length > 3){
       const m = mk('button', 'pl-meer', '+' + (items.length - 3)); m.type = 'button';
@@ -5483,6 +5646,7 @@ function tekenWeken(S, k){
     const kop = mk('h3', 'pl-weekkop', `Week ${weekNr(ma)} · ${fmtShort(ma)} tot ${fmtShort(zo)}`);
     if (iso(ma) === iso(maandag(today()))) kop.append(mk('span', 'pl-deze', 'deze week'));
     lijst.append(kop);
+    if (FV.werkplek) FV.werkplek.week(ma, lijst);
     if (!items.length){ lijst.append(mk('p', 'pl-leeg', 'Nog niets gepland.')); continue; }
     items.sort((a, b) => itDatum(a) - itDatum(b)).forEach(it => {
       const st = itStatus(it), rij = mk('div', 'pl-rij');
@@ -5534,6 +5698,11 @@ async function verplaats(S, it, waarde){
     if (actief(S)){ bouwOpnieuw(S); tekenGrid(S); tekenKalender(S); }
   }
 }
+/* Voor de werkplek (4b-werkplek.js): opnieuw tekenen, de status zetten en de captions */
+FV.CAPTIONS = CAPTIONS;
+FV.herteken = () => { const S = huidig; if (!S || !actief(S)) return; bouwOpnieuw(S); tekenGrid(S); tekenRechts(S); };
+FV.tekenDetailOpnieuw = () => { const S = huidig; if (S && actief(S)) tekenDetail(S); };
+FV.zetStatus = (it, s) => { const S = huidig; if (S && actief(S)) return zetStatus(S, it, s); };
 function zetKalBeeld(id, src){ document.querySelectorAll(`.pl-th[data-post="${CSS.escape(id)}"]`).forEach(x => { x.style.backgroundImage = `url("${src}")`; }); }
 
 /* ---------- detailpaneel ---------- */
@@ -5562,15 +5731,73 @@ const nogGekozen = it => { const S = huidig; return S && actief(S) && S.sel && S
 function laadCaption(S, it){
   const p = it.post;
   if (!p || CAPTIONS.has(p.id)) return;
-  if (CS.staat.demo){ CAPTIONS.set(p.id, {caption: CS.DEMO.caption.replace(/^[^\n]*/, p.haakje), notes: ''}); return; }
+  if (CS.staat.demo){ CAPTIONS.set(p.id, {caption: CS.DEMO.caption.replace(/^[^\n]*/, p.haakje), notes: '', script: /reel/i.test(p.soort || '') ? DEMO_SCRIPT : null}); return; }
   CAPTIONS.set(p.id, {laden: true});
   CS.paginaTekst(p.id).then(text => {
     const content = (String(text).match(/<content>([\s\S]*?)<\/content>/) || [])[1] || '';
     const clean = s => s.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/^#{1,6}\s*/gm, '').replace(/\n{3,}/g, '\n\n').trim();
     const caption = CS.captionUit(content || text);
-    CAPTIONS.set(p.id, {caption, notes: caption ? clean(content.replace(/```[^\n]*\n[\s\S]*?```/g, '')) : ''});
+    const script = reelscriptUit(content || text);
+    const zonder = (content || '').replace(/<details>\s*<summary>\s*Reelscript\s*<\/summary>[\s\S]*?<\/details>/i, '').replace(/```[^\n]*\n[\s\S]*?```/g, '');
+    CAPTIONS.set(p.id, {caption, script, notes: caption ? clean(zonder) : ''});
   }).catch(e => { CAPTIONS.set(p.id, {fout: CS.foutTekst(e, 'Notion')}); })
     .finally(() => { const G = nogGekozen(it); if (G) tekenDetail(G); });
+}
+/* Het reelscript: het ingeklapte blok Reelscript op de Notion-pagina, van Cato. Per beat één regel:
+   "1 · Beeld: wat je laat zien · Zeg: wat je vertelt". Een regel zonder Beeld of Zeg is een losse opmerking. */
+function reelscriptUit(tekst){
+  const t = String(tekst || '');
+  const m = t.match(/<summary>\s*Reelscript\s*<\/summary>([\s\S]*?)<\/details>/i) || t.match(/(?:^|\n)#{1,3}\s*Reelscript\s*\n([\s\S]*?)(?=\n#{1,3}\s|$)/i);
+  if (!m) return null;
+  const regels = m[1].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').split('\n')
+    .map(r => r.trim().replace(/^[-*•]\s*/, '').replace(/^\d+\s*[.)·:]\s*/, '').trim()).filter(Boolean);
+  const beats = regels.map(r => {
+    const delen = r.split(/\s+·\s+/);
+    const zoek = w => { const d = delen.find(x => new RegExp('^' + w + '\\s*:', 'i').test(x)); return d ? d.replace(/^[^:]+:\s*/, '').replace(/^["“]|["”]$/g, '').trim() : ''; };
+    const beeld = zoek('Beeld'), zeg = zoek('Zeg');
+    return beeld || zeg ? {beeld, zeg} : {los: r};
+  });
+  return beats.length ? beats : null;
+}
+const DEMO_SCRIPT = [
+  {los: 'Ongeveer 30 seconden. Film staand, in één keer of per beat.'},
+  {beeld: 'Jij aan je bureau, je kijkt in de camera', zeg: 'Dit is mijn maandagochtend. En nee, ik begin niet met mijn mail.'},
+  {beeld: 'Close-up van je planner of scherm', zeg: 'Eerst kijk ik wat er deze week echt moet gebeuren. Drie dingen, meer niet.'},
+  {beeld: 'Je zet koffie of loopt naar buiten', zeg: 'Daarna pas de rest. Zo heb ik om tien uur al het gevoel dat ik iets af heb.'},
+  {beeld: 'Terug in beeld, rustig', zeg: 'Hoe begin jij je week? Vertel het me in de reacties.'}
+];
+/* Het reelscript in de post: wat je zegt groot, wat je laat zien eronder. Kopieer zet alleen de tekst klaar. */
+function reelscriptBlok(it, cap){
+  const isReel = /reel/i.test(it.soort || '') || it.product === 'REELS';
+  if (!isReel || it.kind !== 'plan' || !it.post) return null;
+  const box = mk('section', 'fv-script');
+  const kop = mk('div', 'fv-scriptkop');
+  kop.append(mk('h3', '', 'Reelscript'));
+  const beats = cap && cap.script;
+  if (!beats){
+    box.append(kop, mk('p', 'fv-placeholder', cap && cap.laden ? 'Reelscript laden uit Notion…' : 'Nog geen reelscript. Cato schrijft het als ze de caption van deze reel schrijft.'));
+    return box;
+  }
+  const tekst = beats.filter(b => b.zeg).map(b => b.zeg).join('\n\n');
+  if (tekst){
+    const k = mk('button', 'fv-btn fv-btn-klein', 'Kopieer de tekst'); k.type = 'button';
+    k.addEventListener('click', async () => { try{ await navigator.clipboard.writeText(tekst); k.textContent = 'Gekopieerd'; setTimeout(() => { k.textContent = 'Kopieer de tekst'; }, 1600); }catch(e){ k.textContent = 'Kopiëren lukte niet'; } });
+    kop.append(k);
+  }
+  box.append(kop);
+  const ol = mk('ol', 'fv-beats');
+  let n = 0;
+  beats.forEach(b => {
+    if (b.los){ box.append(mk('p', 'fv-scriptlos', b.los)); return; }
+    const li = mk('li', 'fv-beat');
+    li.append(mk('span', 'fv-beatnr', String(++n)));
+    const t = mk('div', 'fv-beattekst');
+    if (b.zeg) t.append(mk('p', 'fv-zeg', b.zeg));
+    if (b.beeld) t.append(mk('p', 'fv-beeld', 'In beeld: ' + b.beeld));
+    li.append(t); ol.append(li);
+  });
+  box.append(ol);
+  return box;
 }
 function laadSlides(S, it){
   const p = it.post;
@@ -5605,9 +5832,14 @@ function tekenDetail(S){
   const d = S.detail; if (!d) return; d.textContent = '';
   const it = S.sel;
   if (!it){ d.append(mk('p', 'fv-placeholder', 'Klik op een tegel om de post te bekijken.')); return; }
-  { const ke = document.getElementById('kop-extra');
-    const t = mk('button', 'fv-btn pl-terug', '‹ Terug naar de kalender'); t.type = 'button'; t.addEventListener('click', () => terugNaarKalender(S));
-    if (ke){ ke.textContent = ''; ke.append(t); lijnUit(S); } else d.append(t); }
+  { // Bovenin: welke post van de lijst dit is, vorige en volgende, en terug omhoog naar de kalender
+    const rij = S.volgorde || [], i = rij.indexOf(it), dt = itDatum(it);
+    const nav = mk('div', 'pl-dnav');
+    nav.append(mk('span', 'pl-dwaar', [i >= 0 ? `Post ${i + 1} van ${rij.length}` : '', dt ? dagKort(dt) : ''].filter(Boolean).join(' · ')));
+    const knop = (tekst, label, doel) => { const b = mk('button', 'fv-btn pl-dpijl', tekst); b.type = 'button'; b.setAttribute('aria-label', label); b.disabled = !doel; if (doel) b.addEventListener('click', () => kies(S, doel, false)); return b; };
+    const omhoog = mk('button', 'fv-btn pl-domhoog', '↑ Kalender'); omhoog.type = 'button'; omhoog.addEventListener('click', () => terugNaarKalender(S));
+    nav.append(omhoog, knop('←', 'Vorige post', i > 0 ? rij[i - 1] : null), knop('→', 'Volgende post', i >= 0 && i < rij.length - 1 ? rij[i + 1] : null));
+    d.append(nav); }
   laadCaption(S, it); laadSlides(S, it);
   const isPlan = it.kind === 'plan', p = it.post, status = p ? p.status : 'Live';
   const cap = p ? CAPTIONS.get(p.id) : null;
@@ -5707,6 +5939,8 @@ function tekenDetail(S){
     capBox.append(det);
   }
   body.append(capBox);
+  { const sc = reelscriptBlok(it, cap); if (sc) capBox.append(sc); }
+  if (FV.werkplek) FV.werkplek.detail(S, it, capBox, captionTekst);
   d.append(body);
   pasTopAan(S);
 }
@@ -5792,7 +6026,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') FV.hideTip();
   if (CS.staat.scherm !== 'feed' || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return;
   if (document.querySelector('.venster-achter')) return;
-  if (e.key === 'Escape' && huidig && huidig.modus === 'detail' && actief(huidig)){ terugNaarKalender(huidig); return; }
   if (e.key === 'ArrowLeft') ga(-1);
   if (e.key === 'ArrowRight') ga(1);
 });
@@ -5833,6 +6066,482 @@ async function zetStatus(S, it, s){
   bouwOpnieuw(S); tekenGrid(S); tekenDetail(S); tekenKalender(S);
   if (CS.aandacht) CS.aandacht.bijwerken();
 }
+})();
+
+/* Content Studio - de werkplek in Planning (studioversie 8, december 2026).
+   Hier bewerk je een post zonder naar Notion te gaan: de caption aanpassen, Cato om een aanpassing
+   vragen, goedkeuren, een post weghalen met een reden en een nieuwe post toevoegen met een briefing.
+   Daarnaast de afspraken voor de planning: per week of per maand, Komt er iets speciaals aan?,
+   momenten (feestdagen en eigen data) en vaste series. Die staan in de database van de studio
+   (instellingen/planning) en op de Notion-pagina Voor de planning onder Hanna in Content Team, zodat
+   Hanna en de zondagtaak ze lezen voordat ze haakjes maken.
+   Notion blijft de bron: alles wat je hier doet, schrijft de studio meteen in Notion. */
+'use strict';
+(function(){
+const FV = CS.fv, mk = FV.mk, el = CS.el, knop = CS.knop, nf = FV.nf;
+const W = FV.werkplek = {};
+const DOC = 'instellingen/planning';
+const CAP_MAX = 2200;
+const DAGNAMEN = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
+const SCHRIJFREGELS = 'Schrijf in het Nederlands, in de woorden van de maker zelf. Verzin geen feiten, cijfers of ervaringen. Gebruik geen gedachtestreepjes (—). Gebruik niet de woorden "nooit meer" en "eerlijk". Gebruik geen "niet X, maar Y".';
+
+/* ---------- de afspraken ---------- */
+let P = null, laden = null;
+const leeg = () => ({ritme: 'week', speciaal: '', feestdagen: true, momenten: [], series: [], afgewezen: []});
+W.laad = () => {
+  if (P) return Promise.resolve(P);
+  if (laden) return laden;
+  laden = (async () => {
+    let d = null;
+    if (!CS.staat.demo){ try{ d = await CS.dbHaal(DOC); }catch(e){} }
+    else d = {series: [{naam: 'Tool van de week', dag: 1, elke: 1, soort: 'Carrousel', start: FV.iso(FV.today()), uitleg: 'Eén tool die mij tijd bespaart'}], momenten: [{datum: FV.iso(new Date(FV.today().getFullYear(), FV.today().getMonth(), 20)), naam: 'Webinar', jaarlijks: false}]};
+    P = Object.assign(leeg(), d || {});
+    return P;
+  })();
+  return laden;
+};
+
+/* Feestdagen en vaste momenten in Nederland */
+function pasen(j){ // anonieme gregoriaanse berekening
+  const a = j % 19, b = Math.floor(j / 100), c = j % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const maand = Math.floor((h + l - 7 * m + 114) / 31), dag = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(j, maand - 1, dag);
+}
+const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const nde = (j, maand, wd, n) => { const d = new Date(j, maand, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + 7 * (n - 1)); return d; };
+function feestdagen(j){
+  const p = pasen(j), kd = new Date(j, 3, 27);
+  if (kd.getDay() === 0) kd.setDate(26);
+  return [
+    [new Date(j, 0, 1), 'Nieuwjaarsdag'], [new Date(j, 1, 14), 'Valentijnsdag'], [plus(p, -2), 'Goede Vrijdag'], [p, 'Eerste Paasdag'], [plus(p, 1), 'Tweede Paasdag'],
+    [kd, 'Koningsdag'], [new Date(j, 4, 5), 'Bevrijdingsdag'], [nde(j, 4, 0, 2), 'Moederdag'], [plus(p, 39), 'Hemelvaartsdag'], [plus(p, 49), 'Eerste Pinksterdag'],
+    [plus(p, 50), 'Tweede Pinksterdag'], [nde(j, 5, 0, 3), 'Vaderdag'], [nde(j, 10, 5, 4), 'Black Friday'], [new Date(j, 11, 5), 'Sinterklaas'],
+    [new Date(j, 11, 25), 'Eerste Kerstdag'], [new Date(j, 11, 26), 'Tweede Kerstdag'], [new Date(j, 11, 31), 'Oudejaarsdag']
+  ].map(([d, naam]) => ({datum: FV.iso(d), naam, feestdag: true}));
+}
+const feestCache = new Map();
+function momentenOp(dIso){
+  if (!P) return [];
+  const uit = [];
+  if (P.feestdagen){
+    const j = Number(dIso.slice(0, 4));
+    if (!feestCache.has(j)) feestCache.set(j, feestdagen(j));
+    feestCache.get(j).forEach(m => { if (m.datum === dIso) uit.push(m); });
+  }
+  (P.momenten || []).forEach(m => { if (m.datum === dIso || (m.jaarlijks && m.datum && m.datum.slice(5) === dIso.slice(5) && m.datum <= dIso)) uit.push(m); });
+  return uit;
+}
+/* Een serie valt op een dag als het de juiste weekdag is en het aantal weken sinds de start deelbaar is door elke */
+const maandagVan = d => { const x = FV.dayOf(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+function seriesOp(d){
+  if (!P) return [];
+  const wd = (d.getDay() + 6) % 7;
+  return (P.series || []).filter(s => {
+    if (Number(s.dag) !== wd) return false;
+    const start = s.start ? FV.parseDay(s.start) : FV.today();
+    if (FV.dayOf(d) < FV.dayOf(start)) return false;
+    const weken = Math.round((maandagVan(d) - maandagVan(start)) / (7 * 86400000));
+    return weken % (Number(s.elke) || 1) === 0;
+  });
+}
+W.momentenOp = momentenOp; W.seriesOp = seriesOp;
+
+/* ---------- in de kalender ---------- */
+W.kop = (S, kop) => {
+  // De afspraken laden pas als de studio weet of hij in Claude draait (CS.start); daarna opnieuw tekenen
+  if (!P && !laden) W.laad().then(() => FV.herteken()).catch(() => {});
+  const groep = mk('div', 'pl-werkknoppen');
+  groep.append(knop('Nieuwe post', {soort: 'klein', icoon: 'plus', klik: nieuwePost}), knop('Afspraken', {soort: 'klein', icoon: 'beheren', klik: afspraken}));
+  kop.append(groep);
+};
+W.dag = (d, cel) => {
+  const dIso = FV.iso(d), ms = momentenOp(dIso), ss = seriesOp(d);
+  if (!ms.length && !ss.length) return;
+  const box = mk('div', 'pl-extra');
+  ms.slice(0, 2).forEach(m => { const t = mk('span', 'pl-moment' + (m.feestdag ? '' : ' pl-eigen'), m.naam); t.title = m.naam + (m.feestdag ? ' (feestdag)' : ''); box.append(t); });
+  ss.forEach(s => { const t = mk('span', 'pl-serie', s.naam); t.title = `Serie: ${s.naam}${s.soort ? ', ' + s.soort.toLowerCase() : ''}`; box.append(t); });
+  cel.append(box);
+};
+W.week = (ma, lijst) => {
+  const regels = [];
+  for (let i = 0; i < 7; i++){
+    const d = plus(ma, i), dk = d.toLocaleDateString('nl-NL', {weekday: 'short'}).replace('.', '');
+    momentenOp(FV.iso(d)).forEach(m => regels.push(`${dk}: ${m.naam}`));
+    seriesOp(d).forEach(s => regels.push(`${dk}: serie ${s.naam}`));
+  }
+  if (regels.length) lijst.append(mk('p', 'pl-weekextra', regels.join(' · ')));
+};
+
+/* ---------- in het detail van een post ---------- */
+const bewerken = new Set(); // post-id's waarvan de caption open staat
+W.detail = (S, it, capBox, captionTekst) => {
+  const p = it.post;
+  if (!p || !p.id || it.kind !== 'plan' || ['Live', 'Bezig'].includes(p.status)) return;
+  const cap = FV.CAPTIONS.get(p.id) || {};
+  if (bewerken.has(p.id)){ capBox.textContent = ''; capBox.append(editor(it, cap.caption || '')); return; }
+  const rij = mk('div', 'fv-werk');
+  if (p.status === 'Concept'){
+    const doel = keurDoel(p);
+    rij.append(knop('Keur goed', {soort: 'hoofd klein', icoon: 'klaar', titel: `De status gaat naar ${doel}`, klik: () => FV.zetStatus(it, doel)}));
+  }
+  if (!cap.laden && !cap.fout) rij.append(knop(captionTekst ? 'Bewerk caption' : 'Schrijf caption', {soort: 'klein', klik: () => { bewerken.add(p.id); FV.tekenDetailOpnieuw(); }}));
+  rij.append(knop('Haal weg', {soort: 'klein stil fv-weg', icoon: 'weg', klik: () => haalWeg(it)}));
+  capBox.prepend(rij);
+};
+function keurDoel(p){
+  const st = (CS.staat.schema && CS.staat.schema.statussen) || [];
+  const wil = CS.isReel(p) ? 'Video' : 'Design';
+  return !st.length || st.includes(wil) ? wil : (st.includes('Klaar') ? 'Klaar' : wil);
+}
+function editor(it, oud){
+  const p = it.post;
+  const box = mk('div', 'fv-editor');
+  const ta = el('textarea', {rows: 14, 'aria-label': 'Caption'}); ta.value = oud;
+  const teller = mk('span', 'fv-teller');
+  const tel = () => { const n = CS.tekens(ta.value); teller.textContent = `${nf.format(n)} tekens`; teller.classList.toggle('fv-over', n > CAP_MAX); };
+  ta.addEventListener('input', tel); tel();
+  const status = mk('p', 'fv-werkstatus');
+  const vraag = el('input', {type: 'text', placeholder: 'Wat wil je anders? Bijvoorbeeld: korter, of een vraag als afsluiter', 'aria-label': 'Vraag aan Cato'});
+  const vraagKnop = knop('Vraag Cato', {soort: 'klein', klik: async () => {
+    const opdracht = vraag.value.trim();
+    if (!opdracht){ status.textContent = 'Typ eerst wat je anders wilt.'; return; }
+    if (!CS.staat.sample){ status.textContent = 'Cato kan hier niet meedenken. Open de studio in Claude, of pas de caption zelf aan.'; return; }
+    status.textContent = 'Cato denkt na...'; status.className = 'fv-werkstatus laden'; vraagKnop.disabled = true;
+    try{
+      const nieuw = await vraagCato(it, ta.value, opdracht);
+      ta.value = nieuw; tel();
+      status.textContent = 'Cato heeft hem aangepast. Lees hem na en klik op Opslaan als hij goed is.'; status.className = 'fv-werkstatus';
+    }catch(e){
+      console.warn(e);
+      status.textContent = e && e.code === 'not_granted' ? 'Je hebt Content Studio geen toestemming gegeven om Claude te vragen. Klik op Instellingen en dan op Toestemmingen beheren.' : 'Cato kreeg het niet voor elkaar. Probeer het opnieuw of pas het zelf aan.';
+      status.className = 'fv-werkstatus';
+    }finally{ vraagKnop.disabled = false; }
+  }});
+  vraag.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); vraagKnop.click(); } });
+  const sluit = () => { bewerken.delete(p.id); FV.tekenDetailOpnieuw(); };
+  const opslaan = knop('Opslaan', {soort: 'hoofd klein', icoon: 'opslaan', klik: async () => {
+    const nieuw = ta.value.replace(/\s+$/, '');
+    if (nieuw === oud.replace(/\s+$/, '')){ sluit(); return; }
+    if (!nieuw.trim()){ status.textContent = 'Een lege caption sla ik niet op.'; return; }
+    opslaan.disabled = true; status.textContent = 'Opslaan in Notion...'; status.className = 'fv-werkstatus laden';
+    try{
+      await bewaarCaption(p, oud, nieuw);
+      const c = FV.CAPTIONS.get(p.id) || {};
+      FV.CAPTIONS.set(p.id, Object.assign({}, c, {caption: nieuw, laden: false, fout: null}));
+      CS.cache.paginas.delete(p.id);
+      bewerken.delete(p.id);
+      CS.melding(CS.staat.demo ? 'Voorbeeld: in Notion is niets veranderd.' : 'De caption staat in Notion');
+      FV.tekenDetailOpnieuw();
+    }catch(e){
+      opslaan.disabled = false; status.className = 'fv-werkstatus';
+      status.textContent = 'Opslaan lukte niet. ' + CS.foutTekst(e, 'Notion') + ' Je tekst staat hier nog; kopieer hem eventueel naar Notion.';
+    }
+  }});
+  box.append(
+    mk('p', 'fv-werkuitleg', 'Pas de caption aan. Opslaan zet hem meteen in Notion, in het codeblok bovenaan de pagina.'),
+    ta, el('div', {class: 'fv-werkregel'}, teller),
+    el('div', {class: 'fv-vraag'}, vraag, vraagKnop),
+    status,
+    el('div', {class: 'fv-werkregel fv-rechts'}, knop('Annuleren', {soort: 'klein', klik: sluit}), opslaan));
+  setTimeout(() => { try{ ta.focus(); }catch(e){} }, 30);
+  return box;
+}
+async function vraagCato(it, caption, opdracht){
+  const p = it.post;
+  const prompt = `Je bent Cato, de captionschrijver van Content Studio. Je past een Instagram-caption aan op verzoek van de maker.
+Haakje van de post (de eerste regel moet het haakje blijven, tenzij de maker vraagt om een ander haakje): ${p.haakje}
+Fase: ${p.fase || 'onbekend'} · Pillar: ${p.pillar || 'onbekend'} · Soort: ${p.soort || 'post'}
+De caption volgt Herkenning, Verlangen, Vertrouwen, Actie. Houd die volgorde. Behoud regelafbrekingen, witregels en emoji's waar je niets aan verandert. Hoogstens ${CAP_MAX} tekens.
+${SCHRIJFREGELS}
+Huidige caption:
+"""
+${caption}
+"""
+Wat de maker anders wil: ${opdracht}
+Geef alleen de nieuwe caption terug, zonder uitleg en zonder aanhalingstekens eromheen.`;
+  const r = await CS.staat.sample(prompt, {modelTier: 'default'});
+  const t = String((r && r.text) || '').replace(/^"""\s*|\s*"""$/g, '').trim();
+  if (!t) throw new Error('Leeg antwoord');
+  return t;
+}
+/* De caption staat in het codeblok bovenaan de pagina (zie pagina-opbouw.md). Bestaat hij al, dan vervangt de
+   studio alleen de tekst in het codeblok; anders zet hij een nieuw codeblok bovenaan. */
+async function bewaarCaption(p, oud, nieuw){
+  if (CS.staat.demo) return;
+  if (oud && oud.trim()){
+    await CS.roep('Notion', 'notion-update-page', {page_id: p.id, command: 'update_content', content_updates: [{old_str: oud, new_str: nieuw}], allow_async: false});
+  } else {
+    await CS.roep('Notion', 'notion-update-page', {page_id: p.id, command: 'insert_content', position: {type: 'start'}, content: '```plain text\n' + nieuw + '\n```', allow_async: false});
+  }
+}
+
+/* ---------- een post weghalen, met een reden ---------- */
+function haalWeg(it){
+  const p = it.post;
+  const reden = el('textarea', {rows: 3, placeholder: 'Bijvoorbeeld: te veel over mij, past niet bij mijn aanbod, dit onderwerp heb ik al vaak gehad', 'aria-label': 'Waarom haal je deze post weg?'});
+  const fout = mk('p', 'fv-werkstatus');
+  const inhoud = el('div', {class: 'fv-weghalen'},
+    el('p', {}, 'Je haalt ', el('b', {text: p.haakje || 'deze post'}), ' weg. De pagina gaat in Notion naar de prullenbak; daar kun je hem terughalen.'),
+    el('label', {class: 'veld'}, el('span', {text: 'Waarom past hij niet? Hanna leest dit voordat ze nieuwe haakjes maakt.'}), reden),
+    fout);
+  let v = null;
+  const ja = knop('Naar de prullenbak', {soort: 'hoofd', icoon: 'weg', klik: async () => {
+    ja.disabled = true; fout.textContent = 'Bezig...';
+    try{
+      if (!CS.staat.demo) await CS.roep('Notion', 'notion-delete-pages', {page_ids: [p.id], user_confirmed: true});
+      await W.laad();
+      const r = reden.value.trim();
+      if (r){ P.afgewezen = [{datum: CS.vandaag(), haakje: p.haakje || '', reden: r}].concat(P.afgewezen || []).slice(0, 30); bewaar().catch(() => {}); }
+      CS.staat.posts = (CS.staat.posts || []).filter(x => x.id !== p.id);
+      CS.staat.rijen = (CS.staat.rijen || []).filter(x => x.url !== p.url);
+      if (CS.staat.db) CS.dbZet('cache/posts', {posts: CS.staat.posts, tijd: CS.staat.tijdNotion || new Date().toISOString()}).catch(() => {});
+      v.sluit();
+      CS.melding(CS.staat.demo ? 'Voorbeeld: in Notion is niets veranderd.' : 'Weggehaald. De pagina staat in de prullenbak van Notion.');
+      FV.herteken();
+      if (CS.aandacht) CS.aandacht.bijwerken();
+    }catch(e){ ja.disabled = false; fout.textContent = 'Weghalen lukte niet. ' + CS.foutTekst(e, 'Notion'); }
+  }});
+  v = CS.venster('Post weghalen', inhoud, [knop('Annuleren', {klik: () => v.sluit()}), ja]);
+  setTimeout(() => { try{ reden.focus(); }catch(e){} }, 30);
+}
+
+/* ---------- een nieuwe post, met een korte briefing ---------- */
+function nieuwePost(){
+  const sch = CS.staat.schema || {};
+  const haakje = el('input', {type: 'text', placeholder: 'Het haakje, of waar de post over gaat', 'aria-label': 'Haakje of onderwerp'});
+  const soort = el('select', {'aria-label': 'Soort'});
+  [sch.soortCarrousel || 'Carrousel', sch.soortReel || 'Reel', 'Post'].forEach(s => soort.append(el('option', {value: s, text: s})));
+  const datum = el('input', {type: 'date', 'aria-label': 'Publicatiedatum'});
+  const briefing = el('textarea', {rows: 5, placeholder: 'Wat wil je vertellen? Een moment, een voorbeeld, een klantvraag. Inspreken en plakken mag.', 'aria-label': 'Briefing'});
+  const fout = mk('p', 'fv-werkstatus');
+  const inhoud = el('div', {class: 'fv-nieuw'},
+    el('label', {class: 'veld'}, el('span', {text: 'Haakje of onderwerp'}), haakje),
+    el('div', {class: 'fv-twee'}, el('label', {class: 'veld'}, el('span', {text: 'Soort'}), soort), el('label', {class: 'veld'}, el('span', {text: 'Datum (mag leeg)'}), datum)),
+    el('label', {class: 'veld'}, el('span', {text: 'Briefing voor Cato'}), briefing),
+    el('p', {class: 'zacht-tekst klein-tekst', text: 'De post komt in je Content Calendar op Idee, met je briefing op de pagina. Cato schrijft er de caption bij.'}),
+    fout);
+  let v = null;
+  const ja = knop('Zet in mijn kalender', {soort: 'hoofd', icoon: 'plus', klik: async () => {
+    const h = haakje.value.trim();
+    if (!h){ fout.textContent = 'Vul een haakje of onderwerp in.'; haakje.focus(); return; }
+    ja.disabled = true; fout.textContent = 'Bezig...';
+    try{
+      const url = await maakPost(h, soort.value, datum.value, briefing.value.trim());
+      v.sluit();
+      toonOpdracht(h, url);
+    }catch(e){ ja.disabled = false; fout.textContent = 'Toevoegen lukte niet. ' + CS.foutTekst(e, 'Notion'); }
+  }});
+  v = CS.venster('Nieuwe post', inhoud, [knop('Annuleren', {klik: () => v.sluit()}), ja]);
+  setTimeout(() => { try{ haakje.focus(); }catch(e){} }, 30);
+}
+async function maakPost(haakje, soort, datum, briefing){
+  if (CS.staat.demo) return null;
+  const k = CS.staat.koppelingen || {};
+  if (!k.kalender) await CS.zorgVoorWeergave('kalender');
+  const bron = String(k.kalender || '').replace('collection://', '');
+  if (!bron) throw {code: 'geen_kalender', message: 'Ik vind je Content Calendar niet in Notion.'};
+  const velden = (CS.staat.schema && CS.staat.schema.velden) || [];
+  const heeft = v => !velden.length || velden.includes(v);
+  const props = {Hook: haakje, Status: 'Idee'};
+  if (heeft('Soort')) props.Soort = soort;
+  if (heeft('Kanaal')) props.Kanaal = 'Instagram';
+  if (datum && heeft('Publicatiedatum')){ props['date:Publicatiedatum:start'] = datum; props['date:Publicatiedatum:is_datetime'] = 0; }
+  const content = briefing ? '## Briefing\n\n' + briefing.split('\n').map(r => r.trim()).join('\n') : '';
+  const r = CS.payload(await CS.roep('Notion', 'notion-create-pages', {parent: {data_source_id: bron}, pages: [{properties: props, content}], allow_async: false}));
+  const pagina = r && ((r.pages && r.pages[0]) || (r.results && r.results[0]) || r);
+  return (pagina && (pagina.url || pagina.id)) || null;
+}
+function toonOpdracht(haakje, url){
+  const opdracht = `@cato, schrijf de caption voor "${haakje}"`;
+  let v = null;
+  const inhoud = el('div', {class: 'fv-nieuw'},
+    el('p', {text: CS.staat.demo ? 'Voorbeeld: in Notion is niets toegevoegd.' : 'Hij staat in je Content Calendar op Idee, met je briefing.'}),
+    el('p', {text: 'Zeg in je project Content Studio in Claude:'}),
+    el('div', {class: 'update-opdracht'}, el('code', {text: opdracht}), knop('Kopieer', {soort: 'klein', icoon: 'kopie', klik: async () => { try{ await navigator.clipboard.writeText(opdracht); CS.melding('Gekopieerd'); }catch(e){ CS.melding('Kopiëren lukte niet; selecteer de tekst zelf.', 'fout'); } }})),
+    url ? el('p', {}, el('a', {href: String(url).startsWith('http') ? url : 'https://www.notion.so/' + String(url).replace(/-/g, ''), target: '_blank', rel: 'noopener', text: 'Open in Notion ↗'})) : null);
+  v = CS.venster('Nieuwe post staat erin', inhoud, [knop('Klaar', {soort: 'hoofd', klik: () => v.sluit()})]);
+}
+
+/* ---------- de afspraken voor de planning ---------- */
+async function afspraken(){
+  await W.laad();
+  const kopie = JSON.parse(JSON.stringify(P));
+  const host = el('div', {class: 'fv-afspraken'});
+  let v = null;
+  const teken = () => {
+    host.textContent = '';
+    // Ritme
+    const ritme = el('div', {class: 'fv-seg', role: 'group', 'aria-label': 'Ik plan'});
+    [['week', 'Per week'], ['maand', 'Per maand']].forEach(([id, t]) => {
+      const b = el('button', {type: 'button', text: t, 'aria-pressed': String(kopie.ritme === id)});
+      b.addEventListener('click', () => { kopie.ritme = id; teken(); }); ritme.append(b);
+    });
+    host.append(sectie('Ik plan', kopie.ritme === 'maand' ? 'Hanna maakt op de laatste zondag van de maand de haakjes voor de hele volgende maand.' : 'Hanna maakt elke zondag de haakjes voor de week erna.', ritme));
+    // Speciaal staat op Home, zodat je het elke keer ziet als je de studio opent (studioversie 9)
+    host.append(sectie('Komt er iets speciaals aan?', 'Dit vul je in op Home. ' + ((kopie.speciaal || '').trim() ? 'Nu staat er: ' + kopie.speciaal.trim() : 'Er staat nu niets.'), null));
+    // Momenten
+    const ml = el('div', {class: 'fv-lijst'});
+    const fd = el('input', {type: 'checkbox'}); fd.checked = kopie.feestdagen !== false; fd.addEventListener('change', () => { kopie.feestdagen = fd.checked; });
+    ml.append(el('label', {class: 'fv-check'}, fd, ' Feestdagen en vaste momenten tonen (Moederdag, Black Friday, Kerst...)'));
+    (kopie.momenten || []).slice().sort((a, b) => a.datum.localeCompare(b.datum)).forEach(m => ml.append(el('div', {class: 'fv-lijstrij'},
+      el('span', {text: `${FV.fmtShort(FV.parseDay(m.datum))}${m.jaarlijks ? ' (elk jaar)' : ' ' + m.datum.slice(0, 4)}: ${m.naam}`}),
+      knop('', {soort: 'stil klein', icoon: 'weg', label: 'Moment weghalen', klik: () => { kopie.momenten = kopie.momenten.filter(x => x !== m); teken(); }}))));
+    const md = el('input', {type: 'date', 'aria-label': 'Datum'}), mn = el('input', {type: 'text', placeholder: 'Naam, bijvoorbeeld Verjaardag van mijn bedrijf', 'aria-label': 'Naam van het moment'}), mj = el('input', {type: 'checkbox'});
+    ml.append(el('div', {class: 'fv-toevoegen'}, md, mn, el('label', {class: 'fv-check'}, mj, ' elk jaar'),
+      knop('Voeg toe', {soort: 'klein', icoon: 'plus', klik: () => { if (!md.value || !mn.value.trim()) return; kopie.momenten = (kopie.momenten || []).concat({datum: md.value, naam: mn.value.trim(), jaarlijks: mj.checked}); teken(); }})));
+    host.append(sectie('Momenten', 'Staan in je kalender. Hanna houdt er rekening mee.', ml));
+    // Series
+    const sl = el('div', {class: 'fv-lijst'});
+    (kopie.series || []).forEach(s => sl.append(el('div', {class: 'fv-lijstrij'},
+      el('span', {text: `${s.naam}: ${s.elke > 1 ? 'om de ' + s.elke + ' weken' : 'elke week'} op ${DAGNAMEN[s.dag]}${s.soort ? ', ' + s.soort.toLowerCase() : ''}${s.uitleg ? '. ' + s.uitleg : ''}`}),
+      knop('', {soort: 'stil klein', icoon: 'weg', label: 'Serie weghalen', klik: () => { kopie.series = kopie.series.filter(x => x !== s); teken(); }}))));
+    const sn = el('input', {type: 'text', placeholder: 'Naam, bijvoorbeeld Tool van de week', 'aria-label': 'Naam van de serie'});
+    const sd = el('select', {'aria-label': 'Dag'}); DAGNAMEN.forEach((d, i) => sd.append(el('option', {value: String(i), text: d})));
+    const se = el('select', {'aria-label': 'Hoe vaak'}); [[1, 'elke week'], [2, 'om de week'], [4, 'elke vier weken']].forEach(([n, t]) => se.append(el('option', {value: String(n), text: t})));
+    const ss = el('select', {'aria-label': 'Soort'}); ['Carrousel', 'Reel', 'Post'].forEach(s => ss.append(el('option', {value: s, text: s})));
+    const su = el('input', {type: 'text', placeholder: 'Waar gaat de serie over? (mag leeg)', 'aria-label': 'Uitleg'});
+    sl.append(el('div', {class: 'fv-toevoegen'}, sn, sd, se, ss, su,
+      knop('Voeg toe', {soort: 'klein', icoon: 'plus', klik: () => { if (!sn.value.trim()) return; kopie.series = (kopie.series || []).concat({naam: sn.value.trim(), dag: Number(sd.value), elke: Number(se.value), soort: ss.value, uitleg: su.value.trim(), start: CS.vandaag()}); teken(); }})));
+    host.append(sectie('Vaste series', 'Een terugkerend onderdeel op een vaste dag. Hanna maakt er elke keer een haakje voor.', sl));
+    // Niet meer zo
+    const al = el('div', {class: 'fv-lijst'});
+    if (!(kopie.afgewezen || []).length) al.append(el('p', {class: 'zacht-tekst klein-tekst', text: 'Haal je in Planning een post weg met een reden, dan komt die hier.'}));
+    (kopie.afgewezen || []).forEach(a => al.append(el('div', {class: 'fv-lijstrij'},
+      el('span', {text: `${FV.fmtShort(FV.parseDay(a.datum))}: ${a.reden}${a.haakje ? ' ("' + a.haakje + '")' : ''}`}),
+      knop('', {soort: 'stil klein', icoon: 'weg', label: 'Reden weghalen', klik: () => { kopie.afgewezen = kopie.afgewezen.filter(x => x !== a); teken(); }}))));
+    host.append(sectie('Niet meer zo', 'Waarom je posts weghaalde. Hanna leest dit voordat ze nieuwe haakjes maakt.', al));
+  };
+  teken();
+  const status = mk('span', 'zacht-tekst klein-tekst');
+  const opslaan = knop('Opslaan', {soort: 'hoofd', icoon: 'opslaan', klik: async () => {
+    opslaan.disabled = true; status.textContent = 'Opslaan...';
+    P = kopie;
+    try{
+      const melding = await bewaar();
+      v.sluit(); CS.melding(melding);
+      FV.herteken();
+    }catch(e){ opslaan.disabled = false; status.textContent = CS.foutTekst(e, 'Notion'); }
+  }});
+  v = CS.venster('Afspraken voor je planning', host, [status, knop('Annuleren', {klik: () => v.sluit()}), opslaan], {breed: true});
+}
+function sectie(titel, uitleg, inhoud){
+  return el('section', {class: 'fv-sectie'}, el('h3', {text: titel}), uitleg ? el('p', {class: 'zacht-tekst klein-tekst', text: uitleg}) : null, inhoud);
+}
+
+/* Bewaren: in de database van de studio, en de pagina Voor de planning in Notion (onder Hanna in Content Team) */
+async function bewaar(){
+  P.bijgewerkt = new Date().toISOString();
+  if (CS.staat.demo) return 'Voorbeeld: niets opgeslagen.';
+  await CS.dbZet(DOC, P);
+  try{
+    const id = await planningPagina();
+    if (!id) return 'Opgeslagen in de studio. Ik vind Hanna niet in je Content Team, dus Notion is niet bijgewerkt.';
+    await CS.roep('Notion', 'notion-update-page', {page_id: id, command: 'replace_content', new_str: notionTekst(), allow_async: false});
+    return 'Opgeslagen. Hanna leest het op haar pagina in Notion.';
+  }catch(e){
+    console.warn(e);
+    return 'Opgeslagen in de studio. Notion bijwerken lukte niet: ' + CS.foutTekst(e, 'Notion');
+  }
+}
+async function hannaPagina(){
+  const k = CS.staat.koppelingen || (CS.staat.koppelingen = {});
+  if (k.hannaTeamPagina) return k.hannaTeamPagina;
+  const v = await CS.zorgVoorWeergave('team');
+  const rijen = v ? await CS.notion.view(v, 50) : [];
+  const r = rijen.find(x => String(x.Naam || x.Name || x.Teamlid || '').replace(/<[^>]+>/g, '').trim().split(/\s+/)[0].toLowerCase() === 'hanna');
+  if (!r || !r.url) return null;
+  k.hannaTeamPagina = CS.idUitUrl(r.url) || r.url; CS.bewaarKoppelingen();
+  return k.hannaTeamPagina;
+}
+/* Een subpagina onder Hanna zoeken op titel */
+async function subPagina(titel, sleutel){
+  const k = CS.staat.koppelingen || (CS.staat.koppelingen = {});
+  if (k[sleutel]) return k[sleutel];
+  const hanna = await hannaPagina();
+  if (!hanna) return null;
+  const tekst = (await CS.notion.haal(hanna)).text || '';
+  const m = [...tekst.matchAll(/<page url="([^"]+)"[^>]*>\s*([\s\S]*?)\s*<\/page>/g)].find(x => x[2].replace(/<[^>]+>/g, '').trim().toLowerCase() === titel.toLowerCase());
+  if (!m) return null;
+  k[sleutel] = CS.idUitUrl(m[1]) || m[1]; CS.bewaarKoppelingen();
+  return k[sleutel];
+}
+async function planningPagina(){
+  const k = CS.staat.koppelingen || (CS.staat.koppelingen = {});
+  if (k.planningPagina) return k.planningPagina;
+  const hanna = await hannaPagina();
+  if (!hanna) return null;
+  if (await subPagina('Voor de planning', 'planningPagina')) return k.planningPagina;
+  const r = CS.payload(await CS.roep('Notion', 'notion-create-pages', {parent: {page_id: hanna}, pages: [{properties: {title: 'Voor de planning'}, content: notionTekst()}], allow_async: false}));
+  const pagina = r && ((r.pages && r.pages[0]) || (r.results && r.results[0]) || r);
+  const id = pagina && (CS.idUitUrl(pagina.url || '') || pagina.id);
+  if (id){ k.planningPagina = id; CS.bewaarKoppelingen(); }
+  return id || null;
+}
+function notionTekst(){
+  const vandaag = CS.vandaag(), tot = FV.iso(plus(FV.today(), 70));
+  const regels = ['Deze pagina houdt je Content Studio bij. Hanna en de zondagtaak lezen hem voordat ze haakjes maken. Pas hem aan in je Content Studio, onder Planning, Afspraken; wat je hier zelf verandert, overschrijft de studio.', '',
+    '## Ritme', '', kopieRitme(), '', '## Komt er iets speciaals aan?', '', (P.speciaal || '').trim() || 'Niets bijzonders.', '', '## Momenten', ''];
+  const ms = [];
+  for (let d = FV.today(); FV.iso(d) <= tot; d = plus(d, 1)) momentenOp(FV.iso(d)).forEach(m => ms.push(`- ${FV.iso(d)}: ${m.naam}${m.feestdag ? ' (feestdag)' : ''}`));
+  regels.push(...(ms.length ? ms : ['Geen momenten in de komende tien weken.']), '', '## Series', '');
+  regels.push(...((P.series || []).length ? P.series.map(s => `- ${s.naam}: ${s.elke > 1 ? 'om de ' + s.elke + ' weken' : 'elke week'} op ${DAGNAMEN[s.dag]}, ${String(s.soort || 'post').toLowerCase()}, sinds ${s.start || vandaag}.${s.uitleg ? ' ' + s.uitleg : ''}`) : ['Geen vaste series.']));
+  regels.push('', '## Niet meer zo', '');
+  regels.push(...((P.afgewezen || []).length ? P.afgewezen.map(a => `- ${a.datum}: ${a.reden}${a.haakje ? ' (bij het haakje "' + a.haakje.replace(/"/g, "'") + '")' : ''}`) : ['Nog niets.']));
+  regels.push('', `Bijgewerkt door je Content Studio op ${vandaag}.`);
+  return regels.join('\n');
+}
+/* Komt er iets speciaals aan? Op Home; bewaren gaat net als de Afspraken naar de studio en naar Voor de planning */
+W.speciaal = async () => { await W.laad(); return P.speciaal || ''; };
+W.bewaarSpeciaal = async tekst => { await W.laad(); P.speciaal = String(tekst || '').trim(); return bewaar(); };
+
+/* ---------- Te doen ----------
+   De pagina Te doen onder Hanna. Cato, Hanna en Viggo zetten er dingen op die alleen jij kunt doen,
+   één to-do per regel: "- [ ] Toestemming · Vraag Janne of je haar verhaal mag delen · post: [haakje] · voor 2027-01-10".
+   Afvinken in de studio vinkt hem af in Notion. Filmen hoeft er niet op: dat ziet de studio zelf aan reels op Video. */
+const DEMO_TAKEN = () => {
+  const d = n => FV.iso(plus(FV.today(), n));
+  return [
+    {regel: '', soort: 'Toestemming', wat: 'Vraag Janne of je haar verhaal en haar naam mag gebruiken', haakje: 'Wat een klant me vorige week vertelde', voor: d(-1), klaar: false},
+    {regel: '', soort: 'Eigen verhaal', wat: 'Vul aan wat er gebeurde op die eerste werkdag: waar was je, wat dacht je?', haakje: 'Je hoeft niet alles zelf te doen om een goed bedrijf te runnen', voor: d(1), klaar: false},
+    {regel: '', soort: 'Vraag', wat: 'Welke drie tools gebruik je elke dag? Hanna maakt er de serie Tool van de week van.', haakje: '', voor: '', klaar: false},
+    {regel: '', soort: 'Toestemming', wat: 'Vraag Sanne of je de screenshot van haar bericht mag delen', haakje: '', voor: d(-6), klaar: true}
+  ];
+};
+let demoTaken = null;
+function leesTaak(regel){
+  const m = regel.match(/^\s*[-*]\s*\[( |x|X)\]\s*(.+)$/);
+  if (!m) return null;
+  const delen = m[2].split(/\s+·\s+/).map(x => x.trim());
+  const t = {regel: regel.trim(), klaar: m[1].toLowerCase() === 'x', soort: '', wat: '', haakje: '', voor: ''};
+  const rest = [];
+  delen.forEach(x => {
+    if (/^post\s*:/i.test(x)) t.haakje = x.replace(/^post\s*:\s*/i, '').replace(/^["“]|["”]$/g, '');
+    else if (/^voor\s+\d{4}-\d{2}-\d{2}$/i.test(x)) t.voor = x.slice(-10);
+    else rest.push(x);
+  });
+  if (rest.length > 1 && /^(toestemming|eigen verhaal|filmen|vraag|overig)$/i.test(rest[0])){ t.soort = rest.shift(); }
+  t.wat = rest.join(' · ');
+  return t.wat ? t : null;
+}
+W.taken = async () => {
+  if (CS.staat.demo) return demoTaken || (demoTaken = DEMO_TAKEN());
+  const id = await subPagina('Te doen', 'takenPagina');
+  if (!id) return [];
+  const tekst = String((await CS.notion.haal(id)).text || '');
+  const inhoud = (tekst.match(/<content>([\s\S]*?)<\/content>/) || [])[1] || tekst;
+  return inhoud.split('\n').map(leesTaak).filter(Boolean);
+};
+W.vink = async (t, klaar) => {
+  t.klaar = klaar;
+  if (CS.staat.demo) return;
+  const id = await subPagina('Te doen', 'takenPagina');
+  if (!id || !t.regel) throw new Error('De pagina Te doen staat niet in Notion.');
+  const nieuw = t.regel.replace(/\[( |x|X)\]/, klaar ? '[x]' : '[ ]');
+  await CS.roep('Notion', 'notion-update-page', {page_id: id, command: 'update_content', content_updates: [{old_str: t.regel, new_str: nieuw}], allow_async: false});
+  t.regel = nieuw;
+};
+const kopieRitme = () => P.ritme === 'maand' ? 'Ik plan per maand. Hanna maakt op de laatste zondag van de maand de haakjes voor de hele volgende maand.' : 'Ik plan per week. Hanna maakt elke zondag de haakjes voor de week erna.';
 })();
 
 /* Content Studio - Analyses, naar het voorbeeld van de feedplanner: doel en voortgang, kerncijfers, groei,
@@ -5987,9 +6696,13 @@ const dPrev = () => state.days.filter(d => within(d.day, ranges().prev));
 const ago = p => dayDiff(today(), dayOf(p.liveDate));
 const per1000 = (a, b) => b ? a / b * 1000 : 0;
 const sum = (arr, k) => arr.reduce((s, x) => s + (typeof k === 'function' ? k(x) : (x[k] || 0)), 0);
+// De mediaan: de middelste waarde. Eén uitschieter trekt hem niet scheef, zoals Ruby rekent (0.37.0).
+const mediaan = arr => { const a = arr.filter(v => v != null && !isNaN(v)).sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const perPost = (posts, get) => mediaan(posts.map(p => get([p])));
+const engPost = g => sum(g, 'reach') ? per1000(sum(g, inter), sum(g, 'reach')) / 10 : null;
 const pct = (a, b) => b ? Math.round((a / b - 1) * 100) : 0;
 const cmpWord = (a, b) => { const d = pct(a, b); return Math.abs(d) < 5 ? 'ongeveer gelijk aan' : d > 0 ? `${d}% hoger dan` : `${-d}% lager dan`; };
-const verdict = (ratio, n) => n < 2 ? ['fv-b-none', 'Te weinig posts'] : ratio >= 1.15 ? ['fv-b-good', 'Doet zijn werk'] : ratio >= .85 ? ['fv-b-warn', 'Gemiddeld'] : ['fv-b-bad', 'Blijft achter'];
+const verdict = (ratio, n) => n < 2 ? ['fv-b-none', 'Te weinig posts'] : ratio >= 1.2 ? ['fv-b-good', 'Doet zijn werk'] : ratio >= .8 ? ['fv-b-warn', 'Rond je mediaan'] : ['fv-b-bad', 'Blijft achter'];
 const fmtPost = x => x.product ? (x.product === 'REELS' ? 'Reel' : 'Carrousel') : fmtOf(x.soort);
 const WAIT = () => FV.bezig() ? 'Je Instagram-cijfers worden nu opgehaald. Dit vult zich vanzelf.' : CS.staat.mcp || CS.staat.demo ? 'Dit vult zich zodra de studio je Instagram-cijfers heeft opgehaald. Dat gebeurt vanzelf bij het openen, of met Vernieuwen onderaan het menu.' : 'De cijfers komen uit Instagram via Composio. Dat werkt als je de studio in Claude opent.';
 const UNLINKED = w => `De cijfers zijn er, maar je geplaatste posts hebben nog geen ${w} in je Content Calendar. Een post wordt gekoppeld via de Instagram-link in het veld URL in Notion, of via de eerste regel van de caption.`;
@@ -6003,7 +6716,7 @@ function pillarList(){
 FV.info.doel = () => tipHTML([['Wat je ziet', 'Je doel in je eigen woorden. Claude leest het en kiest het cijfer dat erbij hoort, je maanddoel en de fases die er het meest toe doen. De balk bij Jouw voortgang laat zien hoe ver je bent in deze kalendermaand.'], ['Aanpassen', 'Klik op Doel aanpassen en typ wat je wilt bereiken, het liefst met een getal erin. Bijvoorbeeld: 30 nieuwe volgers per maand, of 50 kliks naar mijn weggever.'], ['Wat het doet', 'Het cijfer dat je volgt is omlijnd in je accentkleur bij de kerncijfers. Je doel bepaalt welke fases een ster krijgen en waar de conclusie en je focuspunten over gaan. De studio bewaart je doel en zet het ook bovenaan Analyses van Ruby in Notion, zodat Ruby hetzelfde doel gebruikt.'], ['Nu', goal().uitleg]]);
 FV.info.voortgang = () => tipHTML([['Wat je ziet', 'Het cijfer dat bij je doel hoort, en hoe ver je daarmee bent in deze kalendermaand: van de 1e tot en met gisteren. De balk loopt vol naar je maanddoel. Het streepje is waar je nu zou moeten staan om je doel op de laatste dag van de maand te halen.'], ['Vorige maand', 'Achteraan staat wat je in de hele vorige maand haalde, zodat je kunt vergelijken.'], ['Waar komt het vandaan', 'Uit je Instagram-cijfers, via je Composio-koppeling. Zonder getal in je doel zie je alleen de stand, geen balk.']]);
 FV.info.groei = () => tipHTML([['Wat je ziet', 'Drie lijnen in één grafiek: je totaal aantal volgers, je weergaven en je engagement. Weergaven en engagement zijn het gemiddelde van de laatste 7 dagen, zodat de lijn rustig blijft.'], ['Hoe lees je het', 'Elke lijn heeft zijn eigen schaal. Je ziet dus het verloop: stijgt, daalt of blijft het gelijk. De echte getallen zie je als je over de grafiek beweegt. Met de knopjes zet je een lijn aan of uit. De streepjes onderaan zijn dagen waarop je postte.'], ['Wat betekent het', 'Gaan je weergaven omhoog na een post en volgen je volgers daarna, dan bracht die post je groei. Engagement is het aantal interacties (likes, reacties, opslaan, delen) gedeeld door het aantal mensen dat je bereikte.'], ['Waarom de lijn langer wordt', 'Instagram geeft sommige dagcijfers maar 30 dagen terug. De studio bewaart elke dag die hij ophaalt, dus hoe vaker je de studio opent, hoe verder je terug kunt kijken.']]);
-FV.info.fase = () => tipHTML([['Wat je ziet', 'Per fase van de klantreis het cijfer dat bij de taak van die fase hoort. Unaware: nieuwe mensen bereiken, dus bereik per post. Problemaware: herkenning, dus opgeslagen en gedeeld. Solution-, Product- en Fullyaware: mensen naar je profiel en link brengen, dus profielactiviteit. Persoonlijk: de band met je volgers, dus reacties.'], ['Hoe lees je het', 'De grijze streep is je gemiddelde over al je posts. Komt de balk voorbij de streep, dan doet die fase het beter dan gemiddeld. Een ster betekent dat de fase belangrijk is voor jouw doel.'], ['Waar komt de fase vandaan', 'Uit het veld Fase in je Content Calendar.']]);
+FV.info.fase = () => tipHTML([['Wat je ziet', 'Per fase van de klantreis het cijfer dat bij de taak van die fase hoort. Unaware: nieuwe mensen bereiken, dus bereik per post. Problemaware: herkenning, dus opgeslagen en gedeeld. Solution-, Product- en Fullyaware: mensen naar je profiel en link brengen, dus profielactiviteit. Persoonlijk: de band met je volgers, dus reacties.'], ['Hoe lees je het', 'De grijze streep is je mediaan: de middelste van al je posts. Komt de balk voorbij de streep, dan doet die fase het beter dan je middelste post. Eén uitschieter trekt de streep niet omhoog. Een ster betekent dat de fase belangrijk is voor jouw doel.'], ['Waar komt de fase vandaan', 'Uit het veld Fase in je Content Calendar.']]);
 FV.info.pillar = () => tipHTML([['Wat je ziet', 'Per pillar welk deel van je geplaatste posts erover ging (donkere balk), welk deel van je geplande posts (lichte balk) en je gewenste verdeling (streep in je accentkleur).'], ['Hoe lees je het', 'Balk voorbij de streep: je post deze pillar vaker dan je wilt. Balk ervoor: minder vaak. Zo zie je ook of je planning het rechttrekt. Met de knopjes zet je een balk of de streep aan of uit.'], ['Waar komt het vandaan', 'De pillar komt uit je Content Calendar. Je gewenste verdeling staat in de kolom Gewenst van je Content Pillars in Notion.']]);
 FV.info.heat = () => tipHTML([['Wat je ziet', "Per vakje het engagement van die combinatie in de laatste 3 maanden: van alle mensen die zo'n post zagen, hoeveel er reageerden, hem leuk vonden, opsloegen of deelden. Het is dus geen verdeling van je posts."], ['Hoe lees je het', 'Hoe donkerder het vakje, hoe beter die combinatie werkt. Het vakje met de rand in je accentkleur werkt het best. Geen betekent dat je die combinatie nog niet postte. Ga op een vakje staan voor de uitleg.']]);
 FV.info.top = () => tipHTML([['Wat je ziet', 'Je drie posts met de meeste interacties per 1.000 bereik in de gekozen periode. Zonder bereikcijfers rangschikt de studio op likes en reacties.'], ['Waarom per 1.000 bereik', 'Een post die veel mensen bereikte, krijgt vanzelf meer likes. Door te delen door het bereik zie je welke post de mensen die hem zagen het meest raakte.'], ['', 'Klik op een post om hem in Feed View te openen.']]);
@@ -6409,7 +7122,7 @@ const FASE_TAAK = {
 // Elke fase krijgt het cijfer dat bij zijn taak hoort (zie de uitleg bij de i-knop)
 function faseMetric(f){
   if (/persoonlijk/i.test(f)) return {get: a => per1000(sum(a, 'comments'), sum(a, 'reach')), say: v => `kregen ${nf.format(Math.round(v))} reacties per 1.000 mensen die ze zagen`};
-  if (/unaware/i.test(f)) return {get: a => sum(a, 'reach') / Math.max(1, a.length), say: v => `bereikten gemiddeld ${nf.format(Math.round(v))} mensen per post`};
+  if (/unaware/i.test(f)) return {get: a => sum(a, 'reach') / Math.max(1, a.length), say: v => `bereikten ${nf.format(Math.round(v))} mensen`};
   if (/problem/i.test(f)) return {get: a => per1000(sum(a, x => (x.saved || 0) + (x.shares || 0)), sum(a, 'reach')), say: v => `werden ${nf.format(Math.round(v))} keer opgeslagen of gedeeld per 1.000 mensen die ze zagen`};
   return {get: a => per1000(sum(a, 'profile'), sum(a, 'reach')), say: v => `zorgden voor ${nf.format(Math.round(v))} profielacties per 1.000 mensen die ze zagen`};
 }
@@ -6418,7 +7131,7 @@ function renderFases(){
   const all = state.live.filter(p => hasIns(p) && p.fase), cur = all.filter(inP), goalF = goal().fases;
   if (!all.length){ waitBox(host, state.live.some(hasIns) ? UNLINKED('fase') : WAIT()); return; }
   F.forEach(f => {
-    const m = faseMetric(f), g = cur.filter(x => x.fase === f), val = m.get(g), avg = m.get(all), ratio = avg ? val / avg : 0;
+    const m = faseMetric(f), g = cur.filter(x => x.fase === f), val = g.length ? perPost(g, m.get) : 0, avg = perPost(all, m.get) || 0, ratio = avg ? val / avg : 0;
     const row = mk('div', 'an-brow');
     const nm = mk('span', 'an-nm'); nm.append(f); if (goalF.includes(f)) nm.append(mk('span', 'an-star', '★'));
     const trk = mk('div', 'an-trk'); const fill = mk('div', 'an-fill'); fill.style.width = Math.min(100, ratio * 50) + '%'; trk.append(fill);
@@ -6428,7 +7141,7 @@ function renderFases(){
     row.append(nm, trk, right);
     const parts = [[f, FASE_TAAK[f] || '']];
     if (!g.length) parts.push(['In deze periode', `Je hebt geen ${f}-posts met cijfers in ${periodLabel()}.`]);
-    else parts.push(['Wat je ziet', `Je ${g.length === 1 ? 'post' : g.length + ' posts'} in deze fase ${m.say(val)}. Je gemiddelde is ${nf.format(Math.round(avg))}, dus dat is ${cmpWord(val, avg)} gemiddeld.`]);
+    else parts.push(['Wat je ziet', `Je ${g.length === 1 ? 'post' : g.length + ' posts'} in deze fase ${m.say(val)} (de middelste post). Je mediaan over al je posts is ${nf.format(Math.round(avg))}, dus dat is ${cmpWord(val, avg)} je mediaan.`]);
     if (goalF.includes(f)) parts.push(['Belangrijk voor je doel', 'Voor je doel telt deze fase extra mee.']);
     setTip(row, parts);
     host.append(row);
@@ -6490,9 +7203,9 @@ function renderHeat(){
   hm.append(mk('span'));
   P.forEach(p => hm.append(mk('span', 'an-ch', p.name)));
   const all = [];
-  FORMATS.forEach(s => P.forEach(p => { const g = pool.filter(x => fmtPost(x) === s && pkey(x.pillar) === p.key); if (g.length && sum(g, 'reach')) all.push({s, p: p.name, v: per1000(sum(g, inter), sum(g, 'reach')) / 10, n: g.length}); }));
+  FORMATS.forEach(s => P.forEach(p => { const g = pool.filter(x => fmtPost(x) === s && pkey(x.pillar) === p.key); if (g.length && sum(g, 'reach')) all.push({s, p: p.name, v: perPost(g.filter(x => x.reach), engPost), n: g.length}); }));
   if (!all.length){ waitBox(host); return; }
-  const lo = Math.min(...all.map(a => a.v)), hi = Math.max(...all.map(a => a.v)), avg = per1000(sum(pool, inter), sum(pool, 'reach')) / 10;
+  const lo = Math.min(...all.map(a => a.v)), hi = Math.max(...all.map(a => a.v)), avg = perPost(pool.filter(x => x.reach), engPost) || 0;
   const best = all.filter(a => a.n >= 2).sort((a, b) => b.v - a.v)[0] || all.slice().sort((a, b) => b.v - a.v)[0];
   const many = s => s === 'Reel' ? 'Reels' : 'Carrousels';
   FORMATS.forEach(s => {
@@ -6507,9 +7220,9 @@ function renderHeat(){
         const isBest = hit === best, other = all.find(a => a.p === p.name && a.s !== s), otherS = FORMATS.find(x => x !== s);
         if (isBest) c.classList.add('an-best');
         const parts = [[isBest ? `Werkt het best: ${many(s).toLowerCase()} over ${p.name}` : `${many(s)} over ${p.name}`,
-          `${nf1.format(hit.v)}% engagement over ${hit.n} ${hit.n === 1 ? 'post' : 'posts'}. Op elke 100 mensen die ze zagen, kwamen er ${nf1.format(hit.v)} likes, reacties, keren opgeslagen of gedeeld. Dat is ${cmpWord(hit.v, avg)} je gemiddelde van ${nf1.format(avg)}%.`]];
+          `${nf1.format(hit.v)}% engagement over ${hit.n} ${hit.n === 1 ? 'post' : 'posts'}. Op elke 100 mensen die ze zagen, kwamen er ${nf1.format(hit.v)} likes, reacties, keren opgeslagen of gedeeld. Dat is de middelste post van die combinatie, ${cmpWord(hit.v, avg)} je mediaan van ${nf1.format(avg)}%.`]];
         parts.push(['Tegenover ' + otherS.toLowerCase() + 's', other ? `${many(otherS)} over ${p.name} halen ${nf1.format(other.v)}%. ${other.v < hit.v ? `Voor ${p.name} werken ${many(s).toLowerCase()} dus beter.` : other.v > hit.v ? `Voor ${p.name} werken ${many(otherS).toLowerCase()} dus beter.` : 'Ze werken even goed.'}` : `${many(otherS)} over ${p.name} heb je de laatste 3 maanden niet geplaatst.`]);
-        parts.push(['Wat kun je ermee', isBest ? `Dit is je sterkste combinatie. Plan vaker ${many(s).toLowerCase()} over ${p.name}.` : hit.v >= avg * 1.15 ? 'Werkt beter dan gemiddeld. Een goede keuze om vaker te plannen.' : hit.v <= avg * .85 ? (other && other.v > hit.v ? `Werkt minder goed dan gemiddeld. Maak ${p.name} liever als ${otherS.toLowerCase()}.` : 'Werkt minder goed dan gemiddeld. Kijk bij je beste posts wat daar anders is.') : 'Doet het ongeveer gemiddeld.']);
+        parts.push(['Wat kun je ermee', isBest ? `Dit is je sterkste combinatie. Plan vaker ${many(s).toLowerCase()} over ${p.name}.` : hit.v >= avg * 1.2 ? 'Werkt beter dan je mediaan. Een goede keuze om vaker te plannen.' : hit.v < avg * .8 ? (other && other.v > hit.v ? `Werkt minder goed dan je mediaan. Maak ${p.name} liever als ${otherS.toLowerCase()}.` : 'Werkt minder goed dan je mediaan. Kijk bij je beste posts wat daar anders is.') : 'Doet het ongeveer zoals je middelste post.']);
         if (hit.n < 2) parts.push(['Let op', 'Gebaseerd op één post. Neem het mee als hint, nog niet als conclusie.']);
         setTip(c, parts);
       }
@@ -6554,11 +7267,11 @@ function collectFacts(){
   const dC = dIn(), dP = dPrev(), g = goal(), gv = goalValue();
   const eng = d => sum(d, 'reach') ? Math.round(per1000(sum(d, 'interactions'), sum(d, 'reach'))) / 10 : null;
   const kpi = k => dC.some(x => x[k] != null) ? {nu: sum(dC, k), ervoor: dP.some(x => x[k] != null) ? sum(dP, k) : null} : null;
-  const fases = F.map(f => { const m = faseMetric(f), grp = ins.filter(x => x.fase === f); return grp.length ? {fase: f, posts: grp.length, score: Math.round(m.get(grp)), gemiddeld: Math.round(m.get(allI)), betekenis: m.say(m.get(grp))} : null; }).filter(Boolean);
+  const fases = F.map(f => { const m = faseMetric(f), grp = ins.filter(x => x.fase === f); if (!grp.length) return null; const sc = perPost(grp, m.get) || 0; return {fase: f, posts: grp.length, score: Math.round(sc), mediaan: Math.round(perPost(allI.filter(x => x.fase), m.get) || 0), betekenis: m.say(sc) + ' (de middelste post)'}; }).filter(Boolean);
   const plans = state.plans.filter(x => x.pillar);
   const pillars = pillarList().map(pl => ({pillar: pl.name, geplaatstPct: cur.filter(x => x.pillar).length ? Math.round(cur.filter(x => pkey(x.pillar) === pl.key).length / cur.filter(x => x.pillar).length * 100) : null, geplandPct: plans.length ? Math.round(plans.filter(x => pkey(x.pillar) === pl.key).length / plans.length * 100) : null, gewenstPct: pl.want}));
   const combos = [];
-  FORMATS.forEach(s => pillarList().forEach(pl => { const grp = state.live.filter(x => x.liveDate && ago(x) < 90 && hasIns(x) && pkey(x.pillar) === pl.key && fmtPost(x) === s); if (grp.length && sum(grp, 'reach')) combos.push({format: s, pillar: pl.name, posts: grp.length, engagementPct: Math.round(per1000(sum(grp, inter), sum(grp, 'reach'))) / 10}); }));
+  FORMATS.forEach(s => pillarList().forEach(pl => { const grp = state.live.filter(x => x.liveDate && ago(x) < 90 && hasIns(x) && pkey(x.pillar) === pl.key && fmtPost(x) === s); if (grp.length && sum(grp, 'reach')) combos.push({format: s, pillar: pl.name, posts: grp.length, engagementPct: Math.round((perPost(grp.filter(x => x.reach), engPost) || 0) * 10) / 10}); }));
   const in14 = state.plans.filter(x => x.date && x.date >= today() && dayDiff(x.date, today()) <= 14);
   return {
     periode: periodLabel(), vergelijkingMet: prevLabel(),
@@ -6577,7 +7290,7 @@ function ruleAnalysis(f){
   const gs = g.dezeMaand.stand, gf = x => g.cijfer === 'Engagement' ? nf1.format(x) + '%' : nf.format(x), unit = METRICS[g.cijfer].unit.replace(/^% /, '');
   if (gs != null && g.maanddoel == null) parts.push(`Voor je doel volg je ${unit}: ${gf(gs)} in ${g.dezeMaand.maand} tot nu toe.`);
   else if (gs != null) parts.push(`Voor je doel sta je in ${g.dezeMaand.maand} op ${gf(gs)} van ${gf(g.maanddoel)} ${unit}, na ${g.dezeMaand.dagenGeteld} van de ${g.dezeMaand.dagenInMaand} dagen.`);
-  const best = f.fases.filter(x => x.posts >= 2).sort((a, b) => b.score / (b.gemiddeld || 1) - a.score / (a.gemiddeld || 1));
+  const best = f.fases.filter(x => x.posts >= 2).sort((a, b) => b.score / (b.mediaan || 1) - a.score / (a.mediaan || 1));
   if (best.length > 1) parts.push(`${best[0].fase}-posts doen het het best, ${best[best.length - 1].fase}-posts blijven het meest achter.`);
   const focus = [];
   const gap = f.pillars.filter(x => x.gewenstPct != null && x.geplandPct != null).map(x => Object.assign({}, x, {d: x.gewenstPct - x.geplandPct})).sort((a, b) => b.d - a.d)[0];
@@ -6587,7 +7300,7 @@ function ruleAnalysis(f){
       opdracht: who === 'Viggo' ? '@viggo, ik wil meer persoonlijke posts. Help me een verhaal uit mijn week te vinden dat past bij mijn doel.' : who === 'Sam' ? `@sam, zoek welke posts over ${gap.pillar.toLowerCase()} nu goed werken in mijn niche.` : `@haakjes, maak haakjes voor de pillar ${gap.pillar}.`});
   }
   const weak = best.length > 1 ? best[best.length - 1] : null;
-  if (weak && weak.score < weak.gemiddeld * .85) focus.push({titel: `${weak.fase} versterken`, waarom: `Je ${weak.fase}-posts ${weak.betekenis}, onder je gemiddelde van ${nf.format(weak.gemiddeld)}.`, actie: 'Laat Hanna sterkere haakjes maken voor deze fase, en Koen ze controleren.', teamlid: 'Hanna', opdracht: `@haakjes, maak sterkere haakjes voor de fase ${weak.fase}.`});
+  if (weak && weak.score < weak.mediaan * .8) focus.push({titel: `${weak.fase} versterken`, waarom: `Je ${weak.fase}-posts ${weak.betekenis}, onder je mediaan van ${nf.format(weak.mediaan)}.`, actie: 'Laat Hanna sterkere haakjes maken voor deze fase, en Koen ze controleren.', teamlid: 'Hanna', opdracht: `@haakjes, maak sterkere haakjes voor de fase ${weak.fase}.`});
   const top = f.formatPerPillar.filter(x => x.posts >= 2).sort((a, b) => b.engagementPct - a.engagementPct)[0];
   if (top) focus.push({titel: `Meer ${top.format.toLowerCase()}s over ${top.pillar}`, waarom: `Die combinatie haalt ${nf1.format(top.engagementPct)}% engagement over ${top.posts} posts, je beste combinatie.`, actie: 'Kies een idee voor deze pillar en laat Cato er een caption bij schrijven.', teamlid: 'Cato', opdracht: `@caption, schrijf een caption voor een ${top.format.toLowerCase()} over ${top.pillar}.`});
   if (f.planning.komende14Dagen < 3) focus.push({titel: 'Vul je planning', waarom: `Je hebt ${f.planning.komende14Dagen} ${f.planning.komende14Dagen === 1 ? 'post' : 'posts'} gepland voor de komende twee weken.`, actie: 'Laat Hanna haakjes maken voor nieuwe ideeën die bij je doel passen.', teamlid: 'Hanna', opdracht: '@haakjes, maak haakjes voor nieuwe posts die passen bij mijn doel met Instagram.'});
@@ -6686,6 +7399,8 @@ async function teamUpdate(url){
   const inhoud = inhoudVan(await CS.paginaTekst(url));
   if (!inhoud) return null;
   const subs = [...inhoud.matchAll(/<page url="([^"]+)"[^>]*>\s*([\s\S]*?)\s*<\/page>/g)].map((m, i) => ({soort:'sub', url: m[1], titel: m[2].replace(/<[^>]+>/g, '').trim(), i}));
+  // Voor de planning (studioversie 8) is een pagina met afspraken, geen update
+  for (let i = subs.length - 1; i >= 0; i--) if (/^voor de planning$/i.test(subs[i].titel)) subs.splice(i, 1);
   subs.forEach(s => { s.datum = datumUit(s.titel); });
   const regels = naarRegels(inhoud);
   const koppen = regels.map((r, i) => ({r, i})).filter(x => isKop(x.r) && !GEEN_UPDATE.test(x.r.trim()))
@@ -7133,6 +7848,8 @@ function verzamel(){
   const groepen = [];
   const voeg = (titel, items) => { if (items.length) groepen.push({titel, items}); };
 
+  voeg('Wacht op je akkoord', posts.filter(p => p.status === 'Concept').sort((a, b) => (dag(a) || '9999').localeCompare(dag(b) || '9999')).map(p => ({
+    post: p, tekst: p.haakje, sub: (kort(p) ? kort(p) + ' · ' : '') + 'caption staat klaar', rood: !!dag(p) && dag(p) <= binnen2, actie: 'post'})));
   voeg('Wacht op een design', posts.filter(p => p.status === 'Design').sort((a, b) => (dag(a) || '9999').localeCompare(dag(b) || '9999')).map(p => ({
     post: p, tekst: p.haakje, sub: kort(p) || 'nog geen datum', rood: !!dag(p) && dag(p) <= binnen2, actie: 'design'})));
   voeg('Moet je nog filmen', posts.filter(p => p.status === 'Video').sort((a, b) => (dag(a) || '9999').localeCompare(dag(b) || '9999')).map(p => ({
@@ -7210,7 +7927,8 @@ CS.aandacht = {
 })();
 
 /* Content Studio - Home: het beginscherm.
-   Vier blokken: Deze week (je posts per dag), Eerst doen (de drie dringendste punten van Koen),
+   Blokken: Deze week (je posts per dag), Te doen (wat alleen jij kunt doen: toestemming vragen, je
+   eigen verhaal aanvullen, filmen; daaronder de dringendste punten van Koen), Komt er iets speciaals aan?,
    Nieuwe update van je team (de nieuwste update per teamlid die je nog niet opende, nieuwste eerst)
    en Cijfers deze week (maandag tot en met zondag). */
 'use strict';
@@ -7255,19 +7973,90 @@ function dezeWeek(){
   return kaart('Content deze week', rij, el('div', {class:'home-voet'}, CS.knop('Naar Planning', {soort:'klein', klik: () => CS.toonScherm('feed')})));
 }
 
-/* ---------- Eerst doen ---------- */
-function eerstDoen(){
-  const items = CS.aandacht ? CS.aandacht.verzamel().flatMap(g => g.items.map(it => Object.assign({groep: g.titel}, it))) : [];
-  items.sort((a, b) => (b.rood ? 1 : 0) - (a.rood ? 1 : 0));
-  const lijst = el('div', {class:'home-lijst'});
-  if (!items.length) lijst.appendChild(el('p', {class:'home-leeg', text:'Niets dringends. Alles staat klaar.'}));
-  for (const it of items.slice(0, 3)){
-    const actie = () => it.actie === 'design' && it.post ? CS.openDesign(it.post) : it.post ? openPost(it.post) : CS.toonScherm('feed');
-    lijst.appendChild(el('button', {type:'button', class:'home-item' + (it.rood ? ' rood' : ''), onclick: actie},
-      el('b', {text: it.groep + ': ' + (it.tekst || '')}), el('span', {text: it.sub || ''})));
-  }
-  const voet = items.length > 3 ? el('div', {class:'home-voet'}, CS.knop('Alles bekijken (' + items.length + ')', {soort:'klein', klik: () => { const b = document.getElementById('knop-aandacht'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); }})) : null;
-  return kaart('Doe dit als eerst', lijst, voet);
+/* ---------- Te doen ----------
+   Bovenaan wat alleen jij kunt doen: de to-do's van de pagina Te doen onder Hanna (toestemming vragen,
+   je eigen verhaal aanvullen, een vraag) en de reels die je nog moet filmen, met het reelscript in de post.
+   Daaronder de dringendste punten van Koen. Afvinken zet het vinkje ook in Notion. */
+const dagKort = iso => { const d = new Date(iso + 'T12:00:00'); return ['zo','ma','di','wo','do','vr','za'][d.getDay()] + ' ' + CS.datumNL(iso, true); };
+const zoekPost = haakje => { const h = String(haakje || '').trim().toLowerCase(); return h ? (CS.staat.posts || []).find(p => String(p.haakje || '').trim().toLowerCase() === h) : null; };
+function teDoen(){
+  const lijst = el('div', {class:'home-lijst'}, el('div', {class:'laden', text:'Je to-dolijst laden'}));
+  const vandaag = CS.vandaag();
+  const koenOpen = () => { const b = document.getElementById('knop-aandacht'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); };
+  // Filmen: reels op Video met een datum, de dag ervoor klaar
+  const film = (CS.staat.posts || []).filter(p => p.status === 'Video' && /reel/i.test(p.soort || '') && !(CS.alOpInstagram && CS.alOpInstagram(p)))
+    .map(p => { let voor = ''; if (p.datum){ const d = new Date(p.datum.slice(0, 10) + 'T12:00:00'); d.setDate(d.getDate() - 1); voor = isoDag(d); } return {soort: 'Filmen', wat: 'Film je reel: ' + p.haakje, post: p, voor, film: true}; });
+  const teken = taken => {
+    lijst.innerHTML = '';
+    const open = taken.filter(t => !t.klaar).map(t => Object.assign(t, {post: zoekPost(t.haakje)})).concat(film)
+      .sort((a, b) => (a.voor || '9999').localeCompare(b.voor || '9999'));
+    const af = taken.filter(t => t.klaar).length;
+    for (const t of open){
+      const laat = t.voor && t.voor < vandaag;
+      const sub = [t.soort, t.voor ? (laat ? 'had af moeten zijn op ' : 'voor ') + dagKort(t.voor) : null, t.post && !t.film ? 'bij ' + t.post.haakje : null].filter(Boolean).join(' · ');
+      const tekst = el('span', {class:'home-taaktekst'}, el('b', {text: t.wat}), el('span', {class: laat ? 'rood' : '', text: sub}));
+      if (t.film){
+        lijst.appendChild(el('button', {type:'button', class:'home-item home-taak film' + (laat ? ' rood' : ''), title: 'Open de post met het reelscript', onclick: () => openPost(t.post)},
+          el('span', {class:'home-filmicoon', 'aria-hidden':'true', text:'▶'}), tekst));
+        continue;
+      }
+      const vak = el('input', {type:'checkbox', 'aria-label': 'Afvinken: ' + t.wat});
+      vak.addEventListener('change', async () => {
+        rij.classList.add('bezig');
+        try{ await FV().vink(t, vak.checked); rij.classList.toggle('klaar', vak.checked); if (vak.checked) setTimeout(() => teken(taken), 700); }
+        catch(e){ vak.checked = !vak.checked; CS.melding(CS.foutTekst(e, 'Notion'), 'fout'); }
+        rij.classList.remove('bezig');
+      });
+      const rij = el('label', {class:'home-item home-taak' + (laat ? ' rood' : '')}, vak, tekst,
+        t.post ? el('button', {type:'button', class:'home-link', text:'Post', 'aria-label': 'Open de post ' + t.post.haakje, onclick: e => { e.preventDefault(); openPost(t.post); }}) : null);
+      lijst.appendChild(rij);
+    }
+    if (!open.length) lijst.appendChild(el('p', {class:'home-leeg', text: af ? 'Alles afgevinkt. Goed bezig.' : 'Niets voor jou om te doen. Cato en Hanna zetten hier wat alleen jij kunt doen, zoals toestemming vragen of je eigen verhaal aanvullen.'}));
+    // De punten van Koen die niet al hierboven staan
+    const koen = CS.aandacht ? CS.aandacht.verzamel().filter(g => g.titel !== 'Moet je nog filmen').flatMap(g => g.items.map(it => Object.assign({groep: g.titel}, it))) : [];
+    koen.sort((a, b) => (b.rood ? 1 : 0) - (a.rood ? 1 : 0));
+    if (koen.length){
+      lijst.appendChild(el('h3', {class:'home-sub', text:'Van Koen'}));
+      for (const it of koen.slice(0, 2)){
+        const actie = () => it.actie === 'design' && it.post ? CS.openDesign(it.post) : it.post ? openPost(it.post) : CS.toonScherm('feed');
+        lijst.appendChild(el('button', {type:'button', class:'home-item' + (it.rood ? ' rood' : ''), onclick: actie},
+          el('b', {text: it.groep + ': ' + (it.tekst || '')}), el('span', {text: it.sub || ''})));
+      }
+      if (koen.length > 2) lijst.appendChild(el('button', {type:'button', class:'home-link', text: 'Alle punten van Koen (' + koen.length + ')', onclick: koenOpen}));
+    }
+  };
+  const FV = () => CS.fv && CS.fv.werkplek;
+  (FV() ? FV().taken() : Promise.resolve([])).then(teken).catch(e => { teken([]); lijst.insertBefore(el('p', {class:'home-leeg', text: CS.foutTekst(e, 'Notion')}), lijst.firstChild); });
+  return kaart('Te doen', lijst);
+}
+
+/* ---------- Komt er iets speciaals aan? ----------
+   Hetzelfde veld als in Planning, Afspraken. Hanna leest het op de pagina Voor de planning voordat ze plant. */
+function speciaalKaart(){
+  const W = CS.fv && CS.fv.werkplek;
+  if (!W || !W.speciaal) return null;
+  const nu = new Date(), volgende = new Date(nu.getFullYear(), nu.getMonth() + 1, 1);
+  const maand = (nu.getDate() > 20 ? volgende : nu).toLocaleDateString('nl-NL', {month: 'long'});
+  const vak = el('div', {class:'home-speciaal'});
+  const teken = (tekst, bewerken) => {
+    vak.innerHTML = '';
+    if (tekst && !bewerken){
+      vak.appendChild(el('p', {class:'home-speciaaltekst', text: tekst}));
+      vak.appendChild(el('div', {class:'home-voet'}, CS.knop('Aanpassen', {soort:'klein', klik: () => teken(tekst, true)})));
+      return;
+    }
+    const ta = el('textarea', {rows: 2, placeholder: 'Een lancering, vakantie, workshop of actie. Hanna houdt er rekening mee als ze plant.', 'aria-label': 'Komt er iets speciaals aan?'});
+    ta.value = tekst || '';
+    const st = el('span', {class:'zacht-tekst klein-tekst'});
+    const opslaan = CS.knop('Opslaan', {soort:'klein hoofd', klik: async () => {
+      opslaan.disabled = true; st.textContent = 'Opslaan...';
+      try{ const m = await W.bewaarSpeciaal(ta.value); CS.melding(m); teken(ta.value.trim(), false); }
+      catch(e){ opslaan.disabled = false; st.textContent = CS.foutTekst(e, 'Notion'); }
+    }});
+    vak.append(ta, el('div', {class:'home-voet'}, st, opslaan));
+  };
+  W.speciaal().then(t => teken(t, false)).catch(() => teken('', true));
+  return kaart('Komt er iets speciaals aan in ' + maand + '?', vak);
 }
 
 /* ---------- Nieuw van je team ---------- */
@@ -7356,7 +8145,7 @@ CS.registreer({id:'home', naam:'Home', kop:'Studio', icoon:'home', volgorde: 5, 
   const ke = document.getElementById('kop-extra');
   if (ke) ke.textContent = groet(); else w.appendChild(el('p', {class:'home-groet', text: groet()}));
   if (!CS.staat.postsGeladen){ w.appendChild(el('div', {class:'laden', text:'Je planning wordt opgehaald'})); return; }
-  w.appendChild(el('div', {class:'home-raster'}, dezeWeek(), cijferKaart(), eerstDoen(), teamKaart()));
+  w.appendChild(el('div', {class:'home-raster'}, dezeWeek(), cijferKaart(), teDoen(), el('div', {class:'home-stapel'}, speciaalKaart(), teamKaart())));
 }});
 })();
 

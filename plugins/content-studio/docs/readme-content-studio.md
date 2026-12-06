@@ -18,20 +18,32 @@ hier zelf niets neer te zetten; de skills vullen de map.
 - **Goedgekeurde captions/** - `goedgekeurde-captions.md`, bijgehouden door Cato (@caption).
   De laatste twintig captions die je hebt goedgekeurd en in je Content Calendar hebt gezet.
   Cato leest ze naast je Stijlvoorbeelden uit Tone of Voice - Social content - voorbeelden,
-  alleen voor de stijl. Daan zet bij elke caption een regel Layout, zodat hij weet welk thema
-  en welke foto's je al gebruikte.
+  alleen voor de stijl. Cato zet bij een caption de regel Format als hij een format uit
+  wat-werkt.md volgde; Daan zet er een regel Layout bij, zodat hij weet welk thema en welke
+  foto's je al gebruikte.
 
-## Vier bestanden
+## Zes bestanden
 
+- **wat-werkt.md** - wat er bij jou werkt, uit je eigen cijfers: je beste dagen en tijden, je
+  captionpatronen en je formats op twee planken. **Proven** zijn de formats die bij jou bewezen
+  goed lopen; **To try** zijn opbouwen die Sam bij anderen zag en die jij wilt proberen. De
+  setup maakt het bestand aan uit je eigen posts. Cato kiest er per post een format uit, Ruby
+  meet hoe het liep tegen je mediaan (je middelste post) en stelt voor wat naar Proven gaat of
+  van de plank af. Er verandert pas iets na jouw ja.
+- **setup.md** - de checklist van je setup: welke fases klaar zijn en wat nog openstaat. Zeg
+  "ga verder met mijn setup" en de setup gaat verder waar je was.
 - **fotogebruik.md** - bijgehouden door Daan: welke foto op welke post kwam. Zo komt dezelfde
   foto niet terug op een cover of reelomslag binnen negen posts, en niet op een tussenslide
   binnen drie. Haal er niets uit, anders klopt de telling niet meer.
 - **content-studio.html** - je Content Studio: het dashboard met de Design Studio (waar je je
-  slides maakt), Feed View, Analyses en Team. Daan zet het klaar en publiceert het één keer; de
+  slides maakt), Feed View (met bij Planning je kalender en je werkplek: captions bewerken, goedkeuren,
+  om aanpassingen vragen, posts weghalen of toevoegen, reelscripts lezen, en je afspraken voor
+  de planning), Analyses en Team. Op Home staan je to-dolijst en "Komt er iets speciaals aan?". Daan zet het klaar en publiceert het één keer; de
   link staat onderaan dit bestand, bij Content Studio. Pas het bestand niet zelf aan. Wat je in
   de studio doet, wordt in de studio zelf bewaard.
 - **MEMORY.md** - het geheugen van dit project, met vier secties: Hookgenerator, Caption,
-  Design System en Sam (de zoektermen van Sam). Elke skill leest en schrijft alleen zijn eigen
+  Design System en Sam (de zoektermen en de accounts die je goed vindt; die geeft je bij de
+  setup al op). Elke skill leest en schrijft alleen zijn eigen
   sectie, maximaal tien regels, en alleen na jouw akkoord. Wil je een regel weg, haal hem er dan
   gewoon uit.
 - **README.md** - dit bestand. Onderaan staat de link naar je Content Studio, met het
@@ -62,4 +74,6 @@ De nummers zorgen dat Google Drive de mappen in deze volgorde toont.
 
 Je haakjes en captions staan in Notion, in de Content Calendar. Je merkdocumenten staan in
 de map Business DNA. Je eigen teksten in Business Copybank, je beeldmateriaal in Business
-Brand Guidelines. Die drie mappen zijn voor de skills alleen-lezen.
+Brand Guidelines. Die drie mappen zijn voor de skills alleen-lezen, met één uitzondering: de
+setup zet je eigen carrousels en reelomslagen van Instagram in Business Brand Guidelines. Hij
+voegt alleen toe; wat er al staat, verandert hij niet.

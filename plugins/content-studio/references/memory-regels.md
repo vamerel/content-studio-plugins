@@ -32,14 +32,15 @@ staan.
 | cs-hookgenerator | Hookgenerator | "Maximaal tien woorden per haakje." |
 | cs-caption | Caption | "Afsluiten met één vraag, nooit met twee." |
 | cs-designsystem, cs-design | Design System | "Quote-slide altijd op slide 3 of 4, nooit als tweede." |
-| cs-speuren | Sam | "- zoekterm: administratie zzp" of "- account: https://www.instagram.com/..." |
+| cs-speuren, cs-setup | Sam | "- zoekterm: administratie zzp" of "- account: https://www.instagram.com/..." |
 
 `cs-design` schrijft in de sectie Design System alleen na ja van de gebruiker: een voorstel van
 Koen uit de designcheck, of een correctie die steeds terugkomt. `cs-designsystem` leest de
 sectie als het design system opnieuw wordt opgebouwd.
 
 De sectie Sam is een lijst, geen set leerregels: zoektermen en accounts, één per regel,
-hooguit tien. Regel 4 en 5 hieronder gelden er niet voor.
+hooguit tien. `cs-setup` zet er in Fase 6B de accounts in die de gebruiker goed vindt, na ja;
+daarna beheert `cs-speuren` de lijst. Regel 4 en 5 hieronder gelden er niet voor.
 
 Elke skill leest en schrijft **alleen zijn eigen sectie**. Een skill die iets ziet dat in een
 andere sectie hoort, meldt dat als voorstel en schrijft het niet zelf weg.

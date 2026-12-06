@@ -154,6 +154,24 @@ blokken Moment en Laat zien in de body. Oudere verhalen tellen net zo goed mee a
 deze week. Bestaat de database niet, of staat er niets op Nieuw, sla deze stap dan over zonder
 melding.
 
+### 8. Voor de planning
+
+De pagina **Voor de planning** onder de pagina Hanna in Content Team. Die houdt de Content
+Studio bij (Planning, Afspraken). Lees:
+
+- **Ritme:** per week of per maand. Per maand: maak haakjes voor alle weken van de volgende
+  maand, tien per week, als de gebruiker om de planning van de maand vraagt.
+- **Komt er iets speciaals aan?** Een lancering, vakantie of actie: plan daar haakjes omheen,
+  en geen aanbodhaakjes in een week dat de gebruiker op vakantie is.
+- **Momenten:** feestdagen en eigen data in de komende weken. Een haakje mag erop inhaken als
+  het past bij het merk; forceer niets.
+- **Series:** een vaste serie op een vaste dag krijgt in elke week waarin hij valt één haakje
+  met de naam van de serie in de invalshoek.
+- **Niet meer zo:** waarom de gebruiker posts weghaalde. Maak geen haakje dat daar weer onder
+  valt.
+
+Bestaat de pagina niet, sla deze stap dan over zonder melding.
+
 ---
 
 ## Fase 1 - Het probleem kiezen
@@ -545,7 +563,7 @@ standaard 2) en stuurt zelf de mail; jij levert de haakjes aan de taak.
 MEMORY.md en `goedgekeurde-haakjes.md` lees je alleen als de map Content Studio er is. Fase 6
 sla je over.
 
-**1. Inlezen.** Fase 0, stap 3 tot en met 7. Uit de Content Calendar ook de Publicatiedatum,
+**1. Inlezen.** Fase 0, stap 3 tot en met 8. Uit de Content Calendar ook de Publicatiedatum,
 en uit Content Pillars het veld Gewenst, zodat je ziet wat de komende week nodig heeft.
 
 **2. Kiezen: alleen wat in de week past.** Een verhaal hoeft niet de week erna gebruikt te

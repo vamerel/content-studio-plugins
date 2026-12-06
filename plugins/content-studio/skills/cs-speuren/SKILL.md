@@ -5,7 +5,9 @@ description: >
   niche die het goed doen, op zoektermen uit je Brand Positioning en de klanttaal van je Ideal
   Client. Laat per post zien hoe hij opent, hoe hij is opgebouwd, wat hij weggeeft, hoe hij
   eindigt en wat de cijfers zijn, en haalt er drie tot vijf patronen uit. Die geeft hij in
-  hetzelfde gesprek door aan Hanna. Plak je een link naar één post (Instagram, LinkedIn of
+  hetzelfde gesprek door aan Hanna, en een opbouw die je wilt proberen zet hij op je plank to
+  try in wat-werkt.md. Bij de accounts die je volgt kiest hij op cijfers: elke post tegen de
+  mediaan van dat account zelf. Plak je een link naar één post (Instagram, LinkedIn of
   YouTube), dan haalt Sam die via Apify op en analyseert hij hem op dezelfde manier. Maakt zelf
   geen haakjes, neemt niets over en schrijft niets in Notion. TRIGGERS op @speuren, @sam,
   @cs-speuren, "wat werkt er in mijn niche", "ga speuren", "wat doen anderen in mijn vak",
@@ -72,6 +74,9 @@ kan bijsturen.
 > "Ik zoek op deze drie termen: 'administratie zzp', 'automatiseren ondernemer', 'tijd
 > besparen'. Klopt dat, of wil je er een vervangen? Heb je accounts die ik ook moet volgen?"
 
+Staan er al accounts in MEMORY.md (die vraagt de setup), noem ze dan in dezelfde regel en
+vraag niet opnieuw naar accounts.
+
 Na akkoord schrijf je de termen en eventuele accounts in MEMORY.md, sectie `## Sam`, één per
 regel (`- zoekterm: ...`, `- account: ...`). Ook nu vraag je eerst akkoord op de regels zelf,
 volgens `references/memory-regels.md`.
@@ -104,8 +109,17 @@ Log niet in en gebruik geen cookies. Faalt een Actor, ga dan door met de andere 
    account van de gebruiker.
 3. Haal eruit wat niet bij de niche of de doelgroep past: lees de caption en leg hem naast
    Brand Positioning en Ideal Client.
-4. Sorteer op betrokkenheid: likes plus drie keer het aantal reacties. Houd de beste **acht**
-   over, met minstens twee carrousels of posts als die er zijn.
+4. **Betrokkenheid** is likes plus drie keer het aantal reacties.
+   - **Posts van de accounts die de gebruiker volgt:** vergelijk elke post met de **mediaan**
+     van dat account zelf, uit de posts die je van dat account ophaalde (zet ze op een rij van
+     laag naar hoog; de middelste is de mediaan). Zo wint een groot account niet vanzelf van
+     een klein account. Een post telt mee vanaf **1,5 keer** de mediaan van zijn account. Zijn
+     er van een account minder dan 5 posts, dan vergelijk je niet en neem je die posts niet mee.
+   - **Posts uit de zoektermen:** komen van veel verschillende accounts; sorteer die op
+     betrokkenheid.
+   - Wat de gebruiker van een post vindt, telt niet mee. Je kiest op cijfers.
+   Houd samen de beste **acht** over, met minstens twee carrousels of posts als die er zijn.
+   Noem bij een post van een gevolgd account hoeveel keer de mediaan van dat account hij haalde.
 
 ## Stap 5 - Per post
 
@@ -153,6 +167,19 @@ Zo niet: "Wat jij ermee kunt: deze post namaken."
 Vraag: "Zal ik deze patronen aan Hanna geven, zodat ze er haakjes van maakt in jouw stem?" Na
 ja: roep `cs-hookgenerator` aan in hetzelfde gesprek en geef de patronen mee als aangeleverde
 input. Geef de eerste zinnen van anderen niet mee.
+
+## Stap 7b - Op de plank to try (alleen met de map Content Studio)
+
+Zit er tussen de acht een opbouw die vaker werkt (een patroon uit stap 6 dat ook als format te
+bouwen is, bijvoorbeeld "probleem, eigen fout, drie stappen, vraag"), vraag dan met knoppen:
+"Wil je deze opbouw proberen? Dan zet ik hem op je plank to try." · **Ja, zet erop** ·
+**Nee**. Na ja schrijf je hem in `Content Studio/wat-werkt.md` onder To try, volgens
+`references/wat-werkt.md`: een naam, de soort, het recept slide voor slide in eigen woorden en
+`Bron: Sam, [datum], [@account of zoekterm]`. Nooit een zin, foto of beeld van de ander. Staan
+er al vijf op de plank, vraag dan welke eraf mag. Ruby meet daarna of het format werkt.
+
+In een geplande taak sla je deze stap over; noem in de mail hooguit één opbouw die je zou
+voorstellen.
 
 Wil de gebruiker alleen kijken, stop dan. Er wordt niets bewaard. Wil de gebruiker één post bewaren als idee,
 verwijs dan naar `@scrape` en `@save`.
@@ -218,9 +245,11 @@ in één zin wat er misging en wat de gebruiker kan doen.
 - Andere Actors dan de drie hierboven, of inloggen op Instagram.
 - Meer ophalen dan 15 per zoekterm en 10 per account zonder dat de gebruiker erom vraagt.
 - Zoektermen in vakjargon die de doelgroep zelf niet gebruikt.
+- Posts kiezen op smaak in plaats van op cijfers.
+- Iets op de plank to try zetten zonder ja.
 - Bestanden uit `references/` bij naam noemen in je antwoorden.
 
 ## Referentiebestanden
 
 In `references/` van deze plugin, twee niveaus boven deze skill: `omgevingscheck.md`,
-`memory-regels.md`.
+`memory-regels.md`, `wat-werkt.md`.

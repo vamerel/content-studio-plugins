@@ -83,7 +83,8 @@ geval doe je het stil en ga je daarna door.
 5. **Is de versie in de plugin hoger:** kopieer het bestand opnieuw naar
    `Content Studio/content-studio.html`, lees de studio eerst met de Artifact-tool (action
    `read`, `url` de link) en publiceer daarna met `url` de link en `file_path` de kopie. Laat
-   `capabilities` weg, tenzij de lijst in sectie 2 van de afspraak veranderd is. Zet het nieuwe
+   `capabilities` weg, tenzij de lijst in sectie 2 van de afspraak veranderd is (bij een studio
+   met versie 7 of lager is dat zo: geef ze dan mee). Zet het nieuwe
    versienummer in de regel. Wat de gebruiker in de studio deed, staat in de database en
    blijft.
 
@@ -184,7 +185,8 @@ Design Studio.
    stap 1, stil.
 4. `Content Studio/fotogebruik.md`, het logboek van gebruikte foto's.
 5. `Content Studio/Goedgekeurde captions/goedgekeurde-captions.md`: de regels `Layout:` (voor
-   oudere posts).
+   oudere posts) en de regels `Format:`. Staat er bij een post een `Format:`, lees dan dat
+   format in `Content Studio/wat-werkt.md` (zie `references/wat-werkt.md`).
 6. **De feed zoals hij straks staat:** uit de Content Calendar de posts met een Publicatiedatum
    op Design, Video, Klaar, Gepland, Bezig en Live, gesorteerd op Publicatiedatum, met Hook en
    Soort. Lees met `notion-query-data-sources` in modus `rows`, met een filter op Status.
@@ -268,7 +270,8 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
      dus per post opnieuw, met de posts ervoor meegeteld;
    - heeft de huisstijl maar één thema, dan is er niets te kiezen.
 4. **De tekst over de slides verdelen**, volgens **Regels bij een carrousel** en
-   **Tekenlimieten** hieronder. Bij een reelomslag: **Reelomslag en losse post**. Verdeel eerst
+   **Tekenlimieten** hieronder. Staat er onder het haakje een regel `Format:`, volg dan het
+   Recept van dat format voor wat er op welke slide komt; de tekenlimieten blijven gelden. Bij een reelomslag: **Reelomslag en losse post**. Verdeel eerst
    de tekst en zet daarna per slide het template volgens het ritme.
 5. **Foto's kiezen** volgens **3. Foto's kiezen**: voor elk vak met de rol `foto` in het
    gekozen template, dus ook voor elke fotoslide.
@@ -561,5 +564,5 @@ voor de sectie `## Design System` voor. Pas na ja wegschrijven.
 
 In `references/` van deze plugin, twee niveaus boven deze skill: `content-studio-afspraken.md`
 (de afspraak met de studio), `content-studio.html` (de studio zelf), `contentinbox.md`,
-`omgevingscheck.md`, `notion-schema.md`, `pagina-opbouw.md`, `memory-regels.md` en
-`vragen-met-knoppen.md`.
+`omgevingscheck.md`, `notion-schema.md`, `pagina-opbouw.md`, `memory-regels.md`,
+`vragen-met-knoppen.md` en `wat-werkt.md`.

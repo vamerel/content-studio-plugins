@@ -32,7 +32,7 @@ hier iets, pas dan alle vijf aan.
   ```json
   {
     "mcp": {"servers": [
-      {"server": "Notion", "tools": ["notion-fetch", "notion-query-data-sources", "notion-update-page", "notion-search"]},
+      {"server": "Notion", "tools": ["notion-fetch", "notion-query-data-sources", "notion-update-page", "notion-search", "notion-create-pages", "notion-delete-pages"]},
       {"server": "Google Drive", "tools": ["create_file", "share_file", "search_files", "download_file_content", "update_file", "trash_file"]},
       {"server": "Composio", "tools": ["COMPOSIO_MULTI_EXECUTE_TOOL"]}
     ]},
@@ -47,6 +47,10 @@ hier iets, pas dan alle vijf aan.
   Getest op 17 november 2026 in een artifact: `COMPOSIO_MULTI_EXECUTE_TOOL`, `download_file_content`
   en `notion-query-data-sources` heten in het artifact precies zo. Bij een bijwerking laat je
   `capabilities` weg, tenzij de lijst hierboven veranderd is.
+- **Veranderd in studioversie 8:** `notion-create-pages` (Nieuwe post, de pagina Voor de
+  planning) en `notion-delete-pages` (een post weghalen; Notion zet hem in de prullenbak) kwamen
+  erbij. Werk je een studio met versie 7 of lager bij, geef dan `capabilities` mee zoals
+  hierboven.
 
 ## 3. De database van de studio
 

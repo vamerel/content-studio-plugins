@@ -14,6 +14,18 @@ Composio uit Instagram; ze staan niet in Notion.
 Team, en onderaan Instellingen en Vernieuwen. Daan zet hem neer bij de gebruiker en werkt hem
 bij. In de Design Studio maak je carrousels en reelomslagen in je eigen huisstijl; met Klaar
 gaan de slides als JPEG naar Google Drive, komt de link in Notion en gaat de status naar Klaar.
+In Feed View, bij Planning, staat bovenaan de maandkalender met de voorkant van elke post, met
+je feed ernaast (aan en uit te zetten). Klik je op een post, dan zie je eronder links al je
+posts op datum en rechts de post zelf, bij een reel met het reelscript. Daar is de studio ook
+je werkplek: een caption lezen en bewerken (Cato helpt op verzoek), goedkeuren, om aanpassingen
+vragen, een post weghalen met een reden en een post toevoegen met een briefing. Daar staan ook
+de Afspraken: per week of per maand plannen, momenten (feestdagen en eigen data) en vaste
+series. Op Home staan "Komt er iets speciaals aan?" en je to-dolijst: wat alleen jij kunt doen,
+zoals toestemming vragen, je eigen verhaal aanvullen en reels filmen (pagina Te doen onder
+Hanna). Formats, pillars en wat werkt staan niet in de studio maar in Notion en in je map. Notion
+blijft de bron: de studio schrijft direct in de Content Calendar, en de afspraken op de pagina
+Voor de planning onder Hanna, die Hanna en de zondagtaak lezen. Analyses vergelijkt met de
+mediaan van je eigen posts.
 De afspraken tussen de skills en de studio staan in `references/content-studio-afspraken.md`.
 
 ## Het team
@@ -79,11 +91,14 @@ trigger in de beschrijvingen, zodat bestaande geplande taken de skills blijven v
 CLAUDE/
 ├── Business DNA/                  businessdna-setup · alleen-lezen
 ├── Business Copybank/             businessdna-setup · tekst · alleen-lezen
-├── Business Brand Guidelines/     cs-setup · beeld · alleen-lezen
+├── Business Brand Guidelines/     cs-setup · beeld · alleen-lezen, behalve: cs-setup voegt
+│                                  eigen carrousels en reelomslagen van Instagram toe (Fase 6B)
 └── Content Studio/                cs-setup · output
     ├── Design System/
     ├── Goedgekeurde haakjes/
     ├── Goedgekeurde captions/
+    ├── wat-werkt.md               dagen, tijden, captionpatronen, formats Proven en To try
+    ├── setup.md                   de checklist van de setup; "ga verder met mijn setup"
     ├── MEMORY.md
     ├── README.md                  met de regels Content Studio en Publiceren
     └── content-studio.html        de kopie die Daan publiceert
@@ -119,6 +134,7 @@ content-studio/
 │   ├── pagina-opbouw.md           de body van een kalenderpagina
 │   ├── koen-aanroepen.md          hoe een skill Koen laat meekijken
 │   ├── memory-regels.md           MEMORY.md: secties, grens van tien regels, wel en niet
+│   ├── wat-werkt.md               wat-werkt.md: de mediaan, de planken Proven en To try, drempels
 │   ├── schrijfkwaliteit.md        zwarte lijst, test tegen generiek, stemcheck, stemcorrecties
 │   ├── contentinbox.md            persoonlijke foto's in Drive: verwerken, naam en beschrijving
 │   ├── vragen-met-knoppen.md      vragen met keuzeknoppen in de chat
@@ -146,6 +162,12 @@ wijziging: verhoog `content-studio-versie` in `kop.html` als bestaande studio's 
 worden, en draai `python studio-bron/bouw.py`. Dat schrijft `references/content-studio.html` en,
 om lokaal te bekijken, `studio-bron/lokaal-bekijken.html` (voorbeeldweergave zonder koppelingen;
 staat in `.gitignore`).
+
+**Afgeschermd (nog niet live):** `python afschermen/maak-afgeschermde-plugin.py` maakt
+`../content-studio-plugin-afgeschermd/`: dezelfde skills, maar dun. Ze halen hun instructies op bij de
+connector Content Studio (`https://tools.va-merel.nl/api/mcp`), die alleen levert aan wie toegang
+tot Content Studio heeft. De connector zelf staat in de leeromgeving, zie `CONNECTOR.md` in
+`Website/Output/trainingen-github`.
 
 ## Installeren
 

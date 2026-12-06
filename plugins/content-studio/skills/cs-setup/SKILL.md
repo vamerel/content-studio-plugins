@@ -1,6 +1,6 @@
 ---
 name: cs-setup
-description: "Zet de omgeving van Claude Content Studio klaar en controleert of alles er is: Notion gekoppeld, de Notion-pagina Content Studio (vroeger Social Media Planner) met Content Calendar, Content Pillars en Content Team gedupliceerd, Business DNA aanwezig. Maakt de map Content Studio op het bureaublad, de map Business Brand Guidelines en de mappen in Google Drive (1. Contentinbox, 2. Bibliotheek foto's, 3. Bibliotheek video's, 4. Designs en edits). Zet de verhalen-inbox van Viggo klaar met de vrijdag- en maandagtaak, laat Daan je Content Studio neerzetten, vult de Content Pillars uit Business DNA en levert de projectinstructies als plakblok. Draait ook als een andere skill de omgeving mist. TRIGGERS op @setup, @cs-setup, de oude naam @content-studio-setup, \"content studio opzetten\", \"content studio controleren\", \"content pillars vullen\", \"verhalen-inbox klaarzetten\", \"social media planner controleren\", of elke vraag over het klaarzetten of nakijken van de Content Studio-omgeving."
+description: "Zet de omgeving van Claude Content Studio klaar en controleert of alles er is: Notion gekoppeld, de Notion-pagina Content Studio (vroeger Social Media Planner) met Content Calendar, Content Pillars en Content Team gedupliceerd, Business DNA aanwezig. Maakt de map Content Studio op het bureaublad, de map Business Brand Guidelines en de mappen in Google Drive (1. Contentinbox, 2. Bibliotheek foto's, 3. Bibliotheek video's, 4. Designs en edits). Zet de verhalen-inbox van Viggo klaar met de vrijdag- en maandagtaak, laat Daan je Content Studio neerzetten, vult de Content Pillars uit Business DNA, haalt via Composio je carrousels en reelomslagen op en zet ze in Business Brand Guidelines, analyseert je eigen posts (proven formats, beste dagen en tijden, captionpatronen, in wat-werkt.md), vraagt welke accounts Sam volgt en levert de projectinstructies als plakblok. Onthoudt waar je bent, zodat je later verder kunt. Draait ook als een andere skill de omgeving mist. TRIGGERS op @setup, @cs-setup, de oude naam @content-studio-setup, \"ga verder met mijn setup\", \"content studio opzetten\", \"content studio controleren\", \"content pillars vullen\", \"verhalen-inbox klaarzetten\", \"social media planner controleren\", of elke vraag over het klaarzetten of nakijken van de Content Studio-omgeving."
 ---
 
 # Setup - De omgeving van Content Studio klaarzetten
@@ -33,6 +33,36 @@ Geen aannames over de doelgroep die niet uit Business DNA komen.
 3. **"Content studio controleren."** Doorloop Fase 1 tot 5C en Fase 8, sla het vullen van de
    pillars over als ze al gevuld zijn. Maak alleen aan wat ontbreekt. Ontbreekt de gewenste
    verdeling, doe dan alleen het deel Gewenste verdeling van Fase 6.
+4. **"Ga verder met mijn setup."** Lees `Content Studio/setup.md` (zie **Waar je bent**). Doe
+   Fase 1 tot en met 4 kort en stil als controle, zeg in één regel waar de gebruiker gebleven
+   was, en ga verder bij de eerste fase die nog open staat. Bestaat `setup.md` niet, begin dan
+   bij Fase 1.
+
+## WAAR JE BENT
+
+Na Fase 5 bestaat de map Content Studio. Vanaf dan houd je in `Content Studio/setup.md` bij
+welke fasen af zijn. Werk het bestand bij zodra een fase klaar is of wordt overgeslagen, niet
+pas aan het eind: zo kan de gebruiker midden in de setup stoppen en later zeggen "ga verder met
+mijn setup". Fase 1 tot en met 5 zet je erin als klaar zodra het bestand er is.
+
+```markdown
+# Setup Content Studio
+Bijgewerkt: [jjjj-mm-dd]
+
+- [x] Notion en databases (Fase 1 tot en met 3)
+- [x] Business DNA (Fase 4)
+- [x] Mappen Content Studio en Business Brand Guidelines (Fase 5)
+- [ ] Mappen in Google Drive (Fase 5B)
+- [ ] Content Studio neergezet (Fase 5C)
+- [ ] Content Pillars en gewenste verdeling (Fase 6)
+- [ ] Je eigen Instagram: beeld, analyse en accounts voor Sam (Fase 6B)
+- [ ] Projectinstructies (Fase 7)
+- [ ] Geplande taken van Viggo en Hanna (Fase 7B)
+```
+
+Een overgeslagen fase blijft open, met de reden erachter: `- [ ] ... (overgeslagen: Google
+Drive niet gekoppeld)`. Dit is het enige bestand naast MEMORY.md en README.md dat je in
+Content Studio maakt, en verder alleen `wat-werkt.md` in Fase 6B.
 
 ## WAAR DRAAI JE
 
@@ -271,7 +301,8 @@ CLAUDE/
 
 **Business Brand Guidelines** is de plek voor beeldmateriaal: voorbeelden van carrousels en
 reelomslagen, brandfoto's, een screenshot van de Canva Brand Kit, lettertypes, logo's en
-screenshots van websitepagina's. De gebruiker vult hem zelf; `cs-designsystem` leidt er daarna het design system uit af. De mapnamen
+screenshots van websitepagina's. De carrousels en reelomslagen haal jij in Fase 6B uit haar
+eigen Instagram; de rest vult de gebruiker zelf. `cs-designsystem` leidt er daarna het design system uit af. De mapnamen
 liggen vast, want die skill zoekt erop. Jij maakt alleen de lege map met de zeven submappen
 aan. Bestaat de map al (bijvoorbeeld uit een oudere versie van Business DNA, of omdat de
 gebruiker al beeld heeft verzameld), vul dan alleen de ontbrekende submappen aan en laat de
@@ -304,14 +335,16 @@ Maak de mappen in deze volgorde, en sla er geen over:
 4. Content Studio/Goedgekeurde haakjes.
 5. Content Studio/Goedgekeurde captions.
 6. Content Studio/MEMORY.md en Content Studio/README.md.
+7. Content Studio/setup.md (zie **Waar je bent**).
 
-Vraag daarna een maplisting op van beide mappen en controleer dat alle tien er staan. In je
+Vraag daarna een maplisting op van beide mappen en controleer dat alles er staat. In je
 rapport noem je alleen wat je werkelijk hebt aangetroffen; ontbreekt er een, maak hem alsnog
 aan.
 
 **De submappen blijven leeg.** Zet er geen LEESMIJ.md, README.md, .gitkeep of ander bestand
-in om ze "zichtbaar" te maken; een lege map is een lege map. De enige bestanden die jij
-maakt zijn MEMORY.md en README.md, direct in Content Studio. De skills die later in de
+in om ze "zichtbaar" te maken; een lege map is een lege map. De enige bestanden die jij hier
+maakt zijn MEMORY.md, README.md en setup.md, direct in Content Studio. Fase 6B zet later
+beeld in `carrousels/` en `reelomslagen/`. De skills die later in de
 submappen schrijven, maken hun eigen bestanden.
 
 Bestaat een map of bestand al, laat het dan met rust. Maak alleen aan wat ontbreekt.
@@ -523,6 +556,104 @@ in het veld **Gewenst** (of **Gewenst %** in een oudere kopie; 25, niet 0,25). S
 
 ---
 
+## FASE 6B: JE EIGEN INSTAGRAM
+
+Drie dingen in één fase: je beeld in Business Brand Guidelines, een analyse van wat bij jou
+werkt, en de accounts die Sam volgt. Leg dat in twee korte regels uit. "Sla over" mag bij elk
+onderdeel; wat overgeslagen is, blijft open in `setup.md`.
+
+### 1. Composio met Instagram
+
+Zoek in Composio de Instagram-tools en controleer of de koppeling actief is. Niet actief:
+
+> "Ik kan je Instagram nog niet lezen. Ga in de Claude-app naar Aanpassingen (Customize) >
+> Connectors, open Composio en verbind je Instagram-account (een zakelijk account of een
+> creator-account). Zeg daarna 'ga verder met mijn setup'."
+
+Ga dan door met onderdeel 6 (accounts voor Sam) en zet de rest open in `setup.md`.
+
+### 2. Welke periode?
+
+Je oude content past vaak niet meer bij wie je nu bent. Vraag met knoppen: "Vanaf wanneer
+past je content bij wie je nu bent?" · **De laatste 90 dagen** · **Het laatste half jaar** ·
+**Vanaf een datum die ik noem**. Standaard is 90 dagen.
+
+### 3. Ophalen
+
+Haal de posts uit die periode op met `INSTAGRAM_GET_IG_USER_MEDIA` (ig_user_id `me`, `since`
+als unix-tijd, `limit` 100, en blader verder met `after` tot er niets meer komt), met in fields:
+`id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count,thumbnail_url,children{media_type,media_url}`.
+Haal per post de cijfers op met `INSTAGRAM_GET_IG_MEDIA_INSIGHTS`: weergaven, opgeslagen,
+gedeeld. Lees alleen; plaats en wijzig niets.
+
+**Minder dan 5 posts in de periode:** zeg dat een analyse dan nog niets zegt. Doe onderdeel 4
+(beeld) en 6 (accounts), sla de analyse over en zet op de afvinklijst: "Na een paar weken
+posten @setup opnieuw voor je analyse."
+
+### 4. Je beeld in Business Brand Guidelines
+
+Vraag met knoppen: "Zal ik de carrousels en reelomslagen uit deze periode in je Business Brand
+Guidelines zetten? Daar leert je design system van." · **Ja, zet ze erin** · **Nee**.
+
+Na ja, meteen (de beeldlinks van Instagram verlopen na een paar dagen):
+
+- **Elke carrousel** in een eigen map in `Business Brand Guidelines/carrousels/`, met de naam
+  `[jjjj-mm-dd]-[de eerste vijf woorden van de caption]`, in kleine letters, zonder leestekens
+  en emoji's, woorden met een streepje. De slides als `slide-01.jpg`, `slide-02.jpg` en zo
+  verder, in de volgorde van de post, uit `children` (alleen beelden; een video in een
+  carrousel sla je over).
+- **Elke reel:** alleen de omslag (`thumbnail_url`) als
+  `Business Brand Guidelines/reelomslagen/[jjjj-mm-dd]-[eerste vijf woorden].jpg`. Geen video.
+- Losse fotoposts sla je over.
+- **Toevoegen mag, wijzigen niet.** Bestaat een map of bestand met die naam al, sla het dan
+  over. Hernoem, verplaats en verwijder niets in Business Brand Guidelines.
+- Controleer daarna met een maplisting wat er staat, en meld: "[n] carrousels ([n] slides) en
+  [n] reelomslagen in je Business Brand Guidelines gezet." Noem wat is overgeslagen en waarom.
+
+### 5. De analyse
+
+Volg de rekenregels en de drempels in `references/wat-werkt.md`: de score per post, de
+mediaan, en pas iets opnemen vanaf 3 posts en 1,5 keer de mediaan. Reken in de tijdzone van de
+gebruiker (vraag het als je het niet weet; standaard Europe/Amsterdam).
+
+- **Proven formats, 3 tot 10.** Een format is een opbouw die terugkomt: dezelfde soort post
+  met dezelfde volgorde van slides of beats, bijvoorbeeld "cover met vraag, drie tipslides,
+  afsluiter met oproep". Kijk naar de slides die je net ophaalde en naar de captions. Een opbouw
+  komt erin als hij in minstens 2 posts voorkomt en die posts samen op of boven de mediaan
+  scoren. Zijn er minder dan 3, noem dan wat er is en verzin er geen bij.
+- **Beste dagen en tijden:** dag en dagdeel (ochtend tot 12 uur, middag tot 18 uur, avond).
+- **Captionpatronen:** vormen die boven de mediaan scoren, zoals een opening met een vraag, een
+  getal in de eerste regel, een eigen fout, een korte of een lange caption. Een vorm, nooit een
+  zin.
+- **Pillars** blijven uit Business DNA en Fase 6 komen. Die verander je hier niet. Valt je op
+  dat een pillar ver achterblijft, noem het dan als observatie.
+
+Toon het resultaat kort, per blok, met per regel het cijfer dat hem draagt ("2,1 keer je
+mediaan, over 4 posts"). Leg de mediaan uit in één zin als de gebruiker dat niet weet: de
+middelste post als je al je posts op een rij zet van laag naar hoog, zodat één uitschieter de
+lat niet scheef trekt.
+
+Vraag met knoppen: "Klopt dit, zal ik het vastleggen?" · **Ja, vastleggen** · **Ik wil iets
+weghalen** · **Nee**. Wat de gebruiker weghaalt, komt er niet in. Na ja maak je
+`Content Studio/wat-werkt.md` aan met de opbouw uit `references/wat-werkt.md`: de periode, de
+mediaan, Beste dagen en tijden, Captionpatronen, Proven met de goedgekeurde formats (Bron:
+eigen posts), en lege kopjes To try en Van de plank. Sam vult To try later.
+
+### 6. Accounts voor Sam
+
+Vraag in één bericht: "Welke Instagram-accounts vind je goed? Noem er drie tot zes. Sam kijkt
+daar elke week wat werkt, op cijfers en niet op smaak: per account wat beter doet dan normaal
+voor dat account." Overslaan mag.
+
+Leg de regels letterlijk voor zoals ze in `Content Studio/MEMORY.md` onder `## Sam` komen, één
+per account: `- account: https://www.instagram.com/[naam]/`. Na ja schrijf je ze weg, volgens
+`references/memory-regels.md` (hooguit tien regels in die sectie, samen met de zoektermen die
+Sam later toevoegt). Zoektermen vraag je hier niet: dat doet Sam zelf bij zijn eerste keer.
+
+Werk `setup.md` bij: Fase 6B klaar, of open met wat er nog mist.
+
+---
+
 ## FASE 7: LEVER DE PROJECTINSTRUCTIES
 
 Neem het plakblok uit `docs/projectinstructies-content-studio.md` van deze plugin, alles onder
@@ -595,12 +726,16 @@ KLAAR
 ✓ Content Studio neergezet: [link]
 ✓ Content Pillars gevuld: [namen]
 ✓ Gewenste verdeling ingevuld: [pillar %, pillar %, ...]
+✓ Je beeld uit Instagram in Business Brand Guidelines: [n] carrousels, [n] reelomslagen
+✓ Analyse van je posts ([periode]): [n] proven formats, beste momenten [dag en dagdeel], vastgelegd in wat-werkt.md
+✓ Accounts voor Sam: [namen]
 ✓ Projectinstructies geleverd
 ✓ Verhalen-inbox van Viggo klaar, met de vrijdagtaak van Viggo en de maandagtaak van Hanna
 
 NOG NIET
 ○ Een project in Claude maken met de naam Content Studio → map CLAUDE koppelen, het blok hierboven plakken in projectinstructies
-○ Je beeldmateriaal in Business Brand Guidelines zetten → carrousels, reelomslagen, brandfoto's, Brand Kit, lettertypes en logo in de submappen zetten; de checklist staat in de leeromgeving
+○ De rest van je beeldmateriaal in Business Brand Guidelines zetten → brandfoto's, een screenshot van je Brand Kit, lettertypes en logo in de submappen zetten; de checklist staat in de leeromgeving
+○ [alleen als Fase 6B (deels) open staat] Je eigen Instagram → Composio met Instagram koppelen (Aanpassingen (Customize) > Connectors) en zeggen "ga verder met mijn setup"
 ○ [alleen als het ontbreekt] Tone of Voice voor social content maken → @businessdna-tone-of-voice aanroepen en social content kiezen
 ○ [alleen als het ontbreekt] Optie Persoonlijk bij Fase → in de Content Calendar op het veld Fase klikken, Nieuwe optie, Persoonlijk
 ○ [alleen als het ontbreekt] Status Design, Video of Klaar → in de Content Calendar op het veld Status klikken, Nieuwe optie, de naam typen; Design en Video tussen Concept en Klaar
@@ -654,7 +789,11 @@ keuze, niet iets wat jij hebt laten liggen.
 
 - Connectors instellen. Alleen controleren en uitleggen.
 - Het design system bouwen. Dat doet `@designsystem`, in Claude Code.
-- Business Brand Guidelines vullen. Dat doet de gebruiker zelf.
+- In Business Brand Guidelines iets wijzigen, hernoemen, verplaatsen of verwijderen. Toevoegen
+  mag alleen in Fase 6B, na ja: carrousels en reelomslagen uit het eigen Instagram, en een naam
+  die al bestaat sla je over. Brandfoto's, Brand Kit, lettertypes en logo zet de gebruiker zelf.
+- Iets in `wat-werkt.md` of in de sectie Sam van MEMORY.md zetten zonder ja.
+- Video's downloaden. Van een reel alleen de omslag.
 - Iets aanmaken, hernoemen of verplaatsen in Notion buiten de body en properties van de
   pillarpagina's. Uitzonderingen, alleen na ja: het veld Gewenst in Content Pillars en de
   database Verhalen op de pagina Viggo.
@@ -663,7 +802,8 @@ keuze, niet iets wat jij hebt laten liggen.
 - Inhoudelijke merkvragen stellen. Daar is Business DNA voor.
 - Bestaande mappen of bestanden overschrijven.
 - Mappen in Google Drive maken zonder ja, of daar iets verplaatsen, hernoemen of verwijderen.
-- Bestanden in submappen zetten. Lege mappen blijven leeg.
+- Bestanden in submappen zetten. Lege mappen blijven leeg, behalve `carrousels/` en
+  `reelomslagen/` in Fase 6B.
 - Iets wegschrijven zonder akkoord.
 - Bestanden uit `references/` of `docs/` bij naam noemen in je antwoorden aan de gebruiker.
 
@@ -677,6 +817,7 @@ Staan in de map `references/` en `docs/` van deze plugin, twee niveaus boven dez
 |---|---|
 | `references/notion-schema.md` | de twee databases, properties, naamvarianten, pillar-kopjes |
 | `references/memory-regels.md` | de opbouw van MEMORY.md |
+| `references/wat-werkt.md` | de opbouw van wat-werkt.md, de mediaan en de drempels voor Fase 6B |
 | `references/content-studio-afspraken.md` | de mappen in Google Drive (sectie 6) en de statussen en velden in Notion (sectie 7) |
 | `docs/projectinstructies-content-studio.md` | het plakblok dat je in Fase 7 in zijn geheel levert |
 | `docs/readme-content-studio.md` | de README die je in Fase 5 in de map zet |

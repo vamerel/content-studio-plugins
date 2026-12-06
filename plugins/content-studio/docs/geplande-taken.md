@@ -21,7 +21,7 @@ EINDGEBRUIKER
 Ik ben coach of online dienstverlener. Ik ben niet technisch en heb nog nooit een geplande taak gemaakt. Ik ben bang dat er per ongeluk iets live gaat wat nog niet af is. Zeg kort wat je doet en waarom, zonder jargon.
 
 CONTEXT
-De taken gebruiken de skill cs-publiceren uit de plugin Content Studio. Mijn slides maak ik in de Design Studio van mijn Content Studio. Die zet ze als JPEG's in Google Drive (een map per carrousel, één bestand per reelomslag), zet de link in het veld Drive en de post op Klaar. In de ochtendronde zet cs-publiceren een post van Klaar op Gepland als hij compleet is. Op elk postmoment leest cs-publiceren de caption uit Notion en de slides uit Drive, en post via Composio op Instagram.
+De taken gebruiken de skill cs-publiceren uit de plugin Content Studio. Mijn slides maak ik in de Design Studio van mijn Content Studio. Die zet ze als JPEG's in Google Drive (een map per carrousel, één bestand per reelomslag), zet de link in het veld Design (in een oudere kalender Drive of Canva) en de post op Klaar. In de ochtendronde zet cs-publiceren een post van Klaar op Gepland als hij compleet is. Op elk postmoment leest cs-publiceren de caption uit Notion en de slides uit Drive, en post via Composio op Instagram.
 
 Controleer eerst, voordat je iets vraagt:
 1. De plugin Content Studio is geïnstalleerd: de skill cs-publiceren staat in je lijst.
