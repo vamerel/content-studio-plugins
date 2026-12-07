@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="18">
+<meta name="content-studio-versie" content="19">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -298,6 +298,18 @@ button.info:hover,button.info[aria-expanded="true"]{border-color:var(--tekst);co
 .update-tekst{line-height:1.65;display:grid;gap:10px}
 .update-tekst h3{font-family:var(--font-kop);text-transform:uppercase;letter-spacing:.04em;font-size:15px;color:var(--merk-accent);margin-top:6px}
 .update-tekst ul{margin:0;padding-left:20px}
+/* Updates van een teamlid: uitklapblokken, de nieuwste open (studioversie 19) */
+.team-updates{display:grid;gap:8px}
+.team-update{border:1px solid var(--lijn);border-radius:12px;background:var(--vlak)}
+.team-update>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;padding:12px 16px;font-size:15px}
+.team-update>summary::-webkit-details-marker{display:none}
+.team-update>summary::before{content:'';width:7px;height:7px;border-right:2px solid var(--merk-accent);border-bottom:2px solid var(--merk-accent);transform:rotate(-45deg);align-self:center;transition:transform .15s;flex:none}
+.team-update[open]>summary::before{transform:rotate(45deg)}
+.team-nieuwst{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--merk-accent)}
+.team-updatebody{padding:2px 18px 16px 33px}
+.update-tekst .update-teamlid{margin-bottom:8px}
+.update-tekst .update-opdracht{margin-bottom:10px}
+.update-tekst h3:not(:first-child){margin-top:16px}
 
 :root{--font-elegant:'Playfair Display',Georgia,'Times New Roman',serif}
 /* ===== Nieuwe opbouw (19 nov 2026): zwevende icoonbalk links, kop met "Content" + schermnaam ===== */
@@ -882,6 +894,10 @@ button.info,.info-houder,.fv-info{display:none!important}
 .fv-dsave.fv-ok{color:var(--fv-good)} .fv-dsave.fv-fout{color:var(--fv-bad)}
 .fv-dstats{font-size:13px;color:var(--fv-muted);font-variant-numeric:tabular-nums}
 .fv-dstats.fv-wait{font-style:italic}
+/* Datum en cijfers in dezelfde kleine letter, dichter bij de knoppen erboven (studioversie 19) */
+.fv-ddate,.fv-dstats{font-size:13px;line-height:1.5}
+.fv-dhead{gap:4px}
+.fv-detail>.pl-dnav+.fv-dhead{margin-top:-14px}
 .fv-statusrij{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13px;color:var(--fv-muted)}
 .fv-design{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--fv-soft);border-radius:12px;padding:12px 14px;font-size:13.5px}
 .fv-design p{margin:0;flex:1 1 240px;min-width:0}
@@ -976,6 +992,10 @@ button.info,.info-houder,.fv-info{display:none!important}
 .an-actswrap{display:flex;flex-direction:column;gap:14px}
 .an-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .an-act{background:var(--fv-soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+/* Meer lucht in een focuspunt; de opdracht onderaan met Kopieer en Wachtrij (studioversie 19) */
+.an-act{gap:12px;padding:16px;line-height:1.5}
+.an-act .update-opdracht{margin-top:auto;padding-top:4px}
+.an-meer{align-self:flex-start;border:0;background:none;padding:0;color:var(--fv-acc-ink);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit}
 .an-act .an-k{font-family:var(--font-kop);font-weight:700;text-transform:uppercase;font-size:14px;color:var(--fv-acc-ink)}
 .an-acthead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .an-act .an-who{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--fv-prim);color:#fff}
@@ -6609,7 +6629,9 @@ W.detail = (S, it, capBox, captionTekst) => {
   const rij = mk('div', 'fv-werk');
   // Eén eindakkoord op de complete post (studioversie 11): Concept, of een reel op Video als je hebt gefilmd.
   // Keur goed staat rechts op de regel met de datum (studioversie 18)
-  if (p.status === 'Concept' || p.status === 'Video'){
+  // Pas als de post compleet is: een caption, en bij een post op Concept ook het design (studioversie 19)
+  const compleet = !!captionTekst && (p.status === 'Video' || !(CS.wachtOpDesign && CS.wachtOpDesign(p)));
+  if ((p.status === 'Concept' || p.status === 'Video') && compleet){
     const doel = keurDoel(p);
     const keur = knop('Keur goed', {soort: 'hoofd klein fv-keur', icoon: 'klaar', titel: p.status === 'Video' ? `Gefilmd? De status gaat naar ${doel} en Puk plant hem in` : `De post is af. De slides gaan naar Google Drive, de status naar ${doel} en Puk plant hem in`, klik: () => CS.keurGoed ? CS.keurGoed(p, () => FV.herteken()) : FV.zetStatus(it, doel)});
     const dd = S.detail && S.detail.querySelector('.fv-ddate');
@@ -6804,8 +6826,7 @@ function toonOpdracht(haakje, url){
   const inhoud = el('div', {class: 'fv-nieuw'},
     el('p', {text: CS.staat.demo ? 'Voorbeeld: in Notion is niets toegevoegd.' : 'Hij staat in je Content Calendar op Idee, met je briefing.'}),
     el('p', {text: 'Kopieer de opdracht en plak hem in je project Content Studio in Claude, of zet hem in de wachtrij: dan pakt de ochtendtaak hem morgen om 7:00 op.'}),
-    W.opdrachtBlok(opdracht, url),
-    url ? el('p', {}, el('a', {href: String(url).startsWith('http') ? url : 'https://www.notion.so/' + String(url).replace(/-/g, ''), target: '_blank', rel: 'noopener', text: 'Open in Notion ↗'})) : null);
+    W.opdrachtBlok(opdracht, url)); // Open in Notion is weg: de studio is je werkplek (studioversie 19)
   v = CS.venster('Nieuwe post staat erin', inhoud, [knop('Klaar', {soort: 'hoofd', klik: () => v.sluit()})]);
 }
 
@@ -7660,8 +7681,7 @@ function kiesHaakjes(v, gekozen){
     const rij = el('label', {class: 'vr-haakje' + (vak.checked ? ' aan' : '')}, vak,
       el('span', {class: 'vr-nr', text: String(h.nr)}),
       el('span', {class: 'vr-htekst'}, el('b', {text: h.haakje}), h.invalshoek ? el('span', {text: h.invalshoek}) : null,
-        (h.pillar || h.fase) ? el('span', {class: 'vr-meta', text: [h.pillar, h.fase].filter(Boolean).join(' · ')}) : null),
-      h.url ? el('a', {href: h.url, target: '_blank', rel: 'noopener', class: 'home-link', text: 'Notion ↗', onclick: e => e.stopPropagation()}) : null);
+        (h.pillar || h.fase) ? el('span', {class: 'vr-meta', text: [h.pillar, h.fase].filter(Boolean).join(' · ')}) : null));
     vak.addEventListener('change', () => { if (vak.checked) keuze.add(h.nr); else keuze.delete(h.nr); rij.classList.toggle('aan', vak.checked); tel(); });
     lijst.appendChild(rij);
   });
@@ -8075,7 +8095,7 @@ async function laadPillars(){
 const TEAM = {
   Viggo: {rol:'haalt persoonlijke verhalen uit je week', cmd:'@viggo'}, Sam: {rol:'zoekt wat er in je niche goed werkt', cmd:'@sam'},
   Hanna: {rol:'schrijft haakjes', cmd:'@haakjes'}, Cato: {rol:'schrijft captions bij een idee', cmd:'@caption'},
-  Daan: {rol:'maakt het ontwerp', cmd:'@daan'}, Ruby: {rol:'maakt je week- en maandanalyse', cmd:'@ruby'}, Koen: {rol:'controleert haakjes, captions en designs', cmd:'@koen'}
+  Daan: {rol:'maakt het ontwerp', cmd:'@daan'}, Puk: {rol:'plant je posts in', cmd:'@puk'}, Ruby: {rol:'maakt je week- en maandanalyse', cmd:'@ruby'}, Koen: {rol:'controleert haakjes, captions en designs', cmd:'@koen'}
 };
 const pageText = text => (String(text).match(/<content>([\s\S]*?)<\/content>/) || [])[1] || String(text || '');
 const sectionOf = (content, name) => (content.match(new RegExp('(?:^|\\n)## ' + name + '\\s*\\n([\\s\\S]*?)(?=\\n## |$)')) || [])[1] || '';
@@ -8658,11 +8678,20 @@ function renderActs(){
   if (!fromRuby && (!state.live.some(hasIns) || !hasDaily())){ waitBox(host, A.rubyError ? A.rubyError : undefined); return; }
   const a = fromRuby ? {conclusie: R.analyse, focus: R.focus || []} : ruleAnalysis(collectFacts());
   const top = mk('div', 'an-concl');
-  if (a.conclusie) top.append(mk('p', 'an-summary', a.conclusie));
+  // De analyse kort: de eerste twee zinnen, de rest achter Lees verder (studioversie 19)
+  if (a.conclusie){
+    const zinnen = String(a.conclusie).replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+(\s|$)/g) || [a.conclusie];
+    const kort = zinnen.slice(0, 2).join('').trim(), heel = zinnen.length > 2;
+    const p = mk('p', 'an-summary', heel ? kort : a.conclusie); top.append(p);
+    if (heel){
+      const b = mk('button', 'an-meer', 'Lees verder'); b.type = 'button';
+      b.addEventListener('click', () => { const open = b.dataset.open === '1'; p.textContent = open ? kort : a.conclusie; b.textContent = open ? 'Lees verder' : 'Minder'; b.dataset.open = open ? '' : '1'; });
+      top.append(b);
+    }
+  }
   if (A.rubyError) meta.append(mk('span', 'an-muted', A.rubyError));
   else if (fromRuby){
     meta.append(mk('span', 'an-muted', (R.datum ? `Analyse door Ruby, ${parseDay(R.datum).toLocaleDateString('nl-NL', {weekday: 'long', day: 'numeric', month: 'long'})}${R.tijd ? ' om ' + R.tijd : ''}` : 'Analyse door Ruby') + (R.voorbeeld ? ' (voorbeeld)' : '')));
-    if (R.url){ const l = mk('a', '', 'Open in Notion ↗'); l.href = R.url; l.target = '_blank'; l.rel = 'noopener'; meta.append(l); }
   }
   else meta.append(mk('span', 'an-muted', A.rubyGeen ? 'Korte analyse door de studio. Ruby heeft nog geen analyse gemaakt; dat doet ze op zondag.' : 'Korte analyse door de studio. Ruby maakt zondag je volgende analyse.'));
   host.append(top);
@@ -8683,7 +8712,9 @@ function renderActs(){
       box.append(head);
       if (x.waarom) box.append(mk('span', 'an-actwhy', x.waarom));
       if (x.actie) box.append(mk('span', '', x.actie));
-      if (x.opdracht) box.append(copyBtn(x.teamlid ? `Kopieer opdracht voor ${x.teamlid}` : 'Kopieer opdracht', x.opdracht));
+      // Kopieer of Wachtrij, net als elke opdracht in de studio; zonder opdracht maakt de studio er een uit het teamlid en de actie (studioversie 19)
+      const opdracht = x.opdracht || (x.teamlid && TEAM[x.teamlid] && x.actie ? `${TEAM[x.teamlid].cmd}, ${x.actie.charAt(0).toLowerCase()}${x.actie.slice(1)}` : null);
+      if (opdracht) box.append(CS.opdrachtBlok ? CS.opdrachtBlok(opdracht) : copyBtn('Kopieer opdracht', opdracht));
       grid.append(box);
     });
     host.append(grid);
@@ -8762,6 +8793,63 @@ async function teamUpdate(url){
   return {regels: regels.slice(keuze.i, j), titel: keuze.titel, datum: keuze.datum, sleutel: url + '#' + (keuze.datum || keuze.titel)};
 }
 CS.teamUpdate = teamUpdate; // ook voor Home
+/* Alle updates op de pagina van een teamlid, nieuwste eerst (studioversie 19). Elk kopje of elke subpagina
+   met een datum is een update; kopjes zonder datum horen bij de update erboven. Zonder datums: de ene
+   update van teamUpdate. Een subpagina laadt pas als je hem openklapt. */
+async function alleUpdates(url){
+  const inhoud = inhoudVan(await CS.paginaTekst(url));
+  if (!inhoud) return [];
+  const subs = [...inhoud.matchAll(/<page url="([^"]+)"[^>]*>\s*([\s\S]*?)\s*<\/page>/g)].map((m, i) => ({soort:'sub', url: m[1], titel: m[2].replace(/<[^>]+>/g, '').trim(), i}))
+    .filter(s => !/^voor de planning$/i.test(s.titel));
+  subs.forEach(s => { s.datum = datumUit(s.titel); });
+  const regels = naarRegels(inhoud);
+  const lijst = [];
+  regels.forEach((r, i) => {
+    if (!isKop(r) || GEEN_UPDATE.test(r.trim())) return;
+    const datum = datumUit(r); if (!datum) return;
+    let j = i + 1; while (j < regels.length && !(isKop(regels[j]) && kopNiveau(regels[j]) <= kopNiveau(r))) j++;
+    lijst.push({soort:'kop', i, titel: r.replace(/^#+\s*/, '').trim(), datum, regels: regels.slice(i + 1, j), sleutel: url + '#' + datum});
+  });
+  subs.filter(s => s.datum).forEach(s => lijst.push(Object.assign(s, {sleutel: s.url})));
+  lijst.sort((a, b) => b.datum.localeCompare(a.datum) || (a.soort === 'sub' ? b.i - a.i : a.i - b.i));
+  if (!lijst.length){
+    const u = await teamUpdate(url);
+    if (!u) return [];
+    return [Object.assign({}, u, {regels: u.regels[0] && isKop(u.regels[0]) ? u.regels.slice(1) : u.regels})];
+  }
+  return lijst.slice(0, 12);
+}
+async function laadSubUpdate(u){
+  const r = naarRegels(inhoudVan(await CS.paginaTekst(u.url)));
+  return zonderBlok(r, 'doel').filter(x => !/^\s*Gemaakt:\s*\d{4}-\d{2}-\d{2}/.test(x) && !/^#+\s*Analyse\s*$/i.test(x.trim()));
+}
+const datumLang = iso => { const [j, m, d] = iso.split('-'); return Number(d) + ' ' + MAANDEN[Number(m) - 1] + (Number(j) !== new Date().getFullYear() ? ' ' + j : ''); };
+/* De updates als uitklapblokken: de nieuwste open, de rest dicht (studioversie 19) */
+function updatesLijst(lijst){
+  const wrap = el('div', {class:'team-updates'});
+  lijst.forEach((u, n) => {
+    const body = el('div', {class:'team-updatebody'});
+    const rest = u.datum ? u.titel.replace(/\d{4}-\d{2}-\d{2}/, '').replace(new RegExp('\\d{1,2}\\s+(' + MAANDEN.join('|') + ')\\s+\\d{4}', 'i'), '').replace(/^[\s\-·:,]+|[\s\-·:,]+$/g, '').trim() : '';
+    const det = el('details', {class:'team-update'},
+      el('summary', {}, el('b', {text: u.datum ? datumLang(u.datum) : (u.titel || 'Update')}), rest ? el('span', {class:'zacht-tekst', text: rest}) : null, n === 0 ? el('span', {class:'team-nieuwst', text:'nieuwste'}) : null),
+      body);
+    let gevuld = false;
+    const vul = async () => {
+      if (gevuld) return; gevuld = true;
+      if (!u.regels && u.soort === 'sub'){
+        body.appendChild(el('div', {class:'laden', text:'Laden'}));
+        try{ u.regels = await laadSubUpdate(u); }
+        catch(e){ body.innerHTML = ''; body.appendChild(el('div', {class:'banner let-op', text: CS.foutTekst(e, 'Notion')})); gevuld = false; return; }
+        body.innerHTML = '';
+      }
+      body.appendChild((u.regels || []).some(r => r.trim()) ? tekstNaarBlokken(u.regels) : el('p', {class:'zacht-tekst', text:'Deze update is leeg.'}));
+    };
+    det.addEventListener('toggle', () => { if (det.open) vul(); });
+    if (n === 0){ det.open = true; vul(); }
+    wrap.appendChild(det);
+  });
+  return wrap;
+}
 CS.datumKort = iso => { if (!iso) return ''; const [, m, d] = iso.split('-'); return Number(d) + ' ' + MAANDEN[Number(m) - 1]; };
 /* Gelezen updates: wat je op Home of op Team opende, staat niet meer onder Nieuwe update van je team */
 let gelezen = null;
@@ -8774,9 +8862,10 @@ CS.markeerGelezen = async (naam, sleutel) => {
   if (!CS.staat.demo){ try{ await CS.dbZet('instellingen/team-gelezen', g); }catch(e){ console.warn('Gelezen bewaren lukte niet', e); } }
 };
 CS.openTeamlid = naam => { gekozenLid = naam; return CS.toonScherm('team'); };
+const CMD = {hanna:'@haakjes', viggo:'@viggo', cato:'@cato', koen:'@koen', daan:'@daan', puk:'@puk', ruby:'@ruby', sam:'@sam'};
 function tekstNaarBlokken(regels){
   const uit = el('div', {class:'update-tekst'});
-  let lijst = null;
+  let lijst = null, laatsteActie = '';
   const inline = (n, s) => { s.split(/(\*\*[^*]+\*\*)/).forEach(d => { if (/^\*\*[^*]+\*\*$/.test(d)) n.appendChild(el('b', {text: d.slice(2, -2)})); else if (d) n.appendChild(document.createTextNode(d.replace(/\*([^*]+)\*/g, '$1'))); }); return n; };
   for (const r of regels){
     const s = r.trim();
@@ -8793,7 +8882,17 @@ function tekstNaarBlokken(regels){
       uit.appendChild(CS.opdrachtBlok ? CS.opdrachtBlok(tekst) : el('p', {class:'update-veld'}, el('b', {text: 'Opdracht: '}), el('span', {class:'update-code', text: tekst})));
       continue;
     }
-    if (label){ uit.appendChild(inline(el('p', {class:'update-veld'}, el('b', {text: label[1] + ': '})), label[2])); continue; }
+    if (label){
+      uit.appendChild(inline(el('p', {class:'update-veld' + (label[1] === 'Teamlid' ? ' update-teamlid' : '')}, el('b', {text: label[1] + ': '})), label[2]));
+      if (label[1] === 'Actie') laatsteActie = label[2];
+      // Zonder regel Opdracht: de studio maakt hem uit het teamlid en de actie, met Kopieer en Wachtrij (studioversie 19)
+      if (label[1] === 'Teamlid' && CS.opdrachtBlok){
+        const volgende = regels.slice(regels.indexOf(r) + 1).find(x => x.trim());
+        const cmd = CMD[String(label[2]).trim().toLowerCase().split(/\s+/)[0]];
+        if (cmd && !(volgende && /^\s*Opdracht:/.test(volgende)) && laatsteActie) uit.appendChild(CS.opdrachtBlok(cmd + ', ' + laatsteActie.charAt(0).toLowerCase() + laatsteActie.slice(1)));
+      }
+      continue;
+    }
     uit.appendChild(inline(el('p'), s.replace(/^>\s*/, '')));
   }
   return uit;
@@ -8802,7 +8901,7 @@ let gekozenLid = null;
 CS.registreer({id:'team', naam:'Team', icoon:'team', volgorde: 40, toon: async w => {
   CS.schermKop(w, 'TEAM', [
     ['Je team', 'Je contentteam bestaat uit acht teamleden. Elk teamlid heeft een eigen taak: Hanna vangt haakjes, Viggo vindt de verhalen in je week, Cato schrijft je captions in jouw stem en Koen controleert alles voordat het naar buiten gaat. Daan zet je designs klaar, Puk plant je posts in, Ruby leest je cijfers en Sam kijkt wat er in je niche werkt.'],
-    ['Wat je hier ziet', 'Klik op een teamlid en je leest de laatste update van dat teamlid: wat er deze week gedaan is en wat er klaarstaat. Die updates staan in Notion, in je teamdatabase, met de nieuwste bovenaan. Met Open in Notion zie je ook de eerdere updates.'],
+    ['Wat je hier ziet', 'Klik op een teamlid en je leest de laatste update van dat teamlid: wat er deze week gedaan is en wat er klaarstaat. De nieuwste update staat open; klik op een datum om een eerdere update open of dicht te klappen.'],
     ['Hoe het bijgewerkt wordt', 'Elke zondag schrijft je team de updates in Notion, in dezelfde ronde waarin je de zondagmail krijgt. Klik op Vernieuwen in het menu als je de nieuwste wilt zien.']
   ]);
   const rij = el('div', {class:'team-rij'});
@@ -8832,15 +8931,14 @@ CS.registreer({id:'team', naam:'Team', icoon:'team', volgorde: 40, toon: async w
   // Niemand vooraf gekozen: je kiest zelf wie je wilt lezen. Kwam je net van een teamlid, dan blijft dat open.
   const eerst = leden.find(l => l.naam === gekozenLid);
   if (eerst) kies(eerst);
-  else detail.appendChild(el('p', {class:'zacht-tekst', style:{margin:'18px 4px', textAlign:'center'}, text:'Klik op een teamlid om de laatste update te lezen.'}));
+  else detail.appendChild(el('p', {class:'zacht-tekst', style:{margin:'18px 4px', textAlign:'center'}, text:'Klik op een teamlid om de updates te lezen.'}));
 }});
 async function toonLid(lid, d){
   d.innerHTML = '';
-  // Naam en Open in Notion onder elkaar, samen verticaal gecentreerd naast de foto
+  // Naam naast de foto; Open in Notion is weg, de studio is je werkplek (studioversie 19)
   const kop = el('div', {class:'lid-kop'}, rond(lid.naam),
     el('div', {class:'lid-naamblok', style:{display:'grid', gap:'10px', justifyItems:'start', alignContent:'center'}},
-      el('h2', {}, lid.naam + ' ', el('span', {class:'rol', text: lid.rol})),
-      lid.rij && lid.rij.url ? el('a', {class:'knop klein', href: lid.rij.url, target:'_blank', rel:'noopener'}, 'Open in Notion') : null));
+      el('h2', {}, lid.naam + ' ', el('span', {class:'rol', text: lid.rol}))));
   const inhoud = el('div', {});
   d.appendChild(el('section', {class:'lid-detail'}, kop, inhoud));
   // Je team vraagt: dezelfde vragen als op Home, alleen die van dit teamlid (studioversie 11)
@@ -8848,14 +8946,19 @@ async function toonLid(lid, d){
     const plek = el('div', {}); d.insertBefore(plek, d.firstChild);
     CS.vragen.laad().then(l => { if ((l || []).some(v => v.wie === lid.naam) && plek.isConnected) plek.appendChild(CS.vragen.kaart({wie: lid.naam})); }).catch(() => {});
   }
-  if (CS.staat.demo){ inhoud.appendChild(el('p', {class:'zacht-tekst', text:'Voorbeeldweergave: hier staat de laatste update van ' + lid.naam + ' uit je teamdatabase in Notion.'})); return; }
+  if (CS.staat.demo){
+    inhoud.appendChild(updatesLijst([
+      {titel: '7 december 2026', datum: '2026-12-07', regels: ['Voorbeeldweergave: hier staat de nieuwste update van ' + lid.naam + ' uit je teamdatabase in Notion.']},
+      {titel: '30 november 2026', datum: '2026-11-30', regels: ['Een eerdere update. Klik op de datum om hem in of uit te klappen.']}]));
+    return;
+  }
   if (!lid.rij){ inhoud.appendChild(el('p', {class:'zacht-tekst', text: lid.naam + ' staat nog niet in je teamdatabase in Notion. Zodra er een rij voor ' + lid.naam + ' is, staat de laatste update hier.'})); return; }
-  inhoud.appendChild(el('div', {class:'laden', text:'De laatste update laden'}));
+  inhoud.appendChild(el('div', {class:'laden', text:'De updates laden'}));
   try{
-    const u = await teamUpdate(lid.rij.url);
+    const lijst = await alleUpdates(lid.rij.url);
     inhoud.innerHTML = '';
-    if (!u || !u.regels.some(r => r.trim())) inhoud.appendChild(el('p', {class:'zacht-tekst', text:'Er staat nog geen update op deze pagina.'}));
-    else { inhoud.appendChild(tekstNaarBlokken(u.regels)); CS.markeerGelezen(lid.naam, u.sleutel); }
+    if (!lijst.length) inhoud.appendChild(el('p', {class:'zacht-tekst', text:'Er staat nog geen update op deze pagina.'}));
+    else { inhoud.appendChild(updatesLijst(lijst)); CS.markeerGelezen(lid.naam, lijst[0].sleutel); }
   }catch(e){ inhoud.innerHTML = ''; inhoud.appendChild(el('div', {class:'banner let-op', text: CS.foutTekst(e, 'Notion')})); }
 }
 

@@ -103,7 +103,7 @@ Gemaakt: [JJJJ-MM-DD UU:MM]
 [het doel van de pagina Analyses van Ruby]
 
 ## Analyse
-[drie tot vijf zinnen in de je-vorm]
+[twee of drie korte zinnen in de je-vorm en in gewone taal: wat goed ging, wat achterbleef en wat dat voor deze week betekent. Hooguit twee cijfers, geen vaktermen zonder uitleg.]
 
 ## Focus
 
