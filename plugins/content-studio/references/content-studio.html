@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="16">
+<meta name="content-studio-versie" content="17">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -441,8 +441,10 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-raster>:nth-child(1){grid-area:week}.home-raster>:nth-child(2){grid-area:cijfers}.home-raster>:nth-child(3){grid-area:links}.home-raster>:nth-child(4){grid-area:rechts}
 .home-vol .home-raster{grid-template-rows:auto minmax(0,1fr)}
 .home-stapel.home-links{grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
-/* Je team vraagt zo hoog als nodig, Uit je contentbrein vult de rest (studioversie 13) */
-.home-stapel.home-links{grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto}
+/* Focuspunten vult de ruimte, Je team vraagt eronder zo hoog als nodig (studioversie 17) */
+.home-stapel.home-links{grid-template-rows:minmax(0,1fr) auto;grid-auto-rows:auto}
+.home-focus .home-taak{grid-template-columns:auto minmax(0,1fr) auto}
+.home-wie{font-size:11.5px;font-weight:600;color:var(--merk-accent);background:var(--vlak);border-radius:999px;padding:2px 9px;white-space:nowrap}
 .home-vol .home-raster>:nth-child(3),.home-vol .home-raster>:nth-child(4){min-height:0}
 .home-kop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .home-vol .home-weekkaart,.home-weekkaart{grid-template-rows:auto auto auto;padding:14px 20px 18px;gap:8px}
@@ -8114,6 +8116,22 @@ function toggleFocus(item, checked){
   renderActs();
 }
 
+// Voor Home: de focuspunten van Ruby, met afvinken (studioversie 17)
+CS.ruby = {
+  laad: async () => {
+    const vers = FV.ververstOp || 0;
+    const taken = [laadAfgevinkt()];
+    if (!A.rubyGeladen || A.rubyGeladen < vers || Date.now() - A.rubyGeladen > 6 * 3600 * 1000) taken.push(laadRuby().then(() => { A.rubyGeladen = Date.now(); }));
+    await Promise.all(taken.map(t => Promise.resolve(t).catch(e => console.warn(e))));
+    return CS.ruby.nu();
+  },
+  nu: () => hasRuby() ? A.ruby : null,
+  fout: () => A.rubyError,
+  isAf: isDone,
+  vink: toggleFocus,
+  team: naam => TEAM[naam] || null
+};
+
 /* ---------- het scherm ---------- */
 function periodeKnoppen(){
   const seg = mk('div', 'fv-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Periode');
@@ -9528,24 +9546,35 @@ function teamKaart(){
   return kaart('Nieuwe update van je team', lijst);
 }
 
-/* ---------- Uit je contentbrein (studioversie 13) ----------
-   Onder Je team vraagt: je ideeën zonder datum. Klik opent het Contentbrein. */
-function breinKaart(){
-  const lijst = el('div', {class:'home-lijst'}, el('div', {class:'laden', text:'Je ideeën laden'}));
-  const W = () => CS.fv && CS.fv.werkplek;
-  const teken = () => {
+/* ---------- Focuspunten (studioversie 17) ----------
+   Boven Je team vraagt: de drie focuspunten uit de nieuwste analyse van Ruby. Afvinken werkt
+   hetzelfde als op Analyses. Het blok Uit je contentbrein is weg: dat hoort niet op een dashboard. */
+function focusKaart(){
+  const lijst = el('div', {class:'home-lijst home-focus'}, el('div', {class:'laden', text:'De focuspunten van Ruby laden'}));
+  const R = CS.ruby;
+  const teken = ruby => {
     lijst.innerHTML = '';
-    const ideeen = (W() && W().ideeen ? W().ideeen() : []).filter(p => !p.datum);
-    if (!ideeen.length){ lijst.appendChild(el('p', {class:'home-leeg', text:'Je contentbrein is leeg. Zeg in Claude "zet dit in mijn contentbrein", of laat Hanna nieuwe haakjes maken.'})); return; }
-    for (const p of ideeen.slice(0, 5)){
-      const meta = [p.bron ? 'van ' + p.bron : null, p.soort || null, p.pillar || null].filter(Boolean).join(' · ');
-      lijst.appendChild(el('button', {type:'button', class:'home-item', title:'Open je contentbrein', onclick: () => CS.toonScherm('contentbrein')},
-        el('b', {text: p.haakje || '(zonder haakje)'}), meta ? el('span', {text: meta}) : null));
+    const punten = ruby ? (ruby.focus || []).slice(0, 3) : [];
+    if (!punten.length){
+      const fout = R && R.fout();
+      lijst.appendChild(el('p', {class:'home-leeg', text: fout || 'Ruby zet hier elke week drie focuspunten neer, uit haar analyse van je cijfers.'}));
+      return;
     }
-    if (ideeen.length > 5) lijst.appendChild(el('p', {class:'home-leeg', text: '+' + (ideeen.length - 5) + ' meer in je contentbrein'}));
+    punten.forEach((x, i) => {
+      const vak = el('input', {type:'checkbox', 'aria-label': 'Afvinken: ' + x.titel});
+      vak.checked = R.isAf(x);
+      const tekst = el('span', {class:'home-taaktekst'},
+        el('b', {text: (i + 1) + '. ' + x.titel}),
+        x.actie || x.waarom ? el('span', {text: x.actie || x.waarom}) : null);
+      const rij = el('label', {class:'home-item home-taak' + (vak.checked ? ' klaar' : ''), title: x.waarom || ''}, vak, tekst,
+        x.teamlid ? el('span', {class:'home-wie', text: x.teamlid}) : null);
+      vak.addEventListener('change', () => { R.vink(x, vak.checked); rij.classList.toggle('klaar', vak.checked); });
+      lijst.appendChild(rij);
+    });
   };
-  Promise.resolve(W() && W().laad ? W().laad() : null).then(() => W() && W().haakjes ? W().haakjes() : null).catch(() => {}).then(teken);
-  return kaartMetKnop('Uit je contentbrein', CS.knop('Naar Contentbrein', {soort:'klein', klik: () => CS.toonScherm('contentbrein')}), lijst);
+  if (!R) teken(null);
+  else { const nu = R.nu(); if (nu) teken(nu); R.laad().then(teken).catch(() => teken(R.nu())); }
+  return kaartMetKnop('Focuspunten', CS.knop('Naar Analyses', {soort:'klein', klik: () => CS.toonScherm('analyses')}), lijst);
 }
 
 /* ---------- Cijfers deze week ---------- */
@@ -9586,7 +9615,7 @@ CS.registreer({id:'home', naam:'Home', kop:'Studio', icoon:'home', volgorde: 5, 
   // Boven: Content deze week met Cijfers deze week ernaast. Onder twee helften: links Je team vraagt, rechts Te doen.
   // De teamupdates staan op Team (7 dec 2026)
   w.appendChild(el('div', {class:'home-raster'}, dezeWeek(), cijferKaart(),
-    el('div', {class:'home-stapel home-links'}, CS.vragen ? CS.vragen.kaart(opties) : null, breinKaart()),
+    el('div', {class:'home-stapel home-links'}, focusKaart(), CS.vragen ? CS.vragen.kaart(opties) : null),
     teDoen()));
 }});
 })();
