@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="24">
+<meta name="content-studio-versie" content="25">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -8498,14 +8498,15 @@ function parseAnalysis(text){
   const content = pageText(text);
   const when = content.match(/Gemaakt:\s*(\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}:\d{2}))?/);
   const focus = sectionOf(content, 'Focus').split(/\n(?=### )/).map(chunk => {
-    const lines = chunk.split('\n'), head = (lines.shift() || '').replace(/^###\s*/, '');
+    // Ruby zet Waarom, Actie, Teamlid en Opdracht met <br> in één alinea: elk krijgt een eigen regel (studioversie 25)
+    const lines = chunk.replace(/<br\s*\/?>/gi, '\n').split('\n'), head = (lines.shift() || '').replace(/^###\s*/, '');
     if (!head.trim()) return null;
     const item = {titel: cleanMd(head).replace(/^\d+\.\s*/, ''), waarom: '', actie: '', teamlid: null, opdracht: null};
     lines.forEach(l => {
       const f = cleanMd(l).match(/^(Waarom|Actie|Teamlid|Opdracht):\s*([\s\S]*)$/i);
       if (!f) return;
       const k = f[1].toLowerCase(), v = f[2].trim();
-      if (k === 'teamlid') item.teamlid = TEAM[v] ? v : null;
+      if (k === 'teamlid'){ const n = Object.keys(TEAM).find(t => v.toLowerCase().includes(t.toLowerCase())); item.teamlid = n || null; }
       else if (k === 'opdracht') item.opdracht = v || null;
       else item[k] = v;
     });
