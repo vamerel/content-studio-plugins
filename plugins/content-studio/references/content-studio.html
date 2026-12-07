@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="17">
+<meta name="content-studio-versie" content="18">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -441,10 +441,20 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-raster>:nth-child(1){grid-area:week}.home-raster>:nth-child(2){grid-area:cijfers}.home-raster>:nth-child(3){grid-area:links}.home-raster>:nth-child(4){grid-area:rechts}
 .home-vol .home-raster{grid-template-rows:auto minmax(0,1fr)}
 .home-stapel.home-links{grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
-/* Focuspunten vult de ruimte, Je team vraagt eronder zo hoog als nodig (studioversie 17) */
-.home-stapel.home-links{grid-template-rows:minmax(0,1fr) auto;grid-auto-rows:auto}
-.home-focus .home-taak{grid-template-columns:auto minmax(0,1fr) auto}
-.home-wie{font-size:11.5px;font-weight:600;color:var(--merk-accent);background:var(--vlak);border-radius:999px;padding:2px 9px;white-space:nowrap}
+/* Focuspunten: drie tegels naast elkaar, zo hoog als nodig; Je team vraagt eronder vult de rest (studioversie 18) */
+.home-stapel.home-links{grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto}
+.home-vol .home-focuskaart{grid-template-rows:auto auto}
+.home-focusraster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.home-focusraster.leeg{grid-template-columns:minmax(0,1fr)}
+.home-focustegel{position:relative;display:grid;align-content:start;gap:6px;background:var(--vlak-2);border-radius:10px;padding:10px 12px 11px;cursor:pointer;min-width:0}
+.home-focustegel:hover{background:color-mix(in srgb, var(--vlak-2) 70%, var(--lijn))}
+.home-focustegel b{font-weight:600;font-size:13.5px;line-height:1.3;padding-right:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-focusnr{font-family:var(--font-kop);font-size:12px;color:var(--merk-accent);font-weight:700}
+.home-focustegel input{position:absolute;top:9px;right:10px;width:17px;height:17px;margin:0;accent-color:var(--merk-accent);cursor:pointer}
+.home-focuswie{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--zacht)}
+.home-focuswie img{width:20px;height:20px;border-radius:50%;object-fit:cover;object-position:center top}
+.home-focustegel.klaar b{text-decoration:line-through;color:var(--zacht)}
+@media (max-width: 600px){.home-focusraster{grid-template-columns:minmax(0,1fr)}}
 .home-vol .home-raster>:nth-child(3),.home-vol .home-raster>:nth-child(4){min-height:0}
 .home-kop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .home-vol .home-weekkaart,.home-weekkaart{grid-template-rows:auto auto auto;padding:14px 20px 18px;gap:8px}
@@ -1086,6 +1096,9 @@ button.info,.info-houder,.fv-info{display:none!important}
 /* Kop Caption: knoppen rechts, verticaal gecentreerd naast de kop (7 dec 2026) */
 .fv-capkop{flex-wrap:wrap}
 .fv-capkop .fv-werk{margin:0;justify-content:flex-end;align-items:center}
+/* Keur goed rechts op de regel met de datum (studioversie 18) */
+.fv-drij{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.fv-drij .fv-keur{flex:none;margin-left:auto}
 .fv-capkop .fv-werk .fv-weg{margin-left:0;color:inherit;width:29px;min-width:29px;height:29px;min-height:29px;padding:0;justify-content:center;align-items:center}
 .fv-capkop .fv-werk .fv-weg svg{width:16px;height:16px}
 .fv-editor{display:grid;gap:8px}
@@ -2094,7 +2107,9 @@ CS.gebruik = async naam => {
 /* ---------- Dicteren (studioversie 15) ----------
    Een microfoonknopje naast een tekstveld, met de dicteerfunctie van Claude. De woorden komen achter
    wat er al staat. Kan het niet (geen Chrome of Claude-app), dan blijft het knopje weg en typ je gewoon. */
-let dicteer = null, dicteerDoel = null, dicteerKnop = null, deelLengte = 0;
+let dicteer = null, dicteerDoel = null, dicteerKnop = null, deelLengte = 0, dicteerStaat = 'laden';
+// Kan de dicteerfunctie van Claude hier niet, dan blijft het knopje staan en zegt de klik hoe het wel kan (studioversie 18)
+const dicteerUitleg = () => melding('Inspreken van Claude werkt alleen in Chrome of Edge, of in het hoofdvenster van de Claude-app. Op Windows kun je ook dicteren met de Windows-toets + H.', 'fout');
 const dicteerZet = (veld, waarde) => { veld.value = waarde; veld.dispatchEvent(new Event('input', {bubbles: true})); };
 const dicteerKoppel = d => {
   d.onPartial(({text}) => {
@@ -2115,21 +2130,26 @@ const dicteerKoppel = d => {
     if (dicteerKnop){ dicteerKnop.classList.toggle('luistert', aan); dicteerKnop.setAttribute('aria-pressed', String(aan)); dicteerKnop.title = aan ? 'Stop met inspreken' : 'Inspreken'; }
     if (aan) return;
     if (dicteerDoel && deelLengte){ dicteerDoel.value = dicteerDoel.value.slice(0, dicteerDoel.value.length - deelLengte); deelLengte = 0; }
-    if (reason === 'unavailable') document.querySelectorAll('.dicteer-knop').forEach(b => { b.hidden = true; });
+    if (reason === 'unavailable'){ dicteerStaat = 'nee'; dicteerUitleg(); }
     else if (reason === 'rate_limited') melding('Inspreken lukt even niet. Probeer het zo nog eens.', 'fout');
     else if (reason === 'upstream_error') melding('Inspreken lukte niet. Controleer je microfoon en probeer het opnieuw.', 'fout');
   });
 };
 CS.dicteerKnop = veld => {
   const b = knop('', {soort: 'klein stil dicteer-knop', icoon: 'microfoon', label: 'Inspreken', titel: 'Inspreken'});
-  b.hidden = true; b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-pressed', 'false');
   CS.gebruik('dictation').then(d => {
-    if (!d) return;
+    if (!d){ if (!dicteer) dicteerStaat = 'nee'; return; }
     if (!dicteer){ dicteer = d; dicteerKoppel(d); }
-    b.hidden = false;
+    dicteerStaat = 'ja';
   });
   b.addEventListener('click', () => {
-    if (!dicteer) return;
+    if (!dicteer || dicteerStaat === 'nee'){
+      veld.focus();
+      if (dicteerStaat === 'laden') melding('Inspreken wordt nog klaargezet. Probeer het over een paar seconden nog eens.');
+      else dicteerUitleg();
+      return;
+    }
     if (dicteer.active() && dicteerDoel === veld){ dicteer.stop().catch(() => {}); return; }
     if (dicteerDoel && dicteerDoel !== veld && deelLengte){ dicteerDoel.value = dicteerDoel.value.slice(0, dicteerDoel.value.length - deelLengte); }
     if (dicteerKnop && dicteerKnop !== b){ dicteerKnop.classList.remove('luistert'); dicteerKnop.setAttribute('aria-pressed', 'false'); dicteerKnop.title = 'Inspreken'; }
@@ -2138,7 +2158,7 @@ CS.dicteerKnop = veld => {
     dicteer.start().then(() => { b.classList.add('luistert'); b.setAttribute('aria-pressed', 'true'); }).catch(e => {
       const c = e && e.code;
       if (c === 'not_granted') melding('Je hebt inspreken niet toegestaan. Je kunt het weer aanzetten in de machtigingen van de studio.', 'fout');
-      else if (c === 'unavailable'){ document.querySelectorAll('.dicteer-knop').forEach(x => { x.hidden = true; }); melding('Inspreken werkt hier niet. Typ je tekst gewoon in.', 'fout'); }
+      else if (c === 'unavailable'){ dicteerStaat = 'nee'; dicteerUitleg(); }
       else if (c === 'rate_limited') melding('Inspreken lukt even niet. Probeer het zo nog eens.', 'fout');
       else if (c && c !== 'dismissed' && c !== 'stopped') melding('Inspreken lukte niet. Probeer het opnieuw.', 'fout');
     });
@@ -6258,8 +6278,9 @@ function tekenDetail(S){
     const a = mk('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.title = tekst;
     a.append(mk('span', 'fv-lang', tekst), mk('span', 'fv-kort', kort), ' ↗'); links.append(a);
   };
-  if (it.link && it.link !== 'voorbeeld') link(it.link, 'Open de slides', 'Slides');
-  link((p && p.url) || it.notionUrl, 'Open in Notion', 'Notion');
+  // Live: alleen Bekijk op Instagram. Nog niet live: Open de slides; Open in Notion is weg, alles kan hier (studioversie 18)
+  const isLive = !isPlan || status === 'Live';
+  if (!isLive && it.link && it.link !== 'voorbeeld') link(it.link, 'Open de slides', 'Slides');
   // Nog geen design: de knop staat bij een post in planning onder de slides, naast Bewerk caption (zie 4b-werkplek.js, 7 dec 2026).
   // Alleen als die rij er niet is (live of bezig), blijft hij hier bovenaan.
   if (p && isPlan && CS.wachtOpDesign(p) && (!FV.werkplek || !p.id || ['Live', 'Bezig'].includes(p.status))){
@@ -6269,7 +6290,7 @@ function tekenDetail(S){
     links.append(b);
   }
   // Bekijk op Instagram blijft bovenaan, even groot als de knop Kalender (7 dec 2026)
-  if (!isPlan) link(it.permalink, 'Bekijk op Instagram', 'Instagram');
+  if (isLive) link(it.permalink, 'Bekijk op Instagram', 'Instagram');
   top.append(meta);
   if (links.childNodes.length) top.append(links);
   dnav.prepend(top);
@@ -6586,14 +6607,26 @@ W.detail = (S, it, capBox, captionTekst) => {
     capBox.append(editor(it, cap.caption || '')); return;
   }
   const rij = mk('div', 'fv-werk');
-  // Eén eindakkoord op de complete post (studioversie 11): Concept, of een reel op Video als je hebt gefilmd
+  // Eén eindakkoord op de complete post (studioversie 11): Concept, of een reel op Video als je hebt gefilmd.
+  // Keur goed staat rechts op de regel met de datum (studioversie 18)
   if (p.status === 'Concept' || p.status === 'Video'){
     const doel = keurDoel(p);
-    rij.append(knop('Keur goed', {soort: 'hoofd klein', icoon: 'klaar', titel: p.status === 'Video' ? `Gefilmd? De status gaat naar ${doel} en Puk plant hem in` : `De post is af. De slides gaan naar Google Drive, de status naar ${doel} en Puk plant hem in`, klik: () => CS.keurGoed ? CS.keurGoed(p, () => FV.herteken()) : FV.zetStatus(it, doel)}));
+    const keur = knop('Keur goed', {soort: 'hoofd klein fv-keur', icoon: 'klaar', titel: p.status === 'Video' ? `Gefilmd? De status gaat naar ${doel} en Puk plant hem in` : `De post is af. De slides gaan naar Google Drive, de status naar ${doel} en Puk plant hem in`, klik: () => CS.keurGoed ? CS.keurGoed(p, () => FV.herteken()) : FV.zetStatus(it, doel)});
+    const dd = S.detail && S.detail.querySelector('.fv-ddate');
+    if (dd){ const regel = mk('div', 'fv-drij'); dd.replaceWith(regel); regel.append(dd, keur); }
+    else rij.append(keur);
   }
-  if (!cap.laden && !cap.fout) rij.append(knop(captionTekst ? 'Bewerk caption' : 'Schrijf caption', {soort: 'klein', klik: () => { bewerken.add(p.id); FV.tekenDetailOpnieuw(); }}));
-  // Nog geen design: Maak het design staat hier, naast Bewerk caption en in dezelfde stijl (7 dec 2026)
-  if (CS.wachtOpDesign && CS.wachtOpDesign(p)) rij.append(knop('Maak het design', {soort: 'klein', titel: 'Maak het design in de Design Studio', klik: () => { FV.hideTip(); CS.openDesign(p); }}));
+  if (!cap.laden && !cap.fout){
+    if (captionTekst) rij.append(knop('Bewerk caption', {soort: 'klein', klik: () => { bewerken.add(p.id); FV.tekenDetailOpnieuw(); }}));
+    else {
+      // Nog geen caption: brief Cato, laat Cato schrijven, of schrijf hem zelf (studioversie 18)
+      if (CS.briefCato) rij.append(knop('Brief Cato', {soort: 'klein', titel: 'Vertel Cato wat er in de caption moet: een moment, een voorbeeld, een klantvraag', klik: () => CS.briefCato(p)}));
+      if (CS.catoSchrijft) rij.append(knop('Cato schrijft', {soort: 'klein', titel: 'Geef Cato de opdracht om de caption te schrijven', klik: () => CS.catoSchrijft(p)}));
+      rij.append(knop('Zelf schrijven', {soort: 'klein', titel: 'Schrijf de caption zelf', klik: () => { bewerken.add(p.id); FV.tekenDetailOpnieuw(); }}));
+    }
+  }
+  // Maak het design verschijnt als de caption er is (studioversie 18)
+  if (captionTekst && CS.wachtOpDesign && CS.wachtOpDesign(p)) rij.append(knop('Maak het design', {soort: 'klein', titel: 'Maak het design in de Design Studio', klik: () => { FV.hideTip(); CS.openDesign(p); }}));
   // Haal weg: alleen het prullenbakje, in dezelfde knopstijl als Bewerk caption en Maak het design (7 dec 2026)
   rij.append(knop('', {soort: 'klein fv-weg', icoon: 'weg', label: 'Haal weg', titel: 'Haal deze post weg', klik: () => haalWeg(it)}));
   // De knoppen staan rechts naast de kop Caption (7 dec 2026)
@@ -7678,7 +7711,8 @@ const inhoudVan = t => { const s = String(t || ''); return (s.match(/<content>([
 const briefingUit = t => ((inhoudVan(t).match(/(?:^|\n)#{1,3}\s*Briefing\s*\n([\s\S]*?)(?=\n#{1,3}\s|$)/i) || [])[1] || '').trim();
 const datumNL = iso => FV.parseDay(iso.slice(0, 10)).toLocaleDateString('nl-NL', {weekday: 'short', day: 'numeric', month: 'short'}).replace('.', '');
 
-CS.registreer({id: 'contentbrein', naam: 'Contentbrein', icoon: 'brein', volgorde: 15, toon: async w => {
+// In de kopbalk staat naast het logo Content alleen Brein (studioversie 18)
+CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'brein', volgorde: 15, toon: async w => {
   const lijst = el('div', {class: 'cb-lijst'});
   const herlaad = async () => { if (!CS.staat.demo){ try{ await CS.laadPosts(); }catch(e){ console.warn(e); } } teken(); };
   CS.schermKop(w, 'CONTENTBREIN', [
@@ -7769,6 +7803,42 @@ async function bewaarBriefing(p, oud, nieuw){
   }
   CS.cache.paginas.delete(p.id);
 }
+/* Brief Cato en Cato schrijft: ook in het postpaneel van Planning, bij een post zonder caption (studioversie 18) */
+CS.briefCato = p => {
+  const brief = el('textarea', {rows: 6, 'aria-label': 'Briefing voor Cato', placeholder: 'Wat wil je vertellen? Een moment, een voorbeeld, een klantvraag.'});
+  const status = el('span', {class: 'zacht-tekst klein-tekst cb-status'});
+  let oud = null, v = null;
+  const laad = async () => {
+    if (oud !== null) return;
+    if (p.demo || CS.staat.demo){ oud = p.briefing || ''; brief.value = oud; return; }
+    status.textContent = 'Briefing laden...';
+    try{ oud = briefingUit(await CS.paginaTekst(p.id)); if (!brief.value) brief.value = oud; status.textContent = ''; }
+    catch(e){ oud = ''; status.textContent = 'Briefing laden lukte niet.'; }
+  };
+  const bewaar = knop('Bewaar briefing', {soort: 'hoofd', icoon: 'opslaan', klik: async () => {
+    await laad();
+    const nieuw = brief.value.trim();
+    if (nieuw === (oud || '').trim()){ v.sluit(); return; }
+    bewaar.disabled = true; status.textContent = 'Opslaan in Notion...';
+    try{
+      await bewaarBriefing(p, oud, nieuw);
+      oud = nieuw; if (p.demo || CS.staat.demo) p.briefing = nieuw;
+      CS.melding(CS.staat.demo ? 'Voorbeeld: in Notion is niets veranderd.' : 'Je briefing staat in Notion. Cato leest hem als ze de caption schrijft.');
+      v.sluit();
+    }catch(e){ bewaar.disabled = false; status.textContent = 'Opslaan lukte niet. ' + CS.foutTekst(e, 'Notion'); }
+  }});
+  const inhoud = el('div', {class: 'fv-nieuw'}, el('p', {}, el('b', {text: p.haakje || ''})), brief, el('div', {class: 'cb-briefvoet'}, status, CS.dicteerKnop(brief)));
+  v = CS.venster('Brief Cato', inhoud, [knop('Annuleren', {icoon: 'sluit', klik: () => v.sluit()}), bewaar]);
+  laad();
+  setTimeout(() => { try{ brief.focus(); }catch(e){} }, 30);
+};
+CS.catoSchrijft = p => {
+  let v = null;
+  const inhoud = el('div', {class: 'fv-nieuw'},
+    el('p', {text: 'Geef Cato de opdracht. Ze leest je briefing en schrijft de caption; Koen controleert hem.'}),
+    CS.opdrachtBlok(`@cato, maak de caption voor "${p.haakje}"`, p.url || p.id));
+  v = CS.venster('Cato schrijft de caption', inhoud, [knop('Klaar', {soort: 'hoofd', klik: () => v.sluit()})]);
+};
 function planIn(p, teken){
   const datum = el('input', {type: 'date', value: p.datum ? p.datum.slice(0, 10) : W().eersteVrijeDag(), 'aria-label': 'Publicatiedatum', style: {maxWidth: '220px'}});
   const fout = el('p', {class: 'fv-werkstatus'});
@@ -9546,35 +9616,39 @@ function teamKaart(){
   return kaart('Nieuwe update van je team', lijst);
 }
 
-/* ---------- Focuspunten (studioversie 17) ----------
-   Boven Je team vraagt: de drie focuspunten uit de nieuwste analyse van Ruby. Afvinken werkt
-   hetzelfde als op Analyses. Het blok Uit je contentbrein is weg: dat hoort niet op een dashboard. */
+/* ---------- Focuspunten (studioversie 17, tegels in 18) ----------
+   Boven Je team vraagt: de drie focuspunten uit de nieuwste analyse van Ruby, als drie tegels naast
+   elkaar met het steekwoord en wie het oppakt. Waarom en wat je doet staan in de uitlegballon en op
+   Analyses. Afvinken werkt hetzelfde als op Analyses. */
 function focusKaart(){
-  const lijst = el('div', {class:'home-lijst home-focus'}, el('div', {class:'laden', text:'De focuspunten van Ruby laden'}));
+  const vak = el('div', {class:'home-focusraster'}, el('div', {class:'laden', text:'De focuspunten van Ruby laden'}));
   const R = CS.ruby;
   const teken = ruby => {
-    lijst.innerHTML = '';
+    vak.innerHTML = '';
     const punten = ruby ? (ruby.focus || []).slice(0, 3) : [];
+    vak.classList.toggle('leeg', !punten.length);
     if (!punten.length){
       const fout = R && R.fout();
-      lijst.appendChild(el('p', {class:'home-leeg', text: fout || 'Ruby zet hier elke week drie focuspunten neer, uit haar analyse van je cijfers.'}));
+      vak.appendChild(el('p', {class:'home-leeg', text: fout || 'Ruby zet hier elke week drie focuspunten neer, uit haar analyse van je cijfers.'}));
       return;
     }
     punten.forEach((x, i) => {
-      const vak = el('input', {type:'checkbox', 'aria-label': 'Afvinken: ' + x.titel});
-      vak.checked = R.isAf(x);
-      const tekst = el('span', {class:'home-taaktekst'},
-        el('b', {text: (i + 1) + '. ' + x.titel}),
-        x.actie || x.waarom ? el('span', {text: x.actie || x.waarom}) : null);
-      const rij = el('label', {class:'home-item home-taak' + (vak.checked ? ' klaar' : ''), title: x.waarom || ''}, vak, tekst,
-        x.teamlid ? el('span', {class:'home-wie', text: x.teamlid}) : null);
-      vak.addEventListener('change', () => { R.vink(x, vak.checked); rij.classList.toggle('klaar', vak.checked); });
-      lijst.appendChild(rij);
+      const vink = el('input', {type:'checkbox', 'aria-label': 'Afvinken: ' + x.titel});
+      vink.checked = R.isAf(x);
+      const foto = x.teamlid ? (CS.TEAMFOTOS || {})[String(x.teamlid).toLowerCase()] : null;
+      const tegel = el('label', {class:'home-focustegel' + (vink.checked ? ' klaar' : '')},
+        el('span', {class:'home-focusnr', text: String(i + 1)}), vink,
+        el('b', {text: x.titel}),
+        x.teamlid ? el('span', {class:'home-focuswie'}, foto ? el('img', {src: foto, alt: ''}) : null, x.teamlid) : null);
+      const uitleg = [['Waarom', x.waarom], ['Wat je doet', x.actie]].filter(r => r[1]);
+      if (uitleg.length && CS.fv && CS.fv.setTip) CS.fv.setTip(tegel, uitleg);
+      vink.addEventListener('change', () => { R.vink(x, vink.checked); tegel.classList.toggle('klaar', vink.checked); });
+      vak.appendChild(tegel);
     });
   };
   if (!R) teken(null);
   else { const nu = R.nu(); if (nu) teken(nu); R.laad().then(teken).catch(() => teken(R.nu())); }
-  return kaartMetKnop('Focuspunten', CS.knop('Naar Analyses', {soort:'klein', klik: () => CS.toonScherm('analyses')}), lijst);
+  return el('section', {class:'home-kaart home-focuskaart'}, el('div', {class:'home-kop'}, el('h2', {text:'Focuspunten'}), CS.knop('Naar Analyses', {soort:'klein', klik: () => CS.toonScherm('analyses')})), vak);
 }
 
 /* ---------- Cijfers deze week ---------- */
