@@ -85,7 +85,7 @@ geval doe je het stil en ga je daarna door.
    `Content Studio/content-studio.html`, lees de studio eerst met de Artifact-tool (action
    `read`, `url` de link) en publiceer daarna met `url` de link en `file_path` de kopie. Laat
    `capabilities` weg, tenzij de lijst in sectie 2 van de afspraak veranderd is (bij een studio
-   met versie 7 of lager is dat zo: geef ze dan mee). Zet het nieuwe
+   met versie 14 of lager is dat zo: geef ze dan mee). Zet het nieuwe
    versienummer in de regel. Wat de gebruiker in de studio deed, staat in de database en
    blijft.
    Bij de stap naar versie 11 of hoger: zeg in twee regels wat nieuw is. Je keurt de complete

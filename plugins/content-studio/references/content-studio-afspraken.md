@@ -46,6 +46,7 @@ hier iets, pas dan alle vijf aan.
     "db": {},
     "assets": {},
     "downloads": true,
+    "dictation": {},
     "user": {}
   }
   ```
@@ -57,6 +58,9 @@ hier iets, pas dan alle vijf aan.
   planning) en `notion-delete-pages` (een post weghalen; Notion zet hem in de prullenbak) kwamen
   erbij. Werk je een studio met versie 7 of lager bij, geef dan `capabilities` mee zoals
   hierboven.
+- **Veranderd in studioversie 15:** `dictation` kwam erbij (het microfoonknopje bij de briefing
+  in het Contentbrein, met de dicteerfunctie van Claude). Werk je een studio met versie 14 of
+  lager bij, geef dan `capabilities` mee zoals hierboven.
 
 ## 3. De database van de studio
 
