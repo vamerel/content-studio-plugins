@@ -303,7 +303,8 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
    cover), laat je leeg; dat vult de gebruiker in de studio.
 7. **De terugval in Notion:** zet onder de caption op de Notion-pagina een ingeklapt blok
    **Slidetekst** met per slide één regel `Slide [n] · [naam van het template]: [tekst]`, als
-   gewone tekst, zonder codeblok. Staat het blok er al, vervang het. Zie
+   gewone tekst, zonder codeblok. Elke slide is een eigen alinea in het blok: nooit twee slides
+   op één regel, geen emoji en geen hoofdletters ervoor. Staat het blok er al, vervang het. Zie
    `references/pagina-opbouw.md`. Verander verder niets op de pagina: niet de Soort, niet de
    Hook, niet de caption. De status zet je pas in stap 3.
 8. **Vastleggen:** werk het logboek bij (zie **3. Foto's kiezen**) vóór je de volgende post

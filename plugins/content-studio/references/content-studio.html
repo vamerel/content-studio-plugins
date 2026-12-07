@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="19">
+<meta name="content-studio-versie" content="20">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -355,7 +355,7 @@ button.info:hover,button.info[aria-expanded="true"]{border-color:var(--tekst);co
 .aan-leeg{font-size:13px;color:var(--zacht)}
 /* Design en Contentbrein: de witte blokken blijven even breed, of Aandacht nodig nu open is of dicht (studioversie 13) */
 @media (min-width: 901px){
-  .hoofd-lijf:is([data-scherm="design"],[data-scherm="contentbrein"]):has(> .aandacht[hidden]) > .werkvlak{padding-right:calc(24px + 314px)}
+  .hoofd-lijf:is([data-scherm="contentbrein"]):has(> .aandacht[hidden]) > .werkvlak{padding-right:calc(24px + 314px)}
 }
 /* Inspreken: het microfoonknopje naast een tekstveld (studioversie 15) */
 .knop.dicteer-knop{padding:6px 8px}
@@ -511,6 +511,13 @@ button.info,.info-houder,.fv-info{display:none!important}
 .vr-antwoord textarea:focus{outline:2px solid var(--merk-accent);outline-offset:1px}
 .vr-knoppen{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .vr-status{font-size:12px;color:var(--zacht);margin-right:auto}
+/* Je team vraagt: alle knoppen even groot, ook Later en Inspreken (studioversie 20) */
+.vr-knoppen>.knop{height:34px;flex:1 1 0;min-width:0;padding:0 8px;justify-content:center;font-size:13px;box-sizing:border-box;white-space:nowrap}
+.vr-knoppen>.vr-status{flex-basis:100%;text-align:right}
+.vr-knoppen>.vr-status:empty{display:none}
+.vr-knoppen>.knop.stil{border-color:var(--lijn);background:var(--vlak)}
+.vr-knoppen>.knop.dicteer-knop{gap:6px}
+.vr-knoppen>.knop.dicteer-knop::after{content:"Inspreken"}
 .vr-klein{margin:0;font-size:12.5px;color:var(--zacht)}
 .vr-kiezen{display:grid;gap:12px}
 .vr-haakjes{display:grid;gap:6px;max-height:min(60vh,560px);overflow:auto;padding-right:2px}
@@ -1157,14 +1164,16 @@ button.info,.info-houder,.fv-info{display:none!important}
 .pl-boven .fv-feedcol{max-width:360px;position:sticky;top:0}
 .pl-boven .pl-kal{position:static}
 /* Maak mijn week/maand klaar: gecentreerd boven je feed; feed verborgen: rechts boven de kalender (studioversie 13) */
-.pl-boven .pl-klaarrij{grid-column:2;grid-row:1;justify-content:center;margin:0}
-.pl-boven .pl-kal{grid-column:1;grid-row:1 / span 2}
+/* Kalender en feed beginnen op dezelfde hoogte; de knoppen staan erboven, boven de feed (studioversie 20) */
+.pl-boven .pl-klaarrij{grid-column:2;grid-row:1;justify-content:center;margin:0;flex-wrap:nowrap}
+.pl-boven .pl-kal{grid-column:1;grid-row:2}
 .pl-boven .fv-feedcol{grid-column:2;grid-row:2}
 .pl-boven.pl-zonderfeed .pl-klaarrij{grid-column:1;justify-content:flex-end}
 .pl-boven.pl-zonderfeed .pl-kal{grid-row:2}
 @container fv (max-width: 980px){.pl-boven{grid-template-columns:minmax(0,1fr)}.pl-boven .fv-feedcol{position:static;margin-inline:auto}
   .pl-boven .pl-klaarrij{grid-column:1;justify-content:flex-end}.pl-boven .pl-kal{grid-column:1;grid-row:2}.pl-boven .fv-feedcol{grid-column:1;grid-row:3}}
 .fv-btn.pl-feedknop[aria-pressed="false"]{background:var(--fv-soft)}
+.fv-toonmeer{grid-column:1/-1;justify-self:center;margin:10px 0 4px}
 /* maandcellen: de omslag vult de cel */
 .pl-maand .pl-dag{min-height:120px}
 .pl-maand .pl-items{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
@@ -3179,12 +3188,18 @@ DS.daanPasAan = pasAan; // let op: DS.pasAan is van de werkbalk (3c)
 function slidetekstUit(tekst){
   const s = String(tekst || '');
   const i = s.search(/slidetekst/i); if (i < 0) return [];
-  const regels = s.slice(i).split('\n').slice(1);
+  // Staan alle slides op één regel of met <br> ertussen, dan krijgt elke "Slide n" toch een eigen regel (studioversie 20)
+  const deel = s.slice(i).replace(/<br\s*\/?>/gi, '\n');
+  const kop = deel.indexOf('\n');
+  const rest = kop < 0 ? deel.replace(/^.*?slidetekst.*?(?=(?:[^\w\s<]{1,3}\s*)?slide\s*\d)/i, '') : deel.slice(kop + 1);
+  const regels = rest.replace(/(?<![\uD800-\uDFFF\u2600-\u27BF*-])\s+(?=(?:[^\w\s<]{1,3}\s*)?slide\s*\d{1,2}\s*[·|:.)-])/gi, '\n').split('\n');
   const uit = [];
   for (const ruw of regels){
     const r = CS.zonderEscapes(ruw.replace(/<[^>]+>/g, '')).replace(/\*\*/g, '').trim();
     if (!r){ if (/<\/details>/i.test(ruw) && uit.length) break; continue; }
-    const m = r.match(/^(?:[-*•]\s*)?(?:slide\s*)?(\d{1,2})\s*(?:[·|]\s*([^:]{1,40}?))?\s*[:.)]\s*(.+)$/i);
+    if (!/\w/.test(r)) continue; // alleen een emoji of streepje
+    // Een emoji of streepje vooraan mag; "SLIDE 2 · TEKSTSLIDE:" zelf komt niet in de tekst
+    const m = r.match(/^(?:[^\w\s]{1,3}\s*)?(?:slide\s*)?(\d{1,2})\s*(?:[·|]\s*([^:]{1,40}?))?\s*[:.)]\s*(.+)$/i);
     if (m){ uit.push({nr: +m[1], type: (m[2] || '').trim(), tekst: m[3].trim()}); continue; }
     if (uit.length) break;
   }
@@ -5857,9 +5872,17 @@ function tekenGrid(S){
     tegelWerk();
   }, {root: S.w, rootMargin: '300px'}) : null;
   const {plans, live} = S.data;
-  plans.forEach(p => g.append(tegel(S, p)));
-  if (plans.length) g.append(mk('div', 'fv-divider', 'Nu live'));
-  live.forEach(p => g.append(tegel(S, p)));
+  // De feed blijft kort: eerst 9 tegels (geplande posts eerst, dan live), met Toon meer telkens 9 erbij (studioversie 20)
+  S.feedMax = S.feedMax || 9;
+  const planZien = plans.slice(0, S.feedMax), liveZien = live.slice(0, Math.max(0, S.feedMax - planZien.length));
+  planZien.forEach(p => g.append(tegel(S, p)));
+  if (plans.length && liveZien.length) g.append(mk('div', 'fv-divider', 'Nu live'));
+  liveZien.forEach(p => g.append(tegel(S, p)));
+  if (plans.length + live.length > S.feedMax){
+    const meer = mk('button', 'fv-btn fv-toonmeer', 'Toon meer'); meer.type = 'button';
+    meer.addEventListener('click', () => { S.feedMax += 9; tekenGrid(S); });
+    g.append(meer);
+  }
   if (!plans.length && !live.length){
     const leeg = mk('div', 'fv-more', CS.staat.postsGeladen ? 'Nog geen posts in je Content Calendar met een status vanaf Design.' : 'Je posts worden geladen uit Notion.');
     leeg.style.gridColumn = '1/-1'; g.append(leeg);
@@ -6938,7 +6961,8 @@ async function afspraken(){
   }});
   v = CS.venster('Afspraken voor je planning', host, [status, knop('Annuleren', {icoon: 'sluit', klik: () => v.sluit()}), opslaan], {breed: true});
 }
-const NAAST_TITEL = ['Ik plan', 'Zo plan je'];
+// Knoppen staan onder de titel, net als bij Ik post op (studioversie 20)
+const NAAST_TITEL = [];
 function sectie(titel, uitleg, inhoud, naast){
   // De uitleg staat achter een i-tje rechtsboven, net als in Instellingen: rustiger dan een zin naast de titel (7 dec 2026)
   const i = uitleg ? el('span', {class: 'info-i', tabindex: '0', role: 'note', 'aria-label': uitleg, 'data-tip': uitleg}, 'i') : null;
@@ -7620,7 +7644,9 @@ V.kaart = (opties) => {
     }
     const ta = el('textarea', {rows: v.soort === 'viggo' ? 3 : 2, 'aria-label': 'Je antwoord', placeholder: v.soort === 'viggo' ? 'Vertel het zoals het in je opkomt. Inspreken en plakken mag.' : v.soort === 'speciaal' ? 'Bijvoorbeeld: op 15 januari open ik de inschrijving voor mijn training' : 'Je antwoord'});
     if (v.soort === 'speciaal' && v.huidig) ta.value = v.huidig;
-    const knoppen = el('div', {class: 'vr-knoppen'}, st, CS.dicteerKnop(ta), later); // inspreken (studioversie 16)
+    // Inspreken als knop naast de hoofdknop; alle knoppen even groot (studioversie 20)
+    const mic = CS.dicteerKnop(ta);
+    const knoppen = el('div', {class: 'vr-knoppen'}, st, later);
     if (v.soort === 'viggo'){
       const niets = knop('Deze week niets', {soort: 'klein', klik: async () => { bezig(niets, ' '); staat.viggo = v.vrijdag; await bewaarStaat(); klaar(v); CS.melding('Viggo vraagt het volgende week weer.'); naVolgende(); }});
       const sla = knop('Vertel het Viggo', {soort: 'klein hoofd', klik: async () => {
@@ -7633,7 +7659,7 @@ V.kaart = (opties) => {
           naVolgende();
         }catch(e){ fout(sla, e); }
       }});
-      knoppen.append(niets, sla);
+      knoppen.append(niets, mic, sla);
     } else if (v.soort === 'speciaal'){
       const niets = knop('Niets bijzonders', {soort: 'klein', klik: async () => {
         bezig(niets, ' ');
@@ -7644,14 +7670,14 @@ V.kaart = (opties) => {
         bezig(sla);
         try{ const m = await W().bewaarSpeciaal(ta.value, v.maand.sleutel); staat.speciaal = v.maand.sleutel; await bewaarStaat(); klaar(v); CS.melding(m); naVolgende(); }catch(e){ fout(sla, e); }
       }});
-      knoppen.append(niets, sla);
+      knoppen.append(niets, mic, sla);
     } else {
       const sla = knop('Stuur antwoord', {soort: 'klein hoofd', klik: async () => {
         if (!ta.value.trim()){ st.textContent = 'Typ eerst je antwoord.'; ta.focus(); return; }
         bezig(sla);
         try{ await W().beantwoord(v.taak, ta.value); klaar(v); CS.melding(CS.staat.demo ? 'Voorbeeld: in Notion is niets veranderd.' : v.wie + ' leest je antwoord op de pagina Te doen.'); naVolgende(); }catch(e){ fout(sla, e); }
       }});
-      knoppen.append(sla);
+      knoppen.append(mic, sla);
     }
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); const k = knoppen.querySelector('.hoofd'); if (k) k.click(); } });
     return el('div', {class: 'vr-antwoord'}, ta, knoppen);
@@ -9033,8 +9059,8 @@ CS.registreer({id:'instellingen', naam:'Instellingen', icoon:'instellingen', vol
   plan.appendChild(el('div', {class:'laden', text:'De afspraken laden'}));
   CS.fv.werkplek.afsprakenIn(blokken => {
     plan.textContent = '';
-    // Per twee naast elkaar: Ik plan en Komt er iets speciaals aan?, Zo plan je en Ik post op (studioversie 11)
-    plan.append(el('div', {class:'instel-paar'}, blokken[0], blokken[1]), el('div', {class:'instel-paar'}, blokken[2], blokken[3]), ...blokken.slice(4));
+    // 3 x 2: Ik plan | Momenten, Zo plan je | Vaste series, Ik post op | Komt er iets speciaals aan? (studioversie 20)
+    plan.append(el('div', {class:'instel-paar'}, blokken[0], blokken[4]), el('div', {class:'instel-paar'}, blokken[2], blokken[5]), el('div', {class:'instel-paar'}, blokken[3], blokken[1]), ...blokken.slice(6));
   }, (titel, uitleg, inhoud, opslaan, naastTitel) => naastTitel ? blok(titel, uitleg, [], opslaan, inhoud) : blok(titel, uitleg, [inhoud], opslaan)).catch(e => { plan.textContent = ''; plan.appendChild(el('div', {class:'banner let-op', text: CS.foutTekst(e, 'Notion')})); });
   hoofdstuk('Brandkit');
   tekenHuisstijl(kolom);
