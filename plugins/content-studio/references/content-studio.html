@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="20">
+<meta name="content-studio-versie" content="21">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -511,13 +511,10 @@ button.info,.info-houder,.fv-info{display:none!important}
 .vr-antwoord textarea:focus{outline:2px solid var(--merk-accent);outline-offset:1px}
 .vr-knoppen{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .vr-status{font-size:12px;color:var(--zacht);margin-right:auto}
-/* Je team vraagt: alle knoppen even groot, ook Later en Inspreken (studioversie 20) */
-.vr-knoppen>.knop{height:34px;flex:1 1 0;min-width:0;padding:0 8px;justify-content:center;font-size:13px;box-sizing:border-box;white-space:nowrap}
-.vr-knoppen>.vr-status{flex-basis:100%;text-align:right}
-.vr-knoppen>.vr-status:empty{display:none}
-.vr-knoppen>.knop.stil{border-color:var(--lijn);background:var(--vlak)}
-.vr-knoppen>.knop.dicteer-knop{gap:6px}
-.vr-knoppen>.knop.dicteer-knop::after{content:"Inspreken"}
+/* Je team vraagt: de microfoon is een knopje met rand, even hoog als Deze week niets (studioversie 21) */
+.vr-knoppen{align-items:stretch}
+.vr-knoppen>.vr-status{align-self:center}
+.vr-knoppen>.knop.dicteer-knop{border-color:var(--lijn);background:var(--vlak);padding:4px 10px}
 .vr-klein{margin:0;font-size:12.5px;color:var(--zacht)}
 .vr-kiezen{display:grid;gap:12px}
 .vr-haakjes{display:grid;gap:6px;max-height:min(60vh,560px);overflow:auto;padding-right:2px}
@@ -7642,24 +7639,25 @@ V.kaart = (opties) => {
       const kies = knop('Bekijk de haakjes', {soort: 'klein hoofd', klik: () => kiesHaakjes(v, () => { klaar(v); naVolgende(); })});
       return el('div', {class: 'vr-antwoord'}, el('p', {class: 'vr-klein', text: v.set.items.length + ' haakjes' + (v.set.gemaakt ? ', gemaakt op ' + CS.datumNL(v.set.gemaakt, true) : '')}), el('div', {class: 'vr-knoppen'}, st, later, kies));
     }
-    const ta = el('textarea', {rows: v.soort === 'viggo' ? 3 : 2, 'aria-label': 'Je antwoord', placeholder: v.soort === 'viggo' ? 'Vertel het zoals het in je opkomt. Inspreken en plakken mag.' : v.soort === 'speciaal' ? 'Bijvoorbeeld: op 15 januari open ik de inschrijving voor mijn training' : 'Je antwoord'});
+    const ta = el('textarea', {rows: v.soort === 'viggo' ? 3 : 2, 'aria-label': 'Je antwoord', placeholder: v.soort === 'viggo' ? 'Vertel het zoals het in je opkomt en druk op Enter. Inspreken en plakken mag.' : v.soort === 'speciaal' ? 'Bijvoorbeeld: op 15 januari open ik de inschrijving voor mijn training' : 'Je antwoord'});
     if (v.soort === 'speciaal' && v.huidig) ta.value = v.huidig;
-    // Inspreken als knop naast de hoofdknop; alle knoppen even groot (studioversie 20)
+    // Inspreken: een knopje met alleen de microfoon, naast Deze week niets (studioversie 21)
     const mic = CS.dicteerKnop(ta);
     const knoppen = el('div', {class: 'vr-knoppen'}, st, later);
+    let verstuur = null; // Viggo: Enter bewaart je verhaal, er is geen aparte knop
     if (v.soort === 'viggo'){
       const niets = knop('Deze week niets', {soort: 'klein', klik: async () => { bezig(niets, ' '); staat.viggo = v.vrijdag; await bewaarStaat(); klaar(v); CS.melding('Viggo vraagt het volgende week weer.'); naVolgende(); }});
-      const sla = knop('Vertel het Viggo', {soort: 'klein hoofd', klik: async () => {
+      verstuur = async () => {
         if (!ta.value.trim()){ st.textContent = 'Vertel eerst wat je meemaakte.'; ta.focus(); return; }
-        bezig(sla, 'Viggo luistert...');
+        ta.disabled = true; st.textContent = 'Viggo luistert...';
         try{
           const r = await W().bewaarVerhaal(ta.value);
           staat.viggo = v.vrijdag; await bewaarStaat(); klaar(v);
           CS.melding(CS.staat.demo ? 'Voorbeeld: in Notion is niets opgeslagen.' : `Bewaard in je verhalen-inbox: ${r.titel}. Hanna maakt er maandag haakjes van.`);
           naVolgende();
-        }catch(e){ fout(sla, e); }
-      }});
-      knoppen.append(niets, mic, sla);
+        }catch(e){ ta.disabled = false; st.textContent = CS.foutTekst(e, 'Notion'); }
+      };
+      knoppen.append(niets, mic);
     } else if (v.soort === 'speciaal'){
       const niets = knop('Niets bijzonders', {soort: 'klein', klik: async () => {
         bezig(niets, ' ');
@@ -7679,7 +7677,10 @@ V.kaart = (opties) => {
       }});
       knoppen.append(mic, sla);
     }
-    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); const k = knoppen.querySelector('.hoofd'); if (k) k.click(); } });
+    ta.addEventListener('keydown', e => {
+      if (verstuur && e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); verstuur(); return; }
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); const k = knoppen.querySelector('.hoofd'); if (k) k.click(); }
+    });
     return el('div', {class: 'vr-antwoord'}, ta, knoppen);
   };
   V.laad().then(teken).catch(() => teken());
