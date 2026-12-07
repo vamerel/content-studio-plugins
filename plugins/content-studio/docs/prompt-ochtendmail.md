@@ -103,7 +103,7 @@ Opbouw:
 
 Het blok van Koen:
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 0;border-collapse:collapse"><tr>
-<td style="width:96px;padding:0 16px 0 0;vertical-align:top"><img src="cid:koen" width="96" height="96" alt="Koen" style="display:block;width:96px;height:96px;border-radius:48px"></td>
+<td style="width:96px;padding:0 16px 0 0;vertical-align:top"><img src="https://tools.va-merel.nl/img/team/koen.png" width="96" height="96" alt="Koen" style="display:block;width:96px;height:96px;border-radius:48px"></td>
 <td style="vertical-align:top">
 <div style="font-size:22px;font-weight:bold;letter-spacing:.5px;line-height:1.2">KOEN</div>
 <div style="font-size:13px;color:#757575;margin:2px 0 10px">controleur</div>
@@ -118,7 +118,7 @@ Het blok van Koen:
 Zo vul je het blok:
 - De lijst heeft hoogstens drie punten: de dringende eerst, in de volgorde van stap C. Is niets dringend, laat dan de zin "[Y] daarvan ..." weg en zet de eerste drie punten eronder met een dubbele punt achter de eerste zin. Elk punt korter dan ongeveer 110 tekens. Zijn er meer dan drie punten, zet dan de regel "En nog [n] in je studio."; anders laat je die weg.
 - Wat er moet gebeuren in gewone taal, met wie helpt: "wacht op je akkoord", "Daan maakt het design", "Cato schrijft de caption", "log opnieuw in bij Metricool", "lukte niet in de Wachtrij". Geen @-opdrachten om te kopiëren: wat ik moet doen, zie ik in de studio.
-- De foto: de teamfoto van Koen als inline-afbeelding met Content-ID koen, uit de geïnstalleerde plugin Content Studio: in references/content-studio.html staan de teamfoto's per naam als data:image/webp;base64 (zoek "koen": "data:image/webp;base64,..."). Kan de Gmail-koppeling geen inline-afbeelding meesturen of vind je het bestand niet, laat dan de eerste cel (de foto) weg; de rest blijft gelijk.
+- De foto: een gewone afbeelding met de link https://tools.va-merel.nl/img/team/koen.png. Geen bijlage en geen inline-afbeelding: de link in de mail is genoeg.
 - De link: zet #home achter de studiolink. Staat er in de link al een #, gebruik hem dan zoals hij is.
 - Is de accentkleur licht (zoals geel of lichtroze), maak de tekst op de knop dan #222222 in plaats van wit.
 Leg niets uit wat niet nodig is.
