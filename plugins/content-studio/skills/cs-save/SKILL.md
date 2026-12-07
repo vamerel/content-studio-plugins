@@ -4,9 +4,12 @@ description: >
   Slaat een idee, haakje of stuk tekst uit het gesprek op als Idee in je Content Calendar in
   Notion, ook een post die je met @scrape hebt opgehaald. Eén bestemming, één status. Vult
   Hook en Pillar in, laat Soort, Kanaal en de body leeg tenzij je die noemt (bij een opgehaalde
-  post staat de bron in de body), en toont de rij vóór het wegschrijven. Haalt zelf geen links
-  op: dat doet @scrape. TRIGGERS op @save, @cs-save, de oude naam @content-save, "sla dit op", "bewaar dit idee",
-  "bewaar dit", "zet dit in mijn contentkalender", "zet dit in Notion", of elke variant van
+  post staat de bron in de body), en toont de rij vóór het wegschrijven. Zet dit in mijn
+  contentbrein: dan wordt het idee in één zin de Hook en komt de rest als briefing in de body;
+  je ziet het in het Contentbrein van je Content Studio. Haalt zelf geen links op: dat doet
+  @scrape. TRIGGERS op @save, @cs-save, de oude naam @content-save, "sla dit op", "bewaar dit
+  idee", "bewaar dit", "zet dit in mijn contentbrein", "zet dit in het contentbrein",
+  "contentbrein", "zet dit in mijn contentkalender", "zet dit in Notion", of elke variant van
   iets uit het gesprek willen bewaren als contentidee binnen Claude Content Studio.
 ---
 
@@ -14,6 +17,10 @@ description: >
 
 Iets uit het gesprek bewaren als Idee in de Content Calendar. Meer doet deze skill niet.
 Geen routering naar andere databases, geen classificatie, geen uitwerking.
+
+Elk Idee zonder Publicatiedatum staat in het **Contentbrein**, een scherm in de Content Studio
+(zie `references/notion-schema.md`). Daar plant de gebruiker het in, haalt het weg of laat Cato
+er meteen een caption van maken.
 
 **Een link ophalen doet deze skill niet.** Plakt de gebruiker een link van Instagram, LinkedIn
 of YouTube en is die post nog niet opgehaald, roep dan eerst `cs-scrape` (`@scrape`) aan.
@@ -55,6 +62,12 @@ Bepaal uit het gesprek wat het item is:
   over gaat wordt de Hook (maximaal twaalf woorden, in de woorden van de gebruiker als ze die
   gaf). Neem niet de eerste zin van iemand anders over als haakje. In de body komt de bron,
   zie stap 4.
+- **"Zet dit in mijn contentbrein"** (of "contentbrein"): het idee in één zin wordt de Hook
+  (maximaal twaalf woorden, een werktitel, geen haakje in de stijl van `cs-hookgenerator`). De
+  rest van wat de gebruiker erover zei (waar de post over gaat, het moment, het voorbeeld, wat
+  ze wil laten zien) komt in de body onder het kopje `## Briefing`, in haar eigen woorden,
+  hooguit 800 tekens. Vat samen waar het lang is, maar verzin niets. Cato gebruikt de briefing
+  later als bron.
 
 Is niet duidelijk wat bewaard moet worden (bijvoorbeeld "sla dit op" na een lang gesprek),
 vraag dan in één zin welk deel: "Bedoel je het haakje over [x], of het hele idee over [y]?"
@@ -92,6 +105,7 @@ Soort:   [alleen als genoemd, anders leeg]
 Kanaal:  [alleen als genoemd, anders leeg]
 Body:    leeg [of, als de gebruiker erom vroeg: de eerste regel van wat erin komt]
          [bij een opgehaalde post: Bron: [platform] · [van wie] · [link]]
+         [bij het contentbrein: ## Briefing, met de tekst eronder]
 ```
 
 Vraag: "Zal ik dit zo opslaan?" Wacht op ja. Bij een aanpassing: toon de rij opnieuw.
@@ -112,11 +126,14 @@ Vraag: "Zal ik dit zo opslaan?" Wacht op ja. Bij een aanpassing: toon de rij opn
    **Bij een opgehaalde post** zet je in de body één regel `Bron: [platform] · [van wie] ·
    [link]` en daaronder de opgehaalde tekst als citaat, ingekort tot hooguit 600 tekens. Geen
    codeblok: een codeblok is op deze pagina's alleen voor je eigen caption.
+   **Bij het contentbrein** zet je in de body het kopje `## Briefing` met de briefing eronder,
+   als gewone tekst. Geen Publicatiedatum: dan staat het idee in het Contentbrein.
 
 5. Deel de directe link uit de API-response. Construeer of gok geen URL's. Geeft de API geen
    url terug, gebruik dan het page-id: `https://www.notion.so/{id-zonder-streepjes}`.
 
-Eén bevestigingsregel met de link. Klaar.
+Eén bevestigingsregel met de link. Bij het contentbrein: "Het staat in je Contentbrein: [link]".
+Klaar.
 
 ---
 
@@ -131,8 +148,11 @@ terug.
 ## Vermijd
 
 - Routeren naar een andere database dan de Content Calendar.
-- Een andere status dan Idee, tenzij de gebruiker expliciet om Concept vraagt omdat de tekst
-  al af is. Dan Concept, en de body volgens `references/pagina-opbouw.md`.
+- Een andere status dan Idee. Concept betekent sinds 0.41.0 dat de complete post op het akkoord
+  van de gebruiker wacht; dat zet deze skill nooit. Is de tekst al af, bewaar dan als Idee en
+  zeg in één regel: "Wil je dat Cato hem als eigen caption verwerkt? Zeg @cato." Een
+  Publicatiedatum zet je alleen als de gebruiker die noemt (dan is het idee gekozen en wordt
+  hij gemaakt).
 - Soort, Kanaal of de body invullen zonder dat de gebruiker daar specifiek om vraagt.
 - Een haakje herschrijven of verbeteren. Bewaren is bewaren.
 - Zelf een link ophalen via Apify of een andere tool. Dat doet `@scrape`.

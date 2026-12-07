@@ -1,5 +1,11 @@
 # Prompt: elke week haakjes in je inbox
 
+> **Deze prompt draait niet meer als geplande taak (sinds 0.41.0, 7 december 2026).** Hanna maakt
+> haar haakjes nu in de wekelijkse update (`docs/prompt-contentmedewerker.md`, maandag om 7:00),
+> en je kiest ze in je Content Studio, of Hanna plant ze zelf in bij de stand Doe maar. Een
+> aparte haakjesmail zou dubbel werk en een tweede mail geven. Heb je deze taak nog, zet hem dan
+> op pauze zodra de wekelijkse update draait. De prompt blijft hier staan als naslag.
+
 Een geplande taak die in de cloud draait en je elke week haakjes en content-ideeën mailt, op
 basis van je Business DNA en je Content Calendar. Ruby leest de cijfers van je posts op
 Instagram (via Composio) en geeft door wat werkte, Hanna maakt de haakjes, en Koen kijkt ze

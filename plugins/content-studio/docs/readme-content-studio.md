@@ -18,27 +18,36 @@ hier zelf niets neer te zetten; de skills vullen de map.
 - **Goedgekeurde captions/** - `goedgekeurde-captions.md`, bijgehouden door Cato (@caption).
   De laatste twintig captions die je hebt goedgekeurd en in je Content Calendar hebt gezet.
   Cato leest ze naast je Stijlvoorbeelden uit Tone of Voice - Social content - voorbeelden,
-  alleen voor de stijl. Cato zet bij een caption de regel Format als hij een format uit
-  wat-werkt.md volgde; Daan zet er een regel Layout bij, zodat hij weet welk thema en welke
-  foto's je al gebruikte.
+  alleen voor de stijl. Cato zet bij een caption de regel Format als ze een format uit Wat werkt
+  volgde; Daan zet er een regel Layout bij, zodat hij weet welk thema en welke foto's je al
+  gebruikte.
 
-## Zes bestanden
+## De bestanden
 
-- **wat-werkt.md** - wat er bij jou werkt, uit je eigen cijfers: je beste dagen en tijden, je
-  captionpatronen en je formats op twee planken. **Proven** zijn de formats die bij jou bewezen
-  goed lopen; **To try** zijn opbouwen die Sam bij anderen zag en die jij wilt proberen. De
-  setup maakt het bestand aan uit je eigen posts. Cato kiest er per post een format uit, Ruby
-  meet hoe het liep tegen je mediaan (je middelste post) en stelt voor wat naar Proven gaat of
-  van de plank af. Er verandert pas iets na jouw ja.
+- **wat-werkt.md** - staat er alleen nog bij een oudere setup. Sinds versie 0.41.0 staat wat er
+  bij jou werkt in Notion, op de pagina **Wat werkt** onder Ruby in Content Team: je beste dagen
+  en tijden, je captionpatronen en je formats op twee planken. **Proven** zijn de formats die bij
+  jou bewezen goed lopen; **To try** zijn opbouwen die Sam bij anderen zag of die jij wilt
+  proberen. Cato kiest er per post een format uit, Ruby meet hoe het liep tegen je mediaan (je
+  middelste post) en zet een Voorstel op je to-dolijst als iets naar Proven kan. Ruby neemt de
+  inhoud van dit bestand één keer over naar Notion; daarna schrijft niemand er nog in.
 - **setup.md** - de checklist van je setup: welke fases klaar zijn en wat nog openstaat. Zeg
   "ga verder met mijn setup" en de setup gaat verder waar je was.
 - **fotogebruik.md** - bijgehouden door Daan: welke foto op welke post kwam. Zo komt dezelfde
   foto niet terug op een cover of reelomslag binnen negen posts, en niet op een tussenslide
   binnen drie. Haal er niets uit, anders klopt de telling niet meer.
 - **content-studio.html** - je Content Studio: het dashboard met de Design Studio (waar je je
-  slides maakt), Feed View (met bij Planning je kalender en je werkplek: captions bewerken, goedkeuren,
-  om aanpassingen vragen, posts weghalen of toevoegen, reelscripts lezen, en je afspraken voor
-  de planning), Analyses en Team. Op Home staan je to-dolijst en "Komt er iets speciaals aan?". Daan zet het klaar en publiceert het één keer; de
+  slides maakt), Feed View (met bij Planning je kalender en je werkplek: captions bewerken,
+  goedkeuren met Keur goed, om aanpassingen vragen, posts weghalen of toevoegen, reelscripts
+  lezen, de knoppen Maak mijn week klaar en Maak mijn maand klaar, en je afspraken voor de
+  planning: je postdagen en de stand Doe maar of Ik denk mee), je Contentbrein (al je ideeën op
+  Idee, met Plan in, Weg en Maak nu), Analyses en Team. Op Home stelt je team zijn vragen in een
+  wolk, één voor één: welke haakjes je deze week gebruikt, wat je deze week meemaakte (Viggo, op
+  vrijdag), en of er deze maand iets speciaals aankomt. Daaronder staan Aandacht nodig en je
+  to-dolijst. Bij elke opdracht staan Kopieer (om in Claude te plakken) en Wachtrij (dan doet de
+  ochtendtaak hem). Onder Instellingen staan je huisstijl en je mailnotificaties: zet daar met
+  een vinkje de ochtendmail van Koen en de wekelijkse update van je contentteam aan of uit. Daan
+  zet het klaar en publiceert het één keer; de
   link staat onderaan dit bestand, bij Content Studio. Pas het bestand niet zelf aan. Wat je in
   de studio doet, wordt in de studio zelf bewaard.
 - **MEMORY.md** - het geheugen van dit project, met vier secties: Hookgenerator, Caption,

@@ -1,6 +1,6 @@
 ---
 name: cs-setup
-description: "Zet de omgeving van Claude Content Studio klaar en controleert of alles er is: Notion gekoppeld, de Notion-pagina Content Studio (vroeger Social Media Planner) met Content Calendar, Content Pillars en Content Team gedupliceerd, Business DNA aanwezig. Maakt de map Content Studio op het bureaublad, de map Business Brand Guidelines en de mappen in Google Drive (1. Contentinbox, 2. Bibliotheek foto's, 3. Bibliotheek video's, 4. Designs en edits). Zet de verhalen-inbox van Viggo klaar met de vrijdag- en maandagtaak, laat Daan je Content Studio neerzetten, vult de Content Pillars uit Business DNA, haalt via Composio je carrousels en reelomslagen op en zet ze in Business Brand Guidelines, analyseert je eigen posts (proven formats, beste dagen en tijden, captionpatronen, in wat-werkt.md), vraagt welke accounts Sam volgt en levert de projectinstructies als plakblok. Onthoudt waar je bent, zodat je later verder kunt. Draait ook als een andere skill de omgeving mist. TRIGGERS op @setup, @cs-setup, de oude naam @content-studio-setup, \"ga verder met mijn setup\", \"content studio opzetten\", \"content studio controleren\", \"content pillars vullen\", \"verhalen-inbox klaarzetten\", \"social media planner controleren\", of elke vraag over het klaarzetten of nakijken van de Content Studio-omgeving."
+description: "Zet de omgeving van Claude Content Studio klaar en controleert of alles er is: Notion gekoppeld, de Notion-pagina Content Studio (vroeger Social Media Planner) met Content Calendar, Content Pillars en Content Team gedupliceerd, Business DNA aanwezig. Maakt de map Content Studio op het bureaublad, de map Business Brand Guidelines en de mappen in Google Drive (1. Contentinbox, 2. Bibliotheek foto's, 3. Bibliotheek video's, 4. Designs en edits). Zet de verhalen-inbox van Viggo klaar en de subpagina's van het team (Wachtrij onder Koen, Wat werkt onder Ruby), schrijft met je je Tone of Voice voor social content als die nog ontbreekt (met een proefcaption van Cato op basis van je eigen posts), laat Daan je Content Studio neerzetten, vult de Content Pillars uit Business DNA, haalt via Composio je carrousels en reelomslagen op en zet ze in Business Brand Guidelines, analyseert je eigen posts (proven formats, beste dagen en tijden, captionpatronen, op de pagina Wat werkt in Notion), vraagt welke accounts Sam volgt, levert de projectinstructies als plakblok en zet de drie geplande taken klaar: de Wekelijkse update, de Ochtendtaak van Puk en Koen en de Contentinbox van Daan. Onthoudt waar je bent, zodat je later verder kunt. Draait ook als een andere skill de omgeving mist. TRIGGERS op @setup, @cs-setup, de oude naam @content-studio-setup, \"ga verder met mijn setup\", \"content studio opzetten\", \"content studio controleren\", \"content pillars vullen\", \"verhalen-inbox klaarzetten\", \"social media planner controleren\", of elke vraag over het klaarzetten of nakijken van de Content Studio-omgeving."
 ---
 
 # Setup - De omgeving van Content Studio klaarzetten
@@ -51,18 +51,19 @@ Bijgewerkt: [jjjj-mm-dd]
 
 - [x] Notion en databases (Fase 1 tot en met 3)
 - [x] Business DNA (Fase 4)
+- [ ] Tone of Voice voor social content (Fase 4B)
 - [x] Mappen Content Studio en Business Brand Guidelines (Fase 5)
 - [ ] Mappen in Google Drive (Fase 5B)
 - [ ] Content Studio neergezet (Fase 5C)
 - [ ] Content Pillars en gewenste verdeling (Fase 6)
 - [ ] Je eigen Instagram: beeld, analyse en accounts voor Sam (Fase 6B)
 - [ ] Projectinstructies (Fase 7)
-- [ ] Geplande taken van Viggo en Hanna (Fase 7B)
+- [ ] Geplande taken van je team (Fase 7B)
 ```
 
 Een overgeslagen fase blijft open, met de reden erachter: `- [ ] ... (overgeslagen: Google
 Drive niet gekoppeld)`. Dit is het enige bestand naast MEMORY.md en README.md dat je in
-Content Studio maakt, en verder alleen `wat-werkt.md` in Fase 6B.
+Content Studio maakt. Wat werkt staat sinds 0.41.0 in Notion, niet meer in de map.
 
 ## WAAR DRAAI JE
 
@@ -148,13 +149,15 @@ en ga door:
 Ontbreken Design, Drive én Canva, noem dan Design (url) als ontbrekend veld. Zie voor nog
 oudere kopieën `references/notion-schema.md`.
 
-**Statussen.** Kijk of het veld Status de statussen **Design**, **Video** en **Klaar** heeft. In
-Design en Video zet Cato een post die klaar is voor je Design Studio; Klaar zet de studio als
-de slides in Drive staan. Ontbreekt er een, meld het dan en ga door:
+**Statussen.** Kijk of het veld Status de statussen **Concept**, **Design**, **Video** en
+**Klaar** heeft. Sinds 0.41.0 werkt het team met de goedkeurroute (zie
+`references/notion-schema.md`): op Design maakt Daan het design, op Concept wacht de complete
+post op het akkoord van de gebruiker, op Video filmt ze haar reel, en Klaar zet zij zelf, met Keur
+goed of in de Design Studio. Ontbreekt er een, meld het dan en ga door:
 
-> "In je Content Calendar ontbreekt de status [Design / Video / Klaar]. Voeg hem toe in Notion:
-> klik in de Content Calendar op het veld Status, kies Nieuwe optie en typ [naam]. Zet Design
-> en Video tussen Concept en Klaar."
+> "In je Content Calendar ontbreekt de status [Concept / Design / Video / Klaar]. Voeg hem toe
+> in Notion: klik in de Content Calendar op het veld Status, kies Nieuwe optie en typ [naam].
+> Zet Concept, Design en Video vóór Klaar."
 
 Maak geen status aan.
 
@@ -189,6 +192,19 @@ er haakjes van.
   het toevoegt (in Verhalen op het veld klikken, Nieuwe optie). Maak het niet zelf aan.
 - **Geen rij Viggo, of geen Content Team:** meld het in de regel over Content Team hierboven en
   sla Verhalen over.
+
+**Subpagina's van het team.** Staan de rijen er, kijk dan of deze subpagina's er zijn, en maak
+aan wat ontbreekt (een subpagina aanmaken mag; een veld, optie of database niet), met de opbouw
+uit `references/notion-schema.md`:
+
+- onder **Koen**: **Wachtrij** (alleen de regel uitleg bovenaan) en **Mailnotificaties** (die
+  laat je aan de studio; ontbreekt hij, dan staan alle mails aan);
+- onder **Ruby**: **Analyses** en **Wat werkt** (de regel uitleg en de lege kopjes Proven en To
+  try; Fase 6B vult hem);
+- onder **Hanna**: **Te doen** (de regel uitleg). Voor de planning en Haakjes van deze week
+  maken de studio en de wekelijkse update zelf.
+
+Meld in één regel wat je aanmaakte. Ontbreekt de rij van een teamlid, sla zijn subpagina's over.
 
 **Alles aanwezig:** meld het in één regel en ga door.
 
@@ -255,13 +271,8 @@ Stop. Ga niet zelf vragen stellen over het merk; daar zijn de DNA-skills voor.
 **Gedeeltelijk gevuld** (bijvoorbeeld Tone of Voice ontbreekt nog): meld welk document mist
 en wat dat betekent, en ga door. De pillars worden dan dunner op dat punt; zeg dat erbij.
 
-**Tone of Voice - Social content.md ontbreekt in `Origineel/`:** dat is het kanaaldocument
-waar de caption-skill uit schrijft. Meld het precies zo en ga door:
-
-> "Je Tone of Voice heeft nog geen document voor social content. De caption-skill leest dat
-> document; zonder schrijft hij op je algemene stem en mist hij je vijf stijlvoorbeelden.
-> Roep de Tone of Voice-skill aan: typ `@businessdna-tone-of-voice` in een gewoon
-> Cowork-gesprek en kies social content."
+**Tone of Voice - Social content.md ontbreekt:** dat is het kanaaldocument waar Cato uit
+schrijft. Dat los je samen op in **Fase 4B**, direct hierna.
 
 **Alleen Tone of Voice - Social content - voorbeelden.md ontbreekt:** dat is het document met
 de vijf stijlvoorbeelden die de caption-skill leest vóór hij schrijft. Meld het precies zo en
@@ -272,7 +283,90 @@ ga door:
 > het minder als jij. Roep de Tone of Voice-skill aan: typ `@businessdna-tone-of-voice` in
 > een gewoon Cowork-gesprek, kies social content en wijs daar je vijf sterkste posts aan."
 
-Zet het in beide gevallen ook op de afvinklijst onder NOG NIET.
+Zet het op de afvinklijst onder NOG NIET.
+
+---
+
+## FASE 4B: TONE OF VOICE VOOR SOCIAL CONTENT
+
+Alleen als het document **Tone of Voice - Social content** nog niet bestaat. Kijk op twee
+plekken: in de map `Business DNA/Origineel/` (`Tone of Voice - Social content.md`) en in Notion
+(een pagina met die naam onder Tone of Voice, onder Business DNA).
+
+- **Staat het op een van de twee plekken:** er verandert niets. Gebruik het zoals het is en ga
+  door naar Fase 5. Staat het maar op één plek, zeg dan in één regel waar het ontbreekt, en dat
+  de gebruiker het daar kan laten zetten via haar project WIJZIGINGEN BUSINESS DNA. Je schrijft
+  het niet zelf over.
+- **Staat het nergens:** schrijf het samen met de gebruiker, zoals hieronder.
+
+**Dit is de enige keer dat de setup in Business DNA schrijft.** Bestaat een document nog niet,
+dan maakt de setup het één keer aan. Daarna verandert de setup niets meer aan dat document:
+latere wijzigingen gaan via het project WIJZIGINGEN BUSINESS DNA. Andere documenten in Business
+DNA lees je alleen.
+
+### 1. Wat je nodig hebt
+
+- **Tone of Voice** uit Business DNA (`Origineel/Tone of Voice.md` of de pagina in Notion), en
+  Ideal Client voor de klanttaal.
+- **Vijf eigen posts** via Composio met Instagram: de vijf meest recente carrousels of posts met
+  een caption (`INSTAGRAM_GET_IG_USER_MEDIA`, velden caption, media_type, permalink, timestamp).
+  Is Composio met Instagram nog niet gekoppeld, zeg dan in één regel dat deze stap wacht tot
+  Instagram gekoppeld is (zie Fase 6B, stap 1), zet Fase 4B in `setup.md` open met die reden
+  (zodra dat bestand er is, na Fase 5), en ga door naar Fase 5. Bij "ga verder met mijn setup" pak je hem op.
+
+### 2. Een proefcaption, als Cato
+
+Kies uit Ideal Client één herkenbaar probleem en schrijf er één caption over, zoals Cato het
+doet (de regels van `cs-caption`, stap 3: HVVA, de lengte, de zwarte lijst uit
+`references/schrijfkwaliteit.md`), in de stem uit Tone of Voice en met het ritme, de openingen
+en de afsluiters van de vijf eigen posts. Neem geen zin uit die posts over. Sla niets op.
+
+Toon de caption en vraag: "Klinkt dit als jij? Wat zou jij anders zeggen?" Verwerk de feedback
+en toon hem opnieuw. **Hoogstens twee rondes.** Daarna ga je verder met wat je weet.
+
+### 3. Het document
+
+Leid uit de vijf posts, Tone of Voice en de feedback het document af, compact, in deze opbouw:
+
+```
+# Tone of Voice - Social content
+
+## Twee stemmen
+- Vertelstem: [wanneer, in één zin]. Voorbeeld: "[een zin in haar stem, geen zin uit een post]"
+- Uitlegstem: [wanneer]. Voorbeeld: "[...]"
+
+## Woorden die passen
+[een korte lijst]
+
+## Woorden die nooit
+[een korte lijst, met wat uit de feedback kwam]
+
+## Vier skeletten
+1. [type, bijvoorbeeld persoonlijk verhaal] · [aantal woorden] · opener: [hoe hij opent]
+2. ...
+3. ...
+4. ...
+
+## Ritme
+[zinslengte, alinea's, witregels, in twee of drie regels]
+
+## Koppen op slides
+[hoe een kop op een slide klinkt: lengte, vorm]
+
+## Check voor je oplevert
+- [ ] [5 tot 8 vinkpunten, minstens één die de zwakke versie ontmaskert]
+```
+
+Toon het document en vraag met knoppen: "Zal ik dit opslaan als je Tone of Voice voor social
+content?" · **Ja, opslaan** · **Nee**. Na ja sla je het één keer op, op twee plekken:
+
+- op schijf als `Business DNA/Origineel/Tone of Voice - Social content.md`;
+- in Notion als subpagina **Tone of Voice - Social content** onder de pagina Tone of Voice
+  (onder Business DNA).
+
+Bestaat het bestand of de pagina intussen toch, dan overschrijf je niets. Werk `setup.md` bij:
+Fase 4B klaar. Zeg in één regel: "Wil je het later aanpassen? Dat doe je in je project
+WIJZIGINGEN BUSINESS DNA." Het document met de vijf stijlvoorbeelden maak je hier niet.
 
 ---
 
@@ -634,10 +728,11 @@ middelste post als je al je posts op een rij zet van laag naar hoog, zodat één
 lat niet scheef trekt.
 
 Vraag met knoppen: "Klopt dit, zal ik het vastleggen?" · **Ja, vastleggen** · **Ik wil iets
-weghalen** · **Nee**. Wat de gebruiker weghaalt, komt er niet in. Na ja maak je
-`Content Studio/wat-werkt.md` aan met de opbouw uit `references/wat-werkt.md`: de periode, de
-mediaan, Beste dagen en tijden, Captionpatronen, Proven met de goedgekeurde formats (Bron:
-eigen posts), en lege kopjes To try en Van de plank. Sam vult To try later.
+weghalen** · **Nee**. Wat de gebruiker weghaalt, komt er niet in. Na ja vul je de pagina **Wat
+werkt** onder Ruby in Notion (Fase 3 maakte hem; ontbreekt hij, maak hem dan nu) met de opbouw
+uit `references/wat-werkt.md`: de mediaan, Proven met de goedgekeurde formats (`sinds
+[vandaag]`, met het Recept), Beste dagen en tijden, Captionpatronen, en een leeg kopje To try.
+Sam en Ruby vullen To try later.
 
 ### 6. Accounts voor Sam
 
@@ -674,36 +769,55 @@ vraagt. Dan komen ze in `Content Studio/projectinstructies.md`.
 
 ---
 
-## FASE 7B: DE GEPLANDE TAKEN VAN VIGGO EN HANNA
+## FASE 7B: DE GEPLANDE TAKEN VAN JE TEAM
 
-Alleen als Verhalen er staat (Fase 3). Ontbreekt de database, sla deze fase over en zet het op
-de afvinklijst.
+Drie taken, niet meer. Elke taak volgt het bestand dat erbij staat, onder de strepen:
 
-Twee taken die in de cloud draaien. De opdrachten staan in `docs/prompt-verhalen.md` van deze
-plugin, onder de strepen:
+- **Wekelijkse update** (maandag om 07:00): het hele team doet zijn werk voor de week, en de
+  gebruiker krijgt de mail "Update contentweek [nr]". Bij de stand Doe maar plant Hanna de
+  haakjes zelf in. De opdracht staat in `docs/prompt-contentmedewerker.md`.
+- **Ochtendtaak Puk en Koen** (elke dag om 07:00): Puk plant in wat de gebruiker goedkeurde, de
+  ochtendtaak voert de Wachtrij uit, en Koen mailt "Je Content Studio heeft aandacht nodig" als
+  er iets is. De opdracht staat in `docs/prompt-ochtendmail.md`. Hij heeft de link naar de
+  studio nodig: de regel `Content Studio: [link] · versie [n]` onderaan
+  `Content Studio/README.md`. Staat de studio er nog niet (Fase 5C), maak deze taak dan na Daan,
+  of zet hem op de afvinklijst.
+- **Contentinbox van Daan** (maandag om 07:00): verwerkt de foto's in de contentinbox en zet een
+  regel Foto's op de to-dolijst, zonder mail. De opdracht staat in `docs/prompt-contentinbox.md`.
+  Alleen als Google Drive gekoppeld is (Fase 5B).
 
-- **Vrijdag, Viggo:** alleen een mail als er die week geen verhaal is bijgekomen, met zijn
-  vraag en een link naar het gesprek.
-- **Maandag, Hanna:** maakt van de verhalen op Nieuw die deze week passen hoogstens twee
-  persoonlijke haakjes, zet ze als Idee in de Content Calendar en de gebruikte verhalen op
-  Verwerkt. Zonder passende verhalen geen mail.
+Viggo en Hanna hebben geen eigen taak meer: Viggo vraagt het op Home in de studio, en Hanna maakt
+haar persoonlijke haakjes in de wekelijkse update. `docs/prompt-haakjesmail.md` en
+`docs/prompt-verhalen.md` draaien niet meer als geplande taak.
+
+Plaatst de gebruiker via Metricool (`Publiceren: Metricool`), doe dan eerst de proefrun van Puk
+uit `docs/geplande-taken-metricool.md`. Via Composio (`Publiceren: Composio`) horen er naast de
+ochtendtaak ook de taken op de postmomenten bij; die staan in `docs/geplande-taken.md`.
+
+De twee mails (de ochtendmail en de wekelijkse update) zijn in de studio aan en uit te zetten,
+onder Instellingen, Mailnotificaties. De taken lezen dat op de pagina Mailnotificaties van Koen.
 
 Leg dat in twee korte regels uit en vraag daarna in één bericht, elk met een voorstel:
 
 1. Op welk mailadres wil je de mails ontvangen?
-2. Vrijdag om 09:00 voor Viggo en maandag om 07:00 voor Hanna, is dat goed?
+2. Maandag om 07:00 voor de wekelijkse update en de contentinbox, en elke dag om 07:00 voor de
+   ochtendtaak, is dat goed?
 3. Klopt de tijdzone Europe/Amsterdam?
 
-Vul [mailadres] en [tijdzone] in de twee opdrachten in en neem de rest letterlijk over. Toon
-beide opdrachten en vraag met knoppen: "Zal ik deze twee taken aanmaken?" · **Ja, aanmaken** ·
-**Nee**. Pas na ja maak je ze aan, als geplande taken die in de cloud draaien, met de
-koppelingen Notion en Gmail, onder de namen uit `docs/prompt-verhalen.md`.
+Vul [mailadres], [tijdzone], [voornaam] en [link naar de studio] in waar de opdracht erom vraagt,
+en neem de rest letterlijk over. Toon de opdrachten en vraag met knoppen: "Zal ik deze taken
+aanmaken?" · **Ja, aanmaken** · **Nee**. Pas na ja maak je ze aan, als geplande taken, met de
+koppelingen die het bestand noemt, onder de namen uit de bestanden.
 
 - **Bestaat er al een taak met dezelfde naam,** maak dan geen tweede: vraag of je hem mag
   vervangen.
+- **Bestaan er nog oude taken** (de vrijdagtaak "Viggo: verhalen van deze week", de maandagtaak
+  van Hanna, de haakjesmail, de oude zondagtaak, de ochtendronde en de avondcheck van Puk, de
+  oude ochtendmail van Koen), zeg dan dat die uit mogen zodra de nieuwe draaien. Zet ze alleen
+  na ja op pauze; verwijderen doet de gebruiker zelf.
 - **Kun je de taken niet zelf aanmaken,** geef dan per taak de opdracht in één kopieerblok,
   plus genummerde stappen om hem zelf aan te maken onder Scheduled in de zijbalk van de
-  Claude-app: geen map kiezen (dan draait hij in de cloud), wekelijks, de dag en de tijd.
+  Claude-app: geen map kiezen (dan draait hij in de cloud), wekelijks of dagelijks, de dag en de tijd.
 - **Bij nee:** ga door en zet het op de afvinklijst.
 
 Het mailadres en de tijden komen alleen in de taken, nergens anders.
@@ -727,24 +841,27 @@ KLAAR
 ✓ Content Pillars gevuld: [namen]
 ✓ Gewenste verdeling ingevuld: [pillar %, pillar %, ...]
 ✓ Je beeld uit Instagram in Business Brand Guidelines: [n] carrousels, [n] reelomslagen
-✓ Analyse van je posts ([periode]): [n] proven formats, beste momenten [dag en dagdeel], vastgelegd in wat-werkt.md
+✓ Tone of Voice voor social content: [er al / samen geschreven en opgeslagen in Business DNA]
+✓ Subpagina's van je team: Wachtrij, Wat werkt, Te doen
+✓ Analyse van je posts ([periode]): [n] proven formats, beste momenten [dag en dagdeel], vastgelegd op Wat werkt in Notion
 ✓ Accounts voor Sam: [namen]
 ✓ Projectinstructies geleverd
-✓ Verhalen-inbox van Viggo klaar, met de vrijdagtaak van Viggo en de maandagtaak van Hanna
+✓ Verhalen-inbox van Viggo klaar (Viggo vraagt op vrijdag in je studio)
+✓ Geplande taken: Wekelijkse update, Ochtendtaak Puk en Koen, Contentinbox van Daan
 
 NOG NIET
 ○ Een project in Claude maken met de naam Content Studio → map CLAUDE koppelen, het blok hierboven plakken in projectinstructies
 ○ De rest van je beeldmateriaal in Business Brand Guidelines zetten → brandfoto's, een screenshot van je Brand Kit, lettertypes en logo in de submappen zetten; de checklist staat in de leeromgeving
 ○ [alleen als Fase 6B (deels) open staat] Je eigen Instagram → Composio met Instagram koppelen (Aanpassingen (Customize) > Connectors) en zeggen "ga verder met mijn setup"
-○ [alleen als het ontbreekt] Tone of Voice voor social content maken → @businessdna-tone-of-voice aanroepen en social content kiezen
+○ [alleen als Fase 4B openstaat] Tone of Voice voor social content → Composio met Instagram koppelen en zeggen "ga verder met mijn setup"
 ○ [alleen als het ontbreekt] Optie Persoonlijk bij Fase → in de Content Calendar op het veld Fase klikken, Nieuwe optie, Persoonlijk
-○ [alleen als het ontbreekt] Status Design, Video of Klaar → in de Content Calendar op het veld Status klikken, Nieuwe optie, de naam typen; Design en Video tussen Concept en Klaar
+○ [alleen als het ontbreekt] Status Concept, Design, Video of Klaar → in de Content Calendar op het veld Status klikken, Nieuwe optie, de naam typen; Concept, Design en Video vóór Klaar
 ○ [alleen als het ontbreekt] Veld Design → een veld van het type URL met de naam Design toevoegen in de Content Calendar
 ○ [alleen als Google Drive niet gekoppeld is] Google Drive koppelen → Aanpassingen (Customize) > Connectors, Google Drive, Verbinden; daarna @setup opnieuw voor de mappen
 ○ [alleen als de studio niet neergezet is] Content Studio neerzetten → in Cowork @daan aanroepen en zeggen "zet mijn Content Studio neer"
 ○ [alleen als het design system ontbreekt] Je eigen huisstijl in je Content Studio → in Claude Code @designsystem; daarna in Cowork @daan, die zet je huisstijl in je Content Studio
 ○ [alleen als het ontbreekt] Verhalen-inbox van Viggo → @setup opnieuw en kies Ja, klaarzetten; staat er geen rij Viggo in Content Team, voeg die dan eerst toe in Notion
-○ [alleen als ze niet zijn aangemaakt] De vrijdag- en maandagtaak → @setup opnieuw, of maak ze zelf aan onder Scheduled met de opdrachten die je kreeg
+○ [alleen als ze niet zijn aangemaakt] De drie geplande taken (Wekelijkse update, Ochtendtaak Puk en Koen, Contentinbox van Daan) → @setup opnieuw, of maak ze zelf aan onder Scheduled met de opdrachten die je kreeg
 ○ [alles wat in deze sessie is blijven liggen, met de reden]
 ○ (Wanneer je wilt) Je eigen foto's vanaf je telefoon → zet ze in Google Drive in Content Studio/1. Contentinbox en zeg "verwerk mijn contentinbox"; Daan geeft ze een naam en zet ze in je Bibliotheek foto's (video's in je Bibliotheek video's). Elke maandag vanzelf kan ook. Tip voor een iPhone: zet je camera op Meest compatibel (Instellingen, Camera, Formaten), dan worden het meteen JPEG's
 ```
@@ -792,11 +909,15 @@ keuze, niet iets wat jij hebt laten liggen.
 - In Business Brand Guidelines iets wijzigen, hernoemen, verplaatsen of verwijderen. Toevoegen
   mag alleen in Fase 6B, na ja: carrousels en reelomslagen uit het eigen Instagram, en een naam
   die al bestaat sla je over. Brandfoto's, Brand Kit, lettertypes en logo zet de gebruiker zelf.
-- Iets in `wat-werkt.md` of in de sectie Sam van MEMORY.md zetten zonder ja.
+- Iets op de pagina Wat werkt of in de sectie Sam van MEMORY.md zetten zonder ja.
+- In Business DNA schrijven, behalve één keer in Fase 4B: het document Tone of Voice - Social
+  content aanmaken als het nog nergens bestaat, na ja. Een bestaand document in Business DNA
+  verander je nooit.
 - Video's downloaden. Van een reel alleen de omslag.
 - Iets aanmaken, hernoemen of verplaatsen in Notion buiten de body en properties van de
-  pillarpagina's. Uitzonderingen, alleen na ja: het veld Gewenst in Content Pillars en de
-  database Verhalen op de pagina Viggo.
+  pillarpagina's. Uitzonderingen: de subpagina's van het team uit Fase 3 (Wachtrij, Wat werkt,
+  Analyses, Te doen), de pagina Tone of Voice - Social content in Fase 4B (na ja), en alleen na
+  ja het veld Gewenst in Content Pillars en de database Verhalen op de pagina Viggo.
 - Een geplande taak aanmaken zonder ja.
 - Een nieuwe pillar of een nieuwe optie aanmaken.
 - Inhoudelijke merkvragen stellen. Daar is Business DNA voor.
@@ -817,7 +938,8 @@ Staan in de map `references/` en `docs/` van deze plugin, twee niveaus boven dez
 |---|---|
 | `references/notion-schema.md` | de twee databases, properties, naamvarianten, pillar-kopjes |
 | `references/memory-regels.md` | de opbouw van MEMORY.md |
-| `references/wat-werkt.md` | de opbouw van wat-werkt.md, de mediaan en de drempels voor Fase 6B |
+| `references/wat-werkt.md` | de opbouw van de pagina Wat werkt, de mediaan en de drempels voor Fase 6B |
+| `docs/prompt-contentmedewerker.md`, `docs/prompt-ochtendmail.md`, `docs/prompt-contentinbox.md` | de drie geplande taken voor Fase 7B |
 | `references/content-studio-afspraken.md` | de mappen in Google Drive (sectie 6) en de statussen en velden in Notion (sectie 7) |
 | `docs/projectinstructies-content-studio.md` | het plakblok dat je in Fase 7 in zijn geheel levert |
 | `docs/readme-content-studio.md` | de README die je in Fase 5 in de map zet |

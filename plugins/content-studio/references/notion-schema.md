@@ -40,10 +40,10 @@ dus die kies je ook niet als hij als enige overblijft. Blijft er precies één o
 die. Blijven er meer over:
 
 - **In een gesprek:** toon de opties, met het pad, en laat de gebruiker kiezen.
-- **In een geplande taak** (`cs-publiceren`): er is niemand om te vragen. Staat in de
-  aanroep de instelling `Content Calendar`, kies dan de treffer die bij die omschrijving past.
-  Zonder die instelling, of als er niet precies één past: publiceer niets en mail de gevonden
-  databases (zie de skill).
+- **In een geplande taak** (de ochtendtaak, `cs-publiceren`): er is niemand om te vragen. Staat
+  in de aanroep de instelling `Content Calendar`, kies dan de treffer die bij die omschrijving
+  past. Zonder die instelling, of als er niet precies één past: publiceer niets en geef de
+  gevonden databases als melding door aan Koen, die ze in de ochtendmail noemt (zie de skill).
 
 Gok nooit.
 
@@ -68,17 +68,59 @@ optie of property aan.
 | Design | URL | de link naar de slides in Google Drive: de map van een carrousel, of het bestand van een reelomslag of losse post. Gezet door de Design Studio; blijft staan na publicatie. In oudere kopieën heet dit veld Drive of Canva |
 | URL | URL | in de API heet dit veld `userDefined:URL`. De link naar de post op Instagram, gezet zodra hij live staat |
 
-**Statussen Design en Video.** Een post op Design of Video staat in de Design Studio (een
-scherm in Content Studio): Design voor een carrousel of losse post, Video voor een reel (eerst
-filmen, dan de omslag). Ook een post op Klaar of Gepland staat er, zolang het linkveld leeg
-is: zo maak je de omslag van een reel die al verder is, zonder de status terug te zetten.
-Klaar in de Design Studio zet de slides in Drive en de link in het linkveld; de status gaat
-alleen van Design of Video naar Klaar, een post op Klaar of Gepland houdt zijn status. Let op: **Design** is zowel een status als (in de huidige
+**Statussen Design, Video en Concept.** Een post op Design, Video of Concept staat in de Design
+Studio (een scherm in Content Studio): Design is een post waar Daan nog het design of de
+reelomslag voor maakt, Video een reel met een omslag die de gebruiker nog filmt, Concept een
+complete post die op het akkoord van de gebruiker wacht. Ook een post op Klaar of Gepland staat
+er, zolang het linkveld leeg is: zo maak je de omslag van een reel die al verder is, zonder de
+status terug te zetten. Klaar in de Design Studio zet de slides in Drive en de link in het
+linkveld; de status gaat alleen van Design, Video of Concept naar Klaar, een post op Klaar of
+Gepland houdt zijn status. Let op: **Design** is zowel een status als (in de huidige
 template) de naam van het linkveld. Uit de context is altijd duidelijk welke je bedoelt; noem in
 meldingen "het veld Design" of "de status Design".
 
 Cijfers (views, likes, reacties, opgeslagen, gedeeld) staan nooit in Notion. Content Studio
-haalt ze zelf via Composio uit Instagram, en de zondagtaak doet dat voor Ruby.
+haalt ze zelf via Composio uit Instagram, en de wekelijkse update doet dat voor Ruby.
+
+### De goedkeurroute (sinds 0.41.0)
+
+**Kiezen is goedkeuren en inplannen.** Een rij met Status **Idee** én een **Publicatiedatum** is
+**gekozen**: hij wordt gemaakt. Daar is geen eigen status voor; de studio toont hem in Planning
+als "wordt gemaakt". Een rij op Idee zonder Publicatiedatum is een idee in het Contentbrein (zie
+hieronder).
+
+Na het kiezen werken Cato (`cs-caption`), Koen (`cs-controle`) en Daan (`cs-design`) door
+zonder tussenakkoord van de gebruiker. De gebruiker ziet pas de complete post, en keurt die
+goed.
+
+| Soort | Route |
+|---|---|
+| Carrousel of losse post | Idee + datum → Cato schrijft de caption, Koen controleert → **Design** → Daan maakt het design → **Concept** ("wacht op je akkoord": de complete post) → de gebruiker klikt **Keur goed** in Planning, of **Klaar** in de editor (Design Studio) → **Klaar** → Puk plant in → **Gepland** → **Bezig** → **Live** |
+| Reel | Idee + datum → Cato schrijft caption en reelscript, Koen controleert → **Design** → Daan maakt de reelomslag → **Video** (de gebruiker filmt) → **Keur goed** → **Klaar** → Puk |
+
+- **Wie de opdracht geeft:** de gebruiker, met Kopieer of Wachtrij bij een opdracht in de studio
+  ("@cato, maak de caption voor ..."), of de wekelijkse update bij de stand Doe maar (zie Voor de
+  planning). Een opdracht in de Wachtrij voert de ochtendtaak uit (zie Wachtrij).
+- **Concept** betekent sinds 0.41.0: de complete post wacht op het akkoord van de gebruiker.
+  Niet meer "ik werk hem later af".
+- **Alleen de gebruiker zet een post op Klaar**, met Keur goed of met Klaar in de Design Studio.
+  Puk plant alleen in wat op Klaar staat. Niemand anders zet een post op Klaar.
+- **Lukt een stap niet**, bijvoorbeeld omdat Daan in deze omgeving geen design kan maken, dan
+  blijft de post op zijn status staan. Koen noemt hem dan in Aandacht nodig (Wacht op een
+  design). Niemand slaat een stap over.
+
+### Het Contentbrein
+
+Alle rijen met Status **Idee**, van Hanna, Viggo, Sam en de gebruiker zelf. De studio toont ze
+in het scherm **Contentbrein**: per idee het haakje en de bron, de briefing, en de knoppen Plan
+in (geeft een Publicatiedatum, dan is het idee gekozen), Weg (vraagt een reden, die op Voor de
+planning onder Niet meer zo komt) en Maak nu (de opdracht voor Cato, met Kopieer of Wachtrij).
+
+- **Briefing:** de body van de pagina onder het kopje `## Briefing`: waar de post over gaat, met
+  het moment of het voorbeeld. `cs-save` schrijft hem bij "zet dit in mijn contentbrein"; de
+  studio schrijft hem bij Nieuwe post. Cato gebruikt hem als bron.
+- Een idee van Hanna heeft in de body een regel `Invalshoek:`, een idee van Viggo het blok
+  Verhaal; die gelden ook als briefing.
 
 ### Welk veld is de Drive-link, welk de postlink?
 
@@ -120,14 +162,14 @@ carrousel. Schrijf altijd de optienaam zoals die in het live schema staat.
 
 | Skill | Schrijft | Status |
 |---|---|---|
-| cs-hookgenerator | Hook, Fase, Pillar; bij een verhaal van Viggo het blok Verhaal (in een geplande taak met de regel Brug naar) | Idee |
-| cs-save | Hook, Pillar, Fase als die genoemd is of onmiskenbaar; bij een post van `@scrape` de bron in de body | Idee |
-| cs-caption | Soort, Kanaal, body (de caption en het Rapport van Koen); bij een nieuwe pagina ook Hook, Fase en Pillar | Concept, Design of Video (de gebruiker kiest) |
-| cs-design | het blok Slidetekst in de body | (laat de status staan) |
-| Content Studio (Design Studio) | het Drive-linkveld | Klaar |
-| Content Studio (Feed View) | alleen als de gebruiker het kiest | Klaar, Gepland of Live |
+| cs-hookgenerator | Hook, Fase, Pillar; bij een verhaal van Viggo het blok Verhaal (in een geplande taak met de regel Brug naar); bij de stand Doe maar (wekelijkse update) ook de Publicatiedatum | Idee |
+| cs-save | Hook, Pillar, Fase als die genoemd is of onmiskenbaar; bij een post van `@scrape` de bron in de body; bij "zet dit in mijn contentbrein" de `## Briefing` in de body | Idee |
+| cs-caption | Soort, Kanaal, body (de caption en het Rapport van Koen); bij een nieuwe pagina ook Hook, Fase en Pillar | Design (zonder tussenakkoord, zie De goedkeurroute) |
+| cs-design | het blok Slidetekst in de body, en de status zodra het voorstel in de studio staat | Design → Concept (carrousel, losse post) of Design → Video (reel) |
+| Content Studio (Design Studio) | het Drive-linkveld | Klaar (vanaf Design, Video of Concept) |
+| Content Studio (Planning) | Keur goed; Plan in geeft een Idee een Publicatiedatum; verder alleen als de gebruiker het kiest | Concept of Video → Klaar; ook Gepland of Live als de gebruiker het kiest |
 | cs-controle | alleen na ja: het blok Rapport van Koen | (laat de status staan) |
-| ochtendronde (cs-publiceren modus ochtend, cs-publiceren-metricool modus inplannen) | alleen de status | Klaar → Gepland als de post compleet is; Design of Video met een gevuld linkveld → Klaar (met caption) of Gepland (compleet) |
+| ochtendtaak, Puk (cs-publiceren modus ochtend, cs-publiceren-metricool modus inplannen) | alleen de status | Klaar → Gepland als de post compleet is. Nooit vanaf Idee, Concept, Design of Video: daar keurt de gebruiker eerst goed |
 | cs-publiceren | Status, en na publicatie de postlink | Gepland → Bezig → Live, of Fout |
 | cs-publiceren-metricool | Status, en zodra Metricool geplaatst heeft de postlink | Gepland → Bezig (staat in Metricool) → Live (Metricool bevestigt), of Fout |
 
@@ -142,11 +184,12 @@ wegschrijven, zodat de gebruiker hem kan corrigeren. Past er geen, laat het veld
 meld het. Een pillar die al op een pagina staat, overschrijf je niet.
 
 **Soort en Kanaal** vullen `cs-hookgenerator` en `cs-save` alleen in als de gebruiker
-specifiek noemt wat erin moet. Anders blijven ze leeg. `cs-caption` vraagt ze in stap 1 en
-vult ze dus wel in.
+specifiek noemt wat erin moet. Anders blijven ze leeg. `cs-caption` vult ze wel in: in een
+gesprek vraagt hij ze in stap 1, vanuit de Wachtrij kiest hij zelf.
 
 **Body:** zie `pagina-opbouw.md`. Bij `cs-hookgenerator` en `cs-save` blijft hij leeg, tenzij
-de gebruiker specifiek zegt dat er iets in moet of het een opgehaalde post is.
+de gebruiker specifiek zegt dat er iets in moet, het een opgehaalde post is of de gebruiker
+het in het contentbrein zet (dan `## Briefing`).
 
 **Fase-namen mappen** op de live opties door spaties weg te halen en hoofdletters te negeren:
 "Problem Aware" wordt `Problemaware`. Bestaat de optie niet, laat het veld leeg en meld het
@@ -218,6 +261,10 @@ kopjes telt als niet gevuld: meld dat en verwijs naar `@setup`.
 Eén rij per teamlid: Viggo, Sam, Ruby, Hanna, Cato, Koen, Daan en Puk. Elke rij is de eigen
 pagina van dat teamlid. Daar zet het team zijn updates op, de nieuwste bovenaan, onder een kopje
 met de datum. Ruby zet haar analyses als subpagina onder Analyses, met de datum in de titel.
+Vaste subpagina's: onder Hanna Voor de planning, Te doen en Haakjes van deze week; onder Koen
+Mailnotificaties en Wachtrij; onder Ruby Analyses en Wat werkt. `cs-setup` maakt ze aan; een
+skill die een subpagina mist, maakt hem zelf aan. Een veld, optie of database maakt een skill
+nooit zelf aan.
 Content Studio toont op Team en Home de update met de nieuwste datum (kopje of subpagina) en de Rol;
 het kopje Doel is geen update.
 
@@ -244,6 +291,10 @@ staat in de studio zelf. Skills en taken lezen hem alleen.
 [één regel uitleg: de studio houdt deze pagina bij]
 ## Ritme
 Ik plan per week. | Ik plan per maand. Hanna maakt op de laatste zondag ...
+Stand: Doe maar. Hanna plant de haakjes zelf in en zet de opdracht voor Cato in de Wachtrij.
+  (of) Stand: Ik denk mee. Je kiest de haakjes zelf op Home.
+## Postdagen
+Ik post op maandag, woensdag en vrijdag.
 ## Komt er iets speciaals aan?
 [vrije tekst van de gebruiker, of: Niets bijzonders.]
 ## Momenten
@@ -258,9 +309,26 @@ Bijgewerkt door je Content Studio op [jjjj-mm-dd].
 | Wie | Doet |
 |---|---|
 | Content Studio | maakt en vervangt de pagina; schrijft niets anders op de pagina van Hanna |
-| `cs-hookgenerator` (Hanna), zondagtaak | lezen hem in Fase 0, stap 8 en stap 1 van de prompt |
+| `cs-hookgenerator` (Hanna), wekelijkse update | lezen hem in Fase 0, stap 8 en stap 1 van de prompt |
 
-Ontbreekt de pagina, dan gaat alles zoals voorheen: per week, zonder momenten of series.
+Ontbreekt de pagina, dan gaat alles zoals voorheen: per week, zonder momenten of series, met
+de stand Ik denk mee.
+
+**Stand.** De regel onder `## Ritme` die met `Stand:` begint. Ontbreekt hij, dan geldt Ik denk
+mee.
+
+- **Ik denk mee:** de wekelijkse update zet de haakjes op Haakjes van deze week; de gebruiker
+  kiest op Home.
+- **Doe maar:** de wekelijkse update plant de beste haakjes zelf in. Per vrije postdag één
+  haakje: hij geeft de rij een Publicatiedatum (dan is hij gekozen, zie De goedkeurroute) en zet
+  per post de regel `@cato, maak de caption voor "[haakje]" · [notion-url]` in de Wachtrij.
+  Series en momenten gaan voor. Nooit twee posts op één dag, tenzij er geen vrije dag meer is.
+  Bij Ik plan per week plant hij de postdagen van de komende zeven dagen vanaf morgen; bij Ik
+  plan per maand plant de laatste run van de maand alle postdagen van de volgende maand.
+
+**Postdagen.** De weekdagen onder `## Postdagen` (de studio zet ze bij Afspraken, "Ik post op").
+Een postdag is vrij als er geen post met Publicatiedatum op die dag staat (een gekozen Idee telt
+mee). Ontbreekt het kopje, dan gelden maandag, woensdag en vrijdag.
 
 ### Te doen (onder Hanna)
 
@@ -274,21 +342,183 @@ Je to-dolijst. Je Content Studio laat hem zien op Home. Vink af in de studio of 
 - [ ] Toestemming · Vraag Janne of je haar verhaal en haar naam mag gebruiken · post: [haakje] · voor 2027-01-10
 - [ ] Eigen verhaal · Vul je eigen verhaal aan: wat gebeurde er op die eerste werkdag? · post: [haakje] · voor 2027-01-11
 - [ ] Vraag · Welke drie tools gebruik je elke dag?
-- [x] Toestemming · Vraag Sanne of je de screenshot van haar bericht mag delen · post: [haakje]
+- [ ] Aandachtspunt · Je reels van deze maand houden mensen langer vast dan je carrousels · van Ruby
+- [ ] Voorstel · Dit format naar proven? Carrousel met vijf fouten: drie keer 1,8× je mediaan · van Ruby
+- [ ] Foto's · 6 nieuwe foto's in je contentinbox · https://drive.google.com/... · van Daan
+- [ ] Koppeling · Log opnieuw in bij Instagram in Composio · van Puk
+- [ ] Update · Er is een nieuwe versie van je Content Studio (studioversie 11). Zeg in Claude: @daan, werk mijn Content Studio bij · van Daan
+- [x] Toestemming · Vraag Sanne of je de screenshot van haar bericht mag delen · post: [haakje] · voor 2026-12-01
 ```
 
-- Eén to-do per regel, een Notion-to-do (`- [ ]`). Delen gescheiden door ` · `: eerst de soort
-  (**Toestemming**, **Eigen verhaal** of **Vraag**), dan wat ze moet doen, dan zo mogelijk
-  `post: [het haakje, letterlijk zoals in Hook]` en `voor [jjjj-mm-dd]`.
+- Eén to-do per regel, een Notion-to-do (`- [ ]`). Delen gescheiden door ` · `: eerst de soort,
+  dan wat ze moet doen, dan zo mogelijk `post: [het haakje, letterlijk zoals in Hook]`,
+  `voor [jjjj-mm-dd]` en `van [Naam]` (wie het vraagt; zonder is het Hanna).
 - Nieuwe to-do's komen onderaan. Een afgevinkte regel laat je staan; haal hem pas weg als hij
   ouder is dan vier weken.
 
+**De soorten:**
+
+| Soort | Opbouw | Waar de studio hem toont |
+|---|---|---|
+| **Toestemming** | `Toestemming · [wat ze moet vragen] · post: [haakje] · voor [datum]` | to-dolijst op Home |
+| **Eigen verhaal** | `Eigen verhaal · [wat ze moet aanvullen of checken] · post: [haakje] · voor [datum]` | to-dolijst op Home |
+| **Vraag** | `Vraag · [de vraag] · van [Naam]` | de wolk bovenaan Home, met de foto van wie het vraagt |
+| **Aandachtspunt** | `Aandachtspunt · [één zin] · van Ruby` | Aandacht nodig, onder "Aandachtspunten van Ruby"; afvinken is gelezen |
+| **Voorstel** | `Voorstel · Dit format naar proven? [format]: [waarom, met cijfer] · van Ruby` | Aandacht nodig, met Ja en Nee |
+| **Foto's** | `Foto's · [n] nieuwe foto's in je contentinbox · [link naar de map] · van Daan` | Aandacht nodig |
+| **Koppeling** | `Koppeling · Log opnieuw in bij [Instagram, Metricool, ...] in [Composio of Claude] · van Puk` (of `van Koen`) | Aandacht nodig |
+| **Update** | `Update · Er is een nieuwe versie van je Content Studio (studioversie [n]). Zeg in Claude: @daan, werk mijn Content Studio bij · van Daan` (of `van Koen`) | Aandacht nodig, onder "Studio-update" |
+
+- **Datum (`voor`).** Elke to-do in de to-dolijst (Toestemming, Eigen verhaal en elke andere
+  regel met `post:`) krijgt een datum: drie dagen voor de Publicatiedatum van de post. Ligt dat
+  voor vandaag, dan twee dagen ervoor; ligt dat ook voor vandaag, dan vandaag. Zonder
+  Publicatiedatum: vandaag plus zeven dagen. De meldingen (Vraag, Aandachtspunt, Voorstel,
+  Foto's, Koppeling, Update) krijgen geen `voor`.
+- **Schuift de post, dan schuiven de to-do's mee.** Krijgt een post in de studio een andere
+  Publicatiedatum, dan rekent de studio de `voor` opnieuw uit voor elke open regel met
+  `post: [dat haakje]`.
+- **Vraag:** het antwoord komt er achter: `- [x] Vraag · Welke drie tools gebruik je elke dag?
+  · van Viggo · antwoord: Notion, Canva en mijn agenda`. Het teamlid dat vroeg, leest het
+  antwoord daar.
+- **Voorstel:** Ja of Nee in de studio vinkt de regel af en zet er `· antwoord: ja` of
+  `· antwoord: nee` achter. Ruby verwerkt het antwoord bij haar volgende analyse op Wat werkt
+  (zie Wat werkt) en zet er daarna `· verwerkt` achter.
+- **Update:** de studio vinkt hem zelf af zodra haar eigen studioversie [n] of hoger is.
+- Zet geen tweede open regel van dezelfde soort voor hetzelfde: geen tweede Update, geen tweede
+  Koppeling voor dezelfde tool, geen tweede Foto's-regel zolang de vorige openstaat (werk dan
+  het aantal en de link in die regel bij).
+
 | Wie | Doet |
 |---|---|
-| `cs-caption` (Cato) | zet er na het akkoord Toestemming en Eigen verhaal op; maakt de pagina aan als hij er niet is |
+| `cs-caption` (Cato) | zet er Toestemming en Eigen verhaal op, met `voor`, zodra de caption in Notion staat; maakt de pagina aan als hij er niet is |
 | `cs-hookgenerator` (Hanna), `cs-verhalen` (Viggo) | mogen er een Vraag op zetten als ze iets van de gebruiker nodig hebben |
-| Content Studio | leest de lijst en vinkt af; schrijft verder niets |
-| zondagtaak | leest de open to-do's en zet ze onder Doe dit deze week in de mail |
+| `cs-analyse` (Ruby) | Aandachtspunt (hoogstens twee per week) en Voorstel |
+| contentinbox van Daan (geplande taak) | Foto's |
+| ochtendtaak (Puk en Koen) | Koppeling, als een koppeling niet werkt; Update, als de plugin een nieuwere studioversie heeft (zie Mailnotificaties) |
+| `cs-design` (Daan) | mag Update zetten als hij ziet dat de studio ouder is dan de plugin |
+| Content Studio | leest de lijst, vinkt af, zet bij een Vraag of Voorstel het antwoord achter de regel, schuift de `voor` mee met de post |
+| wekelijkse update | leest de open to-do's en telt ze in het blok van Koen in de mail |
+
+
+### Haakjes van deze week (onder Hanna)
+
+Een subpagina **Haakjes van deze week** op de pagina van Hanna. De wekelijkse update (prompt Je
+contentmedewerker, stap 6) vervangt elke week de hele inhoud. De studio vraagt op Home welke
+haakjes de gebruiker gebruikt, zolang de lijst hoogstens tien dagen oud is en er nog geen regel
+"Gekozen op" staat. Bij de stand Doe maar kiest de wekelijkse update zelf: hij vinkt de haakjes
+af die hij inplande en zet de regel "Gekozen op" eronder, zodat Home niets vraagt.
+
+```
+Hanna maakte deze haakjes, gemaakt op 2026-12-06. Kies in je Content Studio, op Home, welke je gebruikt.
+
+- [ ] 1 · Zo plan je een week content in één middag · invalshoek: mijn eigen zondagmiddag · pillar: Werkwijze · fase: Problemaware · https://www.notion.so/...
+- [x] 2 · Drie vragen voor je eerste intake · invalshoek: ... · pillar: Klanten · fase: Solutionaware · https://www.notion.so/...
+
+Gekozen op 2026-12-07: 2, 5, 7.
+```
+
+| Wie | Doet |
+|---|---|
+| wekelijkse update | vervangt de inhoud; maakt de pagina aan als hij er niet is; bij Doe maar vinkt hij zelf af en zet "Gekozen op" |
+| Content Studio | vinkt de gekozen haakjes af en zet de regel "Gekozen op [datum]: [nummers]." (of ": geen haakje.") eronder |
+| `cs-caption` (Cato) | leest de gekozen haakjes bij "maak de captions voor haakje 2, 5 en 7 van deze week"; schrijft hier niets |
+| ochtendtaak (Koen), `cs-controle` | lezen of de keuze nog openstaat |
+
+### Mailnotificaties (onder Koen)
+
+Een subpagina **Mailnotificaties** op de pagina van Koen. De studio schrijft hem als de
+gebruiker onder Instellingen een vinkje verandert; de geplande taken lezen hier of ze mogen
+mailen.
+
+```
+- [x] Ochtendmail van Koen: je Content Studio heeft aandacht nodig
+- [x] Wekelijkse update van je contentteam
+
+Bijgewerkt door je Content Studio (studioversie 11) op 2026-12-07.
+```
+
+- Een taak zoekt de regel die begint met **Ochtendmail** (de ochtendtaak) of **Wekelijkse
+  update** (de wekelijkse update). Een oudere regel `Zondagmail: update van je contentteam` telt
+  als de wekelijkse update. Oudere regels die met `Maandagmail` of `Mails van Puk` beginnen,
+  lees je niet meer: die mails bestaan niet meer.
+- `- [ ]` is uit: die taak stuurt geen mail, maar doet de rest wel. Ontbreekt de pagina of een
+  regel, dan staat die mail aan.
+- **Studioversie.** Onderaan zet de studio haar eigen versie: `Bijgewerkt door je Content Studio
+  (studioversie [n]) op [jjjj-mm-dd].` De ochtendtaak (Koen) vergelijkt [n] met de meta
+  `content-studio-versie` in `references/content-studio.html` van de geïnstalleerde plugin. Is
+  de plugin nieuwer en staat er op Te doen nog geen open Update-regel, dan zet Koen de
+  Update-regel op Te doen. Ontbreekt de regel met de studioversie (een studio van voor versie
+  11), dan telt dat als ouder dan de plugin.
+- Alleen de studio schrijft deze pagina. Taken en skills lezen hem alleen.
+
+### Wachtrij (onder Koen)
+
+Een subpagina **Wachtrij** op de pagina van Koen: de opdrachten die de gebruiker in de studio
+voor het team klaarzet. De ochtendtaak voert ze uit.
+
+```
+Opdrachten uit je Content Studio. De ochtendtaak pakt ze elke ochtend om 7:00 op.
+
+- [ ] 2026-12-07 · @cato, maak de caption voor "[haakje]" · [notion-url van de post]
+- [x] 2026-12-06 · @hanna, maak nieuwe haakjes · klaar 2026-12-07
+- [ ] 2026-12-05 · ... · lukte niet 2026-12-06: [reden]
+```
+
+- Eén opdracht per regel: de datum waarop hij erop kwam, de opdracht zoals de gebruiker hem in
+  Claude zou zeggen, en zo mogelijk de link naar de post.
+- **De studio** zet regels onderaan, met de knop Wachtrij naast Kopieer bij elke opdracht. **De
+  wekelijkse update** zet er bij de stand Doe maar per ingeplande post een regel op.
+- **De ochtendtaak** voert de open regels uit, van boven naar beneden, hoogstens vijf per
+  ochtend. Gelukt: afvinken en ` · klaar [jjjj-mm-dd]` erachter. Niet gelukt: open laten en
+  ` · lukte niet [jjjj-mm-dd]: [reden]` erachter; Koen noemt hem in Aandacht nodig. Een regel met
+  `lukte niet` pakt de ochtendtaak niet opnieuw op, tot de gebruiker die toevoeging weghaalt.
+- Een afgevinkte regel ouder dan vier weken mag weg.
+- Ontbreekt de pagina, dan maakt de skill of taak die hem nodig heeft hem aan, met de regel
+  uitleg bovenaan.
+
+### Wat werkt (onder Ruby)
+
+Een subpagina **Wat werkt** op de pagina van Ruby. Hier staat welke formats en haakvormen
+bewezen werken (Proven) en welke de gebruiker probeert (To try). Sinds 0.41.0 is dit de plek; het
+bestand `Content Studio/wat-werkt.md` was het eerder. De regels om te bepalen wat Proven is,
+staan in `references/wat-werkt.md`.
+
+```
+Wat werkt bij jou, bijgehouden door Ruby. Bijgewerkt op 2026-12-07.
+
+## Proven
+- Carrousel met vijf fouten (carrousel, 7 slides, fout + oplossing per slide): opgeslagen 2,1× je mediaan in 4 posts (sinds 2026-11-02)
+  - Recept: 1 haakje · 2-6 één fout en de oplossing · 7 vraag om op te slaan
+  - Getest: 2026-11-20 https://www.instagram.com/p/... beter
+## To try
+- Reel met één vraag vooraf (reel, 20 seconden, vraag als eerste beeld): Sam zag hem 3× boven de mediaan bij @account (bron: Sam, 2026-12-01)
+## Beste dagen en tijden
+- dinsdag, avond: 1,6 keer de mediaan, over 5 posts
+## Captionpatronen
+- korte caption met één vraag als slot: 1,5 keer de mediaan, over 4 posts
+```
+
+- **Proven:** `- [format of haakvorm] ([soort], [opbouw in een paar woorden]): [waarom, met
+  cijfer] (sinds [jjjj-mm-dd])`. De opbouw staat erbij zodat Cato en Daan het format kunnen
+  volgen.
+- **To try:** `- [format] ([soort], [opbouw]): [waarom proberen] (bron: Sam of Ruby,
+  [jjjj-mm-dd])`. Hoogstens vijf regels.
+- Onder een format mogen ingesprongen regels `Recept:` en `Getest:` staan; Ruby telt met
+  Getest. **Beste dagen en tijden**, **Captionpatronen** en **Van de plank** zijn optioneel. De
+  volledige opbouw en de regels (mediaan, drempels, wanneer iets Proven wordt) staan in
+  `references/wat-werkt.md`.
+
+| Wie | Doet |
+|---|---|
+| `cs-analyse` (Ruby) | houdt de pagina bij. Van To try naar Proven gaat altijd via een Voorstel op Te doen; Ruby verwerkt het antwoord (`ja` of `nee`) bij haar volgende analyse. Een regel weghalen of terugzetten doet ze in een gesprek, na ja |
+| `cs-speuren` (Sam) | zet een opbouw die hij vond op To try, als daar plek is |
+| `cs-setup` | maakt de pagina aan in Fase 3 en vult hem in Fase 6B |
+| `cs-hookgenerator` (Hanna), `cs-caption` (Cato), `cs-design` (Daan) | lezen hem |
+| Content Studio | toont hem niet als blok (de studio is geen kennisbank); leest alleen of er een Voorstel op Te doen staat |
+
+- **Ontbreekt de pagina**, dan maakt de eerste skill die hem nodig heeft hem aan. Staat er nog
+  een bestand `Content Studio/wat-werkt.md`, dan neemt die skill de formats daaruit over. Het
+  bestand blijft staan; skills schrijven er niet meer in.
 
 ---
 
@@ -310,6 +540,7 @@ gebruiker, hooguit 800 tekens) en `## Laat zien` (één zin).
 | Wie | Schrijft |
 |---|---|
 | cs-verhalen (Viggo) | nieuwe rijen: Verhaal, Datum, Status Nieuw, de body. Viggo schrijft nergens anders |
+| Content Studio | nieuwe rijen, als de gebruiker de vraag van Viggo op Home beantwoordt: dezelfde velden en dezelfde body |
 | cs-hookgenerator (Hanna) | alleen het veld Status: Nieuw → Verwerkt, nadat er een haakje van het verhaal in de Content Calendar staat |
 | cs-setup | maakt de database aan als hij ontbreekt, alleen na ja en met precies deze drie velden |
 
@@ -317,8 +548,8 @@ gebruiker, hooguit 800 tekens) en `## Laat zien` (één zin).
   een week laat passen.
 - Ontbreekt de database, dan verwijzen Viggo en Hanna naar `@setup`. Ontbreekt een veld of
   optie, dan noemen ze wat mist; ze maken niets aan.
-- De studio (Team en Home) leest kopjes en subpagina's op de teampagina's, niet de rijen van
-  Verhalen.
+- De studio leest op Home of er sinds maandag een verhaal is (dan vraagt Viggo niets) en zet er
+  een rij bij als de gebruiker zijn vraag beantwoordt. Status zet hij nooit op Verwerkt.
 
 ---
 

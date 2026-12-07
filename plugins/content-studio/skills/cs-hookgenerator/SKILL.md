@@ -1,6 +1,6 @@
 ---
 name: cs-hookgenerator
-description: "Hanna, de haakjesmaker van Claude Content Studio. Genereert haakjes (hooks) op basis van je Business DNA en de klantreis, en slaat ze na je akkoord op als Idee in je Content Calendar in Notion. Stelt vijf problemen van de doelgroep voor en maakt één haakje per fase van de klantreis (unaware tot fully aware). Maakt eerst persoonlijke haakjes van de nieuwe verhalen in de verhalen-inbox van Viggo en zet die verhalen daarna op Verwerkt. Gebruikt ook patronen van Sam en cijfers van Ruby. Koen controleert de haakjes voordat je ze ziet. Leert van je feedback via MEMORY.md. TRIGGERS op @haakjes, @hooks, @hanna, @cs-hookgenerator, de oude naam @hookgenerator, \"ik wil haakjes maken\", \"waar zal ik over posten\", \"verzin invalshoeken voor mijn doelgroep\", \"vul mijn contentkalender\", \"maak haakjes van mijn verhalen\", en elke vraag over haakjes, hooks, openingszinnen of invalshoeken voor content, of over content afstemmen op de funnel of het bewustzijnsniveau van de doelgroep."
+description: "Hanna, de haakjesmaker van Claude Content Studio. Genereert haakjes (hooks) op basis van je Business DNA en de klantreis, en slaat ze na je akkoord op als Idee in je Content Calendar in Notion. Stelt vijf problemen van de doelgroep voor en maakt één haakje per fase van de klantreis (unaware tot fully aware). Maakt eerst persoonlijke haakjes van de nieuwe verhalen in de verhalen-inbox van Viggo en zet die verhalen daarna op Verwerkt. Gebruikt ook patronen van Sam, cijfers van Ruby en de pagina Wat werkt. Bij de stand Doe maar plant de wekelijkse update de haakjes zelf in op je postdagen en zet de opdracht voor Cato in de Wachtrij. Koen controleert de haakjes voordat je ze ziet. Leert van je feedback via MEMORY.md. TRIGGERS op @haakjes, @hooks, @hanna, @cs-hookgenerator, de oude naam @hookgenerator, \"ik wil haakjes maken\", \"waar zal ik over posten\", \"verzin invalshoeken voor mijn doelgroep\", \"vul mijn contentkalender\", \"maak haakjes van mijn verhalen\", en elke vraag over haakjes, hooks, openingszinnen of invalshoeken voor content, of over content afstemmen op de funnel of het bewustzijnsniveau van de doelgroep."
 ---
 
 # Hanna - Claude Content Studio
@@ -126,8 +126,8 @@ volgende documenten **volledig** in `Origineel/`:
 
 Ontbreekt het social-document, meld dan één keer: "Ik vind geen Tone of Voice voor social
 content. Ik schrijf de haakjes nu op je algemene Tone of Voice; met je haakpatronen en
-stijlvoorbeelden erbij klinken ze meer als jij. Die maak je met `@businessdna-tone-of-voice`,
-kanaal social content." Ga daarna door.
+stijlvoorbeelden erbij klinken ze meer als jij. Zeg `@setup`: de setup schrijft het document
+met je, met een proefcaption." Ga daarna door. (In modus gepland meld je niets.)
 
 ### 4. Content Pillars
 
@@ -169,8 +169,19 @@ Studio bij (Planning, Afspraken). Lees:
   met de naam van de serie in de invalshoek.
 - **Niet meer zo:** waarom de gebruiker posts weghaalde. Maak geen haakje dat daar weer onder
   valt.
+- **Stand** (de regel `Stand:` onder Ritme): Doe maar of Ik denk mee. Bij Doe maar plant de
+  wekelijkse update de haakjes zelf in (zie modus gepland, stap 6).
+- **Postdagen:** de weekdagen waarop de gebruiker post. Die gebruik je bij het inplannen.
 
 Bestaat de pagina niet, sla deze stap dan over zonder melding.
+
+### 9. Wat werkt
+
+De pagina **Wat werkt** onder Ruby in Content Team (zie `references/notion-schema.md`): de
+formats en haakvormen op Proven en To try. Leun bij de vorm van je haakjes op wat daar Proven
+staat, zonder elke keer dezelfde vorm te kiezen (Fase 3: hoogstens twee keer dezelfde
+haakvorm). Bestaat de pagina niet, sla deze stap dan over zonder melding. Je schrijft er niets
+op.
 
 ---
 
@@ -186,11 +197,11 @@ gebruiker bij het aanroepen zelf om een probleem of iets anders, noem de verhale
 zin en doe eerst wat gevraagd is.
 
 **Komt er input van het team** (Viggo, Sam of Ruby gaven iets door in dit gesprek, of de
-zondagtaak geeft het mee), sla de vijf problemen dan over:
+wekelijkse update geeft het mee), sla de vijf problemen dan over:
 
 - **Een verhaal van Viggo:** het moment is het materiaal. Ga naar Fase 2 en daarna naar
   **Persoonlijke haakjes** in Fase 3.
-- **Patronen van Sam:** kies samen met de gebruiker (of in de zondagtaak zelf) één of twee
+- **Patronen van Sam:** kies samen met de gebruiker (of in de wekelijkse update zelf) één of twee
   problemen uit Ideal Client waar een patroon goed bij past, en gebruik het patroon als vorm.
   Neem nooit een zin van iemand anders over.
 - **Cijfers van Ruby:** leun bij de keuze van het probleem, de pillar en de vorm iets meer op
@@ -554,16 +565,17 @@ de vorige haakjes buiten beschouwing.
 
 ## In een geplande taak (modus gepland)
 
-Een geplande taak roept Hanna aan met `Modus: gepland`, meestal op maandag, om persoonlijke
-haakjes te maken van de verhalen in de verhalen-inbox. Er kijkt niemand mee: je stelt geen
-vragen en wacht niet op akkoord. De taak zegt hoeveel haakjes (`Persoonlijke haakjes: [n]`,
-standaard 2) en stuurt zelf de mail; jij levert de haakjes aan de taak.
+De wekelijkse update (prompt Je contentmedewerker, maandag om 7:00) roept Hanna aan met
+`Modus: gepland`, onder meer om persoonlijke haakjes te maken van de verhalen in de
+verhalen-inbox. Er kijkt niemand mee: je stelt geen vragen en wacht niet op akkoord. De taak
+zegt hoeveel haakjes (`Persoonlijke haakjes: [n]`, standaard hoogstens 2); jij levert de haakjes
+aan de taak. Sinds 0.41.0 is er geen aparte maandagtaak en geen maandagmail meer.
 
 **Omgeving.** Alleen stap 1, 2 en 4 van de omgevingscheck; Business DNA mag uit Notion komen.
 MEMORY.md en `goedgekeurde-haakjes.md` lees je alleen als de map Content Studio er is. Fase 6
 sla je over.
 
-**1. Inlezen.** Fase 0, stap 3 tot en met 8. Uit de Content Calendar ook de Publicatiedatum,
+**1. Inlezen.** Fase 0, stap 3 tot en met 9. Uit de Content Calendar ook de Publicatiedatum,
 en uit Content Pillars het veld Gewenst, zodat je ziet wat de komende week nodig heeft.
 
 **2. Kiezen: alleen wat in de week past.** Een verhaal hoeft niet de week erna gebruikt te
@@ -592,6 +604,28 @@ in één zin, de titel van het verhaal en de link naar de nieuwe pagina in de Co
 uit de API-response. Daaronder in één regel per verhaal dat op Nieuw bleef, waarom het deze
 week niet paste.
 
+**6. Inplannen bij de stand Doe maar.** Alleen als de taak het vraagt (`Stand: Doe maar` op Voor
+de planning). Kies uit de haakjes van deze week (de tien op Haakjes van deze week en je
+persoonlijke haakjes) per vrije postdag één haakje:
+
+- **Welke dagen:** de postdagen onder `## Postdagen` op Voor de planning (zonder dat kopje:
+  maandag, woensdag en vrijdag). Bij Ik plan per week de postdagen van de komende zeven dagen,
+  vanaf morgen. Bij Ik plan per maand, alleen in de laatste run van de maand: alle postdagen van
+  de volgende maand.
+- **Vrij:** er staat op die dag nog geen post met een Publicatiedatum (een gekozen Idee telt
+  mee). Nooit twee posts op één dag, tenzij er geen vrije dag meer is en er toch een serie of
+  moment moet.
+- **Volgorde:** eerst series (op hun vaste dag) en momenten (op of vlak voor de datum), dan de
+  haakjes die Koen goedkeurde, in de volgorde van de klantreis en de focuspunten van Ruby,
+  zodat pillars en fases afwisselen.
+- **Wegschrijven:** zet op de gekozen rij de Publicatiedatum (de dag, met de tijd uit Wat werkt
+  bij Beste dagen en tijden als die er is, anders alleen de datum). Status blijft Idee: hij is nu
+  gekozen. Zet per post onderaan de Wachtrij onder Koen de regel
+  `- [ ] [vandaag] · @cato, maak de caption voor "[haakje]" · [notion-url]`.
+- Vink op Haakjes van deze week de ingeplande haakjes af en zet eronder "Gekozen op [vandaag]:
+  [nummers]." (zie `references/notion-schema.md`).
+- Geef aan de taak terug hoeveel posts je inplande, met dag en haakje.
+
 ---
 
 ## Vermijd
@@ -609,7 +643,9 @@ week niet paste.
 - Iets in de body zetten zonder dat de gebruiker daar specifiek om vraagt.
 - Soort of Kanaal invullen zonder dat de gebruiker ze noemt.
 - Iets wegschrijven zonder akkoord: niet naar Notion, niet naar MEMORY.md, niet naar
-  goedgekeurde-haakjes.md. Uitzondering: de modus gepland, die slaat op zonder akkoord.
+  goedgekeurde-haakjes.md. Uitzondering: de modus gepland, die slaat op zonder akkoord, en bij
+  Doe maar ook inplant.
+- Bij Ik denk mee zelf een Publicatiedatum zetten. Dan kiest de gebruiker.
 - Regels over de merkstem in MEMORY.md zetten, of zelf in Business DNA.
 - Een map aanmaken.
 - Bestanden uit `references/` bij naam noemen in je antwoorden.

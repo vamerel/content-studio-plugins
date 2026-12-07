@@ -10,6 +10,12 @@ hier iets, pas dan alle vijf aan.
 - **Content Studio**: het artifact als geheel (het dashboard).
 - **Design Studio, Feed View, Analyses, Team**: de schermen in Content Studio. Onderaan het menu
   staan **Instellingen** en **Vernieuwen**.
+- **Contentbrein** (sinds studioversie 11): het scherm met alle rijen op Idee, van Hanna, Viggo,
+  Sam en de gebruiker. Per idee het haakje, de bron en de briefing (`## Briefing` in de body), met
+  de knoppen Plan in, Weg en Maak nu. Zie `notion-schema.md`, Het Contentbrein.
+- **Kopieer en Wachtrij** (sinds studioversie 11): bij elke opdracht voor het team staan twee
+  knoppen. Kopieer zet de opdracht op het klembord voor een gesprek in Claude; Wachtrij zet hem op
+  de pagina Wachtrij onder Koen, en de ochtendtaak voert hem uit.
 - Reel Editor en Story Designer bestaan nog niet. Ze staan nergens in het menu.
 
 ## 2. De studio bij de gebruiker
@@ -60,11 +66,14 @@ niet kan openen, ziet ook de database niet. Paden: collectie/document.
 | Document | Wie schrijft | Inhoud |
 |---|---|---|
 | `huisstijl/basis` | Daan | `{versie, bijgewerkt, huisstijl}`; `huisstijl` volgt sectie 4, met per bestand ook `asset` (de url van het geüploade asset) |
-| `huisstijl/eigen` | de studio | `{versie: 2, bijgewerkt, wijzigingen}`: alleen wat de gebruiker in Brandkit veranderde, ten opzichte van `huisstijl/basis`. De studio legt de wijzigingen over de basis heen, zodat alles wat Daan later in de basis zet doorkomt. Templates uit de basis staan er nooit in; alleen eigen templates (Bewaar als template). Een oude volledige kopie (versie 1, met `huisstijl`) zet de studio bij het laden om. "Terug naar design system" verwijdert het document. Daan schrijft dit document nooit |
+| `huisstijl/eigen` | de studio | `{versie: 2, bijgewerkt, wijzigingen}`: alleen wat de gebruiker in Instellingen (vroeger Brandkit) veranderde, ten opzichte van `huisstijl/basis`. De studio legt de wijzigingen over de basis heen, zodat alles wat Daan later in de basis zet doorkomt. Templates uit de basis staan er nooit in; alleen eigen templates (Bewaar als template). Een oude volledige kopie (versie 1, met `huisstijl`) zet de studio bij het laden om. "Terug naar design system" verwijdert het document. Daan schrijft dit document nooit |
 | `instellingen/profiel` | de studio | `{naam, foto}` (`foto` = asset-url) |
 | `instellingen/koppelingen` | Daan, setup, de studio | `{kalender, kalenderDb, kalenderView, pillars, pillarsDb, pillarsView, team, teamDb, teamView, analysesPagina, drive: {contentStudio, contentinbox, fotobibliotheek, videobibliotheek, designs, carrousels, reels}, instagramId}`. `kalender`, `pillars` en `team` zijn `collection://...`-adressen; `analysesPagina` en de Drive-waarden zijn id's |
 | `instellingen/designkeuzes` | de studio, Daan | wat Daan voor de laatste posts koos, nieuwste eerst, hoogstens 12: `{laatste: [{post, haakje, soort, ritme, cover: {driveId, soort}, slides: [driveId], datum}], bijgewerkt}`. `cover.soort` is `brand` (uit de map Brandfoto's) of `eigen`. Zo kiest Daan geen foto, ritme of soort foto die de buren in de feed al hebben (3 dec 2026) |
 | `instellingen/doel` | de studio | het doel van de gebruiker: `{doel, maanddoel: {id: n}, tekst, cijfer, getal, fases, uitleg}` |
+| `instellingen/planning` | de studio | de afspraken voor de planning: ritme, stand (Doe maar of Ik denk mee), postdagen, momenten, series, niet meer zo, en `speciaal`, `speciaalVoor` (`jjjj-mm`) en `speciaalOp` (datum) voor de vraag van Hanna of er iets speciaals aankomt. De studio zet het ook op Voor de planning onder Hanna |
+| `instellingen/vragen` | de studio | wat de gebruiker op Home afsloeg: `{viggo: [vrijdag jjjj-mm-dd], speciaal: [jjjj-mm]}`, zodat dezelfde vraag die periode niet terugkomt |
+| `instellingen/notificaties` | de studio | de mailnotificaties: `{ochtend, wekelijks, bijgewerkt}`, elk `true` of `false` (ontbreekt = aan). Een oudere sleutel `zondag` telt als `wekelijks`; `maandag` en `puk` doen niets meer. De studio zet het ook op Mailnotificaties onder Koen, met onderaan haar studioversie; daar lezen de geplande taken het |
 | `analyses/afgevinkt` | de studio | de focuspunten van Ruby die de gebruiker afvinkte |
 | `voorstellen/p<notion-id zonder streepjes>` | Daan | voorstel voor een post op Design of Video, zie sectie 5 |
 | `designs/p<notion-id zonder streepjes>` | de studio | het design in bewerking, zelfde vorm als een voorstel plus `klaarOp`, `driveMap`, `driveLink` |
@@ -257,7 +266,7 @@ slide: `x` en `b` van de breedte, `y` en `h` van de hoogte.
 - **Vormelementen in `logos`:** een beeld dat een template nodig heeft maar geen logo is (pijl,
   aanhalingsteken, bolletje, profielbalk) staat ook in `logos`, met `"soort": "element"` en het
   bestand in `assets/templates/elementen/`. De studio herkent een element aan een van die twee en
-  toont het in Brandkit en in de Design Studio onder Elementen, niet bij de logo's.
+  toont het in Instellingen en in de Design Studio onder Elementen, niet bij de logo's.
 - **Volgorde van tekenen**: achtergrondkleur, textuur, foto en overlay, elementen met `achter`,
   vlakken van het template, logo van het template, tekstvakken, de andere elementen, tekstvakken
   met `voor`.
@@ -320,18 +329,28 @@ Content Studio/
 ## 7. Notion
 
 - Statussen in de Content Calendar: Idee, Concept, Design, Video, Klaar, Gepland, Bezig, Fout, Live.
-- De Design Studio toont een post op **Design** of **Video** altijd, en een post op **Klaar** of **Gepland** zolang het linkveld leeg is (nog geen design of reelomslag). Soort bepaalt de maat: een optie die met
-  `Carr` begint is een carrousel, `Reel` is een reelomslag. Klaar zet de link in het linkveld;
-  alleen een post op Design of Video gaat daarbij naar **Klaar**, een post op Klaar of Gepland
-  houdt zijn status. Feed View toont bij dezelfde posts Maak het design.
+- **De goedkeurroute** (sinds studioversie 11, zie `notion-schema.md`): een Idee met een
+  Publicatiedatum is gekozen; Planning toont hem als "wordt gemaakt". Cato, Koen en Daan werken
+  door zonder tussenakkoord. Een carrousel of losse post gaat Design → **Concept** ("wacht op je
+  akkoord"), een reel Design → **Video**. De gebruiker keurt goed met **Keur goed** in Planning
+  of **Klaar** in de editor; dan gaat de post naar **Klaar**. Alleen de gebruiker zet een post op
+  Klaar.
+- De Design Studio toont een post op **Design**, **Video** of **Concept** altijd, en een post op
+  **Klaar** of **Gepland** zolang het linkveld leeg is (nog geen design of reelomslag). Soort
+  bepaalt de maat: een optie die met `Carr` begint is een carrousel, `Reel` is een reelomslag.
+  Klaar zet de link in het linkveld; alleen een post op Design, Video of Concept gaat daarbij naar
+  **Klaar**, een post op Klaar of Gepland houdt zijn status. Feed View toont bij dezelfde posts
+  Maak het design.
+- Daan zet een post na het voorstel zelf van Design op Concept (carrousel, losse post) of op
+  Video (reel, met de reelomslag). Lukt het voorstel niet, dan blijft de post op Design.
 - Het linkveld heet **Design** (huidige template). Bestaat dat veld niet, dan gebruikt alles het
   veld **Drive**, en bestaat dat ook niet het veld **Canva** (oudere
   kalenders). Lees altijd het live schema; maak nooit velden of opties aan.
-- De ochtendronde van Puk zet een post van Klaar op **Gepland** als hij compleet is: een
-  Publicatiedatum, een Drive-link, een caption en geen `[VUL AAN`. Een post op Design of Video
-  met een gevuld linkveld gaat in dezelfde ronde naar Klaar (design en caption) of meteen naar
-  Gepland (ook een datum). Puk zet een status alleen vooruit, nooit vanaf Idee, Concept, Fout
-  of Live.
+- Puk zet in de ochtendtaak een post van Klaar op **Gepland** als hij compleet is: een
+  Publicatiedatum, een Drive-link, een caption en geen `[VUL AAN`. Puk begint alleen bij Klaar:
+  nooit vanaf Idee, Concept, Design, Video, Fout of Live. Een post op Design, Video of Concept
+  met een gevuld linkveld wacht op het akkoord van de gebruiker; Koen noemt hem in Aandacht
+  nodig.
 - Lezen gebeurt met `notion-query-data-sources` in modus `view`, op een weergave zonder filters
   van de database. Modus `rows` en SQL vallen onder een limiet per werkruimte (Merel liep daar op
   17 november 2026 tegen aan); modus `view` niet. De weergaven staan in `instellingen/koppelingen`

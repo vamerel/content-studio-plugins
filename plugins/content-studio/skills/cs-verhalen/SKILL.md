@@ -199,21 +199,28 @@ Wil de gebruiker een verhaal niet bewaren, dan sla je het niet op.
   opslaan van de haakjes op Verwerkt. Ontbreekt de map Content Studio (bijvoorbeeld op de
   telefoon), zeg dan dat Hanna daar niet kan werken en dat het verhaal klaarligt voor maandag.
 - **Wacht tot maandag:** zeg in één zin dat het verhaal klaarligt in de verhalen-inbox, en
-  stop. Hanna pakt de verhalen op Nieuw op in de maandagtaak, of bij de volgende `@haakjes`.
+  stop. Hanna pakt de verhalen op Nieuw op in de wekelijkse update (maandag om 7:00), of bij
+  de volgende `@haakjes`.
   Een verhaal hoeft niet meteen de week erna gebruikt te worden; het blijft op Nieuw tot Hanna
   het in een week laat passen.
 
 ---
 
-## De vrijdagtaak
+## Viggo vraagt het op vrijdag, in de Content Studio
 
-Op vrijdag kijkt een geplande taak of er die week een verhaal bij is gekomen in Verhalen. Zo
-niet, dan krijgt de gebruiker een mail met de vraag van Viggo en een link naar het gesprek van
-de taak. Is er al een verhaal, dan komt er geen mail. De opdracht van de taak staat in
-`docs/prompt-verhalen.md`; `cs-setup` zet hem klaar.
+Er is geen vrijdagtaak meer. Op vrijdag, zaterdag en zondag vraagt Viggo op Home in de Content
+Studio, in de wolk bovenaan: wat maakte je deze week mee? Staat er sinds maandag al een verhaal
+in Verhalen, dan vraagt hij niets. Het antwoord zet de studio als verhaal in Verhalen (Status
+Nieuw, Datum vandaag, de body met Moment en Laat zien). Kiest de gebruiker "Deze week niets",
+dan komt er niets bij. Hanna pakt de verhalen op Nieuw op in de wekelijkse update (maandag om
+7:00). Staat er geen enkel verhaal op Nieuw, dan vraagt Viggo het ook in de mail van de
+wekelijkse update: "Je persoonlijke ideeën zijn op. Wat heb je deze week meegemaakt?"
 
-Komt de gebruiker via die link terug in het gesprek, volg dan de gewone route vanaf stap 2. Is
-het antwoord kort en gaat het om één moment, dan mag de snelle route.
+Heeft de gebruiker nog de oude geplande taak "Viggo: verhalen van deze week", zeg dan dat die
+uit mag; verwijderen doet de gebruiker zelf, onder Scheduled.
+
+Komt de gebruiker met een verhaal uit de studio terug in een gesprek, volg dan de gewone route
+vanaf stap 2. Is het antwoord kort en gaat het om één moment, dan mag de snelle route.
 
 ---
 
@@ -233,5 +240,6 @@ het antwoord kort en gaat het om één moment, dan mag de snelle route.
 ## Referentiebestanden
 
 In `references/` van deze plugin, twee niveaus boven deze skill: `omgevingscheck.md`,
-`notion-schema.md`, `pagina-opbouw.md`, `vragen-met-knoppen.md`. De opdracht van de
-vrijdagtaak: `docs/prompt-verhalen.md`.
+`notion-schema.md`, `pagina-opbouw.md`, `vragen-met-knoppen.md`. De wekelijkse update:
+`docs/prompt-contentmedewerker.md` (de oude maandagtaak `docs/prompt-verhalen.md` draait niet
+meer als geplande taak).

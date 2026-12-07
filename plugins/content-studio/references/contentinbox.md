@@ -180,6 +180,18 @@ video's, [n] in Niet bruikbaar." Geen lijst. Daaronder alleen als het van toepas
 
 In een geplande taak: is er niets nieuws en staan er geen iPhone-foto's, stop dan zonder melding.
 
+**In een geplande taak gaat er geen mail uit** (sinds 0.41.0). Zette je foto's in de Bibliotheek
+foto's, zet dan op Te doen onder Hanna in Notion (zie `notion-schema.md`) de regel:
+
+```
+- [ ] Foto's · [n] nieuwe foto's in je contentinbox · [link naar de map Bibliotheek foto's] · van Daan
+```
+
+Staat er al een open Foto's-regel, tel het aantal er dan bij op en laat de link staan; zet geen
+tweede regel. De studio toont hem in Aandacht nodig. De rest van de melding (iPhone-foto's,
+video's, bestanden die niet lukten) zet je in het verslag van de taak; staan er iPhone-foto's,
+zet die zin dan ook achter de Foto's-regel. Lukt Notion niet, zet alles in het verslag.
+
 ## Niet
 
 - Niets verwijderen of naar de prullenbak zetten, ook niet uit `Niet bruikbaar`.

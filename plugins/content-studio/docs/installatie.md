@@ -50,13 +50,13 @@ hoef je niets voor te doen.
 | Sam | `cs-speuren` | `@sam`, `@speuren` | zoekt via Apify wat werkt in je niche en geeft patronen door aan Hanna |
 | Ruby | `cs-analyse` | `@ruby`, `@analyse` | leest de cijfers van je posts en geeft door wat werkte |
 | Hanna | `cs-hookgenerator` | `@hanna`, `@haakjes` | haakjes, gecontroleerd door Koen, na je akkoord op Idee |
-| Cato | `cs-caption` | `@cato`, `@caption` | de caption, gecontroleerd door Koen, na je akkoord op Concept, Design of Video |
-| Koen | `cs-controle` | `@koen`, `@controle` | controleert haakjes, captions en designs; jij geeft akkoord |
-| Daan | `cs-design` | `@daan`, `@design` | de Design Studio in je Content Studio: zet hem neer, stelt je slides voor en kiest de foto's |
-| Puk | `cs-publiceren-metricool` | `@puk`, `@publiceren-metricool` | route A: elke ochtend wat af is van Klaar op Gepland, alles op Gepland in Metricool inplannen en gelijk houden aan Notion |
-| Puk | `cs-publiceren` | `@puk`, `@publiceren` | route B: elke ochtend wat af is van Klaar op Gepland, en je posts op vaste momenten via Composio op Instagram zetten |
-| | `cs-setup` | `@setup` | omgeving controleren, map Content Studio maken, pillars vullen, projectinstructies leveren |
-| | `cs-save` | `@save` | een idee uit het gesprek bewaren als Idee |
+| Cato | `cs-caption` | `@cato`, `@caption` | de caption voor een gekozen idee, gecontroleerd door Koen, daarna op Design (zonder tussenakkoord) |
+| Koen | `cs-controle` | `@koen`, `@controle` | controleert haakjes, captions en designs, en elke ochtend wat aandacht nodig heeft; jij keurt goed met Keur goed |
+| Daan | `cs-design` | `@daan`, `@design` | de Design Studio in je Content Studio: zet hem neer, maakt je slides of reelomslag (daarna Concept of Video) en kiest de foto's |
+| Puk | `cs-publiceren-metricool` | `@puk`, `@publiceren-metricool` | route A: elke ochtend wat je goedkeurde van Klaar op Gepland, alles op Gepland in Metricool inplannen en gelijk houden aan Notion |
+| Puk | `cs-publiceren` | `@puk`, `@publiceren` | route B: elke ochtend wat je goedkeurde van Klaar op Gepland, en je posts op vaste momenten via Composio op Instagram zetten |
+| | `cs-setup` | `@setup` | omgeving controleren, map Content Studio maken, pillars vullen, Tone of Voice - Social content (als die ontbreekt), de drie geplande taken, projectinstructies leveren |
+| | `cs-save` | `@save` | een idee uit het gesprek bewaren als Idee in je Contentbrein |
 | | `cs-scrape` | `@scrape` | een post van Instagram, LinkedIn of YouTube ophalen via Apify |
 
 Je gebruikt één van de twee publiceerskills: die van de route die je kiest. Met `@puk` kiest

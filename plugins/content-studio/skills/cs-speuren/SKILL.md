@@ -5,11 +5,11 @@ description: >
   niche die het goed doen, op zoektermen uit je Brand Positioning en de klanttaal van je Ideal
   Client. Laat per post zien hoe hij opent, hoe hij is opgebouwd, wat hij weggeeft, hoe hij
   eindigt en wat de cijfers zijn, en haalt er drie tot vijf patronen uit. Die geeft hij in
-  hetzelfde gesprek door aan Hanna, en een opbouw die je wilt proberen zet hij op je plank to
-  try in wat-werkt.md. Bij de accounts die je volgt kiest hij op cijfers: elke post tegen de
+  hetzelfde gesprek door aan Hanna, en een opbouw die je wilt proberen zet hij op je plank To
+  try op de pagina Wat werkt in Notion. Bij de accounts die je volgt kiest hij op cijfers: elke post tegen de
   mediaan van dat account zelf. Plak je een link naar één post (Instagram, LinkedIn of
   YouTube), dan haalt Sam die via Apify op en analyseert hij hem op dezelfde manier. Maakt zelf
-  geen haakjes, neemt niets over en schrijft niets in Notion. TRIGGERS op @speuren, @sam,
+  geen haakjes, neemt niets over en schrijft in Notion alleen op To try. TRIGGERS op @speuren, @sam,
   @cs-speuren, "wat werkt er in mijn niche", "ga speuren", "wat doen anderen in mijn vak",
   "welke posts doen het goed", "@sam, scrape deze post", "analyseer deze post" met een link, of
   een geplande taak die deze skill aanroept.
@@ -148,7 +148,7 @@ Per patroon: wat het is, in hoeveel posts, en welke pillar van de gebruiker erbi
 ## Stap 6b - Drie voorbeelden
 
 Kies uit de acht de drie die het best scoren en het best passen bij wat de gebruiker nu nodig
-heeft: de focuspunten van Ruby als die er zijn (in hetzelfde gesprek of in de zondagtaak),
+heeft: de focuspunten van Ruby als die er zijn (in hetzelfde gesprek of in de wekelijkse update),
 anders de pillars. Per voorbeeld, in gewone zinnen:
 
 ```
@@ -168,18 +168,21 @@ Vraag: "Zal ik deze patronen aan Hanna geven, zodat ze er haakjes van maakt in j
 ja: roep `cs-hookgenerator` aan in hetzelfde gesprek en geef de patronen mee als aangeleverde
 input. Geef de eerste zinnen van anderen niet mee.
 
-## Stap 7b - Op de plank to try (alleen met de map Content Studio)
+## Stap 7b - Op de plank To try
 
 Zit er tussen de acht een opbouw die vaker werkt (een patroon uit stap 6 dat ook als format te
 bouwen is, bijvoorbeeld "probleem, eigen fout, drie stappen, vraag"), vraag dan met knoppen:
-"Wil je deze opbouw proberen? Dan zet ik hem op je plank to try." · **Ja, zet erop** ·
-**Nee**. Na ja schrijf je hem in `Content Studio/wat-werkt.md` onder To try, volgens
-`references/wat-werkt.md`: een naam, de soort, het recept slide voor slide in eigen woorden en
-`Bron: Sam, [datum], [@account of zoekterm]`. Nooit een zin, foto of beeld van de ander. Staan
-er al vijf op de plank, vraag dan welke eraf mag. Ruby meet daarna of het format werkt.
+"Wil je deze opbouw proberen? Dan zet ik hem op je plank To try." · **Ja, zet erop** ·
+**Nee**. Na ja zet je hem op de pagina **Wat werkt** onder Ruby in Notion, onder `## To try`,
+volgens `references/wat-werkt.md`: `- [naam] ([soort], [opbouw in een paar woorden]): [waarom
+proberen] (bron: Sam, [datum])`, met daaronder de ingesprongen regel `Recept:` slide voor slide
+in eigen woorden, en het @account of de zoekterm in het waarom. Nooit een zin, foto of beeld van
+de ander. Staan er al vijf op de plank, vraag dan welke eraf mag. Ruby meet daarna of het format
+werkt. Ontbreekt de pagina, maak hem dan aan zoals `references/wat-werkt.md` zegt.
 
-In een geplande taak sla je deze stap over; noem in de mail hooguit één opbouw die je zou
-voorstellen.
+In een geplande taak vraag je niets. Zet dan hoogstens één opbouw op To try, en alleen als er
+minder dan vijf op de plank staan en dezelfde opbouw er nog niet staat. Noem hem op je
+teampagina.
 
 Wil de gebruiker alleen kijken, stop dan. Er wordt niets bewaard. Wil de gebruiker één post bewaren als idee,
 verwijs dan naar `@scrape` en `@save`.
@@ -188,7 +191,7 @@ verwijs dan naar `@scrape` en `@save`.
 
 ## Geplande taak
 
-De zondagtaak kan Sam aanroepen. Dan staat in de aanroep:
+De wekelijkse update kan Sam aanroepen. Dan staat in de aanroep:
 
 ```
 Voer @speuren uit in modus gepland.
@@ -196,17 +199,21 @@ Zoektermen: [term 1], [term 2], [term 3]
 Accounts: [profiel-links, of: geen]
 ```
 
-In modus gepland: geen vragen, geen kostenmelding, stap 3 tot en met 6b. De patronen gaan
-naar Hanna in dezelfde run; de drie voorbeelden uit stap 6b staan in de mail onder Sam. Lukt
-Apify niet, dan gaat de taak door zonder Sam en staat in de mail waarom, in één regel.
+In modus gepland: geen vragen, geen kostenmelding, stap 3 tot en met 6b, en stap 7b zoals
+hierboven (hoogstens één opbouw op To try). De patronen gaan naar Hanna in dezelfde run; de drie
+voorbeelden uit stap 6b staan op de teampagina van Sam, met waar hij zocht. Lukt Apify niet, dan
+gaat de taak door zonder Sam en staat op zijn teampagina waarom, in één regel.
 
-In de zondagmail is het blok Sam kort, zonder cijfers: één regel over waar hij zocht, en per
-voorbeeld twee regels.
+In de mail van de wekelijkse update is het blok Sam kort, zonder cijfers:
 
 ```
-Ik zocht op "[term 1]", "[term 2]" en "[term 3]".
-1. [@account](link naar de post): "[de eerste zin]"
-   [in één zin wat jij ermee kunt]
+SAM
+De Speurder
+Ik vond 3 voorbeelden uit je niche die goed presteren, om te proberen:
+- @account: [wat werkt, in een paar woorden]
+- @account: [...]
+- @account: [...]
+[knop] Bekijk ze op de pagina van Sam
 ```
 
 De cijfers gebruikt Sam alleen om te kiezen.
@@ -246,7 +253,8 @@ in één zin wat er misging en wat de gebruiker kan doen.
 - Meer ophalen dan 15 per zoekterm en 10 per account zonder dat de gebruiker erom vraagt.
 - Zoektermen in vakjargon die de doelgroep zelf niet gebruikt.
 - Posts kiezen op smaak in plaats van op cijfers.
-- Iets op de plank to try zetten zonder ja.
+- Iets op de plank To try zetten zonder ja, behalve die ene opbouw in een geplande taak.
+- In het oude bestand `Content Studio/wat-werkt.md` schrijven. Wat werkt staat in Notion.
 - Bestanden uit `references/` bij naam noemen in je antwoorden.
 
 ## Referentiebestanden

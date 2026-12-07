@@ -10,39 +10,57 @@ Code een eigen lijst heeft. De cijfers van je posts haalt Ruby, en Content Studi
 Composio uit Instagram; ze staan niet in Notion.
 
 **Content Studio** is een artifact (`references/content-studio.html`, gebouwd uit
-`studio-bron/`) met een menu links en een werkvlak rechts: Design Studio, Feed View, Analyses en
-Team, en onderaan Instellingen en Vernieuwen. Daan zet hem neer bij de gebruiker en werkt hem
+`studio-bron/`) met een menu links en een werkvlak rechts: Design Studio, Feed View,
+Contentbrein, Analyses en Team, en onderaan Instellingen en Vernieuwen. Daan zet hem neer bij de gebruiker en werkt hem
 bij. In de Design Studio maak je carrousels en reelomslagen in je eigen huisstijl; met Klaar
 gaan de slides als JPEG naar Google Drive, komt de link in Notion en gaat de status naar Klaar.
 In Feed View, bij Planning, staat bovenaan de maandkalender met de voorkant van elke post, met
 je feed ernaast (aan en uit te zetten). Klik je op een post, dan zie je eronder links al je
 posts op datum en rechts de post zelf, bij een reel met het reelscript. Daar is de studio ook
-je werkplek: een caption lezen en bewerken (Cato helpt op verzoek), goedkeuren, om aanpassingen
-vragen, een post weghalen met een reden en een post toevoegen met een briefing. Daar staan ook
-de Afspraken: per week of per maand plannen, momenten (feestdagen en eigen data) en vaste
-series. Op Home staan "Komt er iets speciaals aan?" en je to-dolijst: wat alleen jij kunt doen,
-zoals toestemming vragen, je eigen verhaal aanvullen en reels filmen (pagina Te doen onder
-Hanna). Formats, pillars en wat werkt staan niet in de studio maar in Notion en in je map. Notion
-blijft de bron: de studio schrijft direct in de Content Calendar, en de afspraken op de pagina
-Voor de planning onder Hanna, die Hanna en de zondagtaak lezen. Analyses vergelijkt met de
-mediaan van je eigen posts.
+je werkplek: een caption lezen en bewerken (Cato helpt op verzoek), goedkeuren met Keur goed, om
+aanpassingen vragen, een post weghalen met een reden en een post toevoegen met een briefing. Met
+Maak mijn week klaar en Maak mijn maand klaar zet je het team aan het werk. Daar staan ook de
+Afspraken: per week of per maand plannen, je postdagen ("Ik post op"), de stand Doe maar of Ik
+denk mee, momenten (feestdagen en eigen data) en vaste series. Het **Contentbrein** toont alle
+ideeën op Idee (van Hanna, Viggo, Sam en jezelf), met per idee de briefing en Plan in, Weg en
+Maak nu. Bij elke opdracht staan Kopieer (om in Claude te plakken) en Wachtrij (dan voert de
+ochtendtaak hem uit). Op Home staan de vragen van je team, Aandacht nodig en je to-dolijst: wat
+alleen jij kunt doen, zoals toestemming vragen, je eigen verhaal aanvullen en reels filmen
+(pagina Te doen onder Hanna). Op Team staat Je team vraagt. Formats, pillars en wat werkt staan
+niet in de studio maar in Notion. Notion blijft de bron: de studio schrijft direct in de Content
+Calendar, en de afspraken op de pagina Voor de planning onder Hanna, die Hanna en de wekelijkse
+update lezen. Analyses vergelijkt met de mediaan van je eigen posts.
+
+**De goedkeurroute.** Een idee kiezen is goedkeuren en inplannen: een rij op Idee met een
+Publicatiedatum wordt gemaakt. Cato schrijft de caption en Koen controleert (Design), Daan maakt
+het design (Concept, "wacht op je akkoord") of bij een reel de reelomslag (Video, jij filmt). De
+gebruiker keurt de complete post goed met Keur goed in Planning of Klaar in de Design Studio
+(Klaar), en Puk plant hem in (Gepland, Live). Tussendoor vraagt niemand om akkoord.
+
+**De geplande taken.** Het team draait op drie taken: de **wekelijkse update** (maandag 7:00,
+`docs/prompt-contentmedewerker.md`, met de mail "Update contentweek [nr]"), de **Ochtendtaak: Puk
+en Koen** (elke dag 7:00, `docs/prompt-ochtendmail.md`: Puk plant in, de Wachtrij wordt
+uitgevoerd, Koen mailt "Je Content Studio heeft aandacht nodig" als er iets is) en de
+**Contentinbox van Daan** (maandag 7:00, `docs/prompt-contentinbox.md`, zonder mail). Bij route B
+komen daar de taken op de postmomenten bij. Puk mailt niet zelf. De twee mails zet de gebruiker
+aan of uit in de studio, onder Instellingen, Mailnotificaties.
 De afspraken tussen de skills en de studio staan in `references/content-studio-afspraken.md`.
 
 ## Het team
 
 | Wie | Skill | Aanroepen met | Doet |
 |---|---|---|---|
-| Viggo | `cs-verhalen` | `@viggo`, `@verhalen`, "Viggo, sla dit op" | haalt uit je week de momenten die een post waard zijn en bewaart ze in de verhalen-inbox (database Verhalen op zijn pagina in Content Team); snel opslaan met hoogstens één vraag, anders hoogstens drie vragen per verhaal; daarna Hanna nu of maandag |
+| Viggo | `cs-verhalen` | `@viggo`, `@verhalen`, "Viggo, sla dit op" | haalt uit je week de momenten die een post waard zijn en bewaart ze in de verhalen-inbox (database Verhalen op zijn pagina in Content Team); snel opslaan met hoogstens één vraag, anders hoogstens drie vragen per verhaal; daarna Hanna nu of in de wekelijkse update |
 | Sam | `cs-speuren` | `@sam`, `@speuren` | zoekt via Apify populaire posts in je niche, analyseert opening, opbouw, wat weggegeven wordt en het einde, geeft patronen door aan Hanna |
-| Ruby | `cs-analyse` | `@ruby`, `@analyse` | cijfers van je eigen posts via Composio, per 1.000 weergaven, per pillar, fase (Persoonlijk apart) en soort; geeft door aan Hanna |
-| Hanna | `cs-hookgenerator` | `@hanna`, `@haakjes` | vijf haakjes voor één probleem, één per fase; eerst persoonlijke haakjes van de verhalen op Nieuw, daarna die verhalen op Verwerkt; Koen controleert; na akkoord op Idee. In de maandagtaak (modus gepland) alleen verhalen die in de week passen, met een bruggetje |
-| Cato | `cs-caption` | `@cato`, `@caption` | de caption volgens HVVA, hoogstens drie vragen met voorstel, Koen controleert als laatste stap; na akkoord vraagt ze welke status de post krijgt: Concept, Design of Video |
-| Koen | `cs-controle` + agent `koen` | `@koen`, `@controle` | vijf checks (haakje, uniek, feiten, klank, klantreis), keurt feiten nooit af; controleert ook de slides in Drive en stelt aanvullingen voor het design system voor |
-| Daan | `cs-design` | `@daan`, `@design`, `@inbox` | zet Content Studio neer en vult de huisstijl, zet voor posts op Design en Video de slides klaar (templates, tekst, foto's uit de Bibliotheek foto's), verwerkt de contentinbox |
-| Puk | `cs-publiceren-metricool` | `@puk`, `@publiceren-metricool` | route A: elke ochtend Klaar naar Gepland, alles op Gepland in Metricool, Metricool gelijk houden aan Notion, gisteren geplaatst op Live |
-| Puk | `cs-publiceren` | `@puk`, `@publiceren` | route B: elke ochtend Klaar naar Gepland, op je postmomenten de post van dat moment via Composio op Instagram, meteen op Live |
-| | `cs-setup` | `@setup` | omgeving controleren, mappen maken (ook in Google Drive), verhalen-inbox en de vrijdag- en maandagtaak klaarzetten, Content Studio laten neerzetten, Content Pillars vullen, projectinstructies |
-| | `cs-save` | `@save` | een idee of opgehaalde post bewaren als Idee |
+| Ruby | `cs-analyse` | `@ruby`, `@analyse` | cijfers van je eigen posts via Composio, per 1.000 weergaven, per pillar, fase (Persoonlijk apart) en soort; houdt Wat werkt bij (Notion, onder Ruby) en zet Aandachtspunten en Voorstellen op Te doen; geeft door aan Hanna |
+| Hanna | `cs-hookgenerator` | `@hanna`, `@haakjes` | vijf haakjes voor één probleem, één per fase; eerst persoonlijke haakjes van de verhalen op Nieuw, daarna die verhalen op Verwerkt; Koen controleert; na akkoord op Idee. In de wekelijkse update (modus gepland) alleen verhalen die in de week passen, met een bruggetje, en bij de stand Doe maar plant ze de haakjes zelf in |
+| Cato | `cs-caption` | `@cato`, `@caption` | de caption volgens HVVA voor een gekozen idee, Koen controleert als laatste stap; daarna Status Design en door naar Daan, zonder tussenakkoord. Werkt ook vanuit de Wachtrij, zonder vragen |
+| Koen | `cs-controle` + agent `koen` | `@koen`, `@controle` | vijf checks (haakje, uniek, feiten, klank, klantreis), keurt feiten nooit af; controleert ook de slides in Drive en stelt aanvullingen voor het design system voor; loopt in de ochtendtaak na wat aandacht nodig heeft en mailt dat |
+| Daan | `cs-design` | `@daan`, `@design`, `@inbox` | zet Content Studio neer en vult de huisstijl, maakt voor posts op Design de slides (templates, tekst, foto's uit de Bibliotheek foto's) en zet ze op Concept, of bij een reel de reelomslag en zet hem op Video; verwerkt de contentinbox |
+| Puk | `cs-publiceren-metricool` | `@puk`, `@publiceren-metricool` | route A: in de ochtendtaak Klaar naar Gepland, alles op Gepland in Metricool, Metricool gelijk houden aan Notion, gisteren geplaatst op Live; mailt niet zelf |
+| Puk | `cs-publiceren` | `@puk`, `@publiceren` | route B: in de ochtendtaak Klaar naar Gepland, op je postmomenten de post van dat moment via Composio op Instagram, meteen op Live; mailt niet zelf |
+| | `cs-setup` | `@setup` | omgeving controleren, mappen maken (ook in Google Drive), verhalen-inbox en de subpagina's van het team, Tone of Voice - Social content (als die ontbreekt, de enige keer dat hij in Business DNA schrijft), de drie geplande taken, Content Studio laten neerzetten, Content Pillars vullen, projectinstructies |
+| | `cs-save` | `@save` | een idee of opgehaalde post bewaren als Idee; "zet dit in mijn contentbrein" bewaart het met een briefing |
 | | `cs-scrape` | `@scrape` | een post van Instagram, LinkedIn of YouTube ophalen via Apify |
 
 De oude skillnamen (content-caption, hookgenerator, content-publiceren en de andere) staan als
@@ -56,15 +74,18 @@ trigger in de beschrijvingen, zodat bestaande geplande taken de skills blijven v
   Google Drive (veld Design) en de link naar de post op Instagram (veld URL) staan in de Content
   Calendar. Een oudere kalender met het veld Drive of Canva in plaats van Design werkt ook: dan
   komt de Drive-link in dat veld. In Content Team heeft elk teamlid een eigen pagina met zijn
-  updates. Op de pagina van Viggo staat de database Verhalen, de verhalen-inbox: Viggo schrijft
-  er nieuwe verhalen in (Status Nieuw), Hanna zet alleen de Status op Verwerkt. Cijfers staan
-  niet in Notion.
-- **De status zegt wie aan de beurt is:** Idee (Hanna klaar, Cato aan de beurt), Concept (nog
-  bijschaven), Design of Video (klaar om te designen of eerst filmen; staat in de Design
-  Studio), Klaar (slides in Drive), Gepland (Puk, in de ochtendronde), Bezig en Live (Puk),
-  daarna leest Ruby de cijfers terug. Een post op Klaar of Gepland zonder link in het veld
-  Design staat ook in de Design Studio. Een post die je zelf plaatst, zet Puk vanzelf op Live,
-  ook vanaf Video of Design.
+  updates en zijn subpagina's: onder Hanna Te doen, Voor de planning en Haakjes van deze week,
+  onder Koen Mailnotificaties en Wachtrij, onder Ruby Analyses en Wat werkt. Op de pagina van
+  Viggo staat de database Verhalen, de verhalen-inbox: Viggo schrijft er nieuwe verhalen in
+  (Status Nieuw), Hanna zet alleen de Status op Verwerkt. Cijfers staan niet in Notion, behalve
+  in de analyses en Wat werkt van Ruby.
+- **De status zegt wie aan de beurt is:** Idee (in het Contentbrein; met een Publicatiedatum
+  gekozen, Cato aan de beurt), Design (caption klaar, Daan aan de beurt), Concept (de complete
+  post wacht op je akkoord), Video (je filmt), Klaar (goedgekeurd, slides in Drive), Gepland
+  (Puk, in de ochtendtaak), Bezig en Live (Puk), daarna leest Ruby de cijfers terug. Design,
+  Video en Concept staan in de Design Studio; een post op Klaar of Gepland zonder link in het
+  veld Design ook. Een post die je zelf plaatst, zet Puk vanzelf op Live, ook vanaf Video of
+  Design.
 - **De pagina van een post** begint met de caption in één codeblok. Daaronder alleen
   ingeklapte blokken: Verhaal, Slidetekst en Rapport van Koen. Puk en Content Studio lezen de
   caption uit het codeblok.
@@ -72,7 +93,8 @@ trigger in de beschrijvingen, zodat bestaande geplande taken de skills blijven v
   verhalen. Een ander veld dan Pillar Persoonlijk.
 - **Koen controleert met frisse ogen.** Zijn instructies staan op één plek, `agents/koen.md`.
   De skills roepen de agent aan; laadt die niet, dan geven ze de tekst aan een gewone
-  subagent, en anders doen ze de controle als aparte stap. Akkoord geeft altijd de gebruiker.
+  subagent, en anders doen ze de controle als aparte stap. Akkoord geeft altijd de gebruiker, op
+  de complete post (Keur goed).
 - **`Content Studio/Design System/design-system.md` is de bron van waarheid voor het design
   system:** tekenlimieten, slides per format, cover en CTA. Daan leest het daar.
 - **MEMORY.md in de map Content Studio** heeft vier secties: Hookgenerator, Caption, Design
@@ -97,7 +119,7 @@ CLAUDE/
     ├── Design System/
     ├── Goedgekeurde haakjes/
     ├── Goedgekeurde captions/
-    ├── wat-werkt.md               dagen, tijden, captionpatronen, formats Proven en To try
+    ├── wat-werkt.md               alleen bij een oudere setup; sinds 0.41.0 staat dit in Notion (Wat werkt onder Ruby)
     ├── setup.md                   de checklist van de setup; "ga verder met mijn setup"
     ├── MEMORY.md
     ├── README.md                  met de regels Content Studio en Publiceren
@@ -134,7 +156,7 @@ content-studio/
 │   ├── pagina-opbouw.md           de body van een kalenderpagina
 │   ├── koen-aanroepen.md          hoe een skill Koen laat meekijken
 │   ├── memory-regels.md           MEMORY.md: secties, grens van tien regels, wel en niet
-│   ├── wat-werkt.md               wat-werkt.md: de mediaan, de planken Proven en To try, drempels
+│   ├── wat-werkt.md               de regels van Wat werkt: de mediaan, de planken Proven en To try, drempels
 │   ├── schrijfkwaliteit.md        zwarte lijst, test tegen generiek, stemcheck, stemcorrecties
 │   ├── contentinbox.md            persoonlijke foto's in Drive: verwerken, naam en beschrijving
 │   ├── vragen-met-knoppen.md      vragen met keuzeknoppen in de chat
@@ -143,12 +165,13 @@ content-studio/
     ├── installatie.md
     ├── projectinstructies-content-studio.md
     ├── readme-content-studio.md
-    ├── geplande-taken-metricool.md  prompt voor de ochtendronde van Puk, route A (Metricool)
-    ├── geplande-taken.md          prompt voor de taken van route B (Composio)
-    ├── prompt-haakjesmail.md      prompt voor de taak Elke week haakjes in je inbox
-    ├── prompt-contentmedewerker.md  prompt voor de zondagtaak: tien haakjes en een update van het team
-    ├── prompt-contentinbox.md     prompt voor de weektaak: Daan verwerkt de contentinbox
-    └── prompt-verhalen.md         de vrijdagtaak van Viggo en de maandagtaak van Hanna (cs-setup zet ze klaar)
+    ├── geplande-taken-metricool.md  controle en proefrun van Puk, route A (Metricool); Puk draait in de ochtendtaak
+    ├── geplande-taken.md          de taken op de postmomenten van route B (Composio); Puk draait 's ochtends in de ochtendtaak
+    ├── prompt-haakjesmail.md      draait niet meer als geplande taak (naslag)
+    ├── prompt-contentmedewerker.md  de wekelijkse update, maandag 7:00: het team bereidt de week voor, mail "Update contentweek [nr]"
+    ├── prompt-contentinbox.md     Contentinbox van Daan, maandag 7:00: verwerkt de contentinbox, regel Foto's op Te doen, geen mail
+    ├── prompt-ochtendmail.md      Ochtendtaak: Puk en Koen, elke dag 7:00: Puk, de Wachtrij, en de mail van Koen als er iets aandacht nodig heeft
+    └── prompt-verhalen.md         draait niet meer als geplande taak (naslag)
 ```
 
 Let op bij publiceren: `publiceer-marketplace.ps1` neemt de map `agents/` mee, en niet de map
@@ -157,7 +180,8 @@ Let op bij publiceren: `publiceer-marketplace.ps1` neemt de map `agents/` mee, e
 ## Content Studio aanpassen
 
 De studio wordt gebouwd uit `studio-bron/`: `kop.html` (opmaak en menu), `js/*.js` (de code per
-scherm), `lib/fabric.min.js` (Fabric.js 5.3.0, MIT) en `team/*.jpg` (de teamportretten). Na een
+scherm), `lib/fabric.min.js` (Fabric.js 5.3.0, MIT) en `team/*.webp` (de teamportretten; de
+geplande taken halen ze voor hun mails uit de gebouwde `references/content-studio.html`). Na een
 wijziging: verhoog `content-studio-versie` in `kop.html` als bestaande studio's bijgewerkt moeten
 worden, en draai `python studio-bron/bouw.py`. Dat schrijft `references/content-studio.html` en,
 om lokaal te bekijken, `studio-bron/lokaal-bekijken.html` (voorbeeldweergave zonder koppelingen;

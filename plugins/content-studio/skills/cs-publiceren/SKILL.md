@@ -3,10 +3,11 @@ name: cs-publiceren
 description: >
   Puk via Composio (route B). Publiceert je geplande Instagram-posts automatisch vanuit je
   Content Calendar in Notion. Draait als geplande taak, zonder dat jij iets hoeft te doen: elke
-  ochtend zet Puk de posts die af zijn van Klaar op Gepland, en op je vaste postmomenten (zelf
-  te kiezen, bijvoorbeeld 08:00 en 19:00) gaat de carrousel of post live (caption uit Notion,
-  slides uit je Drive-map, posten via Composio). Daarna staat hij in Notion meteen op Live met
-  de link naar de post en krijg je een mail met die link. Reels plaats je zelf. Vooruit plannen
+  ochtend zet Puk in de Ochtendtaak van Puk en Koen de posts die je goedkeurde van Klaar op
+  Gepland, en op je vaste postmomenten (zelf te kiezen, bijvoorbeeld 08:00 en 19:00) gaat de
+  carrousel of post live (caption uit Notion, slides uit je Drive-map, posten via Composio).
+  Daarna staat hij in Notion meteen op Live met de link naar de post. Puk mailt niet zelf: zijn
+  meldingen gaan naar Koen, die ze in de ochtendmail zet. Reels plaats je zelf. Vooruit plannen
   kan op deze route niet. Kent vier modi: ochtend, publiceren, avondcheck (optioneel) en
   proefrun. Bij @puk vraagt hij welke route je gebruikt als dat niet in je Content
   Studio-README staat. TRIGGERS op @puk, @publiceren, @cs-publiceren, de oude naam
@@ -28,7 +29,23 @@ naast de video die de gebruiker erbij zet; in een oudere opbouw `Content Studio/
 in het linkveld (Design, in oudere kalenders Drive of Canva) en de post op Klaar.
 
 Publiceren is openbaar en niet terug te draaien. Daarom zijn de controles hieronder hard: bij
-twijfel gaat er niets live en krijgt de gebruiker een mail.
+twijfel gaat er niets live en hoort de gebruiker het via Koen.
+
+**Sinds 0.41.0 mailt Puk niet zelf.** Waar deze skill "de mail", "de ochtendmail", "de
+avondmail", "de Live-mail" of "mail" zegt, maak je in een geplande taak een lijst **Meldingen
+van Puk**, met dezelfde inhoud en kopjes, elk met de links. In de modus ochtend geef je die
+lijst terug aan de Ochtendtaak van Puk en Koen; Koen zet wat aandacht nodig heeft in zijn
+ochtendmail, als Ochtendmail aan staat (zie `docs/prompt-ochtendmail.md`). In de modus
+publiceren zet je de meldingen in het verslag van de taak: een post op Fout of op Bezig ziet
+Koen de volgende ochtend vanzelf. Werkt een koppeling niet (Instagram in Composio, Google Drive),
+dan zet je bovendien op Te doen onder Hanna een regel `Koppeling · Log opnieuw in bij [tool] in
+[Composio of Claude] · van Puk`, als er nog geen open regel voor die tool staat (zie
+`references/notion-schema.md`). Alleen de proefrun mailt nog zelf, en alleen als de aanroep
+`Mail naar` heeft; in een gesprek toon je hem.
+
+**Puk begint bij Klaar.** Alleen de gebruiker zet een post op Klaar (Keur goed in Planning, of
+Klaar in de Design Studio). Puk zet nooit een post vanaf Idee, Concept, Design of Video verder;
+die wachten op het akkoord van de gebruiker (de goedkeurroute in `references/notion-schema.md`).
 
 **Vragen met knoppen.** Moet de gebruiker kiezen, akkoord geven of laten weten dat iets klaar is,
 stel de vraag dan met keuzeknoppen in de chat, volgens `references/vragen-met-knoppen.md`.
@@ -54,7 +71,9 @@ publiceren of inplannen, via de route die de gebruiker heeft.
 2. **Omgevingscheck** stap 1 tot en met 3. Gmail en Composio zijn in een gesprek niet nodig.
 3. **Klaar naar Gepland**, zoals in Modus ochtend stap 1, maar eerst tonen: per post het
    haakje, wat het wordt (Gepland, of blijft Klaar met wat ontbreekt) en `Open de slides`.
-   Vraag één keer akkoord, met knoppen. Na ja zet je de statussen.
+   Vraag één keer akkoord, met knoppen. Na ja zet je de statussen. Posts op Concept of Video
+   noem je in één regel: "Deze posts wachten op je akkoord in je Content Studio." Je zet ze niet
+   zelf verder.
 4. **Wat er live gaat:** per dag van de komende week de posts op Gepland, met het postmoment,
    en de posts zonder slides in Drive als "ontwerp ontbreekt", met de tip om de post in de
    Design Studio op Klaar te zetten. Zeg erbij dat de taak van het postmoment de post plaatst:
@@ -81,7 +100,7 @@ Lees uit de aanroep:
 | Modus | `ochtend`, `publiceren`, `avondcheck`, `proefrun` | geen: vraag het, of stop bij een geplande taak |
 | Postmomenten | alle vaste tijden waarop de gebruiker post, als `UU:MM`, gescheiden door komma's | `08:00` |
 | Dit postmoment | het moment waarvoor deze run draait; alleen in modus publiceren | het eerste postmoment als er maar één is; zijn er meer en ontbreekt dit, stop dan en mail |
-| Mail naar | een e-mailadres | geen: zonder adres stop je, want fouten moeten iemand bereiken |
+| Mail naar | een e-mailadres, alleen nog voor de proefrun | geen: niet nodig. Je meldingen gaan naar Koen (zie hierboven); een oude taak met deze regel werkt gewoon, maar Puk mailt niet |
 | Tijdzone | een IANA-tijdzone | `Europe/Amsterdam` |
 | Content Calendar | optioneel: een omschrijving van welke database bedoeld is, bijvoorbeeld "de database onder de pagina [naam]" | geen: dan kies je zoals beschreven in de Omgevingscheck |
 
@@ -93,7 +112,7 @@ de klok: de starttijd van een geplande taak wijkt altijd een paar minuten af.
 de server. De cloud draait vaak op UTC.
 
 **Draait de skill als geplande taak, dan is er niemand om vragen aan te stellen.** Stel geen
-vragen en wacht nergens op akkoord. Alles wat niet klopt, gaat in de mail.
+vragen en wacht nergens op akkoord. Alles wat niet klopt, gaat in de Meldingen van Puk.
 
 ---
 
@@ -118,7 +137,7 @@ vragen en wacht nergens op akkoord. Alles wat niet klopt, gaat in de mail.
 
 ## Omgevingscheck
 
-Doe dit vóór alles. Faalt een stap, stuur dan één mail (zie Mails) met precies wat er
+Doe dit vóór alles. Faalt een stap, geef dan één melding (zie Mails) met precies wat er
 ontbreekt, en stop. Publiceer nooit met een halve omgeving.
 
 1. **Notion:** zoek de Content Calendar op naam, met de varianten uit
@@ -131,7 +150,7 @@ ontbreekt, en stop. Publiceer nooit met een halve omgeving.
    - **Een database met "template" in de naam of het pad kies je nooit**, ook niet als hij
      als enige overblijft of bij de omschrijving lijkt te passen. Dan stop je.
 
-   Stoppen betekent hier: publiceer niets en stuur de mail `Publiceren gestopt: welke Content
+   Stoppen betekent hier: publiceer niets en geef de melding `Publiceren gestopt: welke Content
    Calendar?`. Zet daarin de gevonden databases, elk met het pad en een klikbare link "Open in
    Notion", en zeg dat de gebruiker in de taak de regel `Content Calendar:` toevoegt met een
    omschrijving van de goede database.
@@ -156,7 +175,7 @@ ontbreekt, en stop. Publiceer nooit met een halve omgeving.
    Composio en controleer dat de verbinding actief is. Haal met `INSTAGRAM_GET_USER_INFO`
    (`ig_user_id: "me"`) het numerieke account-ID en de gebruikersnaam op. Dat ID gebruik je
    in alle volgende Instagram-calls.
-5. **Gmail-connector** beschikbaar om te mailen.
+5. **Gmail-connector:** alleen nodig voor een proefrun met `Mail naar`.
 
 In modus `avondcheck` zijn stap 3 en 4 alleen nodig voor de controles; een avondcheck mag
 doorgaan zonder Instagram, maar meldt dan bovenaan de mail dat de koppeling ontbreekt en dat
@@ -261,7 +280,7 @@ zelf geplaatste post nooit zelf aan te passen.
    `id,caption,permalink,timestamp,media_product_type`).
 2. Sla posts over waarvan de permalink al in het postlinkveld van een rij staat.
 3. Zoek voor elke overgebleven post een rij met Kanaal Instagram en Status Design, Video,
-   Klaar, Gepland of Bezig (een reel die nog op Video staat, telt dus ook mee) waarvan de caption (de tekst in het codeblok) met dezelfde eerste zestig tekens begint,
+   Concept, Klaar, Gepland of Bezig (een reel die nog op Video staat, telt dus ook mee) waarvan de caption (de tekst in het codeblok) met dezelfde eerste zestig tekens begint,
    of waarvan de Hook gelijk is aan de eerste regel van de caption. Vergelijk
    hoofdletterongevoelig, zonder emoji's en zonder leestekens aan het eind.
 4. **Precies één match:** zet die rij op Live en zet de permalink in het postlinkveld. Wijkt de
@@ -275,31 +294,28 @@ zelf geplaatste post nooit zelf aan te passen.
 
 ## Modus ochtend
 
-De ochtendronde van Puk, één keer per dag (standaard 07:00, vóór het eerste postmoment):
+Stap a van de Ochtendtaak van Puk en Koen, één keer per dag (standaard 07:00, vóór het eerste
+postmoment). De ochtendtaak roept hem zo aan:
 
 ```
 Voer @cs-publiceren uit in modus ochtend.
-Mail naar: naam@domein.nl
 Tijdzone: Europe/Amsterdam
 ```
 
-Niemand kijkt mee: geen vragen, alles wat aandacht nodig heeft gaat in de mail. Cijfers doet
-de ochtendronde niet: die haalt Content Studio zelf op.
+Niemand kijkt mee: geen vragen, alles wat aandacht nodig heeft gaat in de Meldingen van Puk.
+Cijfers doet de ochtendtaak niet: die haalt Content Studio zelf op.
 
 Doe eerst **Zelf geplaatste posts koppelen** (zie boven), zodat wat gisteren of vanochtend
 zelf geplaatst is al op Live staat voordat je verder kijkt.
 
 ### 1. Klaar naar Gepland
 
-Zoek eerst de rijen met Kanaal Instagram en Status `Design` of `Video` waarvan het linkveld
-gevuld is: het design of de reelomslag is er al, ook als de gebruiker de link zelf invulde.
-Is zo'n rij compleet (zie hieronder), zet hem dan meteen op **Gepland**. Heeft hij een caption
-in een codeblok maar nog geen Publicatiedatum, zet hem op **Klaar**. Zonder caption blijft hij
-staan. De status volgt zo wat er is ingevuld: linkveld leeg is nog een design nodig, design en
-caption is Klaar, en met een datum erbij Gepland. Puk zet een status alleen vooruit: nooit
-terug, en nooit vanaf Idee, Concept, Fout of Live.
+Puk begint alleen bij **Klaar**: dat zette de gebruiker zelf, met Keur goed of met Klaar in de
+Design Studio. Een rij op Design, Video of Concept laat je staan, ook als het linkveld gevuld
+is: die wacht op het akkoord van de gebruiker, en Koen noemt hem in Aandacht nodig. Puk zet een
+status alleen vooruit: nooit terug, en nooit vanaf Idee, Concept, Design, Video, Fout of Live.
 
-Zoek daarna de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
+Zoek de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
 compleet is:
 
 - een Publicatiedatum;
@@ -329,11 +345,10 @@ op `Fout`.
 Zoek de reels met Status Gepland en Publicatiedatum vandaag. Ze komen in de mail onder **Zelf
 plaatsen**, met de stappen (zie Mails). Wijzig de status niet.
 
-### 4. Mail
+### 4. Meldingen
 
-Eén mail, alleen als er iets in staat. Onderwerp: `Puk: [aantal] gepland, [aantal] vragen
-aandacht`, of `Puk: reels van vandaag` als er alleen reels zijn. De opmaak staat onder Mails,
-bij Ochtendmail.
+Geef de Meldingen van Puk terug aan de ochtendtaak, in de opbouw van Mails, bij Ochtendmail. Is
+er niets te melden, geef dan "Niets te melden" terug. Puk stuurt zelf geen mail.
 
 ---
 
@@ -421,18 +436,21 @@ de foutmelding van Instagram letterlijk mee.
 Lukt het bijwerken in Notion niet, maar staat de post wel live: mail dat met de permalink,
 zodat de gebruiker de rij zelf op Live kan zetten. Zet hem niet terug op Gepland.
 
-### 6. Mail dat hij live staat
+### 6. Verslag
 
-Staat de post live en is Notion bijgewerkt, stuur dan één korte mail met het onderwerp
-`Live op Instagram: [haakje]`. De opmaak staat onder Mails, bij Live-mail.
+Staat de post live en is Notion bijgewerkt, zet dan één regel in het verslag van de taak:
+`Live op Instagram: [haakje]` met de permalink. Geen mail: de gebruiker ziet de post op Live in
+de Content Studio.
 
 ---
 
 ## Modus avondcheck
 
-Bedoeld voor de avondtaak: standaard om 20:00, altijd na het laatste postmoment. Controleert
-wat morgen live gaat, en verstuurt alleen een
-mail als er iets te melden is.
+Optioneel. Sinds 0.41.0 is er geen geplande avondtaak meer in de standaardopzet: de
+ochtendtaak kijkt elke ochtend wat er die dag live gaat, en Koen meldt wat aandacht nodig heeft.
+Wil de gebruiker toch een avondcheck, dan kan het nog in deze modus: standaard om 20:00, altijd
+na het laatste postmoment. Hij controleert wat morgen live gaat, en zet wat aandacht nodig heeft
+in het verslag van de taak, zonder mail.
 
 1. Zoek de rijen met Kanaal Instagram, Status Gepland en Publicatiedatum = morgen: de
    kandidaten (Carrousel en Post), de reels, en rijen zonder bruikbare Soort. Bepaal per rij
@@ -447,10 +465,11 @@ mail als er iets te melden is.
      niet gekoppeld is, noem je als herinnering, niet als gemist: de gebruiker kan hem later
      op de avond plaatsen.
 
-**Stuur geen mail** als er morgen niets gepland staat (automatisch of zelf) en niets
-aandacht nodig heeft.
+**Meld niets** als er morgen niets gepland staat (automatisch of zelf) en niets aandacht
+nodig heeft.
 
-Anders één mail. De opmaak staat onder Mails, bij Avondmail. Wat erin komt, in deze volgorde:
+Anders één verslag (geen mail), in de opbouw onder Mails, bij Avondmail. Wat erin komt, in deze
+volgorde:
 
 1. **Morgen op Instagram:** per postmoment, op volgorde van tijd, de post die live gaat. Geen
    caption: die staat al in Notion.
@@ -480,10 +499,11 @@ in Notion wijzigen.
 4. Haal het Instagram-account op, maar maak **geen** container aan en publiceer niets.
 5. Kijk ook welke posts de modus ochtend van Klaar op Gepland zou zetten, en welke onder
    Ontwerp ontbreekt zouden komen.
-6. Stuur één mail met het onderwerp `Proefrun publiceren`, in de opmaak onder Mails. Daarin:
-   welke post het zou zijn, de uitkomst van elke controle, het aantal slides in Drive, wat de
-   ochtendronde zou doen, en een voorbeeld van de Live-mail zoals die bij een echte run
-   verstuurd zou worden (met "Bekijk je post op Instagram" als tekst zonder link, want de post
+6. Stuur één mail met het onderwerp `Proefrun publiceren`, in de opmaak onder Mails, alleen
+   als de aanroep `Mail naar` heeft (anders alleen het verslag in het gesprek of de taak).
+   Daarin: welke post het zou zijn, de uitkomst van elke controle, het aantal slides in Drive,
+   wat de ochtendtaak zou doen, en een voorbeeld van het verslag zoals dat bij een echte run
+   zou staan (met "Bekijk je post op Instagram" als tekst zonder link, want de post
    bestaat nog niet).
 
 Wordt de proefrun in een gesprek gestart in plaats van door een geplande taak, toon dan
@@ -493,7 +513,14 @@ hetzelfde verslag ook in het gesprek.
 
 ## Mails
 
-Altijd via Gmail, naar het adres uit de aanroep, in het Nederlands en in de je-vorm. De
+**Puk mailt niet zelf** (sinds 0.41.0). Wat hieronder over mails staat, is de inhoud en de
+opmaak van de **Meldingen van Puk**: in de modus ochtend geef je ze terug aan de ochtendtaak, en
+Koen neemt over wat aandacht nodig heeft in zijn ochtendmail (die maar één blok heeft, het blok
+van Koen); in de modus publiceren en de avondcheck gaan ze in het verslag van de taak. De regel
+"Mails van Puk" op Mailnotificaties lees je niet meer. Alleen de proefrun mailt zelf, als de
+aanroep `Mail naar` heeft.
+
+Een proefrunmail gaat altijd via Gmail, naar het adres uit de aanroep, in het Nederlands en in de je-vorm. De
 mails worden op de telefoon gelezen: in één oogopslag zie je welke post wanneer live gaat, en
 met één tik ben je in Notion, bij je slides in Drive of op Instagram.
 
@@ -632,7 +659,8 @@ Schrijfregels: geen em-dashes, geen jargon zonder uitleg, geen "Helaas".
 - Slides uit een andere bron dan de Drive-map halen, of een Canva-link (canva.com of canva.link) gebruiken.
 - Een post op Gepland zetten zonder Publicatiedatum, zonder slides in Drive of met een
   `[VUL AAN`-regel.
-- In de ochtendronde iets anders wijzigen dan de status.
+- In de ochtendtaak iets anders wijzigen dan de status, of een status zetten vanaf Idee,
+  Concept, Design of Video.
 
 ## Referentiebestanden
 

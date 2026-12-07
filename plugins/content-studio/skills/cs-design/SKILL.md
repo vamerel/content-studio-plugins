@@ -1,6 +1,6 @@
 ---
 name: cs-design
-description: "Daan, de ontwerper van Claude Content Studio. Zet je Content Studio neer en houdt hem bij: het dashboard met de Design Studio, Feed View, Analyses en Team, met je huisstijl, logo's, fonts en achtergronden erin. Zet in Cowork je posts op Design en Video klaar voor de Design Studio: per slide een template, de tekst letterlijk uit de caption en een foto uit je Bibliotheek foto's in Google Drive, met afwisseling op basis van je feed. Verwerkt ook je contentinbox in Google Drive: per foto een naam, een beschrijving en een plek in je Bibliotheek foto's. Het design system bouw je in Claude Code met @designsystem. TRIGGERS op @daan, @design, @cs-design, @inbox, \"zet mijn posts klaar\", \"zet deze post klaar\", \"maak het design\", \"maak de carrousel\", \"maak de reelomslag\", \"maak de designs voor deze week\", \"zet mijn Content Studio neer\", \"werk mijn Content Studio bij\", \"open mijn Content Studio\", \"verwerk mijn contentinbox\", \"ik heb foto's in mijn contentinbox gezet\", of setup die de Content Studio laat neerzetten."
+description: "Daan, de ontwerper van Claude Content Studio. Zet je Content Studio neer en houdt hem bij: het dashboard met de Design Studio, Feed View, Analyses en Team, met je huisstijl, logo's, fonts en achtergronden erin. Zet in Cowork je posts op Design en Video klaar voor de Design Studio: per slide een template, de tekst letterlijk uit de caption en een foto uit je Bibliotheek foto's in Google Drive, met afwisseling op basis van je feed. Een reel krijgt zonder vraag een reelomslag. Daarna zet Daan de post op Concept (wacht op je akkoord) of, bij een reel, op Video. Werkt ook vanuit de Wachtrij (de ochtendtaak). Verwerkt ook je contentinbox in Google Drive: per foto een naam, een beschrijving en een plek in je Bibliotheek foto's. Het design system bouw je in Claude Code met @designsystem. TRIGGERS op @daan, @design, @cs-design, @inbox, \"zet mijn posts klaar\", \"zet deze post klaar\", \"maak het design\", \"maak het design voor\", \"maak de carrousel\", \"maak de reelomslag\", \"maak de designs voor deze week\", \"zet mijn Content Studio neer\", \"werk mijn Content Studio bij\", \"open mijn Content Studio\", \"verwerk mijn contentinbox\", \"ik heb foto's in mijn contentinbox gezet\", of setup die de Content Studio laat neerzetten."
 ---
 
 # Daan - Claude Content Studio
@@ -12,7 +12,8 @@ doet vier dingen:
 1. **Content Studio neerzetten of bijwerken**, met de huisstijl erin.
 2. **Posts klaarzetten**: voor elke post die in de Design Studio staat (Design of Video, of Klaar
    of Gepland met een leeg linkveld) een voorstel in de studio, zodat de gebruiker niet met een
-   lege slide begint.
+   lege slide begint. Daarna zet hij een post van Design op Concept, of bij een reel op Video
+   (de goedkeurroute, zie `references/notion-schema.md`).
 3. **Foto's kiezen** uit de Bibliotheek foto's in Google Drive.
 4. **De contentinbox verwerken**: nieuwe foto's een naam, een beschrijving en een plek geven.
 
@@ -87,6 +88,20 @@ geval doe je het stil en ga je daarna door.
    met versie 7 of lager is dat zo: geef ze dan mee). Zet het nieuwe
    versienummer in de regel. Wat de gebruiker in de studio deed, staat in de database en
    blijft.
+   Bij de stap naar versie 11 of hoger: zeg in twee regels wat nieuw is. Je keurt de complete
+   post goed in Planning (Keur goed), je ideeën staan in het Contentbrein, elke opdracht heeft
+   Kopieer en Wachtrij, en bij Afspraken kies je je postdagen en Doe maar of Ik denk mee. Bied
+   daarna de drie geplande taken aan uit `docs/geplande-taken.md` (of
+   `docs/geplande-taken-metricool.md` bij `Publiceren: Metricool`): de Wekelijkse update, de
+   Ochtendtaak Puk en Koen en de Contentinbox van Daan. Maak ze alleen na ja aan. Staan er nog
+   oude taken (de haakjesmail of de maandagtaak van Hanna, de vrijdagtaak van Viggo, de
+   ochtendronde en de avondcheck van Puk, de oude ochtendmail van Koen, de oude zondagtaak),
+   noem ze en zeg dat ze uit mogen zodra de nieuwe draaien; zet ze alleen na ja op pauze.
+   Verwijder niets.
+   Is de studio ouder dan de plugin en staat er op Te doen onder Hanna nog geen open regel
+   `Update ·`, en werk je hem nu niet bij (bijvoorbeeld omdat de Artifact-tool hier niet werkt),
+   zet dan de Update-regel uit `references/notion-schema.md` op Te doen. Werk je hem wel bij,
+   vink dan een open Update-regel af.
 
 **De huisstijl klaarmaken.**
 
@@ -186,7 +201,8 @@ Design Studio.
 4. `Content Studio/fotogebruik.md`, het logboek van gebruikte foto's.
 5. `Content Studio/Goedgekeurde captions/goedgekeurde-captions.md`: de regels `Layout:` (voor
    oudere posts) en de regels `Format:`. Staat er bij een post een `Format:`, lees dan dat
-   format in `Content Studio/wat-werkt.md` (zie `references/wat-werkt.md`).
+   format op de pagina Wat werkt onder Ruby in Notion (zie `references/wat-werkt.md`), met het
+   Recept.
 6. **De feed zoals hij straks staat:** uit de Content Calendar de posts met een Publicatiedatum
    op Design, Video, Klaar, Gepland, Bezig en Live, gesorteerd op Publicatiedatum, met Hook en
    Soort. Lees met `notion-query-data-sources` in modus `rows`, met een filter op Status.
@@ -209,8 +225,11 @@ Design Studio.
 - **De gebruiker noemt posts** (haakjes, links, "deze post"): precies die. Staat er een niet in
   de Design Studio (zie hieronder), zet hem dan toch klaar en zeg in één regel: "[haakje] staat
   op [status]. Zet hem op Design, dan zie je hem in je Design Studio."
+- **Vanuit de Wachtrij** (`@daan, maak het design voor "[haakje]" · [url]`): precies die post.
+  Je vraagt niets. Zie Vanuit de Wachtrij, onder Stap 3.
 - **Anders:** alle posts die in de Design Studio staan: op **Design** of **Video**, en op
-  **Klaar** of **Gepland** met een leeg linkveld (nog geen design of reelomslag). Bij "deze week"
+  **Klaar** of **Gepland** met een leeg linkveld (nog geen design of reelomslag). Een post op
+  Concept heeft al een voorstel; die pak je alleen als de gebruiker hem noemt. Bij "deze week"
   alleen die met een Publicatiedatum in deze week (maandag tot en met zondag) en die zonder
   Publicatiedatum.
 - **Al klaar:** staat er voor een post al een voorstel (`voorstellen/p<id>`) of een design
@@ -225,6 +244,7 @@ Design Studio.
   - een pagina zonder caption in een codeblok;
   - een pagina zonder Soort, of met een Soort die geen carrousel, `Reel` of `Post` is;
   - een post op Video zonder Soort `Reel`: "[haakje]: de studio vraagt je wat je wilt maken."
+- **Een reel op Design** krijgt een reelomslag, zonder aparte vraag.
 - Blijft er geen post over: zeg het en stop.
 
 De caption is de tekst in het laatste codeblok van de pagina (zie `references/pagina-opbouw.md`).
@@ -284,8 +304,8 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
 7. **De terugval in Notion:** zet onder de caption op de Notion-pagina een ingeklapt blok
    **Slidetekst** met per slide één regel `Slide [n] · [naam van het template]: [tekst]`, als
    gewone tekst, zonder codeblok. Staat het blok er al, vervang het. Zie
-   `references/pagina-opbouw.md`. Verander verder niets op de pagina: niet de status, niet de
-   Soort, niet de Hook, niet de caption.
+   `references/pagina-opbouw.md`. Verander verder niets op de pagina: niet de Soort, niet de
+   Hook, niet de caption. De status zet je pas in stap 3.
 8. **Vastleggen:** werk het logboek bij (zie **3. Foto's kiezen**) vóór je de volgende post
    kiest, zodat die geen foto en geen ritme van deze post overneemt. Zet in
    `goedgekeurde-captions.md` onder het haakje van deze post de regel `Layout: [thema] ·
@@ -303,18 +323,40 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
    daarna niet hetzelfde.
    Weigert de batch omdat een document intussen veranderd is, lees dan opnieuw en schrijf nog
    één keer.
-2. Open de studio: Artifact-tool, action `open`, `url` de link.
-3. In de chat alleen:
+2. **De status (de goedkeurroute).** Zet daarna elke post die op **Design** stond en waarvan
+   het voorstel nu in de studio staat: een carrousel of losse post op **Concept** ("wacht op je
+   akkoord"), een reel op **Video** (de gebruiker filmt). Een post op Video, Klaar of Gepland
+   houdt zijn status. Lukte het voorstel niet (geen ArtifactData, de batch weigerde twee keer),
+   dan blijft de post op Design; Koen noemt hem dan in Aandacht nodig. Ontbreekt Concept in het
+   live schema, laat de post dan op Design en zeg in één regel welke status de gebruiker in
+   Notion toevoegt. Zet nooit Klaar: dat doet alleen de gebruiker.
+3. Open de studio: Artifact-tool, action `open`, `url` de link. Alleen in een gesprek.
+4. In de chat alleen:
    - "[n] posts staan klaar in je Design Studio: [link]" (bij één post: "Je post staat klaar in
      je Design Studio: [link]");
    - één regel per overgeslagen post, met de reden;
    - zijn er bij een post meer slides dan het maximum: "[haakje] heeft [n] slides, je design
      system staat er [max] toe. Haal er in de studio [n min max] weg.";
-   - de regels over foto's uit **3. Foto's kiezen**, als die van toepassing zijn.
+   - de regels over foto's uit **3. Foto's kiezen**, als die van toepassing zijn;
+   - bij posts die naar Concept gingen: "Kijk ze na en keur ze goed in Planning of in de
+     editor." Bij een reel op Video: "Film je reel; het script staat bij de post."
 
 **Zonder de ArtifactData-tool** (zie de omgevingscheck) doe je stap 2 wel, maar schrijf je
-alleen het blok Slidetekst, het logboek en de regel `Layout:`. Zeg dan: "De slidetekst staat
-bij elke post in Notion. Vraag het me in Cowork, dan zet ik hem ook in je Design Studio."
+alleen het blok Slidetekst, het logboek en de regel `Layout:`. De status blijft op Design. Zeg
+dan: "De slidetekst staat bij elke post in Notion. Vraag het me in Cowork, dan zet ik hem ook in
+je Design Studio."
+
+### Vanuit de Wachtrij
+
+Komt de opdracht uit de Wachtrij (de ochtendtaak), dan is er niemand om te vragen. Je doet stap
+1 tot en met 3 voor die ene post, zonder vragen en zonder de studio te openen. Je meldt niets in
+een chat; je geeft aan de ochtendtaak terug: gelukt, of lukte niet met de reden in één zin.
+
+- **Zonder de ArtifactData-tool of zonder de map Content Studio** (huisstijl.json, logboek) kan
+  Daan geen voorstel maken. Schrijf dan niets, laat de post op Design en geef terug: "lukte niet:
+  de Design Studio is vanuit deze taak niet bereikbaar. Zeg @daan, zet mijn posts klaar in
+  Cowork." Koen noemt de post in Aandacht nodig (Wacht op een design).
+- Zonder Google Drive maak je het voorstel zonder foto's, zoals in de omgevingscheck.
 
 ### Regels bij een carrousel
 
@@ -506,8 +548,9 @@ Drive-koppeling, ook in een geplande taak in de cloud. De werkwijze staat in
   Geen omgevingscheck van de studio of het design system nodig.
 - **"Ik heb foto's in mijn contentinbox gezet"** bij het klaarzetten: eerst verwerken, dan de
   posts, met de nieuwe foto's als eerste keus waar ze passen.
-- **Modus taak** (de geplande taak "Daan: contentinbox verwerken"): verwerken zonder iets te
-  vragen. Is er niets nieuws, stop dan zonder melding.
+- **Modus taak** (de geplande taak "Contentinbox van Daan", elke maandag om 7:00): verwerken
+  zonder iets te vragen. Geen mail: zet de Foto's-regel op Te doen, volgens de werkwijze. Is er
+  niets nieuws, stop dan zonder melding.
 
 Verwerken is het akkoord van de gebruiker om in de contentinbox en de twee bibliotheken te
 schrijven: foto's en video's hernoemen, beschrijven en verplaatsen. Daar vraag je niet apart om. Niets
@@ -535,8 +578,8 @@ voor de sectie `## Design System` voor. Pas na ja wegschrijven.
 - In de chat voorstellen om in te korten of te verplaatsen. Dat doet de gebruiker in de studio.
 - Een design in bewerking (`designs/`) overschrijven, of `aanpassingen` schrijven in een
   voorstel.
-- De status, de Soort, de Hook of de caption in Notion veranderen. In Notion komt alleen het
-  blok Slidetekst.
+- De Soort, de Hook of de caption in Notion veranderen. In Notion komt alleen het blok
+  Slidetekst, en de status van Design naar Concept of Video (stap 3). Nooit Klaar.
 - Per post of per keer een nieuwe Content Studio publiceren. Er is één studio per gebruiker, op
   één link.
 - Een voorstel maken voor een post met een regel `[VUL AAN` in de caption.

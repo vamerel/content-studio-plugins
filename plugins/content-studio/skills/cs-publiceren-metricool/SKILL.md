@@ -1,6 +1,6 @@
 ---
 name: cs-publiceren-metricool
-description: "Puk via Metricool (route A). Zet je geplande Instagram-posts vanuit je Content Calendar in Notion in Metricool, op de minuut die jij in Notion kiest. Draait als geplande taak in de ochtendronde van Puk: wat gisteren live ging komt op Live met de Instagram-link, posts die af zijn gaan van Klaar naar Gepland, alles op Gepland gaat naar Metricool (caption uit Notion, slides uit je Drive-map), en verander je in Notion een tijdstip of caption, dan past hij het in Metricool aan. Je krijgt alleen een mail als er iets veranderd is of ontbreekt. Reels plaats je zelf. Vier modi: inplannen, avondcheck, proefrun en vooruit. Zonder Metricool: cs-publiceren. TRIGGERS op @puk, @publiceren-metricool, @cs-publiceren-metricool, de oude naam @content-publiceren-metricool of content-publiceren-metricool, \"plan mijn posts in via Metricool\", \"plan ze ook in Metricool\", \"avondcheck Metricool\", \"proefrun Metricool\", \"pas aan in Metricool\", of een geplande taak die deze skill aanroept."
+description: "Puk via Metricool (route A). Zet je geplande Instagram-posts vanuit je Content Calendar in Notion in Metricool, op de minuut die jij in Notion kiest. Draait elke ochtend in de Ochtendtaak van Puk en Koen: wat gisteren live ging komt op Live met de Instagram-link, posts die je goedkeurde (Klaar) gaan naar Gepland, alles op Gepland gaat naar Metricool (caption uit Notion, slides uit je Drive-map), en verander je in Notion een tijdstip of caption, dan past hij het in Metricool aan. Puk mailt niet zelf: zijn meldingen gaan naar Koen, die ze in de ochtendmail zet. Reels plaats je zelf. Vier modi: inplannen, avondcheck, proefrun en vooruit. Zonder Metricool: cs-publiceren. TRIGGERS op @puk, @publiceren-metricool, @cs-publiceren-metricool, de oude naam @content-publiceren-metricool of content-publiceren-metricool, \"plan mijn posts in via Metricool\", \"plan ze ook in Metricool\", \"avondcheck Metricool\", \"proefrun Metricool\", \"pas aan in Metricool\", of een geplande taak die deze skill aanroept."
 ---
 
 # Puk via Metricool - Claude Content Studio
@@ -8,15 +8,30 @@ description: "Puk via Metricool (route A). Zet je geplande Instagram-posts vanui
 De Content Calendar in Notion is de planning. Metricool is de klok: de skill zet de post met
 datum en tijd in Metricool, en Metricool plaatst hem zelf via Instagram op dat moment. Er
 draait op het postmoment dus geen Claude-taak. De skill draait één keer per dag, in de
-ochtendronde van Puk: hij zet wat gisteren live ging op Live, zet posts die af zijn van Klaar
-op Gepland, plant alles wat op Gepland staat meteen in (ook voor de dagen erna), en houdt
+Ochtendtaak van Puk en Koen (`docs/prompt-ochtendmail.md`): hij zet wat gisteren live ging op
+Live, zet posts die de gebruiker goedkeurde van Klaar op Gepland, plant alles wat op Gepland staat meteen in (ook voor de dagen erna), en houdt
 Metricool gelijk aan Notion. Cijfers doet hij niet: die haalt Content Studio zelf op. In een gesprek
 kan de gebruiker posts ook direct laten inplannen (Modus vooruit). De avondcheck is er nog,
 maar is niet meer nodig.
 
 Een post in Metricool plaatsen is openbaar en niet terug te draaien zodra hij live is.
-Daarom zijn de controles hieronder hard: bij twijfel wordt er niets ingepland en krijgt de
-gebruiker een mail.
+Daarom zijn de controles hieronder hard: bij twijfel wordt er niets ingepland en hoort de
+gebruiker het via Koen.
+
+**Sinds 0.41.0 mailt Puk niet zelf.** Waar deze skill "de mail" of "mail" zegt, maak je in een
+geplande taak een lijst **Meldingen van Puk**, met dezelfde inhoud en kopjes (Ingepland, Live
+gegaan, Blijft op Klaar, Ontwerp ontbreekt, Aangepast in Metricool, Aandacht nodig, Zelf
+plaatsen, Technische melding), elk met de links. Die lijst geef je terug aan de ochtendtaak;
+Koen zet wat aandacht nodig heeft in zijn ochtendmail, als Ochtendmail aan staat (zie
+`docs/prompt-ochtendmail.md`). Werkt een koppeling niet (Metricool, Google Drive, Instagram in
+Composio), dan zet je bovendien op Te doen onder Hanna een regel `Koppeling · Log opnieuw in bij
+[tool] in [Composio of Claude] · van Puk`, als er nog geen open regel voor die tool staat (zie
+`references/notion-schema.md`). Alleen de proefrun mailt nog zelf, en alleen als de aanroep
+`Mail naar` heeft; in een gesprek toon je hem.
+
+**Puk begint bij Klaar.** Alleen de gebruiker zet een post op Klaar (Keur goed in Planning, of
+Klaar in de Design Studio). Puk zet nooit een post vanaf Idee, Concept, Design of Video verder;
+die wachten op het akkoord van de gebruiker (de goedkeurroute in `references/notion-schema.md`).
 
 De slides maakt de gebruiker in de Design Studio, een scherm in Content Studio. Die zet ze als
 JPEG's in Google Drive (`Content Studio/4. Designs en edits/Carrousels/JJJJ-MM-DD - haakje/01.jpg`,
@@ -51,9 +66,11 @@ publiceren of inplannen, via de route die de gebruiker heeft.
      Gebruik de skill die bij het antwoord hoort.
 2. **Klaar naar Gepland**, zoals in Modus inplannen stap 2, maar eerst tonen: per post het
    haakje, wat het wordt (Gepland, of blijft Klaar met wat ontbreekt) en `Open de slides`.
-   Vraag één keer akkoord, met knoppen. Na ja zet je de statussen.
+   Vraag één keer akkoord, met knoppen. Na ja zet je de statussen. Posts op Concept of Video
+   noem je in één regel: "Deze posts wachten op je akkoord in je Content Studio." Je zet ze niet
+   zelf verder.
 3. **Inplannen:** vraag met knoppen of je de posts op Gepland nu in Metricool zet. Na ja ga je
-   verder met Modus vooruit, voor precies die posts. Bij nee pakt de ochtendronde ze op.
+   verder met Modus vooruit, voor precies die posts. Bij nee pakt de ochtendtaak ze op.
 
 ---
 
@@ -74,7 +91,7 @@ Lees uit de aanroep:
 | Instelling | Waarden | Standaard |
 |---|---|---|
 | Modus | `inplannen`, `avondcheck`, `proefrun`, `vooruit` | geen: vraag het, of stop bij een geplande taak. "Plan ze ook in Metricool" in een gesprek is `vooruit` |
-| Mail naar | een e-mailadres | geen: zonder adres stop je, want fouten moeten iemand bereiken. In modus `vooruit` niet nodig: je meldt in het gesprek |
+| Mail naar | een e-mailadres, alleen nog voor de proefrun | geen: niet nodig. In de ochtendtaak gaan je meldingen naar Koen (zie hierboven); een oude taak met deze regel werkt gewoon, maar Puk mailt niet |
 | Tijdzone | een IANA-tijdzone | `Europe/Amsterdam` |
 | Standaardtijd | `UU:MM`: het tijdstip voor een post waarbij in Notion alleen een datum staat | `12:00` |
 | Ochtendrun | `UU:MM`: de starttijd van de ochtendtaak; alleen de avondcheck gebruikt hem | `07:00` |
@@ -87,7 +104,7 @@ in de tijd van de server. De cloud draait vaak op UTC. Vraag de huidige tijd op 
 commando (bijvoorbeeld `TZ=Europe/Amsterdam date`) in plaats van te schatten.
 
 **Draait de skill als geplande taak, dan is er niemand om vragen aan te stellen.** Stel geen
-vragen en wacht nergens op akkoord. Alles wat niet klopt, gaat in de mail.
+vragen en wacht nergens op akkoord. Alles wat niet klopt, gaat in de Meldingen van Puk.
 
 In een gesprek (zonder geplande taak) mag je wel vragen stellen, en gelden de regels onder
 Aanpassen in een gesprek.
@@ -116,8 +133,9 @@ Aanpassen in een gesprek.
 
 ## Omgevingscheck
 
-Doe dit vóór alles. Faalt een stap, stuur dan één mail (zie Mails) met precies wat er
-ontbreekt, en stop. Plan nooit in met een halve omgeving.
+Doe dit vóór alles. Faalt een stap, geef dan één melding terug (zie Mails) met precies wat er
+ontbreekt, en stop. Een koppeling die niet werkt, wordt ook een Koppeling-regel op Te doen. Plan
+nooit in met een halve omgeving.
 
 1. **Notion:** zoek de Content Calendar op naam, met de varianten uit
    `references/notion-schema.md`, en kies de juiste database:
@@ -129,8 +147,8 @@ ontbreekt, en stop. Plan nooit in met een halve omgeving.
    - **Een database met "template" in de naam of het pad kies je nooit**, ook niet als hij
      als enige overblijft of bij de omschrijving lijkt te passen. Dan stop je.
 
-   Stoppen betekent hier: plan niets in en stuur de mail `Publiceren gestopt: welke Content
-   Calendar?`. Zet daarin de gevonden databases, elk met het pad en een klikbare link "Open in
+   Stoppen betekent hier: plan niets in en geef de melding `Publiceren gestopt: welke Content
+   Calendar?` terug. Zet daarin de gevonden databases, elk met het pad en een klikbare link "Open in
    Notion", en zeg dat de gebruiker in de taak de regel `Content Calendar:` toevoegt met een
    omschrijving van de goede database.
 
@@ -160,7 +178,7 @@ ontbreekt, en stop. Plan nooit in met een halve omgeving.
    Metricool haalt de slides zelf uit Drive: met de gewone Drive-link moet Google Drive ook in
    Metricool gekoppeld zijn, met de directe link (`Slidelinks: direct`) niet, want die opent de
    afbeelding voor iedereen met de link.
-5. **Gmail-connector** beschikbaar om te mailen.
+5. **Gmail-connector:** alleen nodig voor een proefrun met `Mail naar`.
 
 Composio is voor het inplannen niet nodig. Alleen het onderdeel Zelf geplaatste posts koppelen
 gebruikt Composio, als daar een actieve Instagram-koppeling is. Ontbreekt die, dan sla je dat
@@ -298,13 +316,14 @@ gebruiker hoeft de status van een zelf geplaatste post nooit zelf aan te passen.
 1. Zoek de Instagram-tools via Composio en controleer dat de verbinding actief is. Geen
    actieve koppeling: sla dit onderdeel over en zet onder Aandacht nodig één regel dat zelf
    geplaatste posts niet automatisch op Live komen zolang Instagram niet in Composio gekoppeld
-   is.
+   is. Staat de verbinding er wel maar is hij verlopen, zet dan ook de Koppeling-regel op Te
+   doen: `Koppeling · Log opnieuw in bij Instagram in Composio · van Puk`.
 2. Haal met `INSTAGRAM_GET_USER_INFO` het `ig_user_id` op en daarna de posts van de laatste
    drie dagen met `INSTAGRAM_GET_IG_USER_MEDIA` (velden
    `id,caption,permalink,timestamp,media_product_type`).
 3. Sla posts over waarvan de permalink al in het postlinkveld van een rij staat.
 4. Zoek voor elke overgebleven post een rij met Kanaal Instagram en Status Design, Video,
-   Klaar, Gepland of Bezig waarvan de caption (de tekst in het codeblok) met dezelfde eerste
+   Concept, Klaar, Gepland of Bezig waarvan de caption (de tekst in het codeblok) met dezelfde eerste
    zestig tekens begint, of waarvan de Hook gelijk is aan de eerste regel van de caption.
    Vergelijk hoofdletterongevoelig, zonder emoji's en zonder leestekens aan het eind.
 5. **Precies één match:** zet die rij op Live en zet de permalink in het postlinkveld. Wijkt de
@@ -320,7 +339,7 @@ gebruiker hoeft de status van een zelf geplaatste post nooit zelf aan te passen.
 
 ## Modus inplannen
 
-Bedoeld voor de ochtendronde van Puk (standaard 07:00). Notion is leidend: na deze run staat
+Bedoeld voor de Ochtendtaak van Puk en Koen (standaard 07:00). Notion is leidend: na deze run staat
 in Metricool precies wat er in Notion op Gepland en Bezig staat, ook voor de dagen erna.
 
 ### 1. Bevestigen
@@ -331,15 +350,12 @@ gebruiker zelf plaatste.
 
 ### 2. Klaar naar Gepland
 
-Zoek eerst de rijen met Kanaal Instagram en Status `Design` of `Video` waarvan het linkveld
-gevuld is: het design of de reelomslag is er al, ook als de gebruiker de link zelf invulde.
-Is zo'n rij compleet (zie hieronder), zet hem dan meteen op **Gepland**. Heeft hij een caption
-in een codeblok maar nog geen Publicatiedatum, zet hem op **Klaar**. Zonder caption blijft hij
-staan. De status volgt zo wat er is ingevuld: linkveld leeg is nog een design nodig, design en
-caption is Klaar, en met een datum erbij Gepland. Puk zet een status alleen vooruit: nooit
-terug, en nooit vanaf Idee, Concept, Fout of Live.
+Puk begint alleen bij **Klaar**: dat zette de gebruiker zelf, met Keur goed of met Klaar in de
+Design Studio. Een rij op Design, Video of Concept laat je staan, ook als het linkveld gevuld
+is: die wacht op het akkoord van de gebruiker, en Koen noemt hem in Aandacht nodig. Puk zet een
+status alleen vooruit: nooit terug, en nooit vanaf Idee, Concept, Design, Video, Fout of Live.
 
-Zoek daarna de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
+Zoek de rijen met Kanaal Instagram en Status `Klaar`. Zet een rij op **Gepland** als hij
 compleet is:
 
 - een Publicatiedatum;
@@ -463,18 +479,20 @@ de afbeeldingen zelf op en bewaart ze.
 Zoek de reels met Status Gepland en Publicatiedatum = vandaag. Ze komen in de mail onder
 Zelf plaatsen, met de stappen. Zet niets in Metricool en wijzig de status niet.
 
-### 8. Mail
+### 8. Meldingen
 
-Stuur één mail met alles van deze run (zie Mails). Geen mail als er niets te melden is: niets
-op Gepland gezet, niets ingepland, niets aangepast, niets bevestigd en niets dat aandacht
-nodig heeft.
+Geef de Meldingen van Puk terug aan de ochtendtaak, met alles van deze run (zie Mails). Is er
+niets te melden (niets op Gepland gezet, niets ingepland, niets aangepast, niets bevestigd en
+niets dat aandacht nodig heeft), geef dan "Niets te melden" terug. Puk stuurt zelf geen mail.
 
 ---
 
 ## Modus avondcheck
 
-Bedoeld voor de avondtaak: standaard om 20:00. Hij bevestigt wat er overdag live ging, en
-plant vroege posts van morgen in.
+Sinds 0.41.0 is er geen geplande avondtaak meer: de ochtendtaak bevestigt elke ochtend wat de
+dag ervoor live ging. Wil de gebruiker toch een avondcheck (bijvoorbeeld voor posts vóór 7:30),
+dan kan het nog in deze modus. Hij bevestigt wat er overdag live ging, en plant vroege posts van
+morgen in.
 
 1. Doe **Bevestigen**. Dit zet de posts die overdag live gingen op Live, met de Instagram-link.
    Doe daarna **Zelf geplaatste posts koppelen**, voor de posts die de gebruiker zelf plaatste.
@@ -485,8 +503,8 @@ plant vroege posts van morgen in.
 3. **Aandacht nodig:** zoek rijen op `Fout`, rijen op `Bezig` met een tijdstip van vandaag
    dat al ruim voorbij is (komt uit Bevestigen), en rijen op Gepland met een datum vóór
    vandaag (gemist).
-4. Mail alleen als er iets te melden is: posts die live gingen, vroege posts die zijn
-   ingepland, of iets dat aandacht nodig heeft.
+4. Geen mail. Zet wat aandacht nodig heeft in het verslag van de taak; de ochtendtaak van
+   morgen ziet het ook (Koen loopt de statussen na).
 
 ---
 
@@ -511,10 +529,11 @@ niet te verwijderen.
    de koppelingen van het merk).
 4. Haal met `getBrandSettings` het merk op en bevestig dat Instagram eraan gekoppeld is. Lees
    met `getScheduledPosts` de komende week, zodat je kunt melden wat er al staat.
-5. Stuur één mail met het onderwerp `Proefrun publiceren via Metricool`. Daarin: welke post
+5. Stuur één mail met het onderwerp `Proefrun publiceren via Metricool`, alleen als de aanroep
+   `Mail naar` heeft (anders alleen het verslag in het gesprek of de taak). Daarin: welke post
    het zou zijn, op welke dag en tijd, de uitkomst van elke controle, het aantal slides in
-   Drive, of de directe link werkt, wat de ochtendronde van Klaar op Gepland zou zetten, en een
-   voorbeeld van de ingepland-mail zoals die bij een echte run verstuurd zou worden (zonder
+   Drive, of de directe link werkt, wat de ochtendtaak van Klaar op Gepland zou zetten, en een
+   voorbeeld van de Meldingen van Puk zoals die bij een echte run naar Koen zouden gaan (zonder
    link naar Metricool, want de post bestaat nog niet).
 6. Staat ook de skill `cs-publiceren` in je lijst met geplande taken of skills? Zeg dan
    dat je één van de twee routes moet kiezen.
@@ -588,7 +607,13 @@ en zeg dat de status in Notion dan terug op Klaar moet.
 
 ## Mails
 
-Altijd via Gmail, naar het adres uit de aanroep, in het Nederlands en in de je-vorm. De
+**Puk mailt niet zelf** (sinds 0.41.0). Wat hieronder over mails staat, is de inhoud en de
+opmaak van de **Meldingen van Puk**: die geef je terug aan de ochtendtaak, en Koen neemt over
+wat aandacht nodig heeft in zijn ochtendmail (die maar één blok heeft, het blok van Koen). De
+regel "Mails van Puk" op Mailnotificaties lees je niet meer. Alleen de proefrun mailt zelf, als
+de aanroep `Mail naar` heeft.
+
+Een proefrunmail gaat altijd via Gmail, naar het adres uit de aanroep, in het Nederlands en in de je-vorm. De
 mails worden op de telefoon gelezen: in één oogopslag zie je welke post wanneer live gaat, en
 met één tik ben je in Notion, bij je slides in Drive, in Metricool of op Instagram.
 

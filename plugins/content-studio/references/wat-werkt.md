@@ -1,18 +1,25 @@
 # Wat werkt
 
-`Content Studio/wat-werkt.md` houdt bij wat er voor deze gebruiker werkt, uit haar eigen
-cijfers: de beste dagen en tijden, de captionpatronen en de formats op twee planken, proven en
-to try. Eén bestand, zodat iedereen in het team op dezelfde plek kijkt.
+**Sinds 0.41.0 staat wat werkt in Notion**, op de subpagina **Wat werkt** onder Ruby in Content
+Team (zie `notion-schema.md`). Daar kijkt het hele team, ook een geplande taak zonder je map.
+Het bestand `Content Studio/wat-werkt.md` was eerder de plek. Het blijft staan, maar skills
+schrijven er niet meer in. Ontbreekt de pagina Wat werkt en staat het bestand er nog, dan
+neemt de eerste skill die de pagina nodig heeft de formats uit het bestand over.
+
+Dit bestand is de naslag: de opbouw van de pagina, de mediaan en de regels.
 
 | Wie | Doet |
 |---|---|
-| `cs-setup` | maakt het bestand aan na de analyse van de eigen posts (Fase 6B) |
-| `cs-speuren` (Sam) | zet een patroon dat de gebruiker wil proberen op de plank to try |
-| `cs-caption` (Cato) | leest het bestand, kiest per post een format en noteert dat |
-| `cs-analyse` (Ruby) | meet de formats, stelt voor wat naar proven gaat of van de plank af, werkt dagen, tijden en patronen bij |
+| `cs-setup` | maakt de pagina aan in Fase 3 en vult hem na de analyse van de eigen posts (Fase 6B) |
+| `cs-speuren` (Sam) | zet een opbouw die de gebruiker wil proberen op de plank To try |
+| `cs-caption` (Cato) | leest de pagina, kiest per post een format en noteert dat |
+| `cs-design` (Daan) | leest de pagina, volgt het recept van het gekozen format |
+| `cs-hookgenerator` (Hanna) | leest de pagina, leunt op wat werkt |
+| `cs-analyse` (Ruby) | houdt de pagina bij: meet de formats, werkt dagen, tijden en patronen bij, en zet een Voorstel op Te doen als een format naar Proven kan |
 
-Alles wat in dit bestand verandert, verandert pas na akkoord van de gebruiker. Ruby en Sam
-stellen voor; de gebruiker beslist.
+Een format gaat alleen naar Proven als de gebruiker ja zegt op het Voorstel van Ruby op Te doen.
+Iets van de plank halen of terugzetten gebeurt in een gesprek, na ja. Ruby en Sam stellen voor;
+de gebruiker beslist.
 
 ---
 
@@ -28,39 +35,30 @@ allebei geen weergaven hebben.
 
 ---
 
-## Opbouw
+## Opbouw van de pagina Wat werkt
 
-```markdown
-# Wat werkt
-
-Periode van de analyse: [jjjj-mm-dd] tot en met [jjjj-mm-dd] ([n] posts)
-Bijgewerkt: [jjjj-mm-dd] door [setup / Ruby / Sam]
-Mediaan: [score] (over de laatste 90 dagen)
-
-## Beste dagen en tijden
-- [dag], [ochtend / middag / avond]: [x] keer de mediaan, over [n] posts
-
-## Captionpatronen
-- [patroon als vorm, geen zin]: [x] keer de mediaan, over [n] posts
+```
+Wat werkt bij jou, bijgehouden door Ruby. Bijgewerkt op [jjjj-mm-dd]. Mediaan: [score] over de laatste 90 dagen ([n] posts).
 
 ## Proven
-### [naam van het format]
-Soort: [Carrousel / Reel / Post]
-Recept: [slide voor slide, of voor een reel beat voor beat, in één regel per slide]
-Voorbeeld: [link naar een eigen post] (of: map in Business Brand Guidelines)
-Bron: [eigen posts / was to try]
-Getest: [jjjj-mm-dd] [link] [beter / gelijk / minder]
-
+- [format of haakvorm] ([soort], [opbouw in een paar woorden]): [waarom, met cijfer] (sinds [jjjj-mm-dd])
+  - Recept: [slide voor slide, of voor een reel beat voor beat, kort]
+  - Getest: [jjjj-mm-dd] [link] [beter / gelijk / minder]
 ## To try
-### [naam van het format]
-Soort: [Carrousel / Reel / Post]
-Recept: [slide voor slide]
-Bron: [Sam, jjjj-mm-dd, @account of zoekterm]
-Getest: [jjjj-mm-dd] [link] [beter / gelijk / minder]
-
+- [format] ([soort], [opbouw in een paar woorden]): [waarom proberen] (bron: Sam of Ruby, [jjjj-mm-dd])
+  - Recept: [slide voor slide, in eigen woorden]
+  - Getest: [jjjj-mm-dd] [link] [beter / gelijk / minder]
+## Beste dagen en tijden
+- [dag], [ochtend / middag / avond]: [x] keer de mediaan, over [n] posts
+## Captionpatronen
+- [patroon als vorm, geen zin]: [x] keer de mediaan, over [n] posts
 ## Van de plank
 - [naam] ([jjjj-mm-dd]): [twee keer minder dan de mediaan / weggehaald door de gebruiker]
 ```
+
+- De hoofdregel per format is de afgesproken regel. De ingesprongen regels Recept en Getest
+  zijn optioneel, maar Ruby heeft Getest nodig om te tellen, en Cato en Daan volgen het Recept.
+- Beste dagen en tijden, Captionpatronen en Van de plank zijn optioneel. Leeg is prima.
 
 ---
 
@@ -69,17 +67,22 @@ Getest: [jjjj-mm-dd] [link] [beter / gelijk / minder]
 - **Een patroon of format is een vorm, geen tekst.** Nooit een zin, foto of beeld van iemand
   anders. Van een post van een ander neem je alleen de opbouw over.
 - **Drempel.** Een dag, tijd of captionpatroon komt er pas in vanaf **3 posts** en **1,5 keer
-  de mediaan**. Met minder posts noem je het in het gesprek, maar het gaat het bestand niet in.
+  de mediaan**. Met minder posts noem je het in het gesprek of de analyse, maar het gaat de
+  pagina niet op.
 - **Proven:** 3 tot 10 formats. Is de plank vol, stel dan voor welk format eraf mag.
 - **To try:** hooguit 5 tegelijk. Is de plank vol, dan stelt Sam voor welke eraf mag, of
   wacht hij.
-- **Van to try naar proven:** een to try-format dat **twee keer** beter deed dan de mediaan
-  en nooit minder, stelt Ruby voor als proven. Pas na ja verhuist het.
-- **Van de plank:** een to try-format dat **twee keer** minder deed dan de mediaan, stelt Ruby
-  voor om weg te halen. Na ja gaat het naar Van de plank, met de reden. Terughalen kan altijd.
-- **Een proven format** dat drie keer na elkaar minder deed, noemt Ruby als vraag ("Werkt
+- **Van To try naar Proven:** een To try-format dat **twee keer** beter deed dan de mediaan
+  en nooit minder, stelt Ruby voor als Proven: ze zet een Voorstel op Te doen (zie
+  `notion-schema.md`). Bij `antwoord: ja` verhuist het bij haar volgende analyse; bij
+  `antwoord: nee` blijft het op To try. Daarna zet ze `· verwerkt` achter de regel.
+- **Van de plank:** een To try-format dat **twee keer** minder deed dan de mediaan, stelt Ruby
+  voor om weg te halen, in een gesprek of als Aandachtspunt. Na ja gaat het naar Van de plank,
+  met de reden. Terughalen kan altijd.
+- **Een Proven format** dat drie keer na elkaar minder deed, noemt Ruby als vraag ("Werkt
   [naam] nog?"). Ze haalt het niet zelf weg.
 - **Beter, gelijk, minder:** beter is vanaf 1,2 keer de mediaan, minder is onder 0,8 keer,
   daartussen is gelijk.
-- **Bestaat het bestand niet**, dan maakt de skill die iets wil wegschrijven het aan met de
-  opbouw hierboven, na akkoord. Leeg is prima.
+- **Bestaat de pagina niet**, dan maakt de skill die iets wil wegschrijven hem aan met de
+  opbouw hierboven. Leeg is prima.
+- **De studio toont deze pagina niet als blok.** De studio is geen kennisbank.
