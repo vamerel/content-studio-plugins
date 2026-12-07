@@ -360,6 +360,31 @@ Per beat één regel, in deze vorm; de studio leest hem zo:
 
 ---
 
+## Stap 3e - Designbrief (bij een carrousel, een losse post en een reelomslag)
+
+Zoals de gebruiker vroeger een prompt voor Claude Design kreeg, schrijf je onder de caption de
+**designbrief** voor Daan. Daan ontwerpt elke slide vrij en volgt deze brief.
+
+- **Slide-indeling** (bij een carrousel): per slide één regel `Slide [n]: [wat erop komt]`, met
+  de tekst letterlijk uit de caption (ingekort tot de kern, nooit nieuwe woorden). Slide 1 is
+  het haakje, de laatste de afsluiter met de actie. 5 tot 8 slides, hoogstens 10. Volgt de post
+  een format met een Recept, volg dan dat recept. Bij een reel of losse post: één regel
+  `Omslag: [de tekst op de omslag]` (hoogstens 40 tekens).
+- **Designnotities:** hoogstens vier korte regels. De sfeer van de post, wat er moet opvallen
+  (bijvoorbeeld het woord in de accentkleur), welke soort foto past (de gebruiker aan het werk,
+  een portret, een detail; geen bestandsnaam) en of een slide juist rustig zonder foto moet.
+- Geen kleuren, fonts of maten: die haalt Daan uit de huisstijl.
+
+```
+Slide 1: Drie dingen die ik deze week uit handen gaf
+Slide 2: Mijn boekhouding
+...
+Notities: rustig en persoonlijk; cover op een foto van mij aan het werk; "uit handen" in de
+accentkleur; de quote op een slide zonder foto.
+```
+
+---
+
 ## Stap 3d - Wat alleen de gebruiker kan doen
 
 Kijk na het schrijven of er iets is dat alleen de gebruiker kan regelen. Zo ja, dan wordt dat
@@ -516,7 +541,9 @@ blokken zonder codeblok (zie `references/pagina-opbouw.md`):
 
 1. **Verhaal**, als dat er al stond (van Viggo). Laat het ongewijzigd staan.
 2. **Reelscript**, alleen bij een reel: de regels uit stap 3c, precies in die vorm.
-3. **Rapport van Koen**, met het laatste rapport uit stap 4b als gewone tekst.
+3. **Designbrief**, uit stap 3e, als gewone tekst (nooit in een codeblok, anders leest de studio
+   hem als de caption). Staat het blok er al, vervang de inhoud.
+4. **Rapport van Koen**, met het laatste rapport uit stap 4b als gewone tekst.
 
 Een kopje `## Briefing` of een regel `Invalshoek:` laat je staan, onder deze blokken.
 
@@ -595,7 +622,8 @@ Was er weinig feedback: overslaan.
 - Een vraag van Koen over feiten zelf beantwoorden of de bewering weglaten zonder het de
   gebruiker te vragen (in een gesprek de vraag stellen, vanuit de Wachtrij een to-do Check).
 - Meer dan twee rondes met Koen.
-- Slidetekst maken of de caption over slides verdelen. Dat doet Daan.
+- Het blok Slidetekst maken of de slides ontwerpen. Dat doet Daan; Cato geeft hem de
+  slide-indeling en de notities in de Designbrief.
 - Een optie bij Soort of Status gebruiken die niet in het live schema staat, of een andere
   status zetten dan Design (of Video bij een reel als Design ontbreekt). Nooit Klaar.
 - Drie varianten leveren waar om één gevraagd is.

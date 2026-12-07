@@ -168,6 +168,11 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
   eerste vak is een fotovak over de hele slide; een vlak in een donkere kleur met een `dekking`
   verdonkert de foto (of een vlak op de gemeten plek, als de tekst in een kader op de foto staat).
   Een slide is een **fotoslide** als zijn template een fotovak over de hele slide heeft.
+- **Voorbeelden en ontwerpregels (7 dec 2026, optioneel):** `voorbeelden` is een lijst met
+  hoogstens 9 beelden van de eigen posts van de gebruiker, als asset in de studio:
+  `{"soort": "carrousel" | "reelomslag", "naam": "<map>/<bestand>", "asset": "<url>"}`. Daan in de
+  studio stuurt ze mee als voorbeeld als hij vrij ontwerpt. `ontwerpregels` is een korte tekst
+  (hoogstens 1200 tekens) over hoe de gebruiker ontwerpt: koppen, fonts, logo, foto's, vlakken.
 - **Ritmes (3 dec 2026, optioneel):** `ritmes` is een lijst met hoe de gebruiker de tussenslides
   van een carrousel opbouwt, uit haar eigen posts:
   `{"id", "naam", "foto", "themas", "voorbeelden", "wanneer"}`. `id` is `textuur`, `effen`,
@@ -207,7 +212,40 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
 ```
 
 `soort` is `carrousel` of `reelomslag`. `aanpassingen` is wat de gebruiker in de editor verschoof
-of veranderde, per vak-id. Daan schrijft nooit `aanpassingen`.
+of veranderde, per vak-id. Daan schrijft nooit `aanpassingen` (bij een vrije slide schrijft hij
+`fotoKader`; zie hieronder).
+
+### Vrij ontwerp (7 dec 2026)
+
+Daan ontwerpt een slide ook vrij, zoals Claude Design: geen template met vaste vakken, maar alles
+als los element. Zo'n slide heeft `"vrij": true` (of al `"template": "basis-vrij"`):
+
+```json
+{"vrij": true, "thema": "donker", "textuur": "achtergrond-groen-1",
+ "foto": {"driveId": "...", "naam": "..."},
+ "fotoKader": {"x": 0, "y": 0, "b": 1, "h": 0.6},
+ "fotoPositie": {"px": 0.5, "py": 0.4, "zoom": 1},
+ "overlay": {"kleur": "donkergroen", "donkerte": 0.3},
+ "elementen": [
+   {"soort": "vorm", "x": 0, "y": 0.58, "b": 1, "h": 0.42, "kleur": "achtergrond", "dekking": 0.95},
+   {"soort": "tekst", "tekst": "Drie dingen die ik *uit handen* gaf", "x": 0.08, "y": 0.63, "b": 0.84,
+    "font": "kop", "grootte": 0.08, "kleur": "kop", "uitlijning": "links", "regelafstand": 1.05},
+   {"soort": "lijn", "x": 0.08, "y": 0.9, "b": 0.12, "h": 0.006, "kleur": "accent"},
+   {"soort": "logo", "logo": "logo-wit", "x": 0.74, "y": 0.88, "b": 0.18, "h": 0.06}]}
+```
+
+- `foto` is `null` als er geen foto op de slide staat. `fotoKader` is waar de foto staat (weglaten:
+  de hele slide), `fotoPositie` welk deel van de foto je ziet, `overlay` verdonkert de foto.
+- `textuur` is een id uit `achtergronden` of `null`. `thema` een id uit `themas`.
+- `elementen` zoals hieronder bij Elementen, in tekenvolgorde. Een tekstelement kent ook
+  `gewicht`, `regelafstand`, `letterafstand`, `hoofdletters`, `hoek` en `dekking`; `*woord*` is de
+  accentkleur, `**woord**` vet. `kleur` is een themarol (`achtergrond`, `kop`, `tekst`, `accent`)
+  of een kleur-id.
+- De studio zet zo'n slide op het template `basis-vrij` (`basis-vrij-reel` bij een reelomslag):
+  alleen een fotovak over de hele slide. `fotoKader` wordt `aanpassingen.foto`; zonder foto wordt
+  het `{"weg": true}`. Dat template staat niet in de templatekeuzes van de editor.
+- De studio ontwerpt zelf ook vrij als hij in Claude opent (Maak het design, Ontwerp opnieuw, en
+  Vraag Daan op een vrije slide), met dezelfde regels.
 Een carrousel kan ook `"ritme": "<id uit ritmes>"` hebben (3 dec 2026): het ritme dat Daan
 koos. De slides staan dan al op de fotovarianten met hun foto's; `ritme` is alleen ter
 informatie en voor de volgende keuze.
@@ -298,9 +336,15 @@ Content Studio/
 └── 4. Designs en edits/
     ├── Carrousels/
     │   └── JJJJ-MM-DD - haakje/  01.jpg, 02.jpg ...
-    └── Reels/
-        └── JJJJ-MM-DD - haakje/  omslag.jpg en de video van de reel
+    ├── Reels/
+    │   └── JJJJ-MM-DD - haakje/  omslag.jpg en de video van de reel
+    └── ontwerp-p<id>.json        het vrije ontwerp van Daan, als de database niet bereikbaar was
 ```
+
+- **Ontwerp van Daan (7 dec 2026):** Daan schrijft zijn voorstel (sectie 5) ook als
+  `ontwerp-p<id>.json` in `4. Designs en edits` (id van de Notion-pagina zonder streepjes), als
+  gewone JSON (`contentMimeType` `application/json`, niet omgezet naar een Google-bestand). De
+  studio leest het als er in de database geen design en geen voorstel voor die post staat.
 
 - **Nummers:** de nummers voor de mapnamen zorgen dat Google Drive ze in deze volgorde toont. Zoek
   een map altijd op de nieuwe naam en daarna op de oude naam: `1. Contentinbox` (oud

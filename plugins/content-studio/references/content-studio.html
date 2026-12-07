@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="23">
+<meta name="content-studio-versie" content="24">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -465,6 +465,8 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-focustegel input{position:absolute;top:9px;right:10px;width:17px;height:17px;margin:0;accent-color:var(--merk-accent);cursor:pointer}
 .home-focuswie{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--zacht)}
 .home-focuswie img{width:20px;height:20px;border-radius:50%;object-fit:cover;object-position:center top}
+.home-focustegel .focus-knoppen{margin-top:4px;gap:6px;flex-wrap:wrap}
+.home-focustegel .focus-knoppen .knop{padding:3px 9px;font-size:12px}
 .home-focustegel.klaar b{text-decoration:line-through;color:var(--zacht)}
 @media (max-width: 600px){.home-focusraster{grid-template-columns:minmax(0,1fr)}}
 .home-vol .home-raster>:nth-child(3),.home-vol .home-raster>:nth-child(4){min-height:0}
@@ -1011,7 +1013,7 @@ button.info,.info-houder,.fv-info{display:none!important}
 .an-act{background:var(--fv-soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
 /* Meer lucht in een focuspunt; de opdracht onderaan met Kopieer en Wachtrij (studioversie 19) */
 .an-act{gap:12px;padding:16px;line-height:1.5}
-.an-act .update-opdracht{margin-top:auto;padding-top:4px}
+.an-act .update-opdracht,.an-act .focus-knoppen{margin-top:auto;padding-top:4px}
 .an-meer{align-self:flex-start;border:0;background:none;padding:0;color:var(--fv-acc-ink);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit}
 .an-act .an-k{font-family:var(--font-kop);font-weight:700;text-transform:uppercase;font-size:14px;color:var(--fv-acc-ink)}
 .an-acthead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -2537,7 +2539,11 @@ CS.STANDAARD_HUISSTIJL = {
       {id:'tekst', rol:'tekst', x:0.05, y:0.49, b:0.82, h:0.06, font:'kop', grootte:0.05, gewicht:400, kleur:'kop', uitlijning:'midden', hoofdletters:true, regelafstand:1.02, onder:'kop', afstand:0.002, maxTekens:70}], 'reel'),
     T('reel-band', 'reelomslag', 'Band in het midden', [{x:0, y:0.38, b:1, h:0.24, kleur:'achtergrond', dekking:0.85}], [
       {id:'foto', rol:'foto', x:0, y:0, b:1, h:1, uitsnede:'vullen'},
-      {id:'kop', rol:'kop', x:0.08, y:0.41, b:0.78, h:0.18, font:'kop', grootte:0.08, kleur:'kop', uitlijning:'midden', maxTekens:40}], 'reel')
+      {id:'kop', rol:'kop', x:0.08, y:0.41, b:0.78, h:0.18, font:'kop', grootte:0.08, kleur:'kop', uitlijning:'midden', maxTekens:40}], 'reel'),
+    // Vrij ontwerp (studioversie 24): alleen een fotovak. Daan zet alles erop als los element (tekst, vorm, lijn, logo, emoji),
+    // zoals Claude Design dat deed. Het fotokader verschuift met aanpassingen.foto; zonder foto is het {weg:true}.
+    T('vrij', 'vrij', 'Vrij ontwerp', [], [{id:'foto', rol:'foto', x:0, y:0, b:1, h:1, uitsnede:'vullen'}]),
+    T('vrij-reel', 'vrij', 'Vrij ontwerp', [], [{id:'foto', rol:'foto', x:0, y:0, b:1, h:1, uitsnede:'vullen'}], 'reel')
   ];
   // Elke huisstijl krijgt de basisbibliotheek erbij, na de eigen templates. De eigen templates gaan voor bij een gelijke id.
   const metBasis = new WeakMap();
@@ -2622,7 +2628,8 @@ const formaatVan = design => design.soort === 'reelomslag' ? 'reel' : 'carrousel
 const maat = design => MATEN[formaatVan(design)];
 const nieuwId = (voor = 's') => voor + Math.random().toString(36).slice(2, 9);
 const kopie = x => JSON.parse(JSON.stringify(x));
-function templatesVoor(hs, design){ const f = formaatVan(design); return (hs.templates || []).filter(t => (t.formaat || 'carrousel') === f); }
+// Het vrije template (basis-vrij) staat niet in de keuzes: alleen Daan zet een slide vrij op (studioversie 24)
+function templatesVoor(hs, design){ const f = formaatVan(design); return (hs.templates || []).filter(t => (t.formaat || 'carrousel') === f && t.type !== 'vrij'); }
 const slideThema = (hs, slide, design) => CS.thema(hs, (slide && slide.thema) || design.thema);
 const tplVan = (hs, slide, design) => CS.template(hs, slide.template) || templatesVoor(hs, design)[0] || {vakken: [], vlakken: []};
 const heeftFotoVak = (hs, slide, design) => (tplVan(hs, slide, design).vakken || []).some(v => v.rol === 'foto');
@@ -3097,7 +3104,7 @@ function haalJson(tekst){
 }
 /* Wat de gebruiker zelf aan een slide toevoegde (foto, thema, textuur, elementen) gaat mee naar de nieuwe slide */
 function neemOver(oud, nieuw, hs){
-  if (!oud) return nieuw;
+  if (!oud || isVrij(nieuw)) return nieuw;
   if (oud.foto && (CS.template(hs, nieuw.template) || {vakken:[]}).vakken.some(v => v.rol === 'foto')){ nieuw.foto = oud.foto; if (oud.fotoPositie) nieuw.fotoPositie = oud.fotoPositie; if (oud.overlay) nieuw.overlay = oud.overlay; }
   for (const k of ['thema', 'textuur']) if (oud[k] !== undefined) nieuw[k] = oud[k];
   if (oud.elementen && oud.elementen.length) nieuw.elementen = kopie(oud.elementen);
@@ -3108,6 +3115,7 @@ async function vraagDaan(opdracht, bereik){
   if (!CS.staat.sample){ melding('Daan is hier niet beschikbaar. Je kunt de slides wel zelf aanpassen.', 'fout'); return; }
   const hs = CS.huisstijl();
   const slides = bereik === 'alles' ? ED.design.slides : [ED.design.slides[ED.actief]];
+  if (slides.every(isVrij)){ await pasVrijAan(opdracht, bereik === 'alles' ? ED.design.slides.map((_, i) => i) : [ED.actief], zetDaanStatus); return; }
   const invoer = slides.map(s => ({template: s.template, teksten: Object.fromEntries(Object.entries(s.teksten || {}).filter(([r]) => !['afzender','nummer'].includes(r)))}));
   const prompt = `Je bent Daan, de designer van Content Studio. Je past de tekst en het template van slides aan voor een Instagram-${ED.design.soort === 'reelomslag' ? 'reelomslag' : 'carrousel'}.
 Haakje van de post: ${ED.post.haakje}
@@ -3147,6 +3155,7 @@ async function pasAan(vraag, opAlle){
   if (ED.bezig) return false;
   const hs = CS.huisstijl();
   const indexen = opAlle ? ED.design.slides.map((_, i) => i) : [ED.actief];
+  if (indexen.every(i => isVrij(ED.design.slides[i]))) return pasVrijAan(vraag, indexen, zetFeedbackStatus, document.getElementById('ds-feedback-knop'));
   const invoer = indexen.map(i => { const s = ED.design.slides[i]; return {slide: i + 1, template: s.template, thema: s.thema || ED.design.thema || hs.standaardThema, heeftFoto: !!s.foto,
     teksten: Object.fromEntries(Object.entries(s.teksten || {}).filter(([r, t]) => !['afzender','nummer'].includes(r) && String(t || '').trim()))}; });
   const templates = templatesVoor(hs, ED.design).map(t => ({id: t.id, naam: t.naam, type: t.type || null, rollen: t.vakken.filter(v => !['foto','logo','afzender','nummer'].includes(v.rol)).map(v => ({rol: v.rol, maxTekens: v.maxTekens || null})), heeftFoto: t.vakken.some(v => v.rol === 'foto')}));
@@ -3193,6 +3202,278 @@ Geef alleen JSON terug, zonder uitleg: {"slides":[{"template":"<id>","thema":"<i
   }finally{ if (knopEl) knopEl.disabled = false; }
 }
 DS.daanPasAan = pasAan; // let op: DS.pasAan is van de werkbalk (3c)
+
+/* ---------- Vrij ontwerp: Daan ontwerpt elke slide zoals Claude Design (studioversie 24) ----------
+   Geen template met vaste vakken: één fotovak (basis-vrij of basis-vrij-reel) en alles daarop als los
+   element (tekst, vorm, lijn, logo, emoji). Zo verschuif en verander je in de editor elk onderdeel apart.
+   Daan kijkt naar je eigen carrousels en reelomslagen (huisstijl.voorbeelden), kiest de foto's zelf
+   (niet wat je net gebruikte) en houdt de tekst letterlijk uit je Slidetekst of caption. */
+const VRIJ = {carrousel: 'basis-vrij', reel: 'basis-vrij-reel'};
+function isVrij(slide){ return !!slide && /^basis-vrij/.test(String(slide.template || '')); }
+DS.isVrij = isVrij;
+const getal = (v, min, max, std) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : std; };
+function vrijeKleur(hs, k, std){
+  if (typeof k !== 'string' || !k) return std;
+  if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(k)) return k;
+  if (['achtergrond','kop','tekst','accent'].includes(k) || (hs.kleuren || []).some(x => x.id === k)) return k;
+  return std;
+}
+function vrijElement(hs, e, i){
+  if (!e || typeof e !== 'object') return null;
+  const soort = ['tekst','vorm','lijn','logo','emoji'].includes(e.soort) ? e.soort : null; if (!soort) return null;
+  const uit = {id: nieuwId('e') + i, soort, x: getal(e.x, -0.5, 1.2, 0.08), y: getal(e.y, -0.5, 1.2, 0.08)};
+  if (e.hoek) uit.hoek = getal(e.hoek, -180, 180, 0);
+  if (soort === 'tekst'){
+    const t = String(e.tekst || '').trim(); if (!t) return null;
+    Object.assign(uit, {tekst: t, b: getal(e.b, 0.05, 1.2, 0.84), font: ['kop','tekst','accent'].includes(e.font) ? e.font : 'tekst', grootte: getal(e.grootte, 0.015, 0.4, 0.05),
+      kleur: vrijeKleur(hs, e.kleur, 'tekst'), uitlijning: ['links','midden','rechts'].includes(e.uitlijning) ? e.uitlijning : 'links'});
+    if (e.hoofdletters) uit.hoofdletters = true;
+    if (e.gewicht) uit.gewicht = Math.round(getal(e.gewicht, 100, 900, 400));
+    if (e.regelafstand) uit.regelafstand = getal(e.regelafstand, 0.7, 2.5, 1.15);
+    if (e.letterafstand) uit.letterafstand = getal(e.letterafstand, -100, 800, 0);
+    if (e.accentKleur) uit.accentKleur = vrijeKleur(hs, e.accentKleur, 'accent');
+    if (e.dekking !== undefined) uit.dekking = getal(e.dekking, 0.05, 1, 1);
+  } else if (soort === 'vorm' || soort === 'lijn'){
+    Object.assign(uit, {b: getal(e.b, 0.002, 1.5, 0.3), h: getal(e.h, 0.002, 1.5, soort === 'lijn' ? 0.006 : 0.2), kleur: vrijeKleur(hs, e.kleur, 'accent'), dekking: getal(e.dekking, 0.03, 1, 1)});
+    if (soort === 'vorm' && e.vorm === 'cirkel') uit.vorm = 'cirkel';
+  } else if (soort === 'logo'){
+    const logo = (hs.logos || []).find(l => l.id === e.logo) || (hs.logos || [])[0]; if (!logo) return null;
+    Object.assign(uit, {logo: logo.id, b: getal(e.b, 0.05, 0.8, 0.18), h: getal(e.h, 0.02, 0.5, 0.08)});
+  } else {
+    const t = String(e.tekst || '').trim(); if (!t) return null;
+    Object.assign(uit, {tekst: t, grootte: getal(e.grootte, 0.03, 0.4, 0.1)});
+  }
+  return uit;
+}
+/* Een slide uit het antwoord van Daan (of uit voorstellen/ontwerp-p<id>.json) naar het slide-model */
+function vrijeSlide(hs, s, formaat, fotos){
+  const slide = {id: nieuwId(), template: VRIJ[formaat], teksten: {}};
+  if (s.thema && (hs.themas || []).some(t => t.id === s.thema)) slide.thema = s.thema;
+  const fid = s.foto && typeof s.foto === 'object' ? s.foto.driveId : s.foto;
+  const foto = fid ? (fotos.find(f => f.driveId === String(fid)) || (s.foto && s.foto.driveId ? s.foto : null)) : null;
+  if (foto){
+    slide.foto = {driveId: foto.driveId, naam: foto.naam || ''}; if (foto.demo) slide.foto.demo = true;
+    const p = s.fotoPositie;
+    if (p && typeof p === 'object') slide.fotoPositie = {px: getal(p.px, 0, 1, 0.5), py: getal(p.py, 0, 1, 0.5), zoom: getal(p.zoom, 1, 3, 1)};
+    const k = s.fotoKader || (s.aanpassingen && s.aanpassingen.foto);
+    if (k && typeof k === 'object' && !k.weg) slide.aanpassingen = {foto: {x: getal(k.x, -0.2, 1, 0), y: getal(k.y, -0.2, 1, 0), b: getal(k.b, 0.1, 1.4, 1), h: getal(k.h, 0.1, 1.4, 1)}};
+    if (s.overlay && Number(s.overlay.donkerte) > 0) slide.overlay = {kleur: vrijeKleur(hs, s.overlay.kleur, DS.donkersteKleur(hs)), donkerte: getal(s.overlay.donkerte, 0, 0.9, 0.3)};
+  } else slide.aanpassingen = {foto: {weg: true}};
+  const tx = s.textuur && typeof s.textuur === 'object' ? s.textuur.id : s.textuur;
+  if (tx && (hs.achtergronden || []).some(a => a.id === tx)) slide.textuur = {id: tx, sterkte: s.textuur && s.textuur.sterkte !== undefined ? getal(s.textuur.sterkte, 0.1, 1, 1) : 1};
+  slide.elementen = (s.elementen || []).map((e, i) => vrijElement(hs, e, i)).filter(Boolean).slice(0, 40);
+  return slide;
+}
+DS.vrijeSlide = vrijeSlide;
+/* Terug naar de vorm die Daan schrijft, om een slide aan te passen */
+function slideAlsOntwerp(slide){
+  const k = (slide.aanpassingen || {}).foto || {};
+  const uit = {thema: slide.thema || ED.design.thema || null, textuur: slide.textuur ? slide.textuur.id : null, foto: slide.foto ? slide.foto.driveId : null};
+  if (slide.foto){
+    if (k.x !== undefined || k.b !== undefined) uit.fotoKader = {x: k.x || 0, y: k.y || 0, b: k.b || 1, h: k.h || 1};
+    if (slide.fotoPositie) uit.fotoPositie = slide.fotoPositie;
+    if (slide.overlay) uit.overlay = slide.overlay;
+  }
+  uit.elementen = (slide.elementen || []).map(e => { const c = Object.assign({}, e); delete c.id; delete c.groep; return c; });
+  // tekst die nog in templatevakken staat, gaat mee als tekst
+  const losse = Object.entries(slide.teksten || {}).filter(([r, t]) => !['afzender','nummer'].includes(r) && String(t || '').trim());
+  if (losse.length) uit.tekstUitVakken = Object.fromEntries(losse);
+  return uit;
+}
+const VRIJ_MODEL = `Een slide: {"thema":"<thema-id>","textuur":"<textuur-id of null>","foto":"<foto-id of null>","fotoKader":{"x":0,"y":0,"b":1,"h":1},"fotoPositie":{"px":0.5,"py":0.5,"zoom":1},"overlay":{"kleur":"<kleur-id>","donkerte":0.3},"elementen":[...]}
+- thema bepaalt de achtergrondkleur en wat kop, tekst en accent betekenen. textuur legt een achtergrondtextuur over de hele slide.
+- fotoKader is waar de foto staat, als deel van de slide (laat weg voor een foto over de hele slide). fotoPositie is welk deel van de foto je ziet (px en py van 0 tot 1, zoom 1 tot 3). overlay verdonkert de foto (donkerte 0 tot 0.8; laat weg als het niet nodig is).
+- elementen staan in tekenvolgorde: wat later komt, staat erbovenop. x en y zijn linksboven, als deel van de slide (0 tot 1). b en h zijn breedte en hoogte als deel van de breedte en hoogte.
+  tekst: {"soort":"tekst","tekst":"...","x","y","b","font":"kop|tekst|accent","grootte":0.06,"kleur":"kop","uitlijning":"links|midden|rechts","hoofdletters":false,"gewicht":700,"regelafstand":1.1,"letterafstand":0,"hoek":0}. grootte is de lettergrootte als deel van de breedte. In een tekst maakt *woord* het woord in de accentkleur en **woord** vet. Een nieuwe regel is \\n.
+  vorm: {"soort":"vorm","vorm":"rechthoek|cirkel","x","y","b","h","kleur":"accent","dekking":1,"hoek":0}. Een vlak achter tekst, een kader, een blok kleur.
+  lijn: {"soort":"lijn","x","y","b","h","kleur":"accent"}. Een dunne lijn of streep (h of b klein).
+  logo: {"soort":"logo","logo":"<logo-id>","x","y","b","h"}.
+  emoji: {"soort":"emoji","tekst":"👉","x","y","grootte":0.08}. Alleen als de maker dat in haar eigen posts doet.
+- kleur is een rol uit het thema (achtergrond, kop, tekst, accent) of een kleur-id uit de huisstijl.`;
+function vrijeRegels(formaat){
+  return `Ontwerpregels:
+- Ontwerp zoals een goede designer in Claude Design: elke slide een eigen, rustige compositie met ruimte, één ding dat opvalt en genoeg contrast. Herhaal niet steeds dezelfde opbouw, maar houd de reeks wel herkenbaar als één geheel.
+- Volg de stijl van de maker: de bijgevoegde afbeeldingen zijn haar eigen ${formaat === 'reel' ? 'reelomslagen' : 'carrousels'} (en eventueel de huidige slides). Neem over hoe groot haar koppen zijn, welke fonts ze waar gebruikt, hoe ze foto's, kleurvlakken, lijnen en het logo inzet.
+- Gebruik alleen de kleuren, fonts, thema's, texturen en logo's uit de huisstijl.
+- Tekst moet leesbaar zijn: op een foto een overlay of een vlak achter de tekst. Houd minstens 0.06 van de rand vrij. Lopende tekst minstens grootte 0.032, een kop meestal 0.06 tot 0.11.
+- ${formaat === 'reel' ? 'Reelomslag 1080 x 1920: alle tekst tussen y 0.13 en 0.85, en rechts van x 0.86 niets belangrijks (daar staan de knoppen van Instagram).' : 'Carrousel 1080 x 1350. Slide 1 is de cover: het haakje groot, liefst op een foto. De laatste slide is de afsluiter met de actie.'}
+- Kies foto's alleen uit de lijst, op id. Een foto met "gekozen": true moet je gebruiken. Gebruik niet steeds dezelfde foto; een foto mag wel doorlopen over twee slides.
+- Tekst: gebruik de tekst per slide letterlijk. Je mag een slidetekst wel over een kop en een kleinere regel verdelen, of een woord in de accentkleur zetten. Verzin geen nieuwe zinnen. Je mag de afzender en een klein pijltje of "swipe" toevoegen als de maker dat in haar eigen posts doet.
+${SCHRIJFREGELS}`;
+}
+function huisstijlKort(hs){
+  return {kleuren: (hs.kleuren || []).map(k => ({id: k.id, naam: k.naam, hex: k.hex})),
+    fonts: Object.fromEntries(Object.entries(hs.fonts || {}).map(([r, f]) => [r, f && f.familie])),
+    themas: (hs.themas || []).map(t => ({id: t.id, naam: t.naam, achtergrond: t.achtergrond, kop: t.kop, tekst: t.tekst, accent: t.accent, textuur: t.achtergrondafbeelding || null})),
+    standaardThema: hs.standaardThema || null, logos: (hs.logos || []).map(l => ({id: l.id, naam: l.naam})),
+    texturen: (hs.achtergronden || []).map(a => ({id: a.id, naam: a.naam})), afzender: hs.afzender || '', ontwerpregels: hs.ontwerpregels || null};
+}
+/* Afbeeldingen voor Daan: je eigen posts als voorbeeld (huisstijl.voorbeelden, als asset in de studio) */
+async function beeldBlob(src){ const r = await fetch(src); return r.blob(); }
+async function maxBeelden(){
+  try{ const s = CS.staat.sample; const l = s && s.limits ? await s.limits() : null; return l && l.images ? Math.min(8, l.images) : 0; }catch(e){ return 0; }
+}
+async function voorbeeldBeelden(hs, formaat, aantal){
+  if (!(aantal > 0)) return [];
+  const soort = formaat === 'reel' ? 'reelomslag' : 'carrousel';
+  const lijst = (hs.voorbeelden || []).filter(v => v && v.asset && (v.soort || 'carrousel') === soort).slice(0, aantal);
+  const uit = [];
+  for (const v of lijst){ try{ uit.push(await beeldBlob(await DS.assetBeeld(v.asset))); }catch(e){ console.warn('Voorbeeld niet geladen', v, e); } }
+  return uit;
+}
+async function fotoLijst(gekozen){
+  // de keuzes van deze post zelf tellen niet als net gebruikt
+  const eigen = ED.post ? ED.post.id : null;
+  const keuzes = (await laadKeuzes()).filter(k => !eigen || k.post !== eigen);
+  const alle = await haalFotoKeuzes();
+  const recent = new Set(); for (const k of keuzes.slice(0, 6)){ if (k.cover) recent.add(k.cover.driveId); for (const id of k.slides || []) recent.add(id); }
+  const ids = new Set((gekozen || []).map(f => f.driveId));
+  const lijst = (gekozen || []).map(f => Object.assign({}, f, {gekozen: true})).concat(alle.filter(f => !ids.has(f.driveId) && !recent.has(f.driveId)).slice(0, 45));
+  // Daan mag ook een foto kiezen die niet in de lijst stond; die vindt de studio dan in de hele bibliotheek
+  return {lijst: lijst.concat(alle.filter(f => !lijst.includes(f))), prompt: lijst.map(f => ({id: f.driveId, naam: f.naam, beschrijving: f.beschrijving || '', soort: f.soort || null, gekozen: f.gekozen || undefined})),
+    vorigeCover: (keuzes.find(k => k.cover && k.cover.soort) || {cover: {}}).cover.soort || null};
+}
+/* Een nieuw ontwerp: teksten is een lijst met per slide de tekst (uit de Slidetekst), of leeg; dan verdeelt Daan de caption. */
+async function ontwerpVrij(post, caption, soort, teksten, gekozen, extra){
+  if (!CS.staat.sample) throw {code: 'geen_sample'};
+  const hs = CS.huisstijl();
+  const formaat = soort === 'reelomslag' ? 'reel' : 'carrousel';
+  const fotos = await fotoLijst(gekozen);
+  const max = await maxBeelden();
+  const beelden = await voorbeeldBeelden(hs, formaat, max);
+  const prompt = `Je bent Daan, de designer van Content Studio. Ontwerp ${formaat === 'reel' ? 'een Instagram-reelomslag (één slide)' : 'een Instagram-carrousel'} voor deze post, vrij, zoals een designer dat in Claude Design doet.
+Haakje: ${post.haakje}
+${teksten && teksten.length ? 'Tekst per slide (letterlijk gebruiken, in deze volgorde, één slide per regel):\n' + teksten.map((t, i) => `${i + 1}. ${t}`).join('\n') : formaat === 'reel' ? 'Zet het haakje (of een kortere versie van hoogstens 40 tekens) op de omslag.' : 'Er is nog geen tekst per slide. Verdeel deze caption over 5 tot 8 slides (hoogstens 10). Laat niets belangrijks weg en voeg niets toe:\n"""' + (caption || '') + '"""'}
+${extra && extra.brief ? 'Designnotities van Cato bij deze post (slide-indeling en wat het design moet doen):\n' + extra.brief : ''}
+Huisstijl: ${JSON.stringify(huisstijlKort(hs))}
+Foto's (kies op id): ${JSON.stringify(fotos.prompt)}${fotos.vorigeCover ? `\nDe vorige cover had een ${fotos.vorigeCover === 'brand' ? 'brandfoto' : 'eigen foto'}; kies nu liefst een ${fotos.vorigeCover === 'brand' ? 'eigen foto' : 'brandfoto'} voor de cover.` : ''}
+${beelden.length ? `Bijgevoegd: ${beelden.length} afbeelding${beelden.length === 1 ? '' : 'en'} van de eigen posts van de maker, als voorbeeld van haar stijl.` : 'Er zijn geen voorbeelden van haar posts bijgevoegd; houd het dan rustig en eenvoudig.'}
+${VRIJ_MODEL}
+${vrijeRegels(formaat)}
+Geef alleen JSON terug, zonder uitleg: {"slides":[<slide>, ...]}`;
+  const opts = {modelTier: 'default'}; if (beelden.length) opts.images = beelden;
+  const r = await CS.staat.sample(prompt, opts);
+  const uit = haalJson(r.text);
+  const slides = (uit.slides || []).slice(0, formaat === 'reel' ? 1 : 10).map(s => vrijeSlide(hs, s || {}, formaat, fotos.lijst)).filter(s => s.elementen.length);
+  if (!slides.length) throw new Error('Leeg antwoord');
+  return slides;
+}
+DS.ontwerpVrij = ontwerpVrij;
+/* Bijprompten op vrije slides: Daan ziet de slide zelf en past alleen aan wat je vraagt */
+async function pasVrijAan(vraag, indexen, status, knopEl){
+  if (ED.bezig) return false;
+  const hs = CS.huisstijl();
+  const formaat = formaatVan(ED.design);
+  if (knopEl) knopEl.disabled = true;
+  status('Daan past het aan...', true);
+  try{
+    const gekozen = indexen.map(i => ED.design.slides[i].foto).filter(Boolean).map(f => ({driveId: f.driveId, naam: f.naam, demo: f.demo}));
+    const fotos = await fotoLijst(gekozen);
+    const max = await maxBeelden();
+    const beelden = [];
+    for (const i of indexen.slice(0, Math.min(4, max))){ try{ beelden.push(await beeldBlob(await exporteerSlide(ED.design.slides[i]))); }catch(e){} }
+    beelden.push(...await voorbeeldBeelden(hs, formaat, Math.min(2, max - beelden.length)));
+    const huidig = indexen.map(i => Object.assign({slide: i + 1}, slideAlsOntwerp(ED.design.slides[i])));
+    const prompt = `Je bent Daan, de designer van Content Studio. De maker wil iets anders aan ${indexen.length > 1 ? 'de slides' : 'één slide'} van een Instagram-${formaat === 'reel' ? 'reelomslag' : 'carrousel'}.
+Haakje: ${ED.post.haakje}
+Wat de maker wil: ${vraag}
+Huidige ${indexen.length > 1 ? 'slides' : 'slide'}: ${JSON.stringify(huidig)}
+Huisstijl: ${JSON.stringify(huisstijlKort(hs))}
+Foto's (kies op id; de foto's die er al op staan, zijn "gekozen"): ${JSON.stringify(fotos.prompt)}
+${beelden.length ? 'Bijgevoegd: eerst hoe de slide' + (indexen.length > 1 ? 's' : '') + ' er nu uitzien, daarna voorbeelden uit de eigen posts van de maker.' : ''}
+Pas alleen aan wat de maker vraagt. Wat ze niet noemt, blijft gelijk: zelfde tekst, zelfde foto, zelfde plek. Staat er tekst in "tekstUitVakken", zet die dan als tekstelement op de slide.
+${VRIJ_MODEL}
+${vrijeRegels(formaat)}
+Geef alleen JSON terug, zonder uitleg: {"slides":[<slide>, ...]}. ${indexen.length > 1 ? 'Geef alle slides terug, in de volgorde waarin ze moeten staan.' : 'Geef precies één slide terug, of meer als de maker vraagt om de slide te splitsen.'}`;
+    const opts = {modelTier: 'default'}; if (beelden.length) opts.images = beelden.slice(0, max);
+    const r = await CS.staat.sample(prompt, opts);
+    const nieuw = (haalJson(r.text).slides || []).map(s => vrijeSlide(hs, s || {}, formaat, fotos.lijst)).filter(s => s.elementen.length);
+    if (!nieuw.length) throw new Error('Leeg antwoord');
+    if (indexen.length > 1){ ED.design.slides = nieuw.slice(0, 10); ED.actief = Math.min(ED.actief, ED.design.slides.length - 1); }
+    else { ED.design.slides.splice(indexen[0], 1, ...nieuw); ED.design.slides = ED.design.slides.slice(0, 10); }
+    ED.sel = null; onthoud(true); await DS.tekenAlles();
+    status('Aangepast. Niet goed? Klik op Ongedaan maken.');
+    return true;
+  }catch(e){
+    console.warn(e);
+    status(e && e.code === 'rate_limited' ? 'Daan heeft het even te druk. Probeer het over een minuut opnieuw.' : e && e.code === 'not_granted' ? 'Je hebt Content Studio geen toestemming gegeven om Claude te vragen.' : 'Dat lukte niet. Probeer het anders te zeggen, of pas het zelf aan.');
+    return false;
+  }finally{ if (knopEl) knopEl.disabled = false; }
+}
+/* Opnieuw ontwerpen: Daan ontwerpt alle slides opnieuw, vrij, met de tekst en de foto's die er nu op staan */
+async function ontwerpOpnieuw(){
+  if (!CS.staat.sample){ zetFeedbackStatus('Dit werkt als je de studio in Claude opent.'); return; }
+  if (ED.bezig) return;
+  const ok = await CS.bevestig('Daan ontwerpt opnieuw', 'Daan ontwerpt alle slides opnieuw, vrij, met dezelfde tekst en de foto\'s die er nu op staan. Met Ongedaan maken kun je altijd terug.', 'Ontwerp opnieuw');
+  if (!ok) return;
+  zetDaanStatus('Daan ontwerpt...', true);
+  try{
+    const teksten = ED.design.slides.map(s => [].concat(Object.entries(s.teksten || {}).filter(([r, t]) => !['afzender','nummer'].includes(r) && String(t || '').trim()).map(([, t]) => t),
+      (s.elementen || []).filter(e => e.soort === 'tekst' && String(e.tekst || '').trim()).map(e => e.tekst)).join(' / ')).filter(Boolean);
+    const gekozen = [...new Map(ED.design.slides.filter(s => s.foto).map(s => [s.foto.driveId, {driveId: s.foto.driveId, naam: s.foto.naam, demo: s.foto.demo}])).values()];
+    const slides = await ontwerpVrij(ED.post, await captionVan(ED.post), ED.design.soort, teksten, gekozen, {brief: await briefVan(ED.post)});
+    ED.design.slides = slides; ED.design.door = 'Daan'; ED.actief = 0; ED.sel = null;
+    onthoud(true); await DS.tekenAlles(); await bewaarKeuze(ED.design);
+    zetDaanStatus('Daan heeft het opnieuw ontworpen. Niet goed? Klik op Ongedaan maken.');
+  }catch(e){
+    console.warn(e);
+    zetDaanStatus(e && e.code === 'rate_limited' ? 'Daan heeft het even te druk. Probeer het over een minuut opnieuw.' : 'Dat lukte niet. Probeer het opnieuw.');
+  }
+}
+DS.ontwerpOpnieuw = ontwerpOpnieuw;
+/* De designbrief van Cato: het ingeklapte blok Designbrief op de pagina in Notion (gewone tekst) */
+function briefUit(tekst){
+  const s = String(tekst || ''); const i = s.search(/designbrief/i); if (i < 0) return '';
+  const rest = s.slice(i).replace(/<br\s*\/?>/gi, '\n').split('\n').slice(1);
+  const uit = [];
+  for (const r of rest){
+    if (/^\s*(#{1,3}\s|<\/details|<details|<summary|<\/?toggle)/i.test(r)){ if (uit.length) break; else continue; }
+    if (/slidetekst/i.test(r)) break;
+    const t = r.replace(/<[^>]+>/g, '').trim(); if (t) uit.push(t);
+  }
+  return uit.join('\n').slice(0, 2500);
+}
+DS.briefUit = briefUit;
+async function briefVan(post){
+  if (CS.staat.demo || !post) return '';
+  try{ return briefUit(await CS.paginaTekst(post.id)); }catch(e){ return ''; }
+}
+/* Daans ontwerp uit Drive: ontwerp-p<id>.json in 4. Designs en edits, als het niet in de database staat
+   (bijvoorbeeld als Daan geen ArtifactData had). Zie content-studio-afspraken.md, sectie 6. */
+async function driveTekst(id){
+  const r = await CS.roep('Google Drive', 'download_file_content', {fileId: id});
+  const utf8 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+  for (const b of (r && r.content) || []){
+    if (b.type === 'text' && b.text && /^\s*\{\s*"(slides|soort|haakje|thema)"/.test(b.text)) return b.text;
+    if (b.type === 'resource' && b.resource){ if (b.resource.text) return b.resource.text; if (b.resource.blob) return utf8(b.resource.blob); }
+  }
+  for (const b of (r && r.content) || []){
+    if (b.type === 'text' && b.text){ try{ const p = JSON.parse(b.text); if (p && Array.isArray(p.slides)) return b.text; if (p && typeof p.content === 'string') return /^\s*[{[]/.test(p.content) ? p.content : utf8(p.content); }catch(e){} }
+  }
+  return '';
+}
+async function driveOntwerp(post){
+  if (CS.staat.demo || !post) return null;
+  try{
+    const naam = 'ontwerp-p' + post.id + '.json';
+    const gevonden = await CS.drive.zoek(`title = '${naam}' and trashed = false`, 5);
+    if (!gevonden.length) return null;
+    const tijd = f => String(f.modifiedTime || f.modifiedDate || f.lastModifiedTime || '');
+    gevonden.sort((a, b) => tijd(b).localeCompare(tijd(a)));
+    const d = JSON.parse(await driveTekst(gevonden[0].id));
+    return d && Array.isArray(d.slides) && d.slides.length ? d : null;
+  }catch(e){ console.warn('Ontwerp uit Drive niet gelezen', e); return null; }
+}
+/* Een voorstel van Daan (database of Drive) naar een design: vrije slides gaan door vrijeSlide */
+async function alsDesign(voorstel, post){
+  const d = kopie(voorstel);
+  const hs = CS.huisstijl();
+  const formaat = formaatVan(d);
+  const vrij = s => s && (s.vrij || isVrij(s));
+  const fotos = d.slides.some(vrij) ? await haalFotoKeuzes() : [];
+  d.slides = d.slides.map(s => vrij(s) ? vrijeSlide(hs, s, formaat, fotos) : Object.assign(s, {id: s.id || nieuwId()}));
+  return Object.assign(d, {notion: post.id, bron: 'Daan'});
+}
 /* ---------- Slidetekst uit Notion ----------
    Het ingeklapte blok Slidetekst heeft per slide één regel: "Slide 1 · cover: tekst" (of "1: tekst"). */
 function slidetekstUit(tekst){
@@ -3510,7 +3791,8 @@ async function laadVoorstel(){
   const ok = await CS.bevestig('Terug naar het voorstel van Daan', 'Je huidige slides worden vervangen door het voorstel dat Daan in Cowork klaarzette. Met Ongedaan maken kun je terug.', 'Laad het voorstel');
   if (!ok) return;
   const hs = CS.huisstijl();
-  ED.design.slides = kopie(ED.voorstel.slides).map((s, i) => neemOver(ED.design.slides[i], Object.assign(s, {id: s.id || nieuwId()}), hs));
+  const nieuw = await alsDesign(ED.voorstel, ED.post);
+  ED.design.slides = nieuw.slides.map((s, i) => neemOver(ED.design.slides[i], s, hs));
   if (ED.voorstel.thema) ED.design.thema = ED.voorstel.thema;
   ED.actief = 0; ED.sel = null; onthoud(true); await DS.tekenAlles();
 }
@@ -3693,11 +3975,8 @@ async function ontwerpVan(post){
   const id = 'p' + post.id;
   const [bestaand, voorstel] = await Promise.all([CS.dbHaal('designs/' + id), CS.dbHaal('voorstellen/' + id)]);
   if (bestaand && bestaand.slides && bestaand.slides.length) return bestaand;
-  if (voorstel && voorstel.slides && voorstel.slides.length){
-    const d = kopie(voorstel); d.slides.forEach(s => { s.id = s.id || nieuwId(); });
-    return Object.assign(d, {notion: post.id, bron: 'Daan'});
-  }
-  return null;
+  const vs = (voorstel && voorstel.slides && voorstel.slides.length) ? voorstel : await driveOntwerp(post);
+  return vs ? alsDesign(vs, post) : null;
 }
 CS.keurGoed = async (post, naAfloop) => {
   const doel = statusNaAkkoord(post);
@@ -3730,13 +4009,12 @@ async function laadDesign(post){
   const id = 'p' + post.id;
   ED.voorstel = null;
   if (!CS.staat.demo){
-    const [bestaand, voorstel] = await Promise.all([CS.dbHaal('designs/' + id), CS.dbHaal('voorstellen/' + id)]);
-    if (voorstel && voorstel.slides && voorstel.slides.length) ED.voorstel = voorstel;
-    if (bestaand && bestaand.slides && bestaand.slides.length) return bestaand;
-    if (voorstel && voorstel.slides && voorstel.slides.length){
-      const d = kopie(voorstel); d.slides.forEach(s => { s.id = s.id || nieuwId(); });
-      return Object.assign(d, {notion: post.id, bron: 'Daan'});
-    }
+    const [bestaand, db] = await Promise.all([CS.dbHaal('designs/' + id), CS.dbHaal('voorstellen/' + id)]);
+    const heeft = bestaand && bestaand.slides && bestaand.slides.length;
+    const voorstel = (db && db.slides && db.slides.length) ? db : (heeft ? null : await driveOntwerp(post));
+    if (voorstel) ED.voorstel = voorstel;
+    if (heeft) return bestaand;
+    if (voorstel) return alsDesign(voorstel, post);
   }
   return null;
 }
@@ -3763,6 +4041,15 @@ async function nieuwDesign(post, soort){
   const regels = CS.staat.demo ? (DEMO_SLIDETEKST[post.id] || []) : slidetekstUit(tekst);
   const caption = CS.staat.demo ? CS.DEMO.caption : CS.captionUit(tekst);
   const basis = {haakje: post.haakje, soort, notion: post.id, gemaaktOp: new Date().toISOString()};
+  // Vrij ontwerp door Daan, zoals Claude Design (studioversie 24); lukt dat niet, dan de templates zoals voorheen
+  if (CS.staat.demo ? DEMO_VRIJ[post.id] : CS.staat.sample){
+    try{
+      const slides = CS.staat.demo ? DEMO_VRIJ[post.id]() : await ontwerpVrij(post, caption, soort, regels.map(r => r.tekst), [], {brief: briefUit(tekst)});
+      const design = Object.assign(basis, {thema: CS.huisstijl().standaardThema, slides, door: 'Daan'});
+      await bewaarKeuze(design);
+      return design;
+    }catch(e){ console.warn('Vrij ontwerp lukte niet, de templates nemen het over', e); }
+  }
   if (soort === 'reelomslag'){
     const r = await daanOmslag(post, caption, regels.length ? regels[0].tekst : '');
     if (r.door === 'studio' && CS.staat.sample) melding('Daan was niet bereikbaar. De studio zette het haakje op je omslag.');
@@ -3786,6 +4073,33 @@ async function nieuwDesign(post, soort){
   await bewaarKeuze(design);
   return design;
 }
+const DEMO_VRIJ = {voorbeeld2: () => {
+  const hs = CS.huisstijl(), fotos = CS.DEMO.fotos().map(f => ({driveId: f.id, naam: f.title, demo: true}));
+  const t = (tekst, x, y, b, font, grootte, kleur, extra) => Object.assign({soort:'tekst', tekst, x, y, b, font, grootte, kleur}, extra || {});
+  return [
+    {thema:'donker', foto:'demo-foto-1', fotoPositie:{px:0.5, py:0.35, zoom:1}, overlay:{kleur:'inkt', donkerte:0.2}, elementen:[
+      {soort:'vorm', x:0, y:0.6, b:1, h:0.4, kleur:'achtergrond', dekking:0.94},
+      t('Drie dingen die ik deze week *uit handen* gaf', 0.08, 0.645, 0.84, 'kop', 0.082, 'kop', {regelafstand:1.02}),
+      {soort:'lijn', x:0.08, y:0.915, b:0.12, h:0.006, kleur:'accent'},
+      t('swipe', 0.6, 0.885, 0.32, 'accent', 0.055, 'accent', {uitlijning:'rechts'})]},
+    {thema:'licht', elementen:[
+      t('01', 0.08, 0.09, 0.4, 'kop', 0.22, 'accent'),
+      t('Mijn boekhouding', 0.08, 0.4, 0.84, 'kop', 0.1, 'kop'),
+      {soort:'lijn', x:0.08, y:0.62, b:0.84, h:0.003, kleur:'kop', dekking:0.3},
+      t('Wat ik uit handen gaf', 0.08, 0.66, 0.84, 'accent', 0.065, 'accent')]},
+    {thema:'donker', foto:'demo-foto-3', fotoKader:{x:0.08, y:0.08, b:0.84, h:0.52}, elementen:[
+      t('02', 0.08, 0.65, 0.3, 'kop', 0.12, 'accent'),
+      t('De planning van mijn posts', 0.08, 0.79, 0.84, 'kop', 0.07, 'kop')]},
+    {thema:'groen', elementen:[
+      {soort:'vorm', vorm:'cirkel', x:0.6, y:-0.1, b:0.56, h:0.45, kleur:'accent', dekking:0.9},
+      t('"Moet ik dit doen, of *wil* ik dit doen?"', 0.08, 0.38, 0.84, 'kop', 0.085, 'kop', {regelafstand:1.05}),
+      t('De vraag die alles veranderde', 0.08, 0.7, 0.84, 'accent', 0.06, 'tekst')]},
+    {thema:'donker', foto:'demo-foto-2', fotoKader:{x:0.52, y:0, b:0.48, h:1}, fotoPositie:{px:0.5, py:0.3, zoom:1.1}, elementen:[
+      t('Welke taak geef jij uit handen?', 0.07, 0.28, 0.4, 'kop', 0.075, 'kop', {regelafstand:1.02}),
+      {soort:'vorm', x:0.07, y:0.66, b:0.38, h:0.075, kleur:'accent'},
+      t('Zet hem in de reacties', 0.09, 0.682, 0.34, 'tekst', 0.032, 'achtergrond', {gewicht:700})]}
+  ].map(s => vrijeSlide(hs, s, 'carrousel', fotos));
+}};
 const DEMO_SLIDETEKST = {voorbeeld2: [
   {nr:1, type:'cover', tekst:'Drie dingen die ik deze week uit handen gaf'},
   {nr:2, type:'lijst', tekst:'Wat ik uit handen gaf: mijn boekhouding; de planning van mijn posts; het opvolgen van offertes'},
@@ -3862,6 +4176,11 @@ function daanInhoud(sluit){
   return [
     el('div', {class:'ds-daan-kop'}, el('b', {text:'Vraag Daan'})),
     DS.bereikSchakelaar ? DS.bereikSchakelaar(() => DS.toonTab && DS.toonTab()) : null,
+    isVrij(ED.design.slides[ED.actief]) ? el('div', {class:'ds-snel-rij'},
+      snel('Grotere kop', 'Maak de kop groter en de rest rustiger.'),
+      snel('Foto over de hele slide', 'Zet de foto over de hele slide, met een overlay of vlak zodat de tekst leesbaar blijft.'),
+      snel('Andere compositie', 'Maak een andere compositie voor deze slide, met dezelfde tekst en foto.'),
+      snel('Meer zoals mijn posts', 'Maak het meer zoals mijn eigen posts in de voorbeelden.')) :
     el('div', {class:'ds-snel-rij'},
       snel('Maak korter', 'Maak de tekst korter en krachtiger. Houd de kern.'),
       snel('Foto over de hele slide', 'Zet de foto over de hele slide: kies een template met een foto die de hele slide vult.'),
@@ -3869,6 +4188,7 @@ function daanInhoud(sluit){
       snel('Maak er een lijst van', 'Maak er een lijstslide van met korte punten.')),
     vraag,
     el('div', {class:'ds-daan-voet'},
+      CS.staat.sample ? knop('Ontwerp opnieuw', {soort:'klein stil', titel:'Daan ontwerpt alle slides opnieuw, vrij, met dezelfde tekst en foto\'s', klik: () => { sluit(); ontwerpOpnieuw(); }}) : null,
       knop('Begin opnieuw vanuit de caption', {soort:'klein stil', klik: () => { sluit(); DS.opnieuwUitCaption(true); }}),
       ED.voorstel ? knop('Voorstel uit Cowork', {soort:'klein stil', klik: () => { sluit(); DS.laadVoorstel(); }}) : null,
       knop('Vraag', {soort:'klein hoofd', klik: () => { if (vraag.value.trim()) doe(vraag.value); }})),
@@ -7322,6 +7642,21 @@ W.opdrachtBlok = (opdracht, url) => {
   return el('div', {class: 'update-opdracht'}, el('code', {text: opdracht}), el('div', {class: 'opdracht-knoppen'}, kopieer, alleenKopieer ? null : rij));
 };
 CS.opdrachtBlok = W.opdrachtBlok;
+// Alleen de knoppen, zonder de prompt in beeld: voor focuspunten (studioversie 24). De prompt staat in de uitlegballon.
+W.opdrachtKnoppen = (opdracht, wie, kort) => {
+  const kopieer = knop(kort ? 'Kopieer' : 'Kopieer opdracht' + (wie ? ' voor ' + wie : ''), {soort: 'klein', icoon: 'kopie', titel: opdracht, klik: async () => {
+    try{ await navigator.clipboard.writeText(opdracht); CS.melding('Gekopieerd. Plak hem in Claude, dan gaat ' + (wie || 'je team') + ' meteen aan de slag.'); }
+    catch(e){ CS.melding('Kopiëren lukte niet.', 'fout'); }
+  }});
+  const alleenKopieer = /^\s*@daan\b/i.test(opdracht);
+  const rij = alleenKopieer ? null : knop('Wachtrij', {soort: 'klein', icoon: 'plus', titel: 'Zet in de wachtrij: de ochtendtaak pakt hem morgen om 7:00 op', klik: async () => {
+    rij.disabled = true;
+    try{ await W.inWachtrij(opdracht); rij.textContent = 'In de wachtrij'; }
+    catch(e){ rij.disabled = false; CS.melding('In de wachtrij zetten lukte niet. ' + CS.foutTekst(e, 'Notion'), 'fout'); }
+  }});
+  return el('div', {class: 'opdracht-knoppen focus-knoppen'}, kopieer, rij);
+};
+CS.opdrachtKnoppen = W.opdrachtKnoppen;
 W.inWachtrij = async (opdracht, url) => {
   if (CS.staat.demo){ CS.melding('Voorbeeld: niets in de wachtrij gezet.'); return; }
   const regel = `- [ ] ${CS.vandaag()} · ${String(opdracht).replace(/\s+/g, ' ').trim()}${url ? ' · ' + notionLink(url) : ''}`;
@@ -8141,6 +8476,7 @@ const TEAM = {
   Hanna: {rol:'schrijft haakjes', cmd:'@haakjes'}, Cato: {rol:'schrijft captions bij een idee', cmd:'@caption'},
   Daan: {rol:'maakt het ontwerp', cmd:'@daan'}, Puk: {rol:'plant je posts in', cmd:'@puk'}, Ruby: {rol:'maakt je week- en maandanalyse', cmd:'@ruby'}, Koen: {rol:'controleert haakjes, captions en designs', cmd:'@koen'}
 };
+CS.TEAM_CMD = Object.fromEntries(Object.entries(TEAM).map(([n, t]) => [n, t.cmd]));
 const pageText = text => (String(text).match(/<content>([\s\S]*?)<\/content>/) || [])[1] || String(text || '');
 const sectionOf = (content, name) => (content.match(new RegExp('(?:^|\\n)## ' + name + '\\s*\\n([\\s\\S]*?)(?=\\n## |$)')) || [])[1] || '';
 const cleanMd = s => String(s).replace(/<page[\s\S]*?<\/page>/g, '').replace(/<br\s*\/?>/gi, '\n').replace(/<code>([\s\S]*?)<\/code>/g, '$1').replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\\$/gm, '').replace(/\\([.\-*_#>()[\]!+])/g, '$1').trim();
@@ -8758,7 +9094,8 @@ function renderActs(){
       if (x.actie) box.append(mk('span', '', x.actie));
       // Kopieer of Wachtrij, net als elke opdracht in de studio; zonder opdracht maakt de studio er een uit het teamlid en de actie (studioversie 19)
       const opdracht = x.opdracht || (x.teamlid && TEAM[x.teamlid] && x.actie ? `${TEAM[x.teamlid].cmd}, ${x.actie.charAt(0).toLowerCase()}${x.actie.slice(1)}` : null);
-      if (opdracht) box.append(CS.opdrachtBlok ? CS.opdrachtBlok(opdracht) : copyBtn('Kopieer opdracht', opdracht));
+      // Kort en als actie: alleen de knoppen, de prompt zelf niet in beeld (studioversie 24)
+      if (opdracht) box.append(CS.opdrachtKnoppen ? CS.opdrachtKnoppen(opdracht, x.teamlid) : copyBtn('Kopieer opdracht', opdracht));
       grid.append(box);
     });
     host.append(grid);
@@ -9791,6 +10128,9 @@ function focusKaart(){
         el('span', {class:'home-focusnr', text: String(i + 1)}), vink,
         el('b', {text: x.titel}),
         x.teamlid ? el('span', {class:'home-focuswie'}, foto ? el('img', {src: foto, alt: ''}) : null, x.teamlid) : null);
+      // Een focuspunt is een actie: Kopieer en Wachtrij in de tegel (studioversie 24)
+      const opdracht = x.opdracht || (x.teamlid && x.actie && CS.TEAM_CMD && CS.TEAM_CMD[x.teamlid] ? `${CS.TEAM_CMD[x.teamlid]}, ${x.actie.charAt(0).toLowerCase()}${x.actie.slice(1)}` : null);
+      if (opdracht && CS.opdrachtKnoppen) tegel.appendChild(CS.opdrachtKnoppen(opdracht, x.teamlid, true));
       const uitleg = [['Waarom', x.waarom], ['Wat je doet', x.actie]].filter(r => r[1]);
       if (uitleg.length && CS.fv && CS.fv.setTip) CS.fv.setTip(tegel, uitleg);
       vink.addEventListener('change', () => { R.vink(x, vink.checked); tegel.classList.toggle('klaar', vink.checked); });
