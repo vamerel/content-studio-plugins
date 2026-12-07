@@ -606,7 +606,8 @@ omslag en op elke slide waar het template een fotovak heeft.
 De gebruiker zet foto's en video's vanaf de telefoon in Google Drive, in de map
 `Content Studio/1. Contentinbox`. Daan bekijkt elk nieuw bestand, geeft het een naam en een
 beschrijving en zet een foto in de juiste submap van de Bibliotheek foto's en een video in de
-Bibliotheek video's. Alles gaat via de Google
+Bibliotheek video's. Een screenshot van een review of compliment gaat naar `1. Contentinbox/Reviews`
+(de Design Studio toont die bij Elementen). Alles gaat via de Google
 Drive-koppeling, ook in een geplande taak in de cloud. De werkwijze staat in
 `references/contentinbox.md`; volg die precies.
 

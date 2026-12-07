@@ -492,7 +492,7 @@ Sla de rest van deze fase dan over, zet het op de afvinklijst en ga door.
 
 ```
 Content Studio/
-├── 1. Contentinbox/          met Origineel en Niet bruikbaar
+├── 1. Contentinbox/          met Origineel, Reviews en Niet bruikbaar
 ├── 2. Bibliotheek foto's/    met Portret, Aan het werk, Werkplek, Onderweg, Met anderen, Details en Brandfoto's
 ├── 3. Bibliotheek video's/
 └── 4. Designs en edits/      met Carrousels en Reels

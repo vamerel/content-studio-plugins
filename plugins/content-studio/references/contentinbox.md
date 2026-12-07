@@ -47,6 +47,7 @@ Opbouw (zie ook sectie 6 van `content-studio-afspraken.md`):
 Content Studio/
 ├── 1. Contentinbox/           de gebruiker zet hier zelf foto's en video's in
 │   ├── Origineel/             iPhone-foto's (HEIC) nadat de studio er een JPEG van maakte
+│   ├── Reviews/               screenshots van reviews en complimenten (social proof)
 │   └── Niet bruikbaar/
 ├── 2. Bibliotheek foto's/
 │   ├── Portret/
@@ -64,7 +65,7 @@ Content Studio/
 > "Ik vind je [Contentinbox / Bibliotheek foto's] niet in Google Drive. Zeg @setup, die maakt de
 > mappen voor Content Studio in je Drive aan."
 
-Stop dan. Ontbreekt alleen `3. Bibliotheek video's` of een van de vaste submappen hierboven (ook `Brandfoto's`), maak
+Stop dan. Ontbreekt alleen `3. Bibliotheek video's` of een van de vaste submappen hierboven (ook `Brandfoto's` en `1. Contentinbox/Reviews`), maak
 die dan aan met `create_file` (`title` de naam, `mimeType` `application/vnd.google-apps.folder`,
 `parentId` de bovenliggende map). Dat mag ook in een geplande taak. Andere mappen maak je niet
 zelf.
@@ -75,8 +76,8 @@ verwerk de video's daarin dan ook (stap 1, video) en laat de lege map staan.
 ## Wat is nieuw
 
 Alles wat direct in de Contentinbox staat, dus niet in een submap, en geen map is, plus de video's
-in een oude submap `Video's`. Andere submappen (ook een oude map `Foto's` van een eerdere versie)
-laat je met rust.
+in een oude submap `Video's`. Andere submappen (ook `Reviews` en een oude map `Foto's` van een
+eerdere versie) laat je met rust: wat de gebruiker zelf in `Reviews` zet, blijft daar staan.
 
 ## Per bestand
 
@@ -91,11 +92,31 @@ laat je met rust.
    - **iets anders** (een document, een Google-bestand): laten staan en noemen in de melding.
 2. **Bekijken** met `download_file_content`. Lukt dat niet, laat het bestand dan staan en noem
    het in de melding met de reden.
-3. **Bruikbaar of niet.** Niet bruikbaar: een screenshot, een foto van een scherm of document,
+3. **Review of social proof.** Is het een screenshot of foto van een review, een compliment, een
+   bedankje of een enthousiast bericht van een klant of deelnemer (een DM, mail, WhatsApp, Google-
+   of LinkedIn-review, een reactie onder een post), dan is het social proof. Zet hem in
+   `1. Contentinbox/Reviews` (maak die map aan als hij ontbreekt), met `update_file` in één aanroep:
+   - `title`: `review-[onderwerp]-jjjj-mm-dd-nn` met de eigen extensie, zoals
+     `review-planning-uit-handen-2026-11-20-01.png`. Het onderwerp in een tot drie woorden, wat de
+     klant prijst. Nooit de naam van de klant. Het nummer telt per datum in `Reviews`;
+   - `description`:
+
+     ```
+     Wat: [review / compliment / bedankje], via [DM / mail / WhatsApp / Google / LinkedIn / reactie]
+     Over: [wat de klant prijst, in een zin, in je eigen woorden]
+     Aanbod: [het aanbod waar het over gaat, als dat te zien is; anders weglaten]
+     Formaat: [staand / liggend / vierkant]
+     ```
+
+   - `parentId`: de map `Reviews`.
+   Ga daarna door met het volgende bestand. De Design Studio toont deze map bij Elementen, onder
+   Reviews; de gebruiker zet een review daar met één klik op een slide. Twijfel je of het een
+   review is, dan is het geen review.
+4. **Bruikbaar of niet.** Niet bruikbaar: een ander screenshot, een foto van een scherm of document,
    onscherp, ogen dicht, of een bijna gelijke tweede versie van een foto die je net verwerkte.
    Verplaats die naar `1. Contentinbox/Niet bruikbaar` (`parentId`), naam ongewijzigd. Twijfel je,
    dan is hij bruikbaar.
-4. **Naam:** `wie-wat-waar-stemming-jjjj-mm-dd-nn.jpg`, kleine letters, koppeltekens, zonder
+5. **Naam:** `wie-wat-waar-stemming-jjjj-mm-dd-nn.jpg`, kleine letters, koppeltekens, zonder
    accenten, zoals `merel-laptop-cafe-lachend-2026-11-14-01.jpg`.
    - **wie:** de voornaam van de gebruiker als zij in beeld is (zoals die al in de namen in de
      Bibliotheek foto's staat, of uit Business DNA). Staan er alleen anderen op: `anderen`. Staat
@@ -110,7 +131,7 @@ laat je met rust.
    - **nn:** 01, 02 ... per datum. Zoek in de Bibliotheek foto's naar namen met dezelfde datum en
      neem het eerstvolgende nummer.
    Een PNG of WebP houdt zijn eigen extensie.
-5. **Beschrijving**, voor het veld Beschrijving van het bestand in Drive. Kort en concreet, wat
+6. **Beschrijving**, voor het veld Beschrijving van het bestand in Drive. Kort en concreet, wat
    je ziet, precies in deze vorm:
 
    ```
@@ -123,7 +144,7 @@ laat je met rust.
 
    Staan er andere mensen op, schrijf dan "met iemand anders in beeld", zonder naam. Verzin niets
    wat je niet ziet: geen plaatsnamen, niet wie iemand is.
-6. **Submap kiezen** in de Bibliotheek foto's:
+7. **Submap kiezen** in de Bibliotheek foto's:
    - **Portret:** de persoon staat centraal en kijkt in de camera of poseert;
    - **Aan het werk:** de persoon werkt: achter de laptop, in een call, schrijvend, lesgevend;
    - **Werkplek:** het bureau, de kamer of het kantoor, zonder persoon of met de persoon klein;
@@ -138,7 +159,7 @@ laat je met rust.
      Maak de map pas na ja, met `create_file` in de Bibliotheek foto's, en verplaats de foto's
      daarna. Bij nee kies je de map die er het dichtst bij komt;
    - **in een geplande taak:** maak geen map. Kies de map die er het dichtst bij komt.
-7. **Hernoemen, beschrijven en verplaatsen** in één aanroep van `update_file`: `title` de nieuwe
+8. **Hernoemen, beschrijven en verplaatsen** in één aanroep van `update_file`: `title` de nieuwe
    naam, `description` de beschrijving en `parentId` de submap. Lukt het niet in één keer, doe
    dan eerst `title` en `parentId` en daarna `description`.
 
@@ -169,7 +190,7 @@ Een video kun je meestal niet afspelen of bekijken. Verzin dus niets over wat er
 ## Melden
 
 Eén regel: "Contentinbox: [n] foto's in je Bibliotheek foto's gezet, [n] video's in je Bibliotheek
-video's, [n] in Niet bruikbaar." Geen lijst. Daaronder alleen als het van toepassing is:
+video's, [n] reviews in Reviews, [n] in Niet bruikbaar." Laat een deel met 0 weg. Geen lijst. Daaronder alleen als het van toepassing is:
 
 - bij iPhone-foto's: "[n] iPhone-foto's laat ik nog staan. Open je Content Studio, dan zet hij
   ze om; de volgende keer verwerk ik ze. Tip: zet je camera op Meest compatibel (Instellingen,
@@ -199,4 +220,5 @@ zet die zin dan ook achter de Foto's-regel. Lukt Notion niet, zet alles in het v
 - Geen iPhone-foto (HEIC) bekijken, omzetten of verplaatsen. Dat doet de studio.
 - Geen map Privé, en geen andere nieuwe map dan hierboven staat.
 - Niets wijzigen buiten de Contentinbox en de twee bibliotheken.
-- Geen namen van anderen in de bestandsnaam of de beschrijving.
+- Geen namen van anderen in de bestandsnaam of de beschrijving, ook niet bij een review.
+- Geen review bewerken of de tekst erin veranderen; de screenshot blijft zoals hij is.

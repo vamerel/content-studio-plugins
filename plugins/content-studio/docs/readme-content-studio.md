@@ -65,7 +65,8 @@ Je foto's en je slides staan in Google Drive, in de map **Content Studio**:
 
 - **1. Contentinbox/** - zet hier vanaf je telefoon je eigen foto's en video's in. Daan
   (@inbox) geeft elk bestand een naam en een beschrijving, zet foto's in je Bibliotheek foto's en
-  video's in je Bibliotheek video's. Onbruikbare foto's gaan naar Niet bruikbaar. Er wordt nooit
+  video's in je Bibliotheek video's. Screenshots van reviews zet hij in Reviews; die zie je in de
+  Design Studio bij Elementen. Onbruikbare foto's gaan naar Niet bruikbaar. Er wordt nooit
   iets verwijderd. Een iPhone-foto zet je Content Studio om naar JPEG; het origineel komt in
   Origineel.
 - **2. Bibliotheek foto's/** - al je foto's, in de mappen Portret, Aan het werk, Werkplek,

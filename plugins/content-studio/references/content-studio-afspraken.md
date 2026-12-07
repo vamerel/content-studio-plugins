@@ -323,6 +323,7 @@ slide: `x` en `b` van de breedte, `y` en `h` van de hoogte.
 Content Studio/
 ├── 1. Contentinbox/              de gebruiker zet hier zelf foto's en video's in
 │   ├── Origineel/                iPhone-foto's (HEIC) nadat de studio er een JPEG van maakte
+│   ├── Reviews/                  screenshots van reviews; de Design Studio toont ze bij Elementen
 │   └── Niet bruikbaar/
 ├── 2. Bibliotheek foto's/
 │   ├── Brandfoto's/              foto's van een fotoshoot; de contentinbox zet hier nooit iets in

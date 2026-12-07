@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="29">
+<meta name="content-studio-versie" content="30">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1464,6 +1464,9 @@ button.info,.info-houder,.fv-info{display:none!important}
 
 /* ===== 19 nov 2026 (2): rustige editor met één knoppenbalk ===== */
 .ds-balk{display:flex;align-items:stretch;gap:2px;background:var(--vlak);border-radius:16px;padding:6px 8px;overflow-x:auto;scrollbar-width:thin}
+/* Terug blijft links, de rest van de knoppen staat rechts (7 dec 2026) */
+.ds-balk>:first-child{margin-right:auto}
+.ds-balk>:first-child+.ds-bk-scheiding{display:none}
 .ds-bk{flex:none;display:grid;justify-items:center;align-content:center;gap:3px;min-width:62px;height:54px;padding:4px 8px;border:0;background:none;border-radius:12px;cursor:pointer;color:var(--tekst);font:inherit}
 .ds-bk svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ds-bk > span{font-size:11px;line-height:1;color:var(--zacht);white-space:nowrap}
@@ -1832,7 +1835,8 @@ CS.drive = {
     designs: ['4. Designs en edits'],
     carrousels: ['Carrousels'],
     reels: ['Reels'],
-    brandfotos: ["Brandfoto's"]
+    brandfotos: ["Brandfoto's"],
+    reviews: ['Reviews', 'Social proof'] // in de Contentinbox; Daan zet er screenshots van reviews in (7 dec 2026)
   },
   async upload(titel, ouder, base64, mime = 'image/jpeg'){
     return payload(await roep('Google Drive', 'create_file', {title: titel, parentId: ouder, base64Content: base64, contentMimeType: mime, disableConversionToGoogleType: true}));
@@ -1840,8 +1844,13 @@ CS.drive = {
   async deel(id){ return payload(await roep('Google Drive', 'share_file', {fileId: id, permissionId: 'anyoneWithLink', role: 'reader'})); },
   async prullenbak(id){ return payload(await roep('Google Drive', 'trash_file', {fileId: id})); },
   async verplaats(id, ouder, titel){ const i = {fileId: id, parentId: ouder}; if (titel) i.title = titel; return payload(await roep('Google Drive', 'update_file', i)); },
-  async beeld(id){ // geeft een data-URL terug
-    if (CS.cache.beelden.has(id)) return CS.cache.beelden.get(id);
+  beeld(id){ // geeft een data-URL terug; vragen twee plekken tegelijk om dezelfde foto, dan haalt Drive hem één keer op (7 dec 2026)
+    if (CS.cache.beelden.has(id)) return Promise.resolve(CS.cache.beelden.get(id));
+    const wacht = CS.cache.beeldWacht || (CS.cache.beeldWacht = new Map());
+    if (!wacht.has(id)){ const b = this.beeldHaal(id); wacht.set(id, b); b.then(() => wacht.delete(id), () => wacht.delete(id)); }
+    return wacht.get(id);
+  },
+  async beeldHaal(id){
     const r = await roep('Google Drive', 'download_file_content', {fileId: id});
     let src = null;
     for (const b of (r.content || [])){
@@ -2075,7 +2084,10 @@ CS.isReel = p => /^reel/i.test(p.soort || '');
    naar de slides of de reelomslag in Notion staat (2 dec 2026). Zo maak je ook de omslag van een
    reel die al op Klaar of Gepland staat, zonder eerst de status terug te zetten. */
 CS.TE_DESIGNEN = ['Design', 'Video', 'Klaar', 'Gepland'];
-CS.wachtOpDesign = p => !!p && (['Design', 'Video'].includes(p.status) || (CS.TE_DESIGNEN.includes(p.status) && !p.link));
+/* Een design telt alleen als het in Google Drive staat; een oude Canva-link telt niet meer (7 dec 2026).
+   Bij Klaar in de Design Studio overschrijft de studio die link met de map in Drive. */
+CS.heeftDesignLink = l => CS.staat.demo ? !!l : (/drive\.google\.com|docs\.google\.com/.test(l || '') && !!CS.driveIdUitLink(l));
+CS.wachtOpDesign = p => !!p && (['Design', 'Video'].includes(p.status) || (CS.TE_DESIGNEN.includes(p.status) && !CS.heeftDesignLink(p.link)));
 CS.paginaTekst = async id => {
   if (CS.cache.paginas.has(id)) return CS.cache.paginas.get(id);
   const p = await CS.notion.haal(id);
@@ -2592,6 +2604,22 @@ CS.DEMO = {
     g.fillStyle = 'rgba(255,255,255,.75)'; g.font = `600 ${Math.round(breed * 0.04)}px Inter, sans-serif`; g.fillText('Voorbeeldfoto', breed * 0.06, hoog * 0.08);
     return c.toDataURL('image/jpeg', 0.85);
   },
+  reviews: () => [
+    {id:'demo-review-1', title:'review-planning-uit-handen-2026-11-20-01.png', tekst:'Sinds Merel mijn planning doet, heb ik weer tijd voor mijn klanten.', van:'Klant'},
+    {id:'demo-review-2', title:'review-rust-overzicht-2026-11-28-01.png', tekst:'Eindelijk overzicht in mijn week. Had ik maar eerder gedaan!', van:'Deelnemer'}
+  ],
+  review: id => {
+    const r = CS.DEMO.reviews().find(x => x.id === id) || CS.DEMO.reviews()[0];
+    const c = document.createElement('canvas'); c.width = 800; c.height = 360; const g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.beginPath(); (g.roundRect ? g.roundRect(0, 0, 800, 360, 36) : g.rect(0, 0, 800, 360)); g.fill();
+    g.fillStyle = '#e8a93b'; g.font = '600 40px Inter, sans-serif'; g.fillText('★★★★★', 48, 84);
+    g.fillStyle = '#1d1d1b'; g.font = '500 34px Inter, sans-serif';
+    let regel = '', y = 150;
+    for (const w of r.tekst.split(' ')){ const t = regel ? regel + ' ' + w : w; if (g.measureText(t).width > 700){ g.fillText(regel, 48, y); y += 46; regel = w; } else regel = t; }
+    g.fillText(regel, 48, y);
+    g.fillStyle = '#7a7a75'; g.font = '400 26px Inter, sans-serif'; g.fillText(r.van, 48, 316);
+    return c.toDataURL('image/png');
+  },
   fotos: () => [
     {id:'demo-foto-1', title:'merel-laptop-cafe-lachend-2026-11-14-01.jpg', description:'Vrij voor tekst: boven. Staand. Persoon rechts.', map:'Aan het werk', kleuren:['#c7a17a','#5b4636']},
     {id:'demo-foto-2', title:'merel-portret-buiten-zon-2026-11-10-01.jpg', description:'Vrij voor tekst: links. Staand. Persoon midden.', map:'Portret', kleuren:['#9fb8a8','#2f4f45']},
@@ -2773,6 +2801,23 @@ async function maakElement(e, W, H, hs, thema, stil){
     const g = new fabric.Group([r, n], Object.assign({originX:'center', originY:'center', angle: e.hoek || 0, data}, keuze));
     g.set(midden(w, h));
     g.setControlsVisibility({ml:false, mr:false, mt:false, mb:false});
+    return g;
+  }
+  if (e.soort === 'beeld'){ // een review of ander beeld uit Google Drive (7 dec 2026)
+    const w = (e.b || 0.6) * W, h = (e.h || 0.3) * H;
+    try{
+      const img = await laadBeeld(e.demo ? CS.DEMO.review(e.driveId) : await CS.drive.beeld(e.driveId));
+      const s = w / img.width;
+      img.set(Object.assign({originX:'center', originY:'center', scaleX:s, scaleY:s, angle: e.hoek || 0, data}, keuze));
+      img.set(midden(img.width * s, img.height * s));
+      img.setControlsVisibility({ml:false, mr:false, mt:false, mb:false});
+      return img;
+    }catch(err){ console.warn(err); }
+    if (stil) return null;
+    const r = new fabric.Rect({originX:'center', originY:'center', width:w, height:h, fill:'rgba(127,127,127,.12)', stroke:'rgba(127,127,127,.7)', strokeDashArray:[10,8], strokeWidth:3});
+    const n = new fabric.Text(e.naam ? 'Review' : 'Beeld', {originX:'center', originY:'center', fontFamily:'Inter', fontSize: Math.max(14, Math.min(w, h) * 0.18), fill:'rgba(127,127,127,.95)'});
+    const g = new fabric.Group([r, n], Object.assign({originX:'center', originY:'center', angle: e.hoek || 0, data}, keuze));
+    g.set(midden(w, h));
     return g;
   }
   if (e.soort === 'vorm' || e.soort === 'lijn'){
@@ -3318,10 +3363,17 @@ async function voorbeeldBeelden(hs, formaat, aantal){
   if (!(aantal > 0)) return [];
   const soort = formaat === 'reel' ? 'reelomslag' : 'carrousel';
   const lijst = (hs.voorbeelden || []).filter(v => v && v.asset && (v.soort || 'carrousel') === soort).slice(0, aantal);
-  const uit = [];
-  for (const v of lijst){ try{ uit.push(await beeldBlob(await DS.assetBeeld(v.asset))); }catch(e){ console.warn('Voorbeeld niet geladen', v, e); } }
-  return uit;
+  // alle voorbeelden tegelijk ophalen, niet een voor een (7 dec 2026)
+  const uit = await Promise.all(lijst.map(v => DS.assetBeeld(v.asset).then(beeldBlob).catch(e => { console.warn('Voorbeeld niet geladen', v, e); return null; })));
+  return uit.filter(Boolean);
 }
+/* Alles wat Daan nodig heeft vóór het ontwerpen, tegelijk: foto's, eerdere keuzes en voorbeelden van je posts */
+function bereidVoor(gekozen, formaat){
+  const hs = CS.huisstijl();
+  return Promise.all([fotoLijst(gekozen), maxBeelden().then(max => voorbeeldBeelden(hs, formaat, max))]).then(([fotos, beelden]) => ({fotos, beelden}));
+}
+/* De tekst onder "Daan maakt je design" laten meelopen met wat er gebeurt */
+function ladenTekst(t){ const l = document.querySelector('.ds-werk .laden'); if (l) l.textContent = t; }
 async function fotoLijst(gekozen){
   // de keuzes van deze post zelf tellen niet als net gebruikt
   const eigen = ED.post ? ED.post.id : null;
@@ -3339,9 +3391,10 @@ async function ontwerpVrij(post, caption, soort, teksten, gekozen, extra){
   if (!CS.staat.sample) throw {code: 'geen_sample'};
   const hs = CS.huisstijl();
   const formaat = soort === 'reelomslag' ? 'reel' : 'carrousel';
-  const fotos = await fotoLijst(gekozen);
-  const max = await maxBeelden();
-  const beelden = await voorbeeldBeelden(hs, formaat, max);
+  const t0 = performance.now();
+  const {fotos, beelden} = await ((extra && extra.voor) || bereidVoor(gekozen, formaat));
+  const t1 = performance.now();
+  ladenTekst(formaat === 'reel' ? 'Daan ontwerpt je reelomslag' : 'Daan ontwerpt je slides');
   const prompt = `Je bent Daan, de designer van Content Studio. Ontwerp ${formaat === 'reel' ? 'een Instagram-reelomslag (één slide)' : 'een Instagram-carrousel'} voor deze post, vrij, zoals een designer dat in Claude Design doet.
 Haakje: ${post.haakje}
 ${teksten && teksten.length ? 'Tekst per slide (letterlijk gebruiken, in deze volgorde, één slide per regel):\n' + teksten.map((t, i) => `${i + 1}. ${t}`).join('\n') : formaat === 'reel' ? 'Zet het haakje (of een kortere versie van hoogstens 40 tekens) op de omslag.' : 'Er is nog geen tekst per slide. Verdeel deze caption over 5 tot 8 slides (hoogstens 10). Laat niets belangrijks weg en voeg niets toe:\n"""' + (caption || '') + '"""'}
@@ -3351,9 +3404,13 @@ Foto's (kies op id): ${JSON.stringify(fotos.prompt)}${fotos.vorigeCover ? `\nDe 
 ${beelden.length ? `Bijgevoegd: ${beelden.length} afbeelding${beelden.length === 1 ? '' : 'en'} van de eigen posts van de maker, als voorbeeld van haar stijl.` : 'Er zijn geen voorbeelden van haar posts bijgevoegd; houd het dan rustig en eenvoudig.'}
 ${VRIJ_MODEL}
 ${vrijeRegels(formaat)}
-Geef alleen JSON terug, zonder uitleg: {"slides":[<slide>, ...]}`;
+Geef alleen JSON terug, zonder uitleg: {"slides":[<slide>, ...]}
+Schrijf de JSON compact: op één regel, zonder spaties of inspringing, getallen met hoogstens 3 decimalen. Laat velden weg die op de standaard staan (hoek 0, dekking 1, letterafstand 0, hoofdletters false, uitlijning links).`;
   const opts = {modelTier: 'default'}; if (beelden.length) opts.images = beelden;
   const r = await CS.staat.sample(prompt, opts);
+  const t2 = performance.now();
+  console.info(`Daan ontwerp: voorbereiden ${Math.round(t1 - t0)} ms, ontwerpen ${Math.round(t2 - t1)} ms, antwoord ${(r.text || '').length} tekens, ${beelden.length} voorbeelden`);
+  ladenTekst('Daan zet je slides klaar');
   const uit = haalJson(r.text);
   const slides = (uit.slides || []).slice(0, formaat === 'reel' ? 1 : 10).map(s => vrijeSlide(hs, s || {}, formaat, fotos.lijst)).filter(s => s.elementen.length);
   if (!slides.length) throw new Error('Leeg antwoord');
@@ -4038,6 +4095,9 @@ DS.bewaarHoekteksten = async () => { if (!CS.staat.demo) { try{ await CS.dbZet('
 /* Een nieuw design: eerst de Slidetekst uit Notion, anders een voorstel uit de caption */
 async function nieuwDesign(post, soort){
   let tekst = '';
+  // foto's en voorbeelden ophalen terwijl de studio de Notion-pagina leest (7 dec 2026)
+  const voor = !CS.staat.demo && CS.staat.sample ? bereidVoor([], soort === 'reelomslag' ? 'reel' : 'carrousel') : null;
+  if (voor) voor.catch(() => {});
   if (!CS.staat.demo){ try{ tekst = await CS.paginaTekst(post.id); }catch(e){ melding(CS.foutTekst(e, 'Notion'), 'fout'); } }
   const regels = CS.staat.demo ? (DEMO_SLIDETEKST[post.id] || []) : slidetekstUit(tekst);
   const caption = CS.staat.demo ? CS.DEMO.caption : CS.captionUit(tekst);
@@ -4045,9 +4105,11 @@ async function nieuwDesign(post, soort){
   // Vrij ontwerp door Daan, zoals Claude Design (studioversie 24); lukt dat niet, dan de templates zoals voorheen
   if (CS.staat.demo ? DEMO_VRIJ[post.id] : CS.staat.sample){
     try{
-      const slides = CS.staat.demo ? DEMO_VRIJ[post.id]() : await ontwerpVrij(post, caption, soort, regels.map(r => r.tekst), [], {brief: briefUit(tekst)});
+      const slides = CS.staat.demo ? DEMO_VRIJ[post.id]() : await ontwerpVrij(post, caption, soort, regels.map(r => r.tekst), [], {brief: briefUit(tekst), voor});
       const design = Object.assign(basis, {thema: CS.huisstijl().standaardThema, slides, door: 'Daan'});
-      await bewaarKeuze(design);
+      // de foto's alvast tegelijk ophalen; het bewaren van de keuze hoeft niet op het scherm te wachten
+      if (!CS.staat.demo) for (const id of new Set(slides.map(s => s.foto && s.foto.driveId).filter(Boolean))) CS.drive.beeld(id).catch(() => {});
+      bewaarKeuze(design).catch(e => console.warn('Designkeuze niet bewaard', e));
       return design;
     }catch(e){ console.warn('Vrij ontwerp lukte niet, de templates nemen het over', e); }
   }
@@ -4690,6 +4752,44 @@ function hoektekstElement(tekst){
   const hs = CS.huisstijl(); const af = vakVan(hs, 'afzender');
   return {soort:'hoektekst', tekst, plek: ED.hoekPlek, font: af.font || 'tekst', grootte: af.grootte || 0.022, kleur: af.kleur || 'tekst', hoofdletters: af.hoofdletters !== undefined ? !!af.hoofdletters : true, b: 0.5, x: 0, y: 0, h: 0.03, hoek: 0};
 }
+/* Reviews: screenshots uit Content Studio/1. Contentinbox/Reviews in Google Drive (7 dec 2026).
+   Daan zet ze daar bij het verwerken van de contentinbox; je zet er ook zelf iets in. */
+async function reviewLijst(){
+  if (ED.reviews) return ED.reviews;
+  if (CS.staat.demo) return (ED.reviews = CS.DEMO.reviews().map(r => ({id: r.id, title: r.title, demo: true})));
+  const k = CS.staat.koppelingen; k.drive = k.drive || {};
+  let inbox = k.drive.contentinbox;
+  if (!inbox){
+    const m = (await CS.drive.zoek("title contains 'ontentinbox' and mimeType = 'application/vnd.google-apps.folder' and trashed = false", 5)).find(x => /contentinbox$/i.test(x.title));
+    if (!m) return (ED.reviews = []);
+    inbox = k.drive.contentinbox = m.id; CS.bewaarKoppelingen();
+  }
+  const map = await CS.drive.vindMap(CS.drive.namen.reviews, inbox, false);
+  ED.reviews = map ? await CS.drive.zoek(`'${map}' in parents and mimeType contains 'image/' and trashed = false`, 60) : [];
+  return ED.reviews;
+}
+async function reviewElement(f){
+  const {b: W, h: H} = DS.maat(ED.design);
+  let verhouding = 0.45;
+  try{ const img = await DS.laadBeeld(f.demo ? CS.DEMO.review(f.id) : await CS.drive.beeld(f.id)); verhouding = img.height / img.width; }catch(e){}
+  const b = 0.7, h = b * W * verhouding / H;
+  const e = {soort:'beeld', driveId: f.id, naam: f.title || 'Review', x: (1 - b) / 2, y: Math.max(0.06, (1 - h) / 2), b, h, hoek: 0};
+  if (f.demo) e.demo = true;
+  return e;
+}
+function reviewDeel(){
+  const raster = el('div', {class:'ds-logo-raster ds-review-raster'}, el('div', {class:'laden klein-tekst', text:'Reviews worden gezocht'}));
+  reviewLijst().then(lijst => {
+    raster.innerHTML = '';
+    if (!lijst.length){ raster.appendChild(el('p', {class:'klein-tekst zacht-tekst', text:'Zet screenshots van reviews in Content Studio/1. Contentinbox/Reviews in Google Drive.'})); return; }
+    for (const f of lijst){
+      const beeld = el('div', {class:'ds-logo-beeld licht'}, el('span', {class:'klein-tekst', text:'Laden'}));
+      raster.appendChild(sleepbaar(el('button', {type:'button', class:'ds-logo', title: f.title || 'Review', 'aria-label':'Review toevoegen: ' + (f.title || ''), onclick: async () => DS.voegToe(await reviewElement(f))}, beeld), {soort:'element', maak: () => reviewElement(f)}));
+      Promise.resolve(f.demo ? CS.DEMO.review(f.id) : CS.drive.beeld(f.id)).then(u => { beeld.innerHTML = ''; beeld.appendChild(el('img', {src: u, alt: ''})); }).catch(() => { beeld.textContent = 'Geen voorbeeld'; });
+    }
+  }).catch(e => { raster.innerHTML = ''; raster.appendChild(el('div', {class:'banner fout', text: CS.foutTekst(e, 'Google Drive')})); });
+  return raster;
+}
 function tabExtra(p){
   const hs = CS.huisstijl(); const {b: W, h: H} = DS.maat(ED.design);
   // logo's
@@ -4734,6 +4834,7 @@ function tabExtra(p){
   p.append(...[
     echteLogos.length ? blok('Logo\'s', logos) : null,
     vormen.length ? blok('Elementen', vormRaster) : null,
+    blok('Reviews', reviewDeel()),
     blok('Hoektekst',
       el('div', {class:'ds-plek-rij'}, plekken, el('span', {class:'klein-tekst zacht-tekst', text: DS.HOEKEN[ED.hoekPlek]})),
       el('div', {class:'ds-chips'}, voorbeelden.map(t => chip(t, false)), eigen.filter(t => !voorbeelden.includes(t)).map(t => chip(t, true))),
@@ -5312,6 +5413,7 @@ DS.werkbalk = () => {
   if (p.soort === 'tekst' || p.soort === 'hoektekst') zet(tekstBalk(o, p));
   else if (p.soort === 'foto') zet(fotoBalk());
   else if (p.soort === 'logo') zet(logoBalk(p));
+  else if (p.soort === 'beeld') zet(beeldBalk(p));
   else if (p.soort === 'vorm' || p.soort === 'lijn') zet(vormBalk(p));
   else if (p.soort === 'emoji') zet(emojiBalk(p));
 };
@@ -5394,6 +5496,10 @@ function logoBalk(p){
     lijst.map(l => el('option', {value: l.id, selected: (p.logo || '') === l.id || null, text: l.naam})));
   const factor = f => pasAan(x => { const b = x.b || p.b, h = x.h || p.h; x.x = (x.x !== undefined ? x.x : p.x) - b * (f - 1) / 2; x.y = (x.y !== undefined ? x.y : p.y) - h * (f - 1) / 2; x.b = b * f; x.h = h * f; });
   return [naam(isEl ? 'Element' : 'Logo'), lijst.length > 1 ? keuze : null, grootteKnoppen(p, factor), ...algemeen(p, {laag: p.bron === 'el'})].filter(Boolean);
+}
+function beeldBalk(p){ // een review uit de map Reviews: groter, kleiner en de vaste knoppen
+  const factor = f => pasAan(x => { const b = x.b || p.b, h = x.h || p.h; x.x = (x.x !== undefined ? x.x : p.x) - b * (f - 1) / 2; x.y = (x.y !== undefined ? x.y : p.y) - h * (f - 1) / 2; x.b = b * f; x.h = h * f; });
+  return [grootteKnoppen(p, factor), ...algemeen(p)];
 }
 function vormBalk(p){
   const hs = CS.huisstijl(); const slide = ED.design.slides[ED.sel.slide];
@@ -6555,7 +6661,7 @@ function reelscriptBlok(it, cap){
   kop.append(mk('h3', '', 'Reelscript'));
   const beats = cap && cap.script;
   if (!beats){
-    box.append(kop, mk('p', 'fv-placeholder', cap && cap.laden ? 'Reelscript laden uit Notion…' : 'Nog geen reelscript. Cato schrijft het als ze de caption van deze reel schrijft.'));
+    box.append(kop, mk('p', 'fv-placeholder', cap && cap.laden ? 'Reelscript laden uit Notion…' : 'Nog geen reelscript geschreven door Cato.'));
     return box;
   }
   const tekst = beats.filter(b => b.zeg).map(b => b.zeg).join('\n\n');
@@ -6658,7 +6764,7 @@ function tekenDetail(S){
   };
   // Live: alleen Bekijk op Instagram. Nog niet live: Open de slides; Open in Notion is weg, alles kan hier (studioversie 18)
   const isLive = !isPlan || status === 'Live';
-  if (!isLive && it.link && it.link !== 'voorbeeld') link(it.link, 'Open de slides', 'Slides');
+  if (!isLive && isDrive(it.link)) link(it.link, 'Open de slides', 'Slides'); // alleen Drive; Canva wordt niet meer gebruikt (7 dec 2026)
   // Nog geen design: de knop staat bij een post in planning onder de slides, naast Bewerk caption (zie 4b-werkplek.js, 7 dec 2026).
   // Alleen als die rij er niet is (live of bezig), blijft hij hier bovenaan.
   if (p && isPlan && CS.wachtOpDesign(p) && (!FV.werkplek || !p.id || ['Live', 'Bezig'].includes(p.status))){
@@ -6720,7 +6826,7 @@ function tekenDetail(S){
   } else if (cap && cap.fout) capBox.append(mk('p', 'fv-err', cap.fout));
   else if (cap && cap.laden) capBox.append(mk('p', 'fv-placeholder', 'Caption laden uit Notion…'));
   else if (!p) capBox.append(mk('p', 'fv-placeholder', 'Deze post heeft geen caption.'));
-  else capBox.append(mk('p', 'fv-placeholder', 'Nog geen caption op deze Notion-pagina. De studio leest het laatste codeblok op de pagina als caption.'));
+  else capBox.append(mk('p', 'fv-placeholder', 'Nog geen caption geschreven door Cato.'));
   if (cap && cap.notes){
     const det = mk('details', 'fv-notes');
     det.append(mk('summary', '', 'Overige tekst op de Notion-pagina'), mk('div', '', cap.notes));
@@ -6752,14 +6858,12 @@ function tekenViewer(S, it){
     const leeg = mk('div', 'fv-empty');
     let msg;
     if (it.igOnly) msg = 'Deze post staat op Instagram maar niet in je Content Calendar, dus de beelden ontbreken hier. Bekijk hem op Instagram.';
-    else if (p && it.kind !== 'live' && CS.wachtOpDesign(p) && !it.link) msg = 'Nog geen design';
-    else if (it.link && !isDrive(it.link) && !CS.staat.demo) msg = 'De slides staan niet in Google Drive, dus de studio kan ze hier niet tonen. Bekijk ze via de link.';
-    else if (!it.link) msg = it.kind === 'live' ? 'Er staat geen link naar de slides in Notion. Bekijk de post op Instagram.' : `Nog geen slides gekoppeld. Zet de link naar de map in Google Drive in het veld ${(CS.staat.schema && CS.staat.schema.linkVeld) || 'Drive'} in Notion.`;
+    else if (it.kind !== 'live' && !(CS.staat.demo ? it.link : isDrive(it.link))) msg = 'Nog geen designs gemaakt door Daan.';
+    else if (it.kind === 'live' && !isDrive(it.link) && !CS.staat.demo) msg = 'Bekijk deze post op Instagram.';
     else if (st && st.status === 'fout') msg = st.fout;
     else if (st && st.bestanden && !st.bestanden.length) msg = 'De map in Google Drive is leeg. Zet de slides erin als 01.jpg, 02.jpg enzovoort.';
     else msg = 'Slides laden uit Google Drive…';
     leeg.append(mk('span', '', msg));
-    if (it.link && !isDrive(it.link) && it.link !== 'voorbeeld'){ const a = mk('a', 'fv-btn', 'Open de slides ↗'); a.href = it.link; a.target = '_blank'; a.rel = 'noopener'; leeg.append(a); }
     if (it.igOnly && it.permalink){ const a = mk('a', 'fv-btn', 'Bekijk op Instagram ↗'); a.href = it.permalink; a.target = '_blank'; a.rel = 'noopener'; leeg.append(a); }
     stage.append(leeg); v.append(stage); host.append(v); return;
   }
