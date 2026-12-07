@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="26">
+<meta name="content-studio-versie" content="27">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -8481,7 +8481,8 @@ const pageText = text => (String(text).match(/<content>([\s\S]*?)<\/content>/) |
 const sectionOf = (content, name) => (content.match(new RegExp('(?:^|\\n)## ' + name + '\\s*\\n([\\s\\S]*?)(?=\\n## |$)')) || [])[1] || '';
 const cleanMd = s => String(s).replace(/<page[\s\S]*?<\/page>/g, '').replace(/<br\s*\/?>/gi, '\n').replace(/<code>([\s\S]*?)<\/code>/g, '$1').replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\\$/gm, '').replace(/\\([.\-*_#>()[\]!+])/g, '$1').trim();
 function parseFolder(text){
-  const content = pageText(text), doelRaw = sectionOf(content, 'Doel').trim();
+  // Alleen de tekst onder Doel, tot de eerste subpagina: Wat werkt staat er ook onder en mag niet mee vervangen worden (studioversie 27)
+  const content = pageText(text), doelRaw = sectionOf(content, 'Doel').split(/\n?<(?:page|database)\b/)[0].trim();
   const pages = [...content.matchAll(/<page url="([^"]+)"[^>]*>\s*([\s\S]*?)\s*<\/page>/g)].map((m, i) => ({url: m[1], title: cleanMd(m[2]), i, datum: titelDatum(cleanMd(m[2]))}));
   // De nieuwste: de subpagina met de nieuwste datum in de titel; zonder datums de onderste
   const opDatum = pages.filter(p => p.datum).sort((a, b) => b.datum.localeCompare(a.datum) || b.i - a.i);
@@ -8687,6 +8688,8 @@ CS.registreer({id:'analyses', naam:'Analyses', icoon:'analyses', volgorde: 30, t
   if (!A.pillarsGeladen || A.pillarsGeladen < vers) taken.push(laadPillars().then(() => { A.pillarsGeladen = Date.now(); }));
   if (!A.rubyGeladen || A.rubyGeladen < vers) taken.push(laadRuby().then(() => { A.rubyGeladen = Date.now(); }));
   await Promise.all(taken.map(t => Promise.resolve(t).catch(e => console.warn(e))));
+  // Wijkt het doel bij Ruby af van je doel in de studio (of lukte het bewaren eerder niet), zet het dan alsnog bij Ruby
+  if (!CS.staat.demo && A.goalText && A.ruby && A.ruby.map && A.goalText.replace(/\n+/g, ' ').trim() !== String(A.ruby.doel || '').trim()) saveGoalToRuby(A.goalText);
   if (!actief(S)) return;
   verzamel(); renderAnalyse(S);
   const voor = FV.data && FV.data.opgehaald, fout = FV.fout;
