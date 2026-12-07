@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="25">
+<meta name="content-studio-versie" content="26">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -453,22 +453,15 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-raster>:nth-child(1){grid-area:week}.home-raster>:nth-child(2){grid-area:cijfers}.home-raster>:nth-child(3){grid-area:links}.home-raster>:nth-child(4){grid-area:rechts}
 .home-vol .home-raster{grid-template-rows:auto minmax(0,1fr)}
 .home-stapel.home-links{grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
-/* Focuspunten: drie tegels naast elkaar, zo hoog als nodig; Je team vraagt eronder vult de rest (studioversie 18) */
+/* Jouw doel: je doel in je eigen woorden en een voortgangsbalk voor deze maand; Je team vraagt eronder vult de rest (studioversie 26) */
 .home-stapel.home-links{grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto}
-.home-vol .home-focuskaart{grid-template-rows:auto auto}
-.home-focusraster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.home-focusraster.leeg{grid-template-columns:minmax(0,1fr)}
-.home-focustegel{position:relative;display:grid;align-content:start;gap:6px;background:var(--vlak-2);border-radius:10px;padding:10px 12px 11px;cursor:pointer;min-width:0}
-.home-focustegel:hover{background:color-mix(in srgb, var(--vlak-2) 70%, var(--lijn))}
-.home-focustegel b{font-weight:600;font-size:13.5px;line-height:1.3;padding-right:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.home-focusnr{font-family:var(--font-kop);font-size:12px;color:var(--merk-accent);font-weight:700}
-.home-focustegel input{position:absolute;top:9px;right:10px;width:17px;height:17px;margin:0;accent-color:var(--merk-accent);cursor:pointer}
-.home-focuswie{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--zacht)}
-.home-focuswie img{width:20px;height:20px;border-radius:50%;object-fit:cover;object-position:center top}
-.home-focustegel .focus-knoppen{margin-top:4px;gap:6px;flex-wrap:wrap}
-.home-focustegel .focus-knoppen .knop{padding:3px 9px;font-size:12px}
-.home-focustegel.klaar b{text-decoration:line-through;color:var(--zacht)}
-@media (max-width: 600px){.home-focusraster{grid-template-columns:minmax(0,1fr)}}
+.home-vol .home-doelkaart{grid-template-rows:auto auto}
+.home-doel{display:grid;gap:10px}
+.home-doeltekst{margin:0;font-size:15px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-doelrij{display:flex;align-items:center;gap:12px}
+.home-doelmeter{flex:1;height:14px}
+.home-doelgetal{font-family:var(--font-kop);font-size:15px;white-space:nowrap}
+.home-doelstand{margin:0;font-size:13px;font-weight:600}
 .home-vol .home-raster>:nth-child(3),.home-vol .home-raster>:nth-child(4){min-height:0}
 .home-kop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .home-vol .home-weekkaart,.home-weekkaart{grid-template-rows:auto auto auto;padding:14px 20px 18px;gap:8px}
@@ -499,7 +492,12 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-kop{flex-wrap:wrap;gap:6px 8px}
 .home-kop>h2{white-space:nowrap}
 .home-vol .home-kaart{grid-template-rows:auto minmax(0,1fr)}
-.vr-vak{min-height:0;overflow:auto}
+.vr-vak{min-height:0}
+/* Je team vraagt scrolt niet: de kaart is zo hoog als de vraag, de pagina scrolt als het niet past (studioversie 26) */
+.home-vol .home-raster{grid-template-rows:min-content minmax(min-content,1fr)}
+.home-vol .home-raster>.home-links,.home-vol .home-stapel .home-vragen{min-height:min-content}
+.home-stapel.home-links{grid-template-rows:auto minmax(min-content,1fr)}
+.home-vol .home-vragen{overflow:visible}
 .vr-rij{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
 .vr-persoon{display:grid;justify-items:center;gap:4px}
 .vr-persoon img,.vr-persoon .home-initiaal{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:center top;background:var(--achtergrond);box-shadow:0 0 0 3px var(--vlak),0 0 0 4px var(--lijn)}
@@ -1013,7 +1011,8 @@ button.info,.info-houder,.fv-info{display:none!important}
 .an-act{background:var(--fv-soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
 /* Meer lucht in een focuspunt; de opdracht onderaan met Kopieer en Wachtrij (studioversie 19) */
 .an-act{gap:12px;padding:16px;line-height:1.5}
-.an-act .update-opdracht,.an-act .focus-knoppen{margin-top:auto;padding-top:4px}
+.an-act .update-opdracht{margin-top:auto;padding-top:4px}
+.an-act .focus-knoppen{margin-top:auto;padding-top:4px;justify-content:flex-end}
 .an-meer{align-self:flex-start;border:0;background:none;padding:0;color:var(--fv-acc-ink);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit}
 .an-act .an-k{font-family:var(--font-kop);font-weight:700;text-transform:uppercase;font-size:14px;color:var(--fv-acc-ink)}
 .an-acthead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -7643,8 +7642,9 @@ W.opdrachtBlok = (opdracht, url) => {
 };
 CS.opdrachtBlok = W.opdrachtBlok;
 // Alleen de knoppen, zonder de prompt in beeld: voor focuspunten (studioversie 24). De prompt staat in de uitlegballon.
-W.opdrachtKnoppen = (opdracht, wie, kort) => {
-  const kopieer = knop(kort ? 'Kopieer' : 'Kopieer opdracht' + (wie ? ' voor ' + wie : ''), {soort: 'klein', icoon: 'kopie', titel: opdracht, klik: async () => {
+// Alleen Kopieer en Wachtrij met hun icoon, rechts uitgelijnd (studioversie 26)
+W.opdrachtKnoppen = (opdracht, wie) => {
+  const kopieer = knop('Kopieer', {soort: 'klein', icoon: 'kopie', titel: 'Kopieer de opdracht voor ' + (wie || 'je team') + ': ' + opdracht, klik: async () => {
     try{ await navigator.clipboard.writeText(opdracht); CS.melding('Gekopieerd. Plak hem in Claude, dan gaat ' + (wie || 'je team') + ' meteen aan de slag.'); }
     catch(e){ CS.melding('Kopiëren lukte niet.', 'fout'); }
   }});
@@ -8743,28 +8743,46 @@ function renderGoal(){
   }
   renderGoalMeter();
 }
-function renderGoalMeter(){
-  const v = goalValue(), t = target(), st = E.goalState, mark = E.goalMark, bar = E.goalMeter, prev = goalValue(1);
+// De stand van het doel als gegevens, voor Jouw voortgang op Analyses en de doelkaart op Home (studioversie 26)
+// vol: 0 tot 1 voor de balk (null = geen balk), streep: waar je nu zou moeten staan, kleur: '', 'an-up' of 'an-down'
+function doelStand(){
+  const v = goalValue(), t = target(), prev = goalValue(1);
   const isE = metricOf() === 'Engagement', f = x => isE ? nf1.format(x) + '%' : nf.format(Math.round(x)), mn = monthName(0), pace = monthPace();
   const prevTxt = prev != null ? ` In ${monthName(1)}: ${f(prev)}.` : '';
   const unit = METRICS[metricOf()].unit.replace(/^% /, '');
-  mark.hidden = true; bar.style.width = '0'; bar.className = '';
-  if (t == null){ st.className = 'an-goalstate an-flat'; st.textContent = v == null ? 'Zet een getal in je doel, dan zie je hier je voortgang.' : `${cap(mn)} tot nu toe: ${f(v)} ${unit}.${prevTxt} Zet een getal in je doel, dan zie je hoe ver je bent.`; return; }
-  if (pace.done === 0){ st.className = 'an-goalstate an-flat'; st.textContent = `${cap(mn)} is vandaag begonnen. Morgen zie je hier je eerste stand.${prevTxt}`; return; }
-  if (v == null){ st.className = 'an-goalstate an-flat'; st.textContent = 'Je voortgang verschijnt zodra je Instagram-cijfers zijn opgehaald.'; return; }
-  bar.style.width = Math.round(Math.min(1, v / t) * 100) + '%';
+  const uit = {doel: A.goalText || '', cijfer: metricOf(), waarde: v, maanddoel: t, vol: null, streep: null, kleur: '', toon: 'an-flat', getal: null, regel: '', vorige: prevTxt.trim()};
+  if (t == null){ uit.regel = v == null ? 'Zet een getal in je doel, dan zie je hier je voortgang.' : `${cap(mn)} tot nu toe: ${f(v)} ${unit}. Zet een getal in je doel, dan zie je hoe ver je bent.`; return uit; }
+  if (pace.done === 0){ uit.regel = `${cap(mn)} is vandaag begonnen. Morgen zie je hier je eerste stand.`; return uit; }
+  if (v == null){ uit.regel = 'Je voortgang verschijnt zodra je Instagram-cijfers zijn opgehaald.'; return uit; }
+  uit.vol = Math.min(1, v / t);
+  uit.getal = `${f(v)} van ${f(t)}`;
   if (isE){
-    st.textContent = `Gemiddeld in ${mn} tot nu toe: ${f(v)} engagement, je doel is ${f(t)}.${prevTxt}`;
-    st.className = 'an-goalstate ' + (v >= t ? 'an-up' : v >= t * .85 ? 'an-flat' : 'an-down');
-    bar.className = v >= t ? 'an-up' : v >= t * .85 ? '' : 'an-down';
-    return;
+    uit.regel = `Gemiddeld in ${mn} tot nu toe: ${f(v)} engagement, je doel is ${f(t)}.`;
+    uit.kort = v >= t ? 'Je haalt je doel.' : `Gemiddeld in ${mn} tot nu toe, je doel is ${f(t)}.`;
+    uit.toon = v >= t ? 'an-up' : v >= t * .85 ? 'an-flat' : 'an-down';
+    uit.kleur = v >= t ? 'an-up' : v >= t * .85 ? '' : 'an-down';
+    return uit;
   }
   const exp = t * pace.frac;
-  mark.hidden = false; mark.style.left = `calc(${pace.frac * 100}% - 1px)`;
-  st.textContent = `${cap(mn)} tot nu toe: ${f(v)} van ${f(t)} ${unit}.` + (v >= t ? ' Doel gehaald.' : v >= exp ? ' Je ligt op schema.' : ` Op schema zou je nu op ${nf.format(Math.round(exp))} staan.`) + prevTxt;
-  st.className = 'an-goalstate ' + (v >= t || v >= exp ? 'an-up' : v >= exp * .85 ? 'an-flat' : 'an-down');
-  bar.className = v >= t || v >= exp ? 'an-up' : v >= exp * .85 ? '' : 'an-down';
+  uit.streep = pace.frac;
+  uit.kort = (v >= t ? 'Doel gehaald.' : v >= exp ? 'Je ligt op schema.' : `Op schema zou je nu op ${nf.format(Math.round(exp))} staan.`) + ` ${cap(mn)} heeft nog ${pace.dim - pace.done} ${pace.dim - pace.done === 1 ? 'dag' : 'dagen'}.`;
+  uit.regel = `${cap(mn)} tot nu toe: ${f(v)} van ${f(t)} ${unit}.` + (v >= t ? ' Doel gehaald.' : v >= exp ? ' Je ligt op schema.' : ` Op schema zou je nu op ${nf.format(Math.round(exp))} staan.`);
+  uit.toon = v >= t || v >= exp ? 'an-up' : v >= exp * .85 ? 'an-flat' : 'an-down';
+  uit.kleur = v >= t || v >= exp ? 'an-up' : v >= exp * .85 ? '' : 'an-down';
+  return uit;
 }
+function renderGoalMeter(){
+  const s = doelStand(), st = E.goalState, mark = E.goalMark, bar = E.goalMeter;
+  st.className = 'an-goalstate ' + s.toon; st.textContent = s.regel + (s.vorige ? ' ' + s.vorige : '');
+  bar.style.width = s.vol != null ? Math.round(s.vol * 100) + '%' : '0'; bar.className = s.kleur;
+  mark.hidden = s.streep == null; if (s.streep != null) mark.style.left = `calc(${s.streep * 100}% - 1px)`;
+}
+// Voor Home: laadt het doel als dat nog niet gebeurd is en geeft de stand terug
+CS.doelStand = async () => {
+  if (!A.doelGeladen){ await laadDoel().catch(e => console.warn(e)); A.doelGeladen = Date.now(); }
+  verzamel();
+  return doelStand();
+};
 
 /* ---------- kerncijfers ---------- */
 function renderKpis(){
@@ -10105,42 +10123,32 @@ function teamKaart(){
   return kaart('Nieuwe update van je team', lijst);
 }
 
-/* ---------- Focuspunten (studioversie 17, tegels in 18) ----------
-   Boven Je team vraagt: de drie focuspunten uit de nieuwste analyse van Ruby, als drie tegels naast
-   elkaar met het steekwoord en wie het oppakt. Waarom en wat je doet staan in de uitlegballon en op
-   Analyses. Afvinken werkt hetzelfde als op Analyses. */
-function focusKaart(){
-  const vak = el('div', {class:'home-focusraster'}, el('div', {class:'laden', text:'De focuspunten van Ruby laden'}));
-  const R = CS.ruby;
-  const teken = ruby => {
+/* ---------- Jouw doel (studioversie 26) ----------
+   Boven Je team vraagt: je doel in je eigen woorden en een voortgangsbalk voor deze maand, dezelfde
+   stand als Jouw voortgang op Analyses. Vervangt de focuspunten van Ruby; die staan op Analyses. */
+let cijfersOnderweg = null;
+function doelKaart(){
+  const vak = el('div', {class:'home-doel'}, el('div', {class:'laden', text:'Je doel laden'}));
+  const teken = s => {
     vak.innerHTML = '';
-    const punten = ruby ? (ruby.focus || []).slice(0, 3) : [];
-    vak.classList.toggle('leeg', !punten.length);
-    if (!punten.length){
-      const fout = R && R.fout();
-      vak.appendChild(el('p', {class:'home-leeg', text: fout || 'Ruby zet hier elke week drie focuspunten neer, uit haar analyse van je cijfers.'}));
+    if (!s || !s.doel){
+      vak.appendChild(el('p', {class:'home-leeg', text:'Je hebt nog geen doel. Vul het in op Analyses, dan zie je hier hoe ver je deze maand bent.'}));
       return;
     }
-    punten.forEach((x, i) => {
-      const vink = el('input', {type:'checkbox', 'aria-label': 'Afvinken: ' + x.titel});
-      vink.checked = R.isAf(x);
-      const foto = x.teamlid ? (CS.TEAMFOTOS || {})[String(x.teamlid).toLowerCase()] : null;
-      const tegel = el('label', {class:'home-focustegel' + (vink.checked ? ' klaar' : '')},
-        el('span', {class:'home-focusnr', text: String(i + 1)}), vink,
-        el('b', {text: x.titel}),
-        x.teamlid ? el('span', {class:'home-focuswie'}, foto ? el('img', {src: foto, alt: ''}) : null, x.teamlid) : null);
-      // Een focuspunt is een actie: Kopieer en Wachtrij in de tegel (studioversie 24)
-      const opdracht = x.opdracht || (x.teamlid && x.actie && CS.TEAM_CMD && CS.TEAM_CMD[x.teamlid] ? `${CS.TEAM_CMD[x.teamlid]}, ${x.actie.charAt(0).toLowerCase()}${x.actie.slice(1)}` : null);
-      if (opdracht && CS.opdrachtKnoppen) tegel.appendChild(CS.opdrachtKnoppen(opdracht, x.teamlid, true));
-      const uitleg = [['Waarom', x.waarom], ['Wat je doet', x.actie]].filter(r => r[1]);
-      if (uitleg.length && CS.fv && CS.fv.setTip) CS.fv.setTip(tegel, uitleg);
-      vink.addEventListener('change', () => { R.vink(x, vink.checked); tegel.classList.toggle('klaar', vink.checked); });
-      vak.appendChild(tegel);
-    });
+    vak.appendChild(el('p', {class:'home-doeltekst', text: s.doel}));
+    if (s.vol != null){
+      const balk = el('span', {class: s.kleur}); balk.style.width = Math.round(s.vol * 100) + '%';
+      const streep = s.streep != null ? el('i') : null; if (streep) streep.style.left = `calc(${s.streep * 100}% - 1px)`;
+      vak.appendChild(el('div', {class:'home-doelrij'},
+        el('div', {class:'an-meter home-doelmeter', 'aria-hidden':'true'}, balk, streep),
+        el('b', {class:'home-doelgetal', text: s.getal})));
+    }
+    vak.appendChild(el('p', {class:'home-doelstand ' + s.toon, text: s.kort || s.regel}));
   };
-  if (!R) teken(null);
-  else { const nu = R.nu(); if (nu) teken(nu); R.laad().then(teken).catch(() => teken(R.nu())); }
-  return el('section', {class:'home-kaart home-focuskaart'}, el('div', {class:'home-kop'}, el('h2', {text:'Focuspunten'}), CS.knop('Naar Analyses', {soort:'klein', klik: () => CS.toonScherm('analyses')})), vak);
+  const reken = () => CS.doelStand ? CS.doelStand().then(teken).catch(e => { console.warn(e); teken(null); }) : teken(null);
+  reken();
+  if (cijfersOnderweg) cijfersOnderweg.then(reken, reken);
+  return el('section', {class:'home-kaart home-doelkaart'}, el('div', {class:'home-kop'}, el('h2', {text:'Jouw doel'}), CS.knop('Naar Analyses', {soort:'klein', klik: () => CS.toonScherm('analyses')})), vak);
 }
 
 /* ---------- Cijfers deze week ---------- */
@@ -10165,7 +10173,11 @@ function cijferKaart(){
   };
   const nu = CS.fv && CS.fv.data;
   if (nu) teken(nu);
-  if (CS.vernieuwCijfers) CS.vernieuwCijfers(false).then(d => teken(d || (CS.fv && CS.fv.data))).catch(() => teken(CS.fv && CS.fv.data));
+  cijfersOnderweg = null;
+  if (CS.vernieuwCijfers){
+    cijfersOnderweg = CS.vernieuwCijfers(false);
+    cijfersOnderweg.then(d => teken(d || (CS.fv && CS.fv.data))).catch(() => teken(CS.fv && CS.fv.data));
+  }
   else if (!nu) teken(null);
   return kaartMetKnop('Cijfers deze week', CS.knop('Naar Analyses', {soort:'klein', klik: () => CS.toonScherm('analyses')}), vak);
 }
@@ -10181,7 +10193,7 @@ CS.registreer({id:'home', naam:'Home', kop:'Studio', icoon:'home', volgorde: 5, 
   // Boven: Content deze week met Cijfers deze week ernaast. Onder twee helften: links Je team vraagt, rechts Te doen.
   // De teamupdates staan op Team (7 dec 2026)
   w.appendChild(el('div', {class:'home-raster'}, dezeWeek(), cijferKaart(),
-    el('div', {class:'home-stapel home-links'}, focusKaart(), CS.vragen ? CS.vragen.kaart(opties) : null),
+    el('div', {class:'home-stapel home-links'}, doelKaart(), CS.vragen ? CS.vragen.kaart(opties) : null),
     teDoen()));
 }});
 })();
