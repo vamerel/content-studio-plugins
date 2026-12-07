@@ -95,16 +95,17 @@ goed.
 
 | Soort | Route |
 |---|---|
-| Carrousel of losse post | Idee + datum → Cato schrijft de caption, Koen controleert → **Design** → Daan maakt het design → **Concept** ("wacht op je akkoord": de complete post) → de gebruiker klikt **Keur goed** in Planning, of **Klaar** in de editor (Design Studio) → **Klaar** → Puk plant in → **Gepland** → **Bezig** → **Live** |
-| Reel | Idee + datum → Cato schrijft caption en reelscript, Koen controleert → **Design** → Daan maakt de reelomslag → **Video** (de gebruiker filmt) → **Keur goed** → **Klaar** → Puk |
+| Carrousel of losse post | Idee + datum → Cato schrijft de caption, Koen controleert → **Design** → Daan maakt het design → **Concept** ("wacht op je akkoord": de complete post) → de gebruiker klikt **Keur goed** in Planning, of **Klaar** in de editor (Design Studio): de slides gaan naar Drive en de link naar Notion → **Gepland** (met een Publicatiedatum van vandaag of later) of **Klaar** (zonder datum; Puk zet hem op Gepland zodra er een datum is) → **Bezig** → **Live** |
+| Reel | Idee + datum → Cato schrijft caption en reelscript, Koen controleert → **Design** → Daan maakt de reelomslag → **Video** (de gebruiker filmt) → **Keur goed** → **Gepland** (met een Publicatiedatum) of **Klaar** → Puk |
 
 - **Wie de opdracht geeft:** de gebruiker, met Kopieer of Wachtrij bij een opdracht in de studio
   ("@cato, maak de caption voor ..."), of de wekelijkse update bij de stand Doe maar (zie Voor de
   planning). Een opdracht in de Wachtrij voert de ochtendtaak uit (zie Wachtrij).
 - **Concept** betekent sinds 0.41.0: de complete post wacht op het akkoord van de gebruiker.
   Niet meer "ik werk hem later af".
-- **Alleen de gebruiker zet een post op Klaar**, met Keur goed of met Klaar in de Design Studio.
-  Puk plant alleen in wat op Klaar staat. Niemand anders zet een post op Klaar.
+- **Alleen de gebruiker keurt een post goed**, met Keur goed of met Klaar in de Design Studio. Daarna
+  staat hij op Gepland (met een Publicatiedatum van vandaag of later) of op Klaar. Niemand anders
+  zet een post vanaf Concept, Design of Video verder.
 - **Lukt een stap niet**, bijvoorbeeld omdat Daan in deze omgeving geen design kan maken, dan
   blijft de post op zijn status staan. Koen noemt hem dan in Aandacht nodig (Wacht op een
   design). Niemand slaat een stap over.
@@ -167,7 +168,7 @@ carrousel. Schrijf altijd de optienaam zoals die in het live schema staat.
 | cs-caption | Soort, Kanaal, body (de caption en het Rapport van Koen); bij een nieuwe pagina ook Hook, Fase en Pillar | Design (zonder tussenakkoord, zie De goedkeurroute) |
 | cs-design | het blok Slidetekst in de body, en de status zodra het voorstel in de studio staat | Design → Concept (carrousel, losse post) of Design → Video (reel) |
 | Content Studio (Design Studio) | het Drive-linkveld | Klaar (vanaf Design, Video of Concept) |
-| Content Studio (Planning) | Keur goed; Plan in geeft een Idee een Publicatiedatum; verder alleen als de gebruiker het kiest | Concept of Video → Klaar; ook Gepland of Live als de gebruiker het kiest |
+| Content Studio (Planning) | Keur goed; Plan in geeft een Idee een Publicatiedatum; verder alleen als de gebruiker het kiest | Concept of Video → Gepland (met een Publicatiedatum) of Klaar; ook Live als de gebruiker het kiest |
 | cs-controle | alleen na ja: het blok Rapport van Koen | (laat de status staan) |
 | ochtendtaak, Puk (cs-publiceren modus ochtend, cs-publiceren-metricool modus inplannen) | alleen de status | Klaar → Gepland als de post compleet is. Nooit vanaf Idee, Concept, Design of Video: daar keurt de gebruiker eerst goed |
 | cs-publiceren | Status, en na publicatie de postlink | Gepland → Bezig → Live, of Fout |

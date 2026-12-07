@@ -55,7 +55,7 @@ Vraag daarna in één bericht:
 Zeg erbij dat de ochtendtaak om 07:00 draait. Een post die ik pas op de dag zelf goedkeur, moet minstens tien minuten na 07:00 staan; anders zeg ik in een gesprek "@puk, plan ze in".
 
 Leg daarna in maximaal zeven korte punten uit wat er gaat gebeuren:
-- Puk begint pas als ik een post goedkeur: Keur goed in Planning, of Klaar in de Design Studio. Posts op Idee, Design, Video of Concept laat hij staan. Hij zet een status alleen vooruit.
+- Puk begint pas als ik een post goedkeur: Keur goed in Planning, of Klaar in de Design Studio. De studio zet de slides dan in Drive en de post op Gepland als er een publicatiedatum is, anders op Klaar. Posts op Idee, Design, Video of Concept laat hij staan. Hij zet een status alleen vooruit.
 - Elke ochtend kijkt Puk naar mijn posts op Klaar. Heeft een post een publicatiedatum, slides in Drive en een caption zonder [VUL AAN, dan zet hij hem op Gepland. Posts die binnenkort live gaan maar nog geen slides in Drive hebben, geeft hij door aan Koen, en die zet ze in zijn ochtendmail.
 - Alles op Gepland gaat meteen naar Metricool, op de Publicatiedatum en de tijd die ik in Notion zet, ook als het pas volgende week is. Dan wordt de status Bezig. Metricool plaatst de post zelf. De ochtend erna wordt de status Live en komt de link naar de post in het veld URL.
 - Verander ik in Notion het tijdstip of de caption van een post die al in Metricool staat, dan past Puk het de volgende ochtend in Metricool aan. Maak ik nieuwe slides in de Design Studio, dan zeg ik in een gesprek met Claude: "pas aan in Metricool". Zet ik een post terug naar Concept, dan haal ik hem zelf uit Metricool; Koen zegt het in zijn ochtendmail.

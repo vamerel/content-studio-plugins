@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="11">
+<meta name="content-studio-versie" content="12">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -3409,7 +3409,7 @@ function maakZip(bestanden){ // bestanden: [{naam, data: Uint8Array}], zonder co
   eind.setUint32(0, 0x06054b50, true); eind.setUint16(8, bestanden.length, true); eind.setUint16(10, bestanden.length, true); eind.setUint32(12, grootte, true); eind.setUint32(16, offset, true);
   return new Blob([...delen, ...centraal, new Uint8Array(eind.buffer)], {type: 'application/zip'});
 }
-function mapNaam(){ return (ED.post.datum || CS.vandaag()).slice(0, 10) + ' - ' + CS.schoneNaam(ED.post.haakje); }
+function mapNaam(post = ED.post){ return (post.datum || CS.vandaag()).slice(0, 10) + ' - ' + CS.schoneNaam(post.haakje); }
 async function bewaarBestand(filename, data){
   const d = CS.staat.downloads;
   if (d){ await d.save({filename, data}); return; }
@@ -3438,29 +3438,47 @@ async function download(wat){
 }
 Object.assign(DS, {exporteerSlide, download, maakZip, blobVan});
 
-/* ---------- Klaar: naar Drive en Notion ---------- */
+/* ---------- Klaar: naar Drive en Notion ----------
+   Klaar in de editor en Keur goed in Planning doen hetzelfde (7 dec 2026): de slides als JPEG naar
+   Google Drive, de link in Notion en de status naar Gepland (met een publicatiedatum vanaf vandaag)
+   of anders naar Klaar. Een reel op Design (de omslag is af) gaat naar Video: eerst filmen. */
+function fotoOntbreekt(design){
+  const hs = CS.huisstijl();
+  return design.slides.some(s => heeftFotoVak(hs, s, design) && !s.foto && !(tplVan(hs, s, design).vakken || []).filter(v => v.rol === 'foto').every(v => ((s.aanpassingen || {})[v.id] || {}).weg));
+}
+function statusNaAkkoord(post, {omslag = false} = {}){
+  if (omslag && CS.isReel(post) && post.status === 'Design') return 'Video';
+  if (!['Design', 'Video', 'Concept'].includes(post.status)) return post.status;
+  const st = (CS.staat.schema && CS.staat.schema.statussen) || [];
+  const mag = s => !st.length || st.includes(s);
+  const datum = String(post.datum || '').slice(0, 10);
+  if (datum && datum >= CS.vandaag() && mag('Gepland')) return 'Gepland';
+  return mag('Klaar') ? 'Klaar' : (mag('Gepland') ? 'Gepland' : post.status);
+}
+CS.statusNaAkkoord = statusNaAkkoord;
 async function klaar(){
   if (ED.bezig) return;
-  const hs = CS.huisstijl();
-  const ontbrekend = ED.design.slides.some(s => heeftFotoVak(hs, s, ED.design) && !s.foto && !(tplVan(hs, s, ED.design).vakken || []).filter(v => v.rol === 'foto').every(v => ((s.aanpassingen || {})[v.id] || {}).weg));
-  if (ontbrekend && !(await CS.bevestig('Er ontbreekt een foto', 'Op een slide met een plek voor een foto staat nog geen foto. Die plek blijft dan leeg in de kleur van je thema. Toch doorgaan?', 'Toch doorgaan'))) return;
+  if (fotoOntbreekt(ED.design) && !(await CS.bevestig('Er ontbreekt een foto', 'Op een slide met een plek voor een foto staat nog geen foto. Die plek blijft dan leeg in de kleur van je thema. Toch doorgaan?', 'Toch doorgaan'))) return;
   if (CS.staat.demo){ melding('In de voorbeeldweergave gaat er niets naar Drive of Notion.'); return; }
+  return naarDrive(ED.post, ED.design, {editor: true});
+}
+async function naarDrive(post, design, {editor = false, titel = 'Klaar: naar Drive en Notion', naAfloop = null} = {}){
   ED.bezig = true;
   const stappen = [['slides','Slides als JPEG maken'], ['map','Map in Google Drive klaarzetten'], ['upload','Slides uploaden'], ['delen','Delen met iedereen met de link'], ['notion','Link en status in Notion zetten']];
   const lijst = el('ul', {class:'stappen'}, stappen.map(([id, t]) => el('li', {'data-stap': id, text: t})));
   const uitkomst = el('div', {style:{marginTop:'12px'}});
-  const v = CS.venster('Klaar: naar Drive en Notion', el('div', {}, lijst, uitkomst), null, {bijSluiten: () => { ED.bezig = false; }});
+  const v = CS.venster(titel, el('div', {}, lijst, uitkomst), null, {bijSluiten: () => { ED.bezig = false; if (naAfloop) naAfloop(); }});
   const zet = (id, stand, extra) => { const li = lijst.querySelector(`[data-stap="${id}"]`); li.className = stand; if (extra) li.textContent = stappen.find(s => s[0] === id)[1] + ': ' + extra; };
   let stap = 'slides';
   try{
     zet('slides', 'bezig');
     const plaatjes = [];
-    for (let i = 0; i < ED.design.slides.length; i++) plaatjes.push(await exporteerSlide(ED.design.slides[i]));
+    for (let i = 0; i < design.slides.length; i++) plaatjes.push(await exporteerSlide(design.slides[i], design));
     zet('slides', 'klaar', plaatjes.length + (plaatjes.length === 1 ? ' bestand' : ' bestanden'));
     stap = 'map'; zet('map', 'bezig');
     const k = CS.staat.koppelingen; k.drive = k.drive || {};
     if (!k.drive.contentStudio) k.drive.contentStudio = await CS.drive.map('Content Studio');
-    const reel = ED.design.soort === 'reelomslag';
+    const reel = design.soort === 'reelomslag';
     const soortMap = reel ? 'reels' : 'carrousels';
     if (!k.drive[soortMap]){
       if (!k.drive.designs) k.drive.designs = await CS.drive.vindMap(CS.drive.namen.designs, k.drive.contentStudio);
@@ -3470,14 +3488,14 @@ async function klaar(){
     let doelMap = null, deelId, link;
     // Een carrousel en een reel krijgen elk een eigen map JJJJ-MM-DD - haakje (sectie 6 van de
     // afspraken). In de map van een reel staan omslag.jpg en de video van de gebruiker; de video blijft staan.
-    if (ED.design.driveMap){
-      const oud = await CS.drive.zoek(`parentId = '${ED.design.driveMap}' and trashed = false`, 50).catch(() => null);
+    if (design.driveMap){
+      const oud = await CS.drive.zoek(`parentId = '${design.driveMap}' and trashed = false`, 50).catch(() => null);
       if (oud){
-        doelMap = ED.design.driveMap;
+        doelMap = design.driveMap;
         for (const f of oud){ if (!reel || /^omslag/i.test(f.title || f.name || '')) await CS.drive.prullenbak(f.id).catch(() => null); }
       }
     }
-    if (!doelMap) doelMap = await CS.drive.map(mapNaam(), k.drive[soortMap]);
+    if (!doelMap) doelMap = await CS.drive.map(mapNaam(post), k.drive[soortMap]);
     if (reel){
       const bestaand = await CS.drive.zoek(`parentId = '${doelMap}' and title contains 'omslag' and trashed = false`, 5).catch(() => []);
       for (const f of bestaand) await CS.drive.prullenbak(f.id).catch(() => null);
@@ -3497,30 +3515,71 @@ async function klaar(){
     zet('delen', 'klaar');
     stap = 'notion'; zet('notion', 'bezig');
     const veld = CS.staat.schema && CS.staat.schema.linkVeld;
-    // Klaar in de editor telt als je akkoord: Design, Video en Concept gaan naar Klaar. Een reel op Design
-    // (de omslag is af) gaat naar Video: eerst filmen. Staat de post al verder, dan blijft de status staan (studioversie 11).
-    const naarVideo = CS.isReel(ED.post) && ED.post.status === 'Design';
-    const naarKlaar = !naarVideo && ['Design', 'Video', 'Concept'].includes(ED.post.status);
-    const props = naarVideo ? {Status: 'Video'} : naarKlaar ? {Status: 'Klaar'} : {};
+    const doel = statusNaAkkoord(post, {omslag: true});
+    const naarVideo = doel === 'Video' && post.status !== 'Video';
+    const nieuweStatus = doel !== post.status ? doel : null;
+    const props = nieuweStatus ? {Status: nieuweStatus} : {};
     if (veld) props[veld] = link;
-    if (Object.keys(props).length) await CS.notion.zetVelden(ED.post.id, props);
-    zet('notion', 'klaar', [veld ? 'veld ' + veld : null, naarKlaar ? 'status Klaar' : naarVideo ? 'status Video' : 'status blijft ' + ED.post.status].filter(Boolean).join(' en '));
-    ED.design.klaarOp = new Date().toISOString(); ED.design.driveMap = doelMap; ED.design.driveLink = link;
-    await bewaar();
-    if (naarKlaar) ED.post.status = 'Klaar'; if (naarVideo) ED.post.status = 'Video'; ED.post.link = link;
-    const statusZin = naarKlaar ? 'De post staat in Notion op Klaar.' : naarVideo ? 'De reel staat in Notion op Video: je kunt hem filmen.' : 'De status in Notion blijft ' + ED.post.status + '.';
-    uitkomst.appendChild(el('div', {class:'banner goed'}, el('div', {}, el('b', {text:'Klaar. '}), (reel ? 'De reelomslag staat in Google Drive, in de map van deze reel onder Designs en edits/Reels. Zet je video in dezelfde map. ' + statusZin : 'De slides staan in Google Drive. ' + statusZin + (naarKlaar ? ' Puk plant hem in zodra er een publicatiedatum is.' : '')))));
+    if (Object.keys(props).length) await CS.notion.zetVelden(post.id, props);
+    zet('notion', 'klaar', [veld ? 'veld ' + veld : null, nieuweStatus ? 'status ' + nieuweStatus : 'status blijft ' + post.status].filter(Boolean).join(' en '));
+    design.klaarOp = new Date().toISOString(); design.driveMap = doelMap; design.driveLink = link;
+    if (editor) await bewaar(); else await CS.dbZet('designs/p' + post.id, design).catch(() => null);
+    if (nieuweStatus) post.status = nieuweStatus;
+    post.link = link;
+    const rij = (CS.staat.rijen || []).find(x => x.url === post.url); if (rij && nieuweStatus) rij.Status = nieuweStatus;
+    const statusZin = nieuweStatus === 'Gepland' ? 'De post staat in Notion op Gepland: Puk plant hem in.' : nieuweStatus === 'Klaar' ? 'De post staat in Notion op Klaar. Puk plant hem in zodra er een publicatiedatum is.' : naarVideo ? 'De reel staat in Notion op Video: je kunt hem filmen.' : 'De status in Notion blijft ' + post.status + '.';
+    uitkomst.appendChild(el('div', {class:'banner goed'}, el('div', {}, el('b', {text:'Klaar. '}), (reel ? 'De reelomslag staat in Google Drive, in de map van deze reel onder Designs en edits/Reels. ' + (naarVideo ? 'Zet je video in dezelfde map. ' : '') + statusZin : 'De slides staan in Google Drive. ' + statusZin))));
     if (!veld) uitkomst.appendChild(el('div', {class:'banner let-op', text:'Je Content Calendar heeft geen veld Design (of Drive). Voeg in Notion een URL-veld Design toe, dan zet de studio de link er voortaan in.'}));
-    uitkomst.appendChild(el('div', {class:'rij'}, el('a', {href: link, target:'_blank', rel:'noopener', class:'knop'}, icoon('link'), 'Open in Google Drive'), knop('Terug naar Te designen', {soort:'hoofd', klik: () => { v.sluit(); CS.toonScherm('design', {lijst: true}); }})));
+    uitkomst.appendChild(el('div', {class:'rij'}, el('a', {href: link, target:'_blank', rel:'noopener', class:'knop'}, icoon('link'), 'Open in Google Drive'),
+      editor ? knop('Terug naar Te designen', {soort:'hoofd', klik: () => { v.sluit(); CS.toonScherm('design', {lijst: true}); }}) : knop('Sluiten', {soort:'hoofd', klik: () => v.sluit()})));
+    return true;
   }catch(e){
     console.error(e);
     zet(stap, 'fout');
     const koppeling = stap === 'notion' ? 'Notion' : (stap === 'slides' ? null : 'Google Drive');
     uitkomst.appendChild(el('div', {class:'banner fout', text: stap === 'slides' ? 'De slides konden niet worden gemaakt: ' + (e.message || '') : CS.foutTekst(e, koppeling)}));
-    uitkomst.appendChild(el('div', {class:'rij'}, knop('Opnieuw proberen', {soort:'hoofd', klik: () => { v.sluit(); ED.bezig = false; klaar(); }})));
+    uitkomst.appendChild(el('div', {class:'rij'}, knop('Opnieuw proberen', {soort:'hoofd', klik: () => { v.sluit(); ED.bezig = false; naarDrive(post, design, {editor, titel, naAfloop}); }})));
   }
 }
 DS.klaar = klaar;
+
+/* Keur goed in Planning (7 dec 2026): staan de slides nog niet in Drive maar wel in de studio,
+   dan gaan ze eerst naar Drive; daarna de link en de status in Notion, net als Klaar. */
+async function ontwerpVan(post){
+  const id = 'p' + post.id;
+  const [bestaand, voorstel] = await Promise.all([CS.dbHaal('designs/' + id), CS.dbHaal('voorstellen/' + id)]);
+  if (bestaand && bestaand.slides && bestaand.slides.length) return bestaand;
+  if (voorstel && voorstel.slides && voorstel.slides.length){
+    const d = kopie(voorstel); d.slides.forEach(s => { s.id = s.id || nieuwId(); });
+    return Object.assign(d, {notion: post.id, bron: 'Daan'});
+  }
+  return null;
+}
+CS.keurGoed = async (post, naAfloop) => {
+  const doel = statusNaAkkoord(post);
+  if (CS.staat.demo){ melding(`Voorbeeld: hier gaan de slides naar Drive en de status naar ${doel}. In Notion is niets veranderd.`); return; }
+  if (ED.bezig) return;
+  const alleenStatus = async () => {
+    if (doel !== post.status) await CS.notion.zetVelden(post.id, {Status: doel});
+    post.status = doel;
+    const rij = (CS.staat.rijen || []).find(x => x.url === post.url); if (rij) rij.Status = doel;
+    melding('De status is nu ' + doel);
+    if (naAfloop) naAfloop();
+  };
+  try{
+    if (/drive\.google\.com/.test(post.link || '')) return await alleenStatus();
+    const design = await ontwerpVan(post);
+    if (!design){
+      if (post.status === 'Video' && post.link) return await alleenStatus();
+      const v = CS.venster('Er is nog geen design', el('p', {text: 'Bij deze post staan nog geen slides in de studio of in Drive. Maak eerst het design, dan keur je hem goed.'}),
+        [knop('Maak het design', {soort:'hoofd', klik: () => { v.sluit(); CS.openDesign(post); }})]);
+      return;
+    }
+    await CS.laadFonts(CS.huisstijl());
+    if (fotoOntbreekt(design) && !(await CS.bevestig('Er ontbreekt een foto', 'Op een slide met een plek voor een foto staat nog geen foto. Die plek blijft dan leeg in de kleur van je thema. Toch goedkeuren?', 'Toch goedkeuren'))) return;
+    await naarDrive(post, design, {titel: 'Keur goed: naar Drive en Notion', naAfloop});
+  }catch(e){ console.error(e); melding(CS.foutTekst(e, 'Notion'), 'fout'); }
+};
 
 /* ---------- een post openen ---------- */
 async function laadDesign(post){
@@ -6451,7 +6510,7 @@ W.detail = (S, it, capBox, captionTekst) => {
   // Eén eindakkoord op de complete post (studioversie 11): Concept, of een reel op Video als je hebt gefilmd
   if (p.status === 'Concept' || p.status === 'Video'){
     const doel = keurDoel(p);
-    rij.append(knop('Keur goed', {soort: 'hoofd klein', icoon: 'klaar', titel: p.status === 'Video' ? `Gefilmd? De status gaat naar ${doel} en Puk plant hem in` : `De post is af. De status gaat naar ${doel} en Puk plant hem in`, klik: () => FV.zetStatus(it, doel)}));
+    rij.append(knop('Keur goed', {soort: 'hoofd klein', icoon: 'klaar', titel: p.status === 'Video' ? `Gefilmd? De status gaat naar ${doel} en Puk plant hem in` : `De post is af. De slides gaan naar Google Drive, de status naar ${doel} en Puk plant hem in`, klik: () => CS.keurGoed ? CS.keurGoed(p, () => FV.herteken()) : FV.zetStatus(it, doel)}));
   }
   if (!cap.laden && !cap.fout) rij.append(knop(captionTekst ? 'Bewerk caption' : 'Schrijf caption', {soort: 'klein', klik: () => { bewerken.add(p.id); FV.tekenDetailOpnieuw(); }}));
   // Nog geen design: Maak het design staat hier, naast Bewerk caption en in dezelfde stijl (7 dec 2026)
@@ -6462,8 +6521,9 @@ W.detail = (S, it, capBox, captionTekst) => {
   const capKop = capBox.querySelector('.fv-capkop');
   if (capKop) capKop.append(rij); else capBox.prepend(rij);
 };
-/* Goedkeuren is het eindakkoord: daarna is de post Klaar en plant Puk hem in (studioversie 11) */
+/* Goedkeuren is het eindakkoord: met een publicatiedatum gaat de post naar Gepland, anders naar Klaar (7 dec 2026) */
 function keurDoel(p){
+  if (CS.statusNaAkkoord) return CS.statusNaAkkoord(p);
   const st = (CS.staat.schema && CS.staat.schema.statussen) || [];
   return !st.length || st.includes('Klaar') ? 'Klaar' : (st.includes('Gepland') ? 'Gepland' : 'Klaar');
 }
@@ -7081,12 +7141,14 @@ W.opdrachtBlok = (opdracht, url) => {
     try{ await navigator.clipboard.writeText(opdracht); CS.melding('Gekopieerd. Plak hem in Claude, dan gaat je team meteen aan de slag.'); }
     catch(e){ CS.melding('Kopiëren lukte niet; selecteer de tekst zelf.', 'fout'); }
   }});
+  // Daan werkt alleen in Cowork (hij heeft je huisstijl op je computer nodig): bij een opdracht voor Daan geen Wachtrij (7 dec 2026)
+  const alleenKopieer = /^\s*@daan\b/i.test(opdracht);
   const rij = knop('Wachtrij', {soort: 'klein', icoon: 'plus', titel: 'Zet in de wachtrij: de ochtendtaak pakt hem morgen om 7:00 op', klik: async () => {
     rij.disabled = true;
     try{ await W.inWachtrij(opdracht, url); rij.textContent = 'In de wachtrij'; }
     catch(e){ rij.disabled = false; CS.melding('In de wachtrij zetten lukte niet. ' + CS.foutTekst(e, 'Notion'), 'fout'); }
   }});
-  return el('div', {class: 'update-opdracht'}, el('code', {text: opdracht}), el('div', {class: 'opdracht-knoppen'}, kopieer, rij));
+  return el('div', {class: 'update-opdracht'}, el('code', {text: opdracht}), el('div', {class: 'opdracht-knoppen'}, kopieer, alleenKopieer ? null : rij));
 };
 CS.opdrachtBlok = W.opdrachtBlok;
 W.inWachtrij = async (opdracht, url) => {

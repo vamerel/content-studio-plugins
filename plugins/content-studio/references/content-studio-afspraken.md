@@ -333,8 +333,9 @@ Content Studio/
   Publicatiedatum is gekozen; Planning toont hem als "wordt gemaakt". Cato, Koen en Daan werken
   door zonder tussenakkoord. Een carrousel of losse post gaat Design → **Concept** ("wacht op je
   akkoord"), een reel Design → **Video**. De gebruiker keurt goed met **Keur goed** in Planning
-  of **Klaar** in de editor; dan gaat de post naar **Klaar**. Alleen de gebruiker zet een post op
-  Klaar.
+  of **Klaar** in de editor; dan gaan de slides naar Drive, de link naar Notion en de post naar
+  **Gepland** (met een Publicatiedatum van vandaag of later) of anders naar **Klaar**. Alleen de
+  gebruiker keurt goed.
 - De Design Studio toont een post op **Design**, **Video** of **Concept** altijd, en een post op
   **Klaar** of **Gepland** zolang het linkveld leeg is (nog geen design of reelomslag). Soort
   bepaalt de maat: een optie die met `Carr` begint is een carrousel, `Reel` is een reelomslag.

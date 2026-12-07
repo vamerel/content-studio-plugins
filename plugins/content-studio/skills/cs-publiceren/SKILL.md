@@ -43,9 +43,11 @@ dan zet je bovendien op Te doen onder Hanna een regel `Koppeling · Log opnieuw 
 `references/notion-schema.md`). Alleen de proefrun mailt nog zelf, en alleen als de aanroep
 `Mail naar` heeft; in een gesprek toon je hem.
 
-**Puk begint bij Klaar.** Alleen de gebruiker zet een post op Klaar (Keur goed in Planning, of
-Klaar in de Design Studio). Puk zet nooit een post vanaf Idee, Concept, Design of Video verder;
-die wachten op het akkoord van de gebruiker (de goedkeurroute in `references/notion-schema.md`).
+**Puk begint na het akkoord.** Alleen de gebruiker keurt een post goed (Keur goed in Planning,
+of Klaar in de Design Studio). De studio zet de slides dan in Drive, de link in Notion en de
+status op Gepland als er een Publicatiedatum van vandaag of later is, anders op Klaar. Puk zet
+nooit een post vanaf Idee, Concept, Design of Video verder; die wachten op het akkoord van de
+gebruiker (de goedkeurroute in `references/notion-schema.md`).
 
 **Vragen met knoppen.** Moet de gebruiker kiezen, akkoord geven of laten weten dat iets klaar is,
 stel de vraag dan met keuzeknoppen in de chat, volgens `references/vragen-met-knoppen.md`.
@@ -311,7 +313,8 @@ zelf geplaatst is al op Live staat voordat je verder kijkt.
 ### 1. Klaar naar Gepland
 
 Puk begint alleen bij **Klaar**: dat zette de gebruiker zelf, met Keur goed of met Klaar in de
-Design Studio. Een rij op Design, Video of Concept laat je staan, ook als het linkveld gevuld
+Design Studio, bij een post zonder Publicatiedatum (met een datum zet de studio hem meteen op
+Gepland; die rij komt in de volgende stap aan bod). Een rij op Design, Video of Concept laat je staan, ook als het linkveld gevuld
 is: die wacht op het akkoord van de gebruiker, en Koen noemt hem in Aandacht nodig. Puk zet een
 status alleen vooruit: nooit terug, en nooit vanaf Idee, Concept, Design, Video, Fout of Live.
 

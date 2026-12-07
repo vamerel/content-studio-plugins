@@ -548,9 +548,10 @@ De post staat op Design: nu is Daan aan de beurt.
 - **In een gesprek** roep je na de laatste caption `cs-design` aan voor deze post(s), zodat Daan
   meteen het design of de reelomslag maakt. Zet eerst onder de link één regel: "Daan maakt nu
   het design. Daarna keur je de complete post goed in je Content Studio."
-- **Vanuit de Wachtrij** zet je onderaan de Wachtrij (zie `references/notion-schema.md`) de
-  regel `- [ ] [vandaag] · @daan, maak het design voor "[haakje]" · [notion-url]`, als die er nog
-  niet open staat. De ochtendtaak pakt hem op.
+- **Vanuit de Wachtrij** zet je geen opdracht voor Daan in de Wachtrij: Daan werkt alleen in
+  Cowork, met de huisstijl op de computer van de gebruiker. De post blijft op Design; Koen noemt
+  hem in Aandacht nodig (Wacht op een design) en de gebruiker klikt in de studio op Maak het
+  design.
 
 Zette je to-do's op de lijst, zet dan in een gesprek onder de link nog één regel: "Op je
 to-dolijst in je Content Studio staan [n] dingen die alleen jij kunt doen."
