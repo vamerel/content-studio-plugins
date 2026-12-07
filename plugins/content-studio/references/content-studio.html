@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="21">
+<meta name="content-studio-versie" content="22">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -544,7 +544,9 @@ button.info,.info-houder,.fv-info{display:none!important}
 /* Kleuren en Studio: vierkantje, naam, (code), zinnetje. Smaller velden, grotere prullenbak (7 dec 2026) */
 .kleuren-rij,.studio-rij{display:grid;gap:8px;align-items:center}
 .kleuren-rij{grid-template-columns:34px 92px minmax(0,1fr) 32px}
-.studio-rij{grid-template-columns:34px 92px minmax(0,1fr) 32px}
+.studio-rij{grid-template-columns:34px 92px minmax(0,1fr)}
+.studio-uitlegrij{display:flex;align-items:center;gap:2px;min-width:0}
+.studio-uitlegrij .kleur-weg{flex:none;width:28px;height:28px;padding:0;justify-content:center}
 .kleuren-rij input[type=color],.studio-rij input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}
 .kleuren-rij input[type=text]{min-width:0}
 .kleur-uitleg,.studio-uitleg{line-height:1.3}
@@ -606,10 +608,13 @@ button.info,.info-houder,.fv-info{display:none!important}
 .beelden-rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .beeld-kaart{position:relative;margin:0;width:auto;aspect-ratio:4/3;background:var(--vlak-2);border-radius:12px;display:grid;place-items:center;padding:12px}
 .beeld-kaart img{width:100%;height:100%;object-fit:contain;background:none;padding:0;border-radius:6px}
-.beelden-rij.klein{grid-template-columns:repeat(auto-fill,76px);gap:10px}
+.beelden-rij.klein{grid-template-columns:repeat(auto-fill,60px);gap:8px}
+.beelden-rij.middel{grid-template-columns:repeat(auto-fill,110px);gap:10px}
+.beelden-rij.middel .beeld-kaart{width:110px;height:80px;aspect-ratio:auto;padding:10px;border-radius:10px}
 .beelden-rij>p{grid-column:1/-1;margin:0}
-.beelden-rij.klein .beeld-kaart{width:76px;height:76px;aspect-ratio:auto;padding:12px;border-radius:10px;overflow:hidden}
-.beelden-rij.klein .beeld-kaart img{width:52px;height:52px;min-height:0}
+.beelden-rij.klein .beeld-kaart{width:60px;height:60px;aspect-ratio:auto;padding:10px;border-radius:10px;overflow:hidden}
+.beelden-rij.klein .beeld-kaart img{width:40px;height:40px;min-height:0}
+.beelden-rij:is(.klein,.middel) .beeld-weg{top:3px;right:3px;width:20px;height:20px}
 .beeld-weg{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--tekst);color:var(--vlak);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s;padding:0}
 .beeld-weg svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
 .beeld-kaart:hover .beeld-weg,.beeld-weg:focus-visible{opacity:1}
@@ -1162,10 +1167,10 @@ button.info,.info-houder,.fv-info{display:none!important}
 .pl-boven .pl-kal{position:static}
 /* Maak mijn week/maand klaar: gecentreerd boven je feed; feed verborgen: rechts boven de kalender (studioversie 13) */
 /* Kalender en feed beginnen op dezelfde hoogte; de knoppen staan erboven, boven de feed (studioversie 20) */
-.pl-boven .pl-klaarrij{grid-column:2;grid-row:1;justify-content:center;margin:0;flex-wrap:nowrap}
+/* De knoppen staan vast rechtsboven, of de feed nu zichtbaar is of niet (studioversie 22) */
+.pl-boven .pl-klaarrij{grid-column:1 / -1;grid-row:1;justify-content:flex-end;margin:0;flex-wrap:nowrap}
 .pl-boven .pl-kal{grid-column:1;grid-row:2}
 .pl-boven .fv-feedcol{grid-column:2;grid-row:2}
-.pl-boven.pl-zonderfeed .pl-klaarrij{grid-column:1;justify-content:flex-end}
 .pl-boven.pl-zonderfeed .pl-kal{grid-row:2}
 @container fv (max-width: 980px){.pl-boven{grid-template-columns:minmax(0,1fr)}.pl-boven .fv-feedcol{position:static;margin-inline:auto}
   .pl-boven .pl-klaarrij{grid-column:1;justify-content:flex-end}.pl-boven .pl-kal{grid-column:1;grid-row:2}.pl-boven .fv-feedcol{grid-column:1;grid-row:3}}
@@ -5869,15 +5874,19 @@ function tekenGrid(S){
     tegelWerk();
   }, {root: S.w, rootMargin: '300px'}) : null;
   const {plans, live} = S.data;
-  // De feed blijft kort: eerst 9 tegels (geplande posts eerst, dan live), met Toon meer telkens 9 erbij (studioversie 20)
-  S.feedMax = S.feedMax || 9;
-  const planZien = plans.slice(0, S.feedMax), liveZien = live.slice(0, Math.max(0, S.feedMax - planZien.length));
-  planZien.forEach(p => g.append(tegel(S, p)));
-  if (plans.length && liveZien.length) g.append(mk('div', 'fv-divider', 'Nu live'));
+  // De feed: posts met een datum die nog niet live staan (zonder datum niet), en wat de afgelopen 4 weken live ging.
+  // Toon meer laat telkens 9 oudere live posts zien (studioversie 22)
+  const grens = today(); grens.setDate(grens.getDate() - 28);
+  const metDatum = plans.filter(p => p.date);
+  const recent = live.filter(p => p.liveDate && p.liveDate >= grens).length;
+  S.ouder = S.ouder || 0;
+  const liveZien = live.slice(0, recent + S.ouder);
+  metDatum.forEach(p => g.append(tegel(S, p)));
+  if (metDatum.length && liveZien.length) g.append(mk('div', 'fv-divider', 'Nu live'));
   liveZien.forEach(p => g.append(tegel(S, p)));
-  if (plans.length + live.length > S.feedMax){
+  if (live.length > liveZien.length){
     const meer = mk('button', 'fv-btn fv-toonmeer', 'Toon meer'); meer.type = 'button';
-    meer.addEventListener('click', () => { S.feedMax += 9; tekenGrid(S); });
+    meer.addEventListener('click', () => { S.ouder += 9; tekenGrid(S); });
     g.append(meer);
   }
   if (!plans.length && !live.length){
@@ -6867,12 +6876,12 @@ function afspraakDelen(kopie, teken){
     sp.value = kopie.speciaal || ''; sp.addEventListener('input', () => { kopie.speciaal = sp.value; });
     delen.push(['Komt er iets speciaals aan?', 'Hanna vraagt het je elke maand op Home. Hier pas je het daarna aan.', 'Een lancering, vakantie, workshop of actie die eraan komt. Hanna vraagt het je elke maand op Home en houdt er rekening mee als ze haakjes maakt. Hier pas je het daarna aan.', sp]);
     // Zo plan je: Ik denk mee of Doe maar (studioversie 11)
-    const stand = el('div', {class: 'fv-twee', role: 'group', 'aria-label': 'Zo plan je'});
+    const stand = el('div', {class: 'fv-twee', role: 'group', 'aria-label': 'Zo plan ik'});
     [['mee', 'Ik denk mee'], ['doe', 'Doe maar']].forEach(([id, t]) => {
       const b = el('button', {type: 'button', text: t, 'aria-pressed': String((kopie.stand || 'mee') === id)});
       b.addEventListener('click', () => { kopie.stand = id; teken(); }); stand.append(b);
     });
-    delen.push(['Zo plan je', (kopie.stand || 'mee') === 'doe' ? 'De studio kiest de ideeën en Hanna plant haar haakjes zelf in.' : 'Je kiest zelf welke ideeën erin komen.', 'Ik denk mee: klik je op Maak mijn week klaar of Maak mijn maand klaar, dan kies je eerst zelf welke ideeën erin komen. De haakjes van Hanna kies je op Home. Doe maar: de studio kiest de ideeën zelf en Hanna plant haar haakjes meteen in. Daarna maken Cato, Koen en Daan de posts; jij keurt alleen de complete post goed.', stand]);
+    delen.push(['Zo plan ik', (kopie.stand || 'mee') === 'doe' ? 'De studio kiest de ideeën en Hanna plant haar haakjes zelf in.' : 'Je kiest zelf welke ideeën erin komen.', 'Ik denk mee: klik je op Maak mijn week klaar of Maak mijn maand klaar, dan kies je eerst zelf welke ideeën erin komen. De haakjes van Hanna kies je op Home. Doe maar: de studio kiest de ideeën zelf en Hanna plant haar haakjes meteen in. Daarna maken Cato, Koen en Daan de posts; jij keurt alleen de complete post goed.', stand]);
     // Ik post op: de dagen waarop de studio een post zet (studioversie 11)
     const pd = el('div', {class: 'fv-twee fv-dagen', role: 'group', 'aria-label': 'Ik post op'});
     const nuDagen = postdagenVan(kopie);
@@ -6921,7 +6930,7 @@ function afspraakDelen(kopie, teken){
       el('span', {text: `${FV.fmtShort(FV.parseDay(a.datum))}: ${a.reden}${a.haakje ? ' ("' + a.haakje + '")' : ''}`}),
       knop('', {soort: 'stil klein', icoon: 'weg', label: 'Reden weghalen', klik: () => { kopie.afgewezen = kopie.afgewezen.filter(x => x !== a); teken(); }}))));
     // Eén uitlegregel: de zin over weghalen staat achter de eerste (7 dec 2026)
-    delen.push(['Niet meer zo', 'Waarom je posts weghaalde. Hanna leest dit voordat ze nieuwe haakjes maakt. Haal je in Planning een post weg met een reden, dan komt die hier.', 'Hier staat waarom je posts weghaalde. Haal je in Planning een post weg met een reden, dan komt die hier. Hanna leest dit voordat ze nieuwe haakjes maakt. Met het prullenbakje haal je een reden weg.', al]);
+    delen.push(['Verwijderde posts', 'Waarom je posts weghaalde. Hanna leest dit voordat ze nieuwe haakjes maakt. Haal je in Planning een post weg met een reden, dan komt die hier.', 'Hier staat waarom je posts weghaalde. Haal je in Planning een post weg met een reden, dan komt die hier. Hanna leest dit voordat ze nieuwe haakjes maakt. Met het prullenbakje haal je een reden weg.', al]);
   return delen;
 }
 /* ---------- de afspraken voor de planning ---------- */
@@ -9042,26 +9051,25 @@ CS.registreer({id:'instellingen', naam:'Instellingen', icoon:'instellingen', vol
   // Drie hoofdstukken onder elkaar: Algemeen, Planning en Brandkit (7 dec 2026)
   const hoofdstuk = t => kolom.appendChild(el('h2', {class:'instel-hoofdstuk', text: t}));
   hoofdstuk('Algemeen');
-  // Links Voornaam met Koppelingen eronder, rechts Emailnotificaties (7 dec 2026)
-  const paar = el('div', {class:'instel-paar'});
-  kolom.appendChild(paar);
-  const links = paar.appendChild(el('div', {class:'instel-stapel'}));
-  const studioBlok = tekenStudio(links);
-  tekenNotificaties(paar);
+  // Voornaam | Koppelingen, daaronder Emailnotificaties | Studio (studioversie 22)
+  const paar = kolom.appendChild(el('div', {class:'instel-paar'}));
+  const studioBlok = tekenStudio(paar);
   // koppelingen
   const kInhoud = el('div', {style:{display:'grid', gap:'10px'}});
-  links.appendChild(blok('Koppelingen', 'Content Studio werkt met Notion, Google Drive en Composio. Hier zie je per koppeling of hij werkt. Staat er let op, klik dan op Beheren, of koppel hem in Claude onder Instellingen, Connectors.', [kInhoud], null, null,
+  paar.appendChild(blok('Koppelingen', 'Content Studio werkt met Notion, Google Drive en Composio. Hier zie je per koppeling of hij werkt. Staat er let op, klik dan op Beheren, of koppel hem in Claude onder Instellingen, Connectors.', [kInhoud], null, null,
     knop('Beheren', {icoon:'beheren', soort:'klein', klik: async () => { try{ const p = await CS.gebruik('permissions'); if (p) await p.manage(); else throw 0; }catch(e){ melding('Open het menu Toestemmingen van dit artifact in Claude.', 'fout'); } }})));
   tekenKoppelingen(kInhoud);
-  kolom.appendChild(studioBlok);
+  const paar2 = kolom.appendChild(el('div', {class:'instel-paar'}));
+  tekenNotificaties(paar2);
+  paar2.appendChild(studioBlok);
   hoofdstuk('Planning');
   // De afspraken als blokken; Ik plan en Komt er iets speciaals aan? staan naast elkaar
   const plan = kolom.appendChild(el('div', {class:'instel-planning'}));
   plan.appendChild(el('div', {class:'laden', text:'De afspraken laden'}));
   CS.fv.werkplek.afsprakenIn(blokken => {
     plan.textContent = '';
-    // 3 x 2: Ik plan | Momenten, Zo plan je | Vaste series, Ik post op | Komt er iets speciaals aan? (studioversie 20)
-    plan.append(el('div', {class:'instel-paar'}, blokken[0], blokken[4]), el('div', {class:'instel-paar'}, blokken[2], blokken[5]), el('div', {class:'instel-paar'}, blokken[3], blokken[1]), ...blokken.slice(6));
+    // Ik plan | Zo plan ik, Ik post op | Komt er iets speciaals aan?, daaronder Momenten, Vaste series en Verwijderde posts (studioversie 22)
+    plan.append(el('div', {class:'instel-paar'}, blokken[0], blokken[2]), el('div', {class:'instel-paar'}, blokken[3], blokken[1]), ...blokken.slice(4));
   }, (titel, uitleg, inhoud, opslaan, naastTitel) => naastTitel ? blok(titel, uitleg, [], opslaan, inhoud) : blok(titel, uitleg, [inhoud], opslaan)).catch(e => { plan.textContent = ''; plan.appendChild(el('div', {class:'banner let-op', text: CS.foutTekst(e, 'Notion')})); });
   hoofdstuk('Brandkit');
   tekenHuisstijl(kolom);
@@ -9141,8 +9149,9 @@ function tekenStudio(kolom){
     hex.addEventListener('change', () => { const v = hex.value.trim(); if (!v) delete ui[id]; else if (/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) ui[id] = naarHex(v); pas(); });
     vullers.push(ververs);
     // Zelfde rij als Kleuren: vierkantje, code, zinnetje (7 dec 2026)
+    // Het pijltje (terug naar Standaard) staat direct achter het zinnetje (studioversie 22)
     return el('div', {class:'studio-rij'}, kies, hex,
-      el('span', {class:'zacht-tekst klein-tekst studio-uitleg', text: uitleg}), terug);
+      el('span', {class:'studio-uitlegrij'}, el('span', {class:'zacht-tekst klein-tekst studio-uitleg', text: uitleg}), terug));
   });
   // meteen zien hoe het wordt; Opslaan bewaart het
   pas = () => { CS.pasUIaan(CS.huisstijl(), Object.assign({}, ui)); vullers.forEach(f => f()); };
@@ -9242,7 +9251,8 @@ function tekenHuisstijl(kolom){
   const TEKST = {logo: ['Logo toevoegen', 'Nog geen logo.', 'logo-'], element: ['Element toevoegen', 'Nog geen elementen.', 'element-'], achtergrond: ['Achtergrond toevoegen', 'Nog geen achtergronden.', 'achtergrond-']};
   const beeldBlok = (lijst, soort, toon) => {
     const hoort = toon || (() => true);
-    const vak = el('div', {class:'beelden-rij' + (soort === 'element' ? ' klein' : '')});
+    // Logo's en elementen kleiner in beeld (studioversie 22)
+    const vak = el('div', {class:'beelden-rij' + (soort === 'element' ? ' klein' : soort === 'logo' ? ' middel' : '')});
     const teken = () => {
       vak.innerHTML = '';
       lijst.forEach((x, i) => { if (!hoort(x)) return; vak.appendChild(el('figure', {class:'beeld-kaart', title: x.naam || null},
