@@ -291,7 +291,7 @@ staat in de studio zelf. Skills en taken lezen hem alleen.
 ```
 [één regel uitleg: de studio houdt deze pagina bij]
 ## Ritme
-Ik plan per week. | Ik plan per maand. Hanna maakt op de laatste zondag ...
+Ik plan per week. Hanna maakt elke week ... | Ik plan per maand. Hanna maakt aan het eind van de maand ...
 Stand: Doe maar. Hanna plant de haakjes zelf in en zet de opdracht voor Cato in de Wachtrij.
   (of) Stand: Ik denk mee. Je kiest de haakjes zelf op Home.
 ## Postdagen

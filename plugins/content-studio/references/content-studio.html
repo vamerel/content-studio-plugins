@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="15">
+<meta name="content-studio-versie" content="16">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -6785,7 +6785,7 @@ function afspraakDelen(kopie, teken){
       const b = el('button', {type: 'button', text: t, 'aria-pressed': String(kopie.ritme === id)});
       b.addEventListener('click', () => { kopie.ritme = id; teken(); }); ritme.append(b);
     });
-    delen.push(['Ik plan', kopie.ritme === 'maand' ? 'Hanna maakt op de laatste zondag van de maand de haakjes voor de hele volgende maand.' : 'Hanna maakt elke zondag de haakjes voor de week erna.', 'Hier kies je of je per week of per maand plant. Per week maakt Hanna elke zondag de haakjes voor de week erna. Per maand maakt ze op de laatste zondag van de maand de haakjes voor de hele volgende maand. Je ziet ze daarna in Planning.', ritme]);
+    delen.push(['Ik plan', kopie.ritme === 'maand' ? 'Hanna maakt aan het eind van de maand de haakjes voor de hele volgende maand.' : 'Hanna maakt elke week de haakjes voor de week erna.', 'Hier kies je of je per week of per maand plant. Per week maakt Hanna elke week de haakjes voor de week erna. Per maand maakt ze aan het eind van de maand de haakjes voor de hele volgende maand. Op welke dag dat gebeurt, kies je zelf in je geplande taak. Je ziet ze daarna in Planning.', ritme]);
     // Hanna vraagt het elke maand op Home (studioversie 10); hier pas je het daarna aan
     const sp = el('textarea', {rows: 2, placeholder: 'Een lancering, vakantie, workshop of actie', 'aria-label': 'Komt er iets speciaals aan?'});
     sp.value = kopie.speciaal || ''; sp.addEventListener('input', () => { kopie.speciaal = sp.value; });
@@ -7192,7 +7192,7 @@ W.bewaarNotificaties = async n => {
     return id ? 'Opgeslagen. Je geplande taken lezen het op de pagina van Koen in Notion.' : 'Opgeslagen in de studio. Ik vind Koen niet in je Content Team, dus je taken zien het nog niet.';
   }catch(e){ console.warn(e); return 'Opgeslagen in de studio. Notion bijwerken lukte niet: ' + CS.foutTekst(e, 'Notion'); }
 };
-const kopieRitme = () => P.ritme === 'maand' ? 'Ik plan per maand. Hanna maakt op de laatste zondag van de maand de haakjes voor de hele volgende maand.' : 'Ik plan per week. Hanna maakt elke zondag de haakjes voor de week erna.';
+const kopieRitme = () => P.ritme === 'maand' ? 'Ik plan per maand. Hanna maakt aan het eind van de maand de haakjes voor de hele volgende maand.' : 'Ik plan per week. Hanna maakt elke week de haakjes voor de week erna.';
 
 /* ---------- Zo plan je en postdagen (studioversie 11) ---------- */
 const kopieStand = () => (P.stand || 'mee') === 'doe' ? 'Stand: Doe maar. Hanna plant de haakjes zelf in en zet de opdracht voor Cato in de Wachtrij.' : 'Stand: Ik denk mee. Je kiest de haakjes zelf op Home.';
@@ -7564,7 +7564,7 @@ V.kaart = (opties) => {
     }
     const ta = el('textarea', {rows: v.soort === 'viggo' ? 3 : 2, 'aria-label': 'Je antwoord', placeholder: v.soort === 'viggo' ? 'Vertel het zoals het in je opkomt. Inspreken en plakken mag.' : v.soort === 'speciaal' ? 'Bijvoorbeeld: op 15 januari open ik de inschrijving voor mijn training' : 'Je antwoord'});
     if (v.soort === 'speciaal' && v.huidig) ta.value = v.huidig;
-    const knoppen = el('div', {class: 'vr-knoppen'}, st, later);
+    const knoppen = el('div', {class: 'vr-knoppen'}, st, CS.dicteerKnop(ta), later); // inspreken (studioversie 16)
     if (v.soort === 'viggo'){
       const niets = knop('Deze week niets', {soort: 'klein', klik: async () => { bezig(niets, ' '); staat.viggo = v.vrijdag; await bewaarStaat(); klaar(v); CS.melding('Viggo vraagt het volgende week weer.'); naVolgende(); }});
       const sla = knop('Vertel het Viggo', {soort: 'klein hoofd', klik: async () => {
