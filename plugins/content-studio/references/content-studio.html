@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="27">
+<meta name="content-studio-versie" content="28">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -455,12 +455,13 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-stapel.home-links{grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
 /* Jouw doel: je doel in je eigen woorden en een voortgangsbalk voor deze maand; Je team vraagt eronder vult de rest (studioversie 26) */
 .home-stapel.home-links{grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto}
-.home-vol .home-doelkaart{grid-template-rows:auto auto}
-.home-doel{display:grid;gap:10px}
-.home-doeltekst{margin:0;font-size:15px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.home-doelrij{display:flex;align-items:center;gap:12px}
-.home-doelmeter{flex:1;height:14px}
-.home-doelgetal{font-family:var(--font-kop);font-size:15px;white-space:nowrap}
+.home-vol .home-doelkaart{grid-template-rows:auto minmax(0,1fr)}
+/* Alleen de balk, midden in het blok; eronder klein het startpunt, wat je volgt en je doel (studioversie 28) */
+.home-doel{display:grid;gap:8px;align-content:center}
+.home-doelmeter{height:18px}
+.home-doelschaal{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--zacht);font-variant-numeric:tabular-nums}
+.home-doelschaal>span:first-child,.home-doelschaal>span:last-child{font-weight:700;color:var(--tekst)}
+.home-doelwat{text-align:center}
 .home-doelstand{margin:0;font-size:13px;font-weight:600}
 .home-vol .home-raster>:nth-child(3),.home-vol .home-raster>:nth-child(4){min-height:0}
 .home-kop{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -496,7 +497,8 @@ button.info,.info-houder,.fv-info{display:none!important}
 /* Je team vraagt scrolt niet: de kaart is zo hoog als de vraag, de pagina scrolt als het niet past (studioversie 26) */
 .home-vol .home-raster{grid-template-rows:min-content minmax(min-content,1fr)}
 .home-vol .home-raster>.home-links,.home-vol .home-stapel .home-vragen{min-height:min-content}
-.home-stapel.home-links{grid-template-rows:auto minmax(min-content,1fr)}
+/* Jouw doel krijgt de ruimte die over is, Je team vraagt is zo hoog als de vraag (studioversie 28) */
+.home-stapel.home-links{grid-template-rows:minmax(min-content,1fr) auto}
 .home-vol .home-vragen{overflow:visible}
 .vr-rij{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
 .vr-persoon{display:grid;justify-items:center;gap:4px}
@@ -8296,12 +8298,15 @@ let huidig = null;
 /* ---------- doel ---------- */
 const METRICS = {
   'Nieuwe volgers': {unit:'nieuwe volgers', key:'new_followers', fases:['Unaware', 'Problemaware'], id:'groeien'},
+  // Een totaal aantal volgers, zoals 850 volgers in totaal: de balk loopt van je startpunt naar je doel (studioversie 28)
+  'Volgers totaal': {unit:'volgers', totaal: true, fases:['Unaware', 'Problemaware'], id:'groeien'},
   'Bereik': {unit:'bereikte accounts', key:'reach', fases:['Unaware', 'Problemaware'], id:'groeien'},
   'Weergaven': {unit:'weergaven', key:'views', fases:['Unaware', 'Problemaware'], id:'groeien'},
   'Engagement': {unit:'% engagement', fases:['Problemaware', 'Persoonlijk'], id:'community'},
   'Kliks link in bio': {unit:'kliks op je link in bio', key:'link_clicks', fases:['Solutionaware', 'Productaware', 'Fullyaware'], id:'leads'}
 };
 const WHY = {
+  'Volgers totaal': 'Je wilt groeien naar een totaal aantal volgers. De studio volgt hoeveel volgers je hebt en kijkt extra naar je Unaware- en Problemaware-posts, want die moeten nieuwe mensen binnenhalen.',
   'Nieuwe volgers': 'Je wilt groeien. De studio volgt je nieuwe volgers en kijkt extra naar je Unaware- en Problemaware-posts, want die moeten nieuwe mensen binnenhalen.',
   'Bereik': 'Je wilt meer mensen bereiken. De studio volgt je bereik en kijkt extra naar je Unaware- en Problemaware-posts.',
   'Weergaven': 'Je wilt dat je content vaker gezien wordt. De studio volgt je weergaven en kijkt extra naar je Unaware- en Problemaware-posts.',
@@ -8315,17 +8320,23 @@ function readGoal(text){
     : /klik|link|lead|inschrij|weggever|verkop|verkoop|klant|aanmeld|website|dm/.test(t) ? 'Kliks link in bio'
     : /weergave|views|gezien/.test(t) ? 'Weergaven'
     : /bereik/.test(t) ? 'Bereik'
+    : /volger/.test(t) && /totaal|in total|volgers hebben|naar \d/.test(t) ? 'Volgers totaal'
     : /volger|groei|groeien/.test(t) ? 'Nieuwe volgers' : 'Kliks link in bio';
   const toNum = s => parseFloat(s.replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'));
   const NUM = '(\\d+(?:[.,]\\d+)?)\\s*%?\\s*[a-zà-ÿ ]{0,40}?';
   const perMonth = t.match(new RegExp(NUM + '(?:per|/|in een|elke)\\s*maand')), perWeek = t.match(new RegExp(NUM + '(?:per|/|in een|elke)\\s*week'));
   const first = t.match(/(\d+(?:[.,]\d+)?)/);
-  const num = perMonth ? toNum(perMonth[1]) : perWeek ? toNum(perWeek[1]) * 4 : first ? toNum(first[1]) : NaN;
+  const groot = t.match(/(\d+(?:[.,]\d+)?)\s*(k|duizend)?\s*volgers/);
+  const num = cijfer === 'Volgers totaal' && groot ? toNum(groot[1]) * (groot[2] ? 1000 : 1) : perMonth ? toNum(perMonth[1]) : perWeek ? toNum(perWeek[1]) * 4 : first ? toNum(first[1]) : NaN;
   return {tekst: String(text || ''), cijfer, maanddoel: num > 0 ? num : null, fases: METRICS[cijfer].fases, uitleg: WHY[cijfer]};
 }
 const goal = () => {
   const s = A.doel;
-  if (s && s.tekst === (A.goalText || '') && METRICS[s.cijfer] && (s.maanddoel == null || s.maanddoel > 0)) return s;
+  if (s && s.tekst === (A.goalText || '') && METRICS[s.cijfer] && (s.maanddoel == null || s.maanddoel > 0)){
+    const eigen = s.maanddoel == null ? readGoal(A.goalText || '') : null;
+    if (eigen && eigen.cijfer === 'Volgers totaal' && eigen.maanddoel) return Object.assign(eigen, {start: s.start ?? null});
+    return s;
+  }
   return readGoal(A.goalText || '');
 };
 const metricOf = () => goal().cijfer;
@@ -8333,7 +8344,7 @@ const target = () => goal().maanddoel;
 // Het doel staat in de database als instellingen/doel. De vorm uit de afspraken (doel + maanddoel per doel) blijft erin staan.
 function doelDocument(){
   const g = goal(), id = METRICS[g.cijfer].id;
-  return {doel: id, maanddoel: g.maanddoel != null ? {[id]: g.maanddoel} : {}, tekst: A.goalText || '', cijfer: g.cijfer, getal: g.maanddoel, fases: g.fases, uitleg: g.uitleg, bijgewerkt: new Date().toISOString()};
+  return {doel: id, maanddoel: g.maanddoel != null ? {[id]: g.maanddoel} : {}, tekst: A.goalText || '', cijfer: g.cijfer, getal: g.maanddoel, start: g.start ?? null, fases: g.fases, uitleg: g.uitleg, bijgewerkt: new Date().toISOString()};
 }
 async function bewaarDoel(){
   const doc = doelDocument();
@@ -8347,7 +8358,7 @@ function uitDocument(db){
   if (db.tekst){
     A.goalText = db.tekst;
     const n = db.getal != null ? db.getal : (db.maanddoel && typeof db.maanddoel === 'object' ? db.maanddoel[db.doel] : db.maanddoel);
-    A.doel = METRICS[db.cijfer] ? {tekst: db.tekst, cijfer: db.cijfer, maanddoel: n > 0 ? Number(n) : null, fases: Array.isArray(db.fases) && db.fases.length ? db.fases : METRICS[db.cijfer].fases, uitleg: db.uitleg || WHY[db.cijfer]} : null;
+    A.doel = METRICS[db.cijfer] ? {tekst: db.tekst, cijfer: db.cijfer, maanddoel: n > 0 ? Number(n) : null, start: db.start ?? null, fases: Array.isArray(db.fases) && db.fases.length ? db.fases : METRICS[db.cijfer].fases, uitleg: db.uitleg || WHY[db.cijfer]} : null;
     return true;
   }
   if (db.doel){ // de oudere vorm, uit de keuzeknoppen
@@ -8377,8 +8388,9 @@ async function interpretGoal(text){
       'Een ondernemer beschrijft een doel met Instagram. Zet het om naar wat een dashboard kan meten.\n\n' +
       `Doel: """${text.slice(0, 600)}"""\n\n` +
       `Kies precies één cijfer uit: ${Object.keys(METRICS).map(k => `"${k}"`).join(', ')}. ` +
-      'Kliks link in bio hoort bij leads, inschrijvingen, weggevers, verkoop en websitebezoek. Engagement is een percentage (gangbaar 3 tot 6, sterk boven 6).\n' +
-      'Neem het maanddoel over uit het doel. Staat er een getal per week of per jaar, reken het om naar per maand. Staat er geen getal, geef dan null: bedenk zelf geen getal.\n' +
+      'Kliks link in bio hoort bij leads, inschrijvingen, weggevers, verkoop en websitebezoek. Engagement is een percentage (gangbaar 3 tot 6, sterk boven 6). ' +
+      'Gaat het doel over een totaal aantal volgers (bijvoorbeeld 850 volgers in totaal, of naar 1.000 volgers), kies dan "Volgers totaal" en zet dat totaal als maanddoel.\n' +
+      'Neem anders het maanddoel over uit het doel. Staat er een getal per week of per jaar, reken het om naar per maand. Staat er geen getal, geef dan null: bedenk zelf geen getal.\n' +
       `Kies twee of drie fases uit ${F.map(f => `"${f}"`).join(', ')} die het meest bijdragen aan dit doel.\n` +
       'Schrijf in uitleg één of twee zinnen in de je-vorm, in het Nederlands, zonder gedachtestreepjes: wat de studio volgt en waarom.\n\n' +
       'Antwoord met alleen JSON: {"cijfer": "...", "maanddoel": 40, "fases": ["..."], "uitleg": "..."}',
@@ -8564,12 +8576,18 @@ async function laadRuby(){
 // Je doel staat ook bovenaan Analyses van Ruby, zodat Ruby op zondag hetzelfde doel gebruikt
 async function saveGoalToRuby(text){
   if (CS.staat.demo || !A.ruby || !A.ruby.map) return;
-  const line = text.replace(/\n+/g, ' '), raw = A.ruby.doelRaw;
+  const line = text.replace(/\n+/g, ' ').trim();
   try{
-    await CS.roep('Notion', 'notion-update-page', {page_id: A.ruby.map, command: 'update_content', content_updates: [raw ? {old_str: raw, new_str: line} : {old_str: '## Doel', new_str: '## Doel\n\n' + line}]});
+    // De pagina vers lezen: de doelregel kan intussen veranderd zijn, en wachten op het antwoord van Notion (studioversie 28)
+    const tekst = (await CS.notion.haal(A.ruby.map)).text || '', inhoud = pageText(tekst), raw = parseFolder(tekst).doelRaw;
+    if (raw !== line){
+      if (raw) await CS.roep('Notion', 'notion-update-page', {page_id: A.ruby.map, command: 'update_content', content_updates: [{old_str: raw, new_str: line}], allow_async: false});
+      else if (/(^|\n)## Doel/.test(inhoud)) await CS.roep('Notion', 'notion-update-page', {page_id: A.ruby.map, command: 'update_content', content_updates: [{old_str: '## Doel', new_str: '## Doel\n\n' + line}], allow_async: false});
+      else await CS.roep('Notion', 'notion-update-page', {page_id: A.ruby.map, command: 'insert_content', position: {type: 'start'}, content: '## Doel\n\n' + line, allow_async: false});
+    }
     A.ruby.doel = line; A.ruby.doelRaw = line; store.set('cs:an:ruby', A.ruby);
     A.goalNote = null;
-  }catch(e){ A.goalNote = e && e.code === 'approval_required' ? 'Notion wacht op je toestemming om je doel bij Ruby te zetten.' : 'Je doel staat nog niet bij Ruby in Notion. ' + CS.foutTekst(e, 'Notion'); }
+  }catch(e){ console.warn('Doel bij Ruby zetten lukte niet', e); A.goalNote = e && e.code === 'approval_required' ? 'Notion wacht op je toestemming om je doel bij Ruby te zetten.' : 'Je doel staat nog niet bij Ruby in Notion. ' + CS.foutTekst(e, 'Notion'); }
   if (huidig && actief(huidig)) renderGoal();
 }
 // Afvinken bewaart de studio zelf, per analyse; in Notion verandert er niets
@@ -8706,8 +8724,19 @@ function renderAnalyse(S){
 }
 
 /* ---------- doel en voortgang ---------- */
+const volgersNu = () => { const pr = state.profile; if (pr && pr.followers_count != null) return pr.followers_count; const d = state.days.filter(x => x.followers != null); return d.length ? d[d.length - 1].followers : null; };
+// Startpunt van een totaaldoel: bewaard bij het doel; anders het aantal volgers aan het begin van deze maand (en dan bewaard)
+function volgersStart(){
+  const g = goal();
+  if (g.start != null) return g.start;
+  const d = monthDays(0).filter(x => x.followers != null);
+  const start = d.length ? d[0].followers - (d[0].new_followers || 0) : volgersNu();
+  if (start != null && A.doel && A.doel.tekst === (A.goalText || '')){ A.doel.cijfer = g.cijfer; A.doel.maanddoel = g.maanddoel; A.doel.start = start; bewaarDoel(); }
+  return start;
+}
 function goalValue(back = 0){
   const m = metricOf(), d = monthDays(back);
+  if (METRICS[m].totaal){ if (back === 0) return volgersNu(); const e = d.filter(x => x.followers != null); return e.length ? e[e.length - 1].followers : null; }
   if (!d.length) return null;
   if (m === 'Engagement') return sum(d, 'reach') ? per1000(sum(d, 'interactions'), sum(d, 'reach')) / 10 : null;
   const k = METRICS[m].key;
@@ -8753,7 +8782,18 @@ function doelStand(){
   const isE = metricOf() === 'Engagement', f = x => isE ? nf1.format(x) + '%' : nf.format(Math.round(x)), mn = monthName(0), pace = monthPace();
   const prevTxt = prev != null ? ` In ${monthName(1)}: ${f(prev)}.` : '';
   const unit = METRICS[metricOf()].unit.replace(/^% /, '');
-  const uit = {doel: A.goalText || '', cijfer: metricOf(), waarde: v, maanddoel: t, vol: null, streep: null, kleur: '', toon: 'an-flat', getal: null, regel: '', vorige: prevTxt.trim()};
+  const uit = {doel: A.goalText || '', cijfer: metricOf(), waarde: v, maanddoel: t, vol: null, streep: null, kleur: '', toon: 'an-flat', getal: null, regel: '', vorige: prevTxt.trim(), label: unit, start: 0, eind: t, f};
+  if (METRICS[metricOf()].totaal){
+    uit.vorige = '';
+    if (t == null){ uit.regel = v == null ? 'Zet een getal in je doel, dan zie je hier je voortgang.' : `Je hebt nu ${f(v)} volgers. Zet een getal in je doel, dan zie je hoe ver je bent.`; return uit; }
+    if (v == null){ uit.regel = 'Je voortgang verschijnt zodra je Instagram-cijfers zijn opgehaald.'; return uit; }
+    const s0 = Math.min(volgersStart() ?? v, v, t - 1);
+    uit.start = s0; uit.vol = Math.max(0, Math.min(1, (v - s0) / (t - s0))); uit.getal = `${f(v)} van ${f(t)}`;
+    uit.regel = v >= t ? `Je hebt ${f(v)} volgers. Doel gehaald.` : `Je hebt ${f(v)} volgers, je doel is ${f(t)}. Nog ${f(t - v)} te gaan.`;
+    uit.kort = v >= t ? 'Doel gehaald.' : `Nu ${f(v)}, nog ${f(t - v)} te gaan.`;
+    uit.toon = v >= t ? 'an-up' : 'an-flat'; uit.kleur = v >= t ? 'an-up' : '';
+    return uit;
+  }
   if (t == null){ uit.regel = v == null ? 'Zet een getal in je doel, dan zie je hier je voortgang.' : `${cap(mn)} tot nu toe: ${f(v)} ${unit}. Zet een getal in je doel, dan zie je hoe ver je bent.`; return uit; }
   if (pace.done === 0){ uit.regel = `${cap(mn)} is vandaag begonnen. Morgen zie je hier je eerste stand.`; return uit; }
   if (v == null){ uit.regel = 'Je voortgang verschijnt zodra je Instagram-cijfers zijn opgehaald.'; return uit; }
@@ -8801,7 +8841,7 @@ function renderKpis(){
     ['Opgeslagen + gedeeld', ss(ci), ss(pi), v => nf.format(Math.round(v)) + ' per 1.000', 'Hoe vaak je posts werden opgeslagen of gedeeld, per 1.000 mensen die ze zagen. Dat zijn de sterkste signalen dat je content waarde heeft.'],
     ['Kliks link in bio', D && dC.some(x => x.link_clicks != null) ? sum(dC, 'link_clicks') : null, D ? sum(dP, 'link_clicks') : null, v => nf.format(v), 'Hoe vaak iemand op de link in je profiel tikte. Dit is de stap van kijken naar doen.']
   ];
-  const gm = metricOf(), k = E.kpis; k.textContent = '';
+  const gm = METRICS[metricOf()].totaal ? 'Nieuwe volgers' : metricOf(), k = E.kpis; k.textContent = '';
   items.forEach(([l, c, pv, fmt, expl]) => {
     const box = mk('div', 'an-kpi' + (l === gm ? ' an-focus' : '')); box.append(mk('span', 'an-l', l));
     if (l === gm) box.append(mk('span', 'an-tag', 'Je doel'));
@@ -10126,9 +10166,9 @@ function teamKaart(){
   return kaart('Nieuwe update van je team', lijst);
 }
 
-/* ---------- Jouw doel (studioversie 26) ----------
-   Boven Je team vraagt: je doel in je eigen woorden en een voortgangsbalk voor deze maand, dezelfde
-   stand als Jouw voortgang op Analyses. Vervangt de focuspunten van Ruby; die staan op Analyses. */
+/* ---------- Jouw doel (studioversie 26, alleen de balk in 28) ----------
+   Boven Je team vraagt: een voortgangsbalk van je startpunt naar je doel, dezelfde stand als Jouw
+   voortgang op Analyses. Vervangt de focuspunten van Ruby; die staan op Analyses. */
 let cijfersOnderweg = null;
 function doelKaart(){
   const vak = el('div', {class:'home-doel'}, el('div', {class:'laden', text:'Je doel laden'}));
@@ -10138,15 +10178,16 @@ function doelKaart(){
       vak.appendChild(el('p', {class:'home-leeg', text:'Je hebt nog geen doel. Vul het in op Analyses, dan zie je hier hoe ver je deze maand bent.'}));
       return;
     }
-    vak.appendChild(el('p', {class:'home-doeltekst', text: s.doel}));
-    if (s.vol != null){
-      const balk = el('span', {class: s.kleur}); balk.style.width = Math.round(s.vol * 100) + '%';
-      const streep = s.streep != null ? el('i') : null; if (streep) streep.style.left = `calc(${s.streep * 100}% - 1px)`;
-      vak.appendChild(el('div', {class:'home-doelrij'},
-        el('div', {class:'an-meter home-doelmeter', 'aria-hidden':'true'}, balk, streep),
-        el('b', {class:'home-doelgetal', text: s.getal})));
-    }
-    vak.appendChild(el('p', {class:'home-doelstand ' + s.toon, text: s.kort || s.regel}));
+    // Alleen de balk, met eronder het startpunt, wat je volgt en je doel (studioversie 28)
+    if (s.vol == null){ vak.appendChild(el('p', {class:'home-doelstand an-flat', text: s.regel})); return; }
+    const balk = el('span', {class: s.kleur}); balk.style.width = Math.round(s.vol * 100) + '%';
+    const streep = s.streep != null ? el('i') : null; if (streep) streep.style.left = `calc(${s.streep * 100}% - 1px)`;
+    const meter = el('div', {class:'an-meter home-doelmeter', role:'img', 'aria-label': s.regel, title: s.regel}, balk, streep);
+    vak.appendChild(meter);
+    vak.appendChild(el('div', {class:'home-doelschaal'},
+      el('span', {text: s.f(s.start)}),
+      el('span', {class:'home-doelwat', text: `${s.label}, nu ${s.f(s.waarde)}`}),
+      el('span', {text: s.f(s.eind)})));
   };
   const reken = () => CS.doelStand ? CS.doelStand().then(teken).catch(e => { console.warn(e); teken(null); }) : teken(null);
   reken();

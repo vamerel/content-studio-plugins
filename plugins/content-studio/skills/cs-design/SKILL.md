@@ -87,9 +87,13 @@ geval doe je het stil en ga je daarna door.
    `Content Studio: [link uit het resultaat] · versie [n]`. Bestaat README.md niet, maak hem dan
    aan met alleen die regel.
 4. **Staat hij er met dezelfde versie:** gebruik de link.
-5. **Is de versie in de plugin hoger:** kopieer het bestand opnieuw naar
-   `Content Studio/content-studio.html`, lees de studio eerst met de Artifact-tool (action
-   `read`, `url` de link) en publiceer daarna met `url` de link en `file_path` de kopie. Laat
+5. **Is de versie in de plugin hoger:** lees de studio eerst met de Artifact-tool (action
+   `read`, `url` de link) en zoek daarin de regel `content-studio-versie`. **Is de versie van de
+   live studio even hoog of hoger dan die in de plugin, publiceer dan niets**: de studio is al
+   bijgewerkt, buiten deze plugin om. Zet alleen het versienummer van de live studio in de regel
+   in README.md en ga door. Een oudere studio over een nieuwere heen zetten draait verbeteringen
+   terug. Alleen als de live versie lager is: kopieer het bestand opnieuw naar
+   `Content Studio/content-studio.html` en publiceer met `url` de link en `file_path` de kopie. Laat
    `capabilities` weg, tenzij de lijst in sectie 2 van de afspraak veranderd is (bij een studio
    met versie 14 of lager is dat zo: geef ze dan mee). Zet het nieuwe
    versienummer in de regel. Wat de gebruiker in de studio deed, staat in de database en
