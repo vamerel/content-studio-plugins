@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="22">
+<meta name="content-studio-versie" content="23">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -657,6 +657,14 @@ button.info,.info-houder,.fv-info{display:none!important}
 /* Brandkit ronde 4 (19 nov 2026) */
 .instel-blok{gap:20px}
 .instel-lijf{display:flex;align-items:flex-end;gap:20px}
+/* Ik plan, Zo plan ik en Ik post op: drie even grote blokken; Opslaan naast de knoppen (studioversie 23) */
+.instel-drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.instel-drie>.instel-blok{display:flex;flex-direction:column;gap:14px}
+.instel-drie .instel-lijf{align-items:center;gap:10px;margin-top:auto}
+.instel-drie .fv-twee{flex-wrap:nowrap}
+.instel-drie .fv-dagen{gap:4px}
+.instel-drie .fv-dagen button{min-width:0!important;padding:6px 0;flex:1 1 0}
+@media (max-width: 1100px){.instel-drie{grid-template-columns:minmax(0,1fr)}}
 .instel-inhoud{flex:1;min-width:0;display:grid;gap:12px}
 .instel-lijf .instel-voet{margin:0;flex:none}
 @media (max-width: 700px){.instel-lijf{flex-direction:column;align-items:stretch}}
@@ -9068,12 +9076,15 @@ CS.registreer({id:'instellingen', naam:'Instellingen', icoon:'instellingen', vol
   plan.appendChild(el('div', {class:'laden', text:'De afspraken laden'}));
   CS.fv.werkplek.afsprakenIn(blokken => {
     plan.textContent = '';
-    // Ik plan | Zo plan ik, Ik post op | Komt er iets speciaals aan?, daaronder Momenten, Vaste series en Verwijderde posts (studioversie 22)
-    plan.append(el('div', {class:'instel-paar'}, blokken[0], blokken[2]), el('div', {class:'instel-paar'}, blokken[3], blokken[1]), ...blokken.slice(4));
-  }, (titel, uitleg, inhoud, opslaan, naastTitel) => naastTitel ? blok(titel, uitleg, [], opslaan, inhoud) : blok(titel, uitleg, [inhoud], opslaan)).catch(e => { plan.textContent = ''; plan.appendChild(el('div', {class:'banner let-op', text: CS.foutTekst(e, 'Notion')})); });
+    // Ik plan, Zo plan ik en Ik post op naast elkaar in drie even grote blokken; daaronder Komt er iets speciaals aan?,
+    // Momenten, Vaste series en Verwijderde posts (studioversie 23)
+    plan.append(el('div', {class:'instel-drie'}, blokken[0], blokken[2], blokken[3]), ...blokken.slice(1, 2), ...blokken.slice(4));
+  }, (titel, uitleg, inhoud, opslaan, naastTitel) => naastTitel ? blok(titel, uitleg, [], opslaan, inhoud) : blok(titel, uitleg, [inhoud], opslaan, null, null, KORT_BLOK.includes(titel))).catch(e => { plan.textContent = ''; plan.appendChild(el('div', {class:'banner let-op', text: CS.foutTekst(e, 'Notion')})); });
   hoofdstuk('Brandkit');
   tekenHuisstijl(kolom);
 }});
+// Bij deze blokken staat Opslaan op dezelfde hoogte als de knoppen (studioversie 23)
+const KORT_BLOK = ['Ik plan', 'Zo plan ik', 'Ik post op'];
 /* Kleurrollen van de studio zelf: welke kleur uit de huisstijl de balk, de knoppen en de achtergrond krijgen */
 /* Bij Standaard: de kleur die de studio nu echt gebruikt, zodat het rondje nooit leeg is */
 const huidig = id => {
