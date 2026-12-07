@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="13">
+<meta name="content-studio-versie" content="14">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -436,6 +436,8 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-raster>:nth-child(1){grid-area:week}.home-raster>:nth-child(2){grid-area:cijfers}.home-raster>:nth-child(3){grid-area:links}.home-raster>:nth-child(4){grid-area:rechts}
 .home-vol .home-raster{grid-template-rows:auto minmax(0,1fr)}
 .home-stapel.home-links{grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
+/* Je team vraagt zo hoog als nodig, Uit je contentbrein vult de rest (studioversie 13) */
+.home-stapel.home-links{grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto}
 .home-vol .home-raster>:nth-child(3),.home-vol .home-raster>:nth-child(4){min-height:0}
 .home-kop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .home-vol .home-weekkaart,.home-weekkaart{grid-template-rows:auto auto auto;padding:14px 20px 18px;gap:8px}
@@ -9465,6 +9467,26 @@ function teamKaart(){
   return kaart('Nieuwe update van je team', lijst);
 }
 
+/* ---------- Uit je contentbrein (studioversie 13) ----------
+   Onder Je team vraagt: je ideeën zonder datum. Klik opent het Contentbrein. */
+function breinKaart(){
+  const lijst = el('div', {class:'home-lijst'}, el('div', {class:'laden', text:'Je ideeën laden'}));
+  const W = () => CS.fv && CS.fv.werkplek;
+  const teken = () => {
+    lijst.innerHTML = '';
+    const ideeen = (W() && W().ideeen ? W().ideeen() : []).filter(p => !p.datum);
+    if (!ideeen.length){ lijst.appendChild(el('p', {class:'home-leeg', text:'Je contentbrein is leeg. Zeg in Claude "zet dit in mijn contentbrein", of laat Hanna nieuwe haakjes maken.'})); return; }
+    for (const p of ideeen.slice(0, 5)){
+      const meta = [p.bron ? 'van ' + p.bron : null, p.soort || null, p.pillar || null].filter(Boolean).join(' · ');
+      lijst.appendChild(el('button', {type:'button', class:'home-item', title:'Open je contentbrein', onclick: () => CS.toonScherm('contentbrein')},
+        el('b', {text: p.haakje || '(zonder haakje)'}), meta ? el('span', {text: meta}) : null));
+    }
+    if (ideeen.length > 5) lijst.appendChild(el('p', {class:'home-leeg', text: '+' + (ideeen.length - 5) + ' meer in je contentbrein'}));
+  };
+  Promise.resolve(W() && W().laad ? W().laad() : null).then(() => W() && W().haakjes ? W().haakjes() : null).catch(() => {}).then(teken);
+  return kaartMetKnop('Uit je contentbrein', CS.knop('Naar Contentbrein', {soort:'klein', klik: () => CS.toonScherm('contentbrein')}), lijst);
+}
+
 /* ---------- Cijfers deze week ---------- */
 function cijferKaart(){
   const vak = el('div', {class:'home-cijfers'}, el('div', {class:'laden', text:'Je cijfers laden'}));
@@ -9503,7 +9525,7 @@ CS.registreer({id:'home', naam:'Home', kop:'Studio', icoon:'home', volgorde: 5, 
   // Boven: Content deze week met Cijfers deze week ernaast. Onder twee helften: links Je team vraagt, rechts Te doen.
   // De teamupdates staan op Team (7 dec 2026)
   w.appendChild(el('div', {class:'home-raster'}, dezeWeek(), cijferKaart(),
-    el('div', {class:'home-stapel home-links'}, CS.vragen ? CS.vragen.kaart(opties) : null),
+    el('div', {class:'home-stapel home-links'}, CS.vragen ? CS.vragen.kaart(opties) : null, breinKaart()),
     teDoen()));
 }});
 })();
