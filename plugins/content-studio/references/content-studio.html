@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="39">
+<meta name="content-studio-versie" content="40">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1723,6 +1723,10 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 .vk-datum{font-size:12px;color:var(--fv-muted,#7a766f)}
 .vk-bekijk{font-size:12px}
 .vk-voet{display:flex;justify-content:flex-start}
+
+/* Studioversie 40: de knop Hergebruiken ziet eruit als Bekijk op Instagram */
+.fv-links .fv-dlink{display:inline-flex;align-items:center;gap:4px;height:35px;padding:0 12px;border:1px solid var(--fv-line);border-radius:8px;background:var(--fv-card,#fff);color:var(--fv-ink);font:inherit;font-weight:600;font-size:13px;line-height:normal;white-space:nowrap;cursor:pointer}
+.fv-links .fv-dlink:hover{border-color:var(--fv-muted)}
 
 </style>
 <script>/* Fabric.js 5.3.0, MIT-licentie, http://fabricjs.com */
@@ -6489,7 +6493,7 @@ CS.registreer({id:'feed', naam:'Planning', icoon:'feed', volgorde: 8, toon: (w, 
   if (opties && opties.post && CS.isProefreel(opties.post)) return CS.toonScherm('proefreels', opties);
   return toonPlanning(w, opties, false);
 }});
-CS.registreer({id:'proefreels', naam:'Proefreels', icoon:'proef', volgorde: 9, toon: (w, opties) => toonPlanning(w, opties, true)});
+CS.registreer({id:'proefreels', naam:'Proefreels', icoon:'proef', volgorde: 12, toon: (w, opties) => toonPlanning(w, opties, true)});
 async function toonPlanning(w, opties, proef){
   FV.hideTip();
   const telling = mk('span', 'fv-telling');
@@ -7259,7 +7263,7 @@ function tekenDetail(S){
   // Bekijk op Instagram blijft bovenaan, even groot als de knop Kalender (7 dec 2026)
   // Hergebruiken: een geplaatste post opnieuw, met een nieuw haakje, een iets andere caption en een nieuw design (studioversie 38)
   if (isLive && FV.werkplek && FV.werkplek.hergebruik){
-    const b = mk('button', 'fv-maak'); b.type = 'button'; b.title = 'Gebruik deze post opnieuw: een nieuw haakje, de caption iets aangepast en een nieuw design';
+    const b = mk('button', 'fv-dlink'); b.type = 'button'; b.title = 'Gebruik deze post opnieuw: een nieuw haakje, de caption iets aangepast en een nieuw design';
     b.append(mk('span', 'fv-lang', 'Hergebruiken'), mk('span', 'fv-kort', 'Opnieuw'));
     b.addEventListener('click', () => { FV.hideTip(); FV.werkplek.hergebruik(it, captionTekst); });
     links.append(b);
@@ -8891,7 +8895,7 @@ CS.briefToggle = briefToggle;
 const datumNL = iso => FV.parseDay(iso.slice(0, 10)).toLocaleDateString('nl-NL', {weekday: 'short', day: 'numeric', month: 'short'}).replace('.', '');
 
 // In de kopbalk staat naast het logo Content alleen Brein (studioversie 18)
-CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'brein', volgorde: 15, toon: async w => {
+CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'brein', volgorde: 7, toon: async w => {
   const lijst = el('div', {class: 'cb-lijst'});
   const herlaad = async () => { if (!CS.staat.demo){ try{ await CS.laadPosts(); }catch(e){ console.warn(e); } } teken(); };
   CS.schermKop(w, 'CONTENTBREIN', [
