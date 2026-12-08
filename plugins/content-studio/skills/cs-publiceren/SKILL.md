@@ -627,7 +627,7 @@ Bij **Zelf plaatsen** krijgt elke reel deze stappen:
 Reel (of: Proefreel), morgen om [postmoment]
 Open in Notion
 1. Open de Notion-pagina en kopieer de caption.
-2. De map van je reel staat in Drive, met de omslag (omslag.jpg) en je video als je die erin zette: [link als klikbare tekst "Open de map van je reel"]. Zet ze op je telefoon. Wijst de link naar één JPEG (een oudere reel), noem het dan "Open de reelomslag".
+2. De map van je reel staat in Drive, met de omslag (omslag.jpg) en je video als je die erin zette (staat er een edit van Eline, gebruik dan de nieuwste edit-vN.mp4, niet de -telefoon-kopie): [link als klikbare tekst "Open de map van je reel"]. Zet ze op je telefoon. Wijst de link naar één JPEG (een oudere reel), noem het dan "Open de reelomslag".
 3. Plaats je video in Instagram of Edits.
 4. Voeg de reelomslag toe.
 5. Plak je caption.

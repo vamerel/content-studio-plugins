@@ -25,8 +25,8 @@ Laat de gebruiker niet "akkoord" of "ja" typen.
 
 - **Caption:** de tekst onder de post. Haakje als eerste regel, dan het verhaal, dan de
   afsluiter. Maximaal 2100 tekens inclusief spaties. Dit is de bron voor de slides.
-- **Slidetekst:** wat op de carrousel staat, letterlijk uit de caption. Die verdeling maakt
-  Daan, niet Cato.
+- **Slidetekst:** wat op de carrousel staat, letterlijk uit de caption. Cato verdeelt de tekst
+  over de slides in de designbrief (stap 3e); Daan zet hem op de slides.
 
 ---
 
@@ -42,7 +42,8 @@ Doe dit vóór alles, volgens `references/omgevingscheck.md`:
 4. Map `Content Studio/Goedgekeurde captions`? Anders: `@setup` opnieuw
    draaien, stop.
 
-Het design system heeft Cato niet nodig; dat controleert Daan.
+Het design system is voor Cato niet verplicht; dat controleert Daan. Staan er recepten in
+`Content Studio/Design System/recepten/`, dan gebruikt Cato ze voor de designbrief (stap 3e).
 
 Is alles er, meld dat dan niet. Ga door.
 
@@ -65,7 +66,7 @@ niemand om te vragen. Je volgt dezelfde stappen, met deze verschillen:
 - **Een Let op van Koen bij feiten** wordt een to-do Eigen verhaal: "Check: [de vraag van Koen]".
   De caption blijft staan zoals hij is.
 - **Zonder de map Content Studio** sla je MEMORY.md, Goedgekeurde captions (Fase 0 en 7a) en
-  Fase 8 over.
+  Fase 8 over, en schrijf je in stap 3e de korte brief.
 - Je toont niets. Na stap 7b geef je aan de ochtendtaak terug: gelukt, of lukte niet met de
   reden in één zin.
 
@@ -287,7 +288,8 @@ Niet elk element weegt even zwaar. Bij Unaware draagt Herkenning de post, bij Fu
 Vertrouwen en Actie. Maar alle vier zijn aanwezig, altijd.
 
 **Met een format uit stap 1b:** HVVA blijft de volgorde van de caption. Het Recept van het
-format bepaalt wat de post laat zien: de slides (die verdeelt Daan) of de beats van de reel.
+format bepaalt wat de post laat zien: de slides (die verdeel je in de designbrief, stap 3e) of
+de beats van de reel.
 Zorg dat de caption de inhoud draagt die het recept nodig heeft; vraagt het recept om drie
 stappen, dan staan die drie stappen in de caption. De **captionpatronen** uit Wat werkt
 (bijvoorbeeld een vraag als afsluiter) volg je als ze niet botsen met `## Caption` in
@@ -364,16 +366,164 @@ Per beat één regel, in deze vorm; de studio leest hem zo:
 ## Stap 3e - Designbrief (bij een carrousel, een losse post en een reelomslag)
 
 Zoals de gebruiker vroeger een prompt voor Claude Design kreeg, schrijf je onder de caption de
-**designbrief** voor Daan (het blok Designbrief van Cato). Daan ontwerpt elke slide vrij en volgt deze brief.
+**designbrief** voor Daan (het blok Designbrief van Cato), ook bij een eigen caption van de
+gebruiker. Daan ontwerpt de slides en volgt deze brief. Jij bepaalt wat er op welke slide komt, welke soort slide het is, op welke achtergrond en
+met welke foto, en hoe de post afwijkt van de posts ernaast. Daan bepaalt de compositie, de
+uitsnede en de maten.
 
-- **Slide-indeling** (bij een carrousel): per slide één regel `Slide [n]: [wat erop komt]`, met
-  de tekst letterlijk uit de caption (ingekort tot de kern, nooit nieuwe woorden). Slide 1 is
+**Zijn er recepten?** Kijk of `Content Studio/Design System/recepten/recepten.md` er is. Zo ja,
+lees dat bestand (de slidesoorten met hun richtlijn voor de tekst, de achtergronden, de ritmes en
+het afwisselen), `Content Studio/Design System/fotos.md` en `Content Studio/fotogebruik.md` als
+die er zijn, en schrijf de **uitgebreide brief** hieronder. Zijn er geen recepten, of kun je niet
+bij de map (bijvoorbeeld vanuit de Wachtrij in de cloud), schrijf dan de **korte brief** onderaan
+deze stap. Bij een reel schrijf je altijd de korte brief.
+
+### De uitgebreide brief (carrousel en losse post, met recepten)
+
+Spreekt recepten.md een ander bestand in het design system tegen (design-system.md, CLAUDE.md),
+dan geldt recepten.md.
+
+**1. Kijk naar de posts ernaast.** Zoek in de Content Calendar de carrousels op Publicatiedatum:
+de twee voor deze post en de eerste erna, welke status ze ook hebben. Heeft deze post nog geen
+Publicatiedatum, dan komt hij na de laatste carrousel met een datum: neem de laatste twee
+carrousels met een datum (ook geplande); een volgende is er dan niet. Zoek per buur wat je over
+zijn design weet, in deze volgorde, en stop bij de eerste bron die iets geeft:
+1. het blok Designbrief van Cato op zijn pagina: de regel `Ritme:` en de regel van slide 1;
+2. de regel `Layout:` bij dat haakje in `goedgekeurde-captions.md` en zijn regel in
+   `fotogebruik.md`. Zoek op een paar woorden uit het haakje, niet op de datum: daar staat de
+   maakdatum;
+3. de post zelf, als hij al gepubliceerd is: de map in
+   `Design System/assets/templates/carrousels/` waarvan de naam met zijn Publicatiedatum begint.
+   Bekijk slide 1 en twee tussenslides, en kijk of recepten.md die datum bij een ritme noemt.
+
+Weet je van een buur niets, neem dan de carrousel daarvoor, tot hoogstens vier terug. Stond geen
+van de buren op een textuur, kijk dan voor de kleur terug tot de laatste carrousel die wel op een
+textuur stond, hoogstens vijf terug. Weet je daarna nog niets, kies dan vrij en schrijf bij
+`Afwisseling:` dat er van de posts ernaast niets bekend is.
+
+**Had deze post al een design** (er staat bij dit haakje al een regel `Layout:` of een regel in
+`fotogebruik.md`), dan telt zijn eigen regel niet mee als buur en niet bij de foto's, en houd je
+zijn ritme en foto's aan, tenzij de gebruiker om iets anders vraagt.
+
+**2. Kies het ritme**, uit het hoofdstuk over ritme in recepten.md:
+- wat bij de post past: kijk naar waar de post vooral over gaat. Een persoonlijk verhaal krijgt
+  foto's; uitleg, een klantverhaal en een post met een opsomming of stappen krijgen eerder een
+  textuur;
+- anders dan de buren, volgens het hoofdstuk over afwisselen: een ander ritme dan de vorige
+  carrousel, een andere kleur textuur dan de vorige die op textuur stond, een andere soort cover
+  dan de vorige.
+
+**3. Verdeel de caption over de slides.**
+- De tekst op een slide bestaat uit **letterlijke zinnen uit de caption**, in de volgorde van
+  de caption. Een zin weglaten mag. Herformuleren, samenvatten, inkorten binnen een zin of een
+  woord erbij mag niet. Emoji's blijven op hun plek, ook als opsommingsteken.
+- Slide 1 is de hele eerste regel van de caption. De laatste slide is de afsluiter met de actie.
+- Een opsomming blijft heel op één slide, met de zin die hem aankondigt erbij. Een vraag en het
+  antwoord dat er direct op volgt (één of twee zinnen) blijven bij elkaar. Een alinea splits je
+  alleen op een zinsgrens, en alleen als hij niet past.
+- Houd per slide de richtlijn voor de tekst van die soort aan (de kolom in recepten.md). Tel de
+  tekens met spaties, een emoji als twee; de labels, de sterretjes en de schuine strepen van de
+  brief tellen niet mee. Tot ongeveer tien tekens boven de richtlijn is geen probleem. Past het
+  niet, maak dan een slide erbij; kort niet in.
+- Het aantal slides staat in recepten.md. Staat het er niet: 7 tot 10.
+- Volgt de post een format met een Recept (stap 1b), volg dan dat recept voor wat op welke slide
+  komt.
+
+**Als regels botsen**, geldt deze volgorde: eerst de tekst letterlijk, dan wat heel moet blijven
+(de eerste regel op slide 1, een opsomming op één slide), dan de richtlijn voor de tekst, dan de
+afwisseling met de buren. Dus: een opsomming met lange regels blijft één slide van de soort voor
+een opsomming; past de eerste regel in geen enkele cover, kies dan de cover met de meeste ruimte,
+ook als de vorige carrousel dezelfde soort cover had. Zet in `Notities:` op welke slide de tekst
+langer is dan de richtlijn. Daan lost dat op in het beeld.
+
+**4. Kies per slide de soort**, met de naam uit recepten.md, volgens de kolom Wanneer:
+- een kop alleen als er in de caption een korte zin staat die als kop werkt: een stellige zin,
+  of een aankondiging of vraag waar de rest van de slide op antwoordt. Verzin geen kop en vat
+  een slide niet samen in een kop;
+- een statement voor één korte zin die los staat (een omslag, een conclusie), met hooguit één
+  korte zin eronder. Zo vaak als recepten.md toestaat, nooit twee achter elkaar. Welke maat het
+  statement krijgt, kiest Daan op de lengte;
+- de cover: de soort waar de eerste regel in past, die past bij de foto (waar de persoon staat
+  en waar de ruimte is) en die anders is dan de cover van de vorige carrousel;
+- de afsluiter: de soort die past bij de tekst die overblijft (een vraag, een actie of allebei).
+  Hij mag op een foto of op een textuur, volgens het ritme.
+
+**5. Kies per slide de achtergrond**, volgens het ritme: `groen`, `oranje`, `zwart` (of de
+kleuren die recepten.md noemt) of `foto`. In `Ritme:` staat de kleur van de tussenslides; een
+statement mag op een andere kleur, dat zie je aan zijn eigen regel.
+
+**6. Kies de foto's**, uit `fotos.md`. Per foto staat daar wat erop staat, waar de persoon staat,
+waar ruimte is voor tekst en bij welke onderwerpen hij past.
+- Eerst op onderwerp (de pillar en de toon van het haakje), dan op ruimte: bij veel tekst een
+  foto waarop de persoon klein is of aan de rand staat, bij een cover met de kop boven een foto
+  met ruimte boven.
+- De foto op de cover mag niet voorkomen in de laatste negen regels van `fotogebruik.md`
+  (carrousels en reelomslagen tellen allebei), een foto op een tussenslide of de afsluiter niet
+  in de laatste drie. Zag je bij stap 1 op een gepubliceerde buur een foto die niet in het
+  logboek staat, dan telt die ook. Binnen één post geen foto twee keer, behalve bij een
+  doorlopende foto.
+- Noemt de gebruiker zelf een foto of staat hij in de Briefing van jou, gebruik die.
+- **Beeld dat alleen de gebruiker heeft** (een screenshot van een bericht of review, een eigen
+  foto van dat moment): teken of verzin het niet. Schrijf als achtergrond `eigen beeld
+  ([wat het is])` en maak er een to-do Eigen verhaal van (stap 3d): "Lever aan: [wat], voor
+  slide [n]". In een gesprek zeg je het in één regel bij het tonen.
+- Schrijf de naam en in een paar woorden wat erop staat: `foto foto-02 (staat tegen een muur,
+  kijkt opzij, ruimte boven)`. Zo vindt Daan hem ook in de Bibliotheek foto's. Is er geen
+  `fotos.md`, schrijf dan alleen wat voor foto het moet zijn: `foto (portret, lacht, ruimte
+  boven)`. Dezelfde foto als een eerdere slide: `foto als slide 2`.
+- Daan mag een andere foto nemen als deze er niet is of intussen is gebruikt.
+
+**7. Zet het accent.** Op ongeveer een derde van de slides (cover en afsluiter tellen mee, een
+statement heeft er geen nodig), hooguit één per slide: zet het woord of de zin die moet opvallen
+tussen sterretjes, `*zo*`. Op de afsluiter is dat het woord of de korte zin van de actie. De
+vorm (een gekleurd woord, een markeerbalk, een blokje, vet) kiest Daan.
+
+**De vorm.** Gewone tekst, één regel per slide:
+
+```
+Ritme: [naam van het ritme] · [kleur van de textuur, of -]
+Afwisseling: [één of twee korte zinnen: wat de posts ernaast hebben, en wat jij daarom koos]
+Slide [n] · [soort] · [achtergrond]: [de tekst]
+Notities: [één regel, hoogstens drie korte punten met een puntkomma ertussen; alleen wat Daan anders niet weet]
+```
+
+In de tekst van een slide: ` / ` is een nieuwe regel, ` // ` is een witregel (een nieuwe
+gedachte). Heeft een onderdeel van de soort in recepten.md een eigen naam (kop, handschrift,
+inleiding, ondertekst, blokje, vraag, slotzin), zet die naam er dan voor: `kop: [zin]`,
+`handschrift: [regel]`, `ondertekst: [zin]`. De onderdelen staan in de volgorde waarin je ze
+leest; staat de handschriftregel boven de kop, dan staat hij ook in de brief eerst. De
+handschriftregel is een stuk van de eerste regel van de caption of een korte zin uit de caption,
+letterlijk; past er geen, dan is er geen. Geen fonts en geen maten: die staan in de recepten.
+
+```
+Ritme: textuur met foto aan begin en eind · groen
+Afwisseling: de vorige carrousel stond op één doorlopende foto met de kop vrij op de cover, de volgende staat op oranje. Daarom nu groen, met de kop in een blok.
+Slide 1 · cover-blok · foto foto-02 (staat tegen een muur, kijkt opzij, ruimte boven): kop: Ik ben soms stiekem / handschrift: een beetje jaloers…
+Slide 2 · tekst · groen: Op mensen die *precies weten wat ze willen*. // Die al van jongs af aan die ene passie hebben. / En daar gewoon hun levenswerk van hebben gemaakt.
+Slide 3 · statement · oranje: Ik heb dat niet. // ondertekst: Ik ben eerder een alleskunner.
+Slide 4 · lijst · groen: kop: Dit deed ik allemaal al // 🟢 Boekhouding / 🟢 Klantenservice / 🟢 Websites bouwen
+...
+Slide 8 · afsluiter-foto · foto foto-19 (close-up, lacht breed): Ik ben benieuwd: / Ben jij ook zo'n *alleskunner*? // Of wist jij altijd al precies wat je wilde?
+Notities: persoonlijk en licht van toon; slide 3 is de omslag van het verhaal.
+```
+
+Een **losse post** is één slide: de regels `Ritme:` en `Afwisseling:` laat je weg, en je
+schrijft `Slide 1 · [soort cover] · [achtergrond]: [de eerste regel van de caption]`.
+
+**Controle voor je verder gaat:** staat elke zin op een slide letterlijk in de caption? Heeft
+elke slide een soort die in recepten.md staat? Staat elke opsomming heel op één slide? Is het
+ritme anders dan dat van de vorige carrousel?
+
+### De korte brief (reel, en als er geen recepten zijn)
+
+- **Slide-indeling** (bij een carrousel): per slide één regel `Slide [n]: [de tekst]`, met
+  letterlijke zinnen uit de caption (een zin weglaten mag, nooit nieuwe woorden). Slide 1 is
   het haakje, de laatste de afsluiter met de actie. 5 tot 8 slides, hoogstens 10. Volgt de post
   een format met een Recept, volg dan dat recept. Bij een reel of losse post: één regel
   `Omslag: [de tekst op de omslag]` (hoogstens 40 tekens).
 - **Designnotities:** hoogstens vier korte regels. De sfeer van de post, wat er moet opvallen
   (bijvoorbeeld het woord in de accentkleur), welke soort foto past (de gebruiker aan het werk,
-  een portret, een detail; geen bestandsnaam) en of een slide juist rustig zonder foto moet.
+  een portret, een detail) en of een slide juist rustig zonder foto moet.
 - Geen kleuren, fonts of maten: die haalt Daan uit de huisstijl.
 
 ```
@@ -402,6 +552,8 @@ een to-do op haar to-dolijst in de Content Studio (de pagina **Te doen** onder H
   gebeurde er op die eerste werkdag?". Noem dit bij het tonen in stap 5 in één regel.
 - **Check:** vanuit de Wachtrij wordt een Let op van Koen bij feiten een to-do Eigen verhaal:
   "Check: [de vraag van Koen]".
+- **Beeld aanleveren:** de designbrief vraagt om beeld dat alleen de gebruiker heeft (stap 3e,
+  `eigen beeld`). Een to-do Eigen verhaal: "Lever aan: [wat], voor slide [n]".
 - **Filmen** zet je er niet op: de studio zet een reel op Video zelf op de to-dolijst, met het
   script erbij.
 
@@ -444,6 +596,8 @@ Viggo).
   opnieuw kijken.
 - Hoogstens twee rondes. Daarna toon je de caption met het laatste rapport en de punten die
   nog openstaan.
+- **Veranderde de caption** door Koen, werk dan de designbrief bij: de tekst op de slides is
+  altijd letterlijk gelijk aan de caption zoals hij naar Notion gaat.
 
 Bij een eigen caption van de gebruiker (stap 2) kijkt Koen ook mee, maar je herschrijft niets:
 je toont het rapport en vraagt wat de gebruiker wil.
@@ -462,7 +616,7 @@ haakje af; dit is het nieuwe haakje."
 
 Je vraagt **geen akkoord**: ga direct door naar stap 7. Wil de gebruiker daarna iets anders,
 dan pas je de caption aan, laat je Koen opnieuw kijken bij een inhoudelijke wijziging, en werk je
-de pagina in Notion bij (zolang Daan het design nog niet maakte; staat de post al op Concept of
+de pagina in Notion bij, met de designbrief erbij (zolang Daan het design nog niet maakte; staat de post al op Concept of
 Video, zeg dan in één regel dat Daan de slides opnieuw verdeelt als de gebruiker "@daan, maak
 het design opnieuw" zegt).
 
@@ -652,6 +806,11 @@ Was er weinig feedback: overslaan.
 - Meer dan twee rondes met Koen.
 - Het blok Slidetekst van Daan maken of de slides ontwerpen. Dat doet Daan; Cato geeft hem de
   slide-indeling en de notities in de Designbrief van Cato.
+- In de designbrief een zin herformuleren, inkorten of samenvatten, een kop verzinnen, of een
+  soort slide of ritme noemen dat niet in de recepten staat.
+- In de designbrief hetzelfde ritme, dezelfde kleur of dezelfde soort cover kiezen als de vorige
+  carrousel terwijl er een andere past, of een foto die volgens het logboek pas is gebruikt.
+- De uitgebreide brief schrijven zonder recepten, of fonts en maten in de brief zetten.
 - Een optie bij Soort of Status gebruiken die niet in het live schema staat, of een andere
   status zetten dan Design (of Video bij een reel als Design ontbreekt). Nooit Klaar.
 - Drie varianten leveren waar om één gevraagd is.

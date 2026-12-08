@@ -181,7 +181,7 @@ carrousel. Schrijf altijd de optienaam zoals die in het live schema staat.
 **Compleet** (Klaar naar Gepland): een Publicatiedatum, een Drive-link met slides in het
 linkveld (Design, Drive of Canva; een
 carrousel 2 tot en met 10 JPEG's in de map, een post of story één JPEG, een reel een map met
-omslag.jpg en precies één video), een
+omslag.jpg en één video, of de nieuwste edit-vN.mp4 van Eline), een
 caption in een codeblok en geen regel met `[VUL AAN` in de caption.
 
 **Pillar leidt de skill zelf af** uit het haakje of het gesprek, door het naast de body van de

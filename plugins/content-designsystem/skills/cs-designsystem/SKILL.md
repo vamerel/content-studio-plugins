@@ -36,8 +36,9 @@ niet hoeven: wat Daan voorstelt, moet in één keer lijken op haar eigen posts. 
 als de templates in `huisstijl.json` **gemeten zijn op haar echte posts**: hoe groot de tekst
 is, waar hij staat, en waar de persoon in beeld blijft. Haar echte posts gaan als voorbeeld mee
 in de map; beschrijvingen en regels vullen aan, ze vervangen de voorbeelden nooit. Teken nooit
-zelf slides of onderdelen voor haar: een nabouwsel maakt het resultaat slechter dan haar eigen
-werk.
+zelf losse slides of onderdelen voor haar: een nabouwsel maakt het resultaat slechter dan haar
+eigen werk. De enige uitzondering zijn de recepten uit stap 8b: haar slidesoorten als HTML,
+gemeten op haar echte posts en daarmee vergeleken. Daarmee ontwerpt Daan elke nieuwe carrousel.
 
 De scope is **carrousels en reels** op Instagram. LinkedIn-carrousels alleen als er
 LinkedIn-materiaal is. Geen websites, geen decks, geen mails: daar gaat Content Studio niet
@@ -158,6 +159,12 @@ staan, zodat je ze in stap 8 kunt benoemen in de map. Zeg de gebruiker één kee
 > Ik kijk daar doorheen, maar Daan krijgt ze straks ook als voorbeeld te zien. Beter is de export
 > van Instagram zelf: dezelfde beelden, zonder teller en
 > icoontjes. Vervang ze zodra je die hebt; ik bouw de map dan opnieuw."
+
+### Carrousels in een importmap
+
+Staat er in Business Brand Guidelines ook een map van een import, met daarin weer `carrousels/`
+en `reelomslagen/` (bijvoorbeeld "instagram import 06-12-2026"), tel die posts dan mee en noem
+de map in je inventaris. Je verplaatst niets: je leest ze waar ze staan.
 
 ### Meer dan tien carrousels
 
@@ -578,6 +585,11 @@ Content Studio/Design System/
 │   ├── carrousels.md             layouttypes, slides, cover en CTA, limieten, stijlregels
 │   ├── reels.md                  de reelomslag: formaat, veilige zone, tekstpositie, limiet
 │   └── linkedin.md               [alleen als er LinkedIn-materiaal is]
+├── recepten/
+│   ├── slides.css                de slidesoorten als bouwstenen: maten, fonts, texturen, accenten
+│   ├── recepten.html             van elke slidesoort één voorbeeld, met tekst uit haar posts
+│   ├── recepten.md               voor Daan: welke soort wanneer, ritmes, afwisseling, zelfcontrole
+│   └── fonts/                    de fonts van Google Fonts als bestand
 ├── assets/
 │   └── templates/
 │       ├── README.md             index: dit zijn echte posts, geen nabouwsels
@@ -598,7 +610,8 @@ bestaat. Je **kopieert** ze naar `assets/templates/`, je bouwt ze niet na, je te
 voorbeeldslides en je maakt geen "verbeterde" versie. Daan bouwt op de echte posts; een
 nabouwsel ernaast maakt het resultaat slechter, niet beter. De templates in `huisstijl.json`
 zijn geen nabouwsel: elke maat erin is gemeten op een echte post (stap 3), behalve bij een
-type dat niet in het materiaal voorkomt, en dat zeg je dan.
+type dat niet in het materiaal voorkomt, en dat zeg je dan. Hetzelfde geldt voor de recepten in
+`recepten/` (stap 8b): elke maat is gemeten, en elk voorbeeld leg je naast de echte post.
 
 Hetzelfde geldt voor het logo: kopiëren uit `Brand Guidelines/logo/`, niets aan veranderen,
 geen variant verzinnen die er niet is. Ontbreekt een variant (bijvoorbeeld geen witte versie
@@ -1253,6 +1266,54 @@ controle in stap 9.
 
 ---
 
+## Stap 8b - Recepten: haar slidesoorten als HTML
+
+Met de templates in `huisstijl.json` kan de studio schuiven. Met de recepten kan Daan
+**ontwerpen**: hij schrijft elke carrousel en elke reelomslag als HTML, maakt er afbeeldingen van, bekijkt die en
+verbetert ze. Dat geeft slides die op haar echte posts lijken, met haar foto's, texturen,
+accenten en handschrift. De recepten zijn de bouwstenen daarvoor. De opzet van de drie
+bestanden staat in `references/recepten-opzet.md`; lees die eerst.
+
+**Welke posts.** Bouw de recepten op de posts die de gebruiker in stap 1 koos als haar stijl
+van nu. Is haar stijl in de loop van de tijd veranderd, vraag dan welke periode de norm is en
+bouw alleen daarop. Meng nooit twee stijlen.
+
+**Wat je maakt**, in `Content Studio/Design System/recepten/`:
+
+1. **`slides.css`**: de slide (1080 x 1350), de achtergronden (één klasse per textuur, en de
+   foto met de lagen eroverheen zoals gemeten), de afzender in elke variant die op de posts
+   staat, de tekst op de startlijn, de accenten per achtergrond, en per slidesoort een blok.
+   De slidesoorten zijn de layouttypes uit stap 3, plus wat je verder op haar posts ziet: een
+   cover met de kop in een vlak, een cover met de kop vrij op de foto, een statement, een
+   afsluiter op een foto. Verzin geen soort die niet op de posts staat. Lettergrootte,
+   regelhoogte, startlijn en marges meet je in pixels op de export van 1080 breed.
+   **Ook de reelomslagen** (1080 x 1920): per soort omslag die in `reelomslagen/` staat een
+   blok, met de veilige zone erin. Zie **Reelomslagen** in `references/recepten-opzet.md`. Daan
+   ontwerpt alleen wat een recept heeft, dus zonder dit blok krijgt een reel een omslag uit de
+   templates.
+2. **`fonts/`**: download de fonts die op Google Fonts staan als woff2 (de latin-variant) en
+   verwijs ernaar met `@font-face`. Een font dat daar niet staat, komt uit
+   `assets/templates/lettertypes`.
+3. **`recepten.html`**: van elke slidesoort één voorbeeld, met tekst uit haar eigen posts en
+   een brandfoto uit `assets/templates/brandfotos`. Geen opvultekst.
+4. **`recepten.md`**: voor Daan. Welke soort wanneer, de richtlijn voor de tekst per soort, de
+   achtergronden, de accenten per achtergrond, de afzendervarianten, de ritmes uit stap 3 met
+   de posts waar ze op staan, hoe hij afwisselt met de posts ernaast in de feed, de fotoregels,
+   en de controle die hij op zijn eigen afbeeldingen doet.
+
+**Nakijken, altijd.** Maak van elke voorbeeldslide een afbeelding (zie
+`references/recepten-opzet.md`) en bekijk hem naast de echte post waarop je hem mat. Verbeter
+en maak opnieuw tot de fonts kloppen, de tekst even groot is en op dezelfde hoogte begint, geen
+tekst of vlak over een gezicht staat en alle tekst binnen de slide blijft. Lever geen recept op
+dat je niet als afbeelding hebt gezien. De afbeeldingen zijn werkmateriaal en komen niet in de
+map.
+
+Bestaat `recepten/` al, werk de bestanden dan bij in plaats van ze te vervangen, en zeg wat er
+veranderde. Zet in `README.md` en in `CLAUDE.md` (leesvolgorde) van het design system dat Daan
+voor een nieuw design eerst `recepten/recepten.md` leest.
+
+---
+
 ## Stap 9 - Controleer huisstijl.json
 
 De studio en Daan kunnen niets met een `huisstijl.json` die niet klopt. Controleer hem daarom
@@ -1371,6 +1432,9 @@ Kort, in deze vorm, met de plekken tussen haken ingevuld:
 > [Alleen als er standaardtemplates zijn:] [Stap] komt nog niet in je posts voor. Daarvoor
 > staat er een standaardtemplate in, in jouw fonts, kleuren en marges.
 >
+> Je slidesoorten staan als voorbeeld in Content Studio/Design System/recepten/recepten.html.
+> Open dat bestand om ze te bekijken.
+>
 > Ga nu in Cowork naar @daan. Die zet je huisstijl in je Content Studio, met je kleuren, fonts,
 > logo, achtergronden en templates.
 
@@ -1429,7 +1493,9 @@ staan.
   meer niet.
 - Een limiet naar boven afronden.
 - Een voorbeeldslide of een logo-variant zelf tekenen of nabouwen. Kopiëren wat er is, meer
-  niet.
+  niet. De recepten uit stap 8b zijn de enige uitzondering.
+- Een recept opleveren dat je niet als afbeelding hebt gezien en naast de echte post hebt
+  gelegd, of een recept bouwen op posts uit een stijl die de gebruiker niet meer gebruikt.
 - Een template verzinnen voor een type dat wel in het materiaal staat, in plaats van het te
   meten. Een standaardtemplate alleen voor een type dat er niet is, en dat zeg je erbij.
 - Algemene designregels opleggen die niet uit het materiaal van de gebruiker blijken.
@@ -1456,5 +1522,6 @@ staan.
 
 ## Referentiebestanden
 
-In `references/` naast dit bestand: `memory-regels.md` en `huisstijl-formaat.md` (het formaat
-van `huisstijl.json`, een kopie van de afspraak in de plugin content-studio).
+In `references/` naast dit bestand: `memory-regels.md`, `huisstijl-formaat.md` (het formaat
+van `huisstijl.json`, een kopie van de afspraak in de plugin content-studio) en
+`recepten-opzet.md` (de opzet van de map `recepten/` uit stap 8b).

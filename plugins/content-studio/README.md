@@ -10,7 +10,7 @@ Code een eigen lijst heeft. De cijfers van je posts haalt Ruby, en Content Studi
 Composio uit Instagram; ze staan niet in Notion.
 
 **Content Studio** is een artifact (`references/content-studio.html`, gebouwd uit
-`studio-bron/`) met een menu links en een werkvlak rechts: Design Studio, Feed View, Proefreels,
+`studio-bron/`) met een menu links en een werkvlak rechts: Design Studio, Feed View, Video's, Proefreels,
 Contentbrein, Analyses en Team, en onderaan Instellingen en Vernieuwen. Daan zet hem neer bij de gebruiker en werkt hem
 bij. In de Design Studio maak je carrousels en reelomslagen in je eigen huisstijl; met Klaar
 gaan de slides als JPEG naar Google Drive, komt de link in Notion en gaat de status naar Klaar.
@@ -38,6 +38,17 @@ Publicatiedatum wordt gemaakt. Cato schrijft de caption en Koen controleert (Des
 het design (Concept, "wacht op je akkoord") of bij een reel de reelomslag (Video, jij filmt). De
 gebruiker keurt de complete post goed met Keur goed in Planning of Klaar in de Design Studio
 (Klaar), en Puk plant hem in (Gepland, Live). Tussendoor vraagt niemand om akkoord.
+
+**Video's en Eline.** Eline is de editor van het team. Ze bewerkt reels in Claude Code, met een eigen
+plugin (`eline-plugin`, gebouwd op Reel Kit van Justyn Berkovits, MIT), en werkt niet in de studio.
+Op het scherm **Video's** staan je reels op status Video in vier groepen: Filmen, Bij Eline, Jouw
+notities en Bekijken. Waar een reel staat, leest de studio af aan de bestanden in de map van de
+reel in Drive; er is geen extra status in Notion. Open je een reel, dan zie je links de video
+(origineel en elke versie van Eline) en rechts het storyboard, met per stukje een notitie. Je
+notities gaan als `notities.json` naar de map; daarna Kopieer je de opdracht voor Eline. Is de edit
+goed, dan keur je goed zoals altijd en neemt Puk de nieuwste `edit-vN.mp4`. In Instellingen staat
+het hoofdstuk Reels met je reelstijl en de effecten die Eline mag gebruiken (aan of uit, en je
+motief). De afspraak tussen studio en Eline staat in `references/video-afspraken.md`.
 
 **De geplande taken.** Het team draait op drie taken: de **wekelijkse update** (maandag 7:00,
 `docs/prompt-contentmedewerker.md`, met de mail "Update contentweek [nr]"), de **Ochtendtaak: Puk
@@ -136,10 +147,14 @@ Google Drive/
     │   └── Niet bruikbaar/
     ├── 2. Bibliotheek foto's/     Portret, Aan het werk, Werkplek, Onderweg, Met anderen, Details, Brandfoto's
     ├── 3. Bibliotheek video's/    video's uit de contentinbox, met naam en beschrijving
-    └── 4. Designs en edits/
-        ├── Carrousels/            per post een map met het haakje als naam, met 01.jpg, 02.jpg ...
-        ├── Reels/                 per post een map met het haakje als naam, met omslag.jpg en de video
-        └── Video's/               je reelvideo's; bij Keur goed kies je welke bij de reel hoort
+    ├── 4. Designs en edits/
+    │   ├── Carrousels/            per post een map met het haakje als naam, met 01.jpg, 02.jpg ...
+    │   ├── Reels/                 per post een map met het haakje als naam, met omslag.jpg en de video;
+    │   │                          Eline zet er storyboard/, edit-v1.mp4 en edit-v1-telefoon.mp4 bij,
+    │   │                          de studio notities.json (zie references/video-afspraken.md)
+    │   └── Video's/               je reelvideo's; bij Keur goed kies je welke bij de reel hoort
+    └── 5. Reelstijl/              Eline: stijlbord.jpg, reelstijl.json, effecten.json en effecten/;
+                                   de studio: effecten-keuze.json
 ```
 
 De twee setup-skills draaien in een gewoon gesprek met de map **CLAUDE** gekoppeld. Het
@@ -157,6 +172,7 @@ content-studio/
 ├── references/                    gedeeld door de skills
 │   ├── content-studio.html        het artifact Content Studio (gebouwd, niet met de hand aanpassen)
 │   ├── content-studio-afspraken.md  database, huisstijl.json, Drive-mappen en Notion: de afspraak met de studio
+│   ├── video-afspraken.md         de afspraak tussen het scherm Video's en Eline: bestanden, fasen, opdrachten
 │   ├── notion-schema.md           de databases, naamvarianten, statussen, Fase Persoonlijk, Verhalen
 │   ├── pagina-opbouw.md           de body van een kalenderpagina
 │   ├── koen-aanroepen.md          hoe een skill Koen laat meekijken

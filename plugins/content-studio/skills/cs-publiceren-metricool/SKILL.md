@@ -124,7 +124,8 @@ Aanpassen in een gesprek.
 - **Geen slides maken of aanpassen.** Ontbreken de slides in Drive, dan meldt Puk dat; de
   gebruiker maakt ze in de Design Studio.
 - **Geen video's maken, knippen of bewerken.** De video gaat zoals hij in de map van de reel
-  staat. Ontbreekt hij, dan meldt Puk dat (Video ontbreekt).
+  staat. Ontbreekt hij, dan meldt Puk dat (Video ontbreekt). Bewerken doet Eline, de editor
+  (zie `references/video-afspraken.md`).
 - **Geen tekst aanpassen.** De caption gaat letterlijk zoals hij in Notion staat. Geen
   verbeteringen, geen hashtags erbij, geen emoji's eraf.
 - **Geen opties of properties aanmaken** in Notion. Ontbreekt er een status, dan stop je en
@@ -264,11 +265,14 @@ Doe deze controles in deze volgorde. Faalt er één, dan wordt de post niet inge
    - **Reel** (de link wijst naar een map): zoek in de map de omslag,
      `parentId = '<map-id>' and title contains 'omslag' and mimeType contains 'image/' and trashed = false`,
      en de video, `parentId = '<map-id>' and mimeType contains 'video/' and trashed = false`.
-     Er moet precies één omslag zijn (JPEG of PNG) en precies één video (`video/mp4` of
-     `video/quicktime`). Geen video: de reel wordt niet ingepland, maar krijgt **geen** Fout:
+     Er moet precies één omslag zijn (JPEG of PNG) en één video (`video/mp4` of
+     `video/quicktime`). Staan er edits van Eline in de map (`edit-v1.mp4`, `edit-v2.mp4`, ...),
+     dan is de video de edit met het hoogste nummer, zonder `-telefoon` in de naam (de
+     telefoonkopie is alleen om in de studio te bekijken); de opname en oudere edits laat je
+     liggen. Geen video: de reel wordt niet ingepland, maar krijgt **geen** Fout:
      hij blijft op Gepland en komt onder **Video ontbreekt** (zo pakt de volgende run hem op
-     zodra de video er staat). Twee of meer video's: niet inplannen, onder Aandacht nodig met
-     "Laat één video in de map staan". Een oudere reel met een link naar één JPEG (de
+     zodra de video er staat). Geen edit en twee of meer andere video's: niet inplannen, onder
+     Aandacht nodig met "Laat één video in de map staan". Een oudere reel met een link naar één JPEG (de
      reelomslag) en geen map: niet inplannen, onder Video ontbreekt, met de tip de omslag
      opnieuw op Klaar te zetten in de Design Studio (dan komt er een map).
 2. **Gedeeld met iedereen met de link.** De map (carrousel, reel) of het bestand (post, story) moet
@@ -404,7 +408,8 @@ compleet is:
 
 - een Publicatiedatum;
 - een Drive-link met slides (Controle 1: bij een carrousel 2 tot en met 10 JPEG's in de map,
-  bij een post of story één JPEG, bij een reel een map met omslag.jpg en precies één video);
+  bij een post of story één JPEG, bij een reel een map met omslag.jpg en één video, of de
+  nieuwste edit van Eline);
 - een caption in een codeblok (Controle 3; niet bij een Story);
 - geen regel met `[VUL AAN` in de caption.
 

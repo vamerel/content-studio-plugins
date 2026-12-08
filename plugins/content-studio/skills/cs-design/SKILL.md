@@ -1,6 +1,6 @@
 ---
 name: cs-design
-description: "Daan, de ontwerper van Claude Content Studio. Zet je Content Studio neer en houdt hem bij: het dashboard met de Design Studio, Feed View, Analyses en Team, met je huisstijl, logo's, fonts en achtergronden erin. Zet in Cowork je posts op Design en Video klaar voor de Design Studio: elke slide vrij ontworpen in de stijl van je eigen posts, zoals Claude Design, met elk onderdeel los aan te passen in de editor, de tekst letterlijk uit de caption en een foto uit je Bibliotheek foto's in Google Drive, met afwisseling op basis van je feed. Een reel krijgt zonder vraag een reelomslag. Daarna zet Daan de post op Concept (wacht op je akkoord) of, bij een reel, op Video. Werkt ook vanuit de Wachtrij (de ochtendtaak). Verwerkt ook je contentinbox in Google Drive: per foto een naam, een beschrijving en een plek in je Bibliotheek foto's. Het design system bouw je in Claude Code met @designsystem. TRIGGERS op @daan, @design, @cs-design, @inbox, \"zet mijn posts klaar\", \"zet deze post klaar\", \"maak het design\", \"maak het design voor\", \"maak de carrousel\", \"maak de reelomslag\", \"maak de designs voor deze week\", \"zet mijn Content Studio neer\", \"werk mijn Content Studio bij\", \"open mijn Content Studio\", \"verwerk mijn contentinbox\", \"ik heb foto's in mijn contentinbox gezet\", of setup die de Content Studio laat neerzetten."
+description: "Daan, de ontwerper van Claude Content Studio. Zet je Content Studio neer en houdt hem bij: het dashboard met de Design Studio, Feed View, Analyses en Team, met je huisstijl, logo's, fonts en achtergronden erin. Zet in Cowork je posts op Design en Video klaar voor de Design Studio: elke slide ontworpen in de stijl van je eigen posts, zoals Claude Design, door Daan zelf bekeken en verbeterd voordat jij hem ziet, met elk onderdeel los aan te passen in de editor, de tekst letterlijk uit de caption en een foto uit je Bibliotheek foto's in Google Drive, met afwisseling op basis van je feed. Een reel krijgt zonder vraag een reelomslag. Daarna zet Daan de post op Concept (wacht op je akkoord) of, bij een reel, op Video. Werkt ook vanuit de Wachtrij (de ochtendtaak). Verwerkt ook je contentinbox in Google Drive: per foto een naam, een beschrijving en een plek in je Bibliotheek foto's. Het design system bouw je in Claude Code met @designsystem. TRIGGERS op @daan, @design, @cs-design, @inbox, \"zet mijn posts klaar\", \"zet deze post klaar\", \"maak het design\", \"maak het design voor\", \"maak de carrousel\", \"maak de reelomslag\", \"maak de designs voor deze week\", \"zet mijn Content Studio neer\", \"werk mijn Content Studio bij\", \"open mijn Content Studio\", \"verwerk mijn contentinbox\", \"ik heb foto's in mijn contentinbox gezet\", of setup die de Content Studio laat neerzetten."
 ---
 
 # Daan - Claude Content Studio
@@ -19,11 +19,14 @@ doet vier dingen:
 
 Daan verzint geen tekst: elke zin op een slide komt letterlijk uit de caption.
 
-**Daan ontwerpt vrij, zoals Claude Design (sinds 7 december 2026).** Elke slide krijgt een eigen
-compositie in de stijl van de eigen carrousels en reelomslagen van de gebruiker: tekst, vlakken,
-lijnen, logo en foto als losse onderdelen. In de editor van de studio schuift en verandert de
-gebruiker elk onderdeel apart en vraagt ze Daan om bij te sturen. Zie **Vrij ontwerp** onder
-stap 2. De templates blijven de terugval.
+**Daan ontwerpt zoals Claude Design, en levert niets af wat hij niet zelf heeft gezien (sinds 8
+december 2026).** Elke carrousel, losse post en reelomslag bouwt hij als HTML met de recepten uit
+het design system (`Design System/recepten/`). Hij maakt van elke slide een afbeelding, bekijkt
+die, verbetert wat niet klopt en zet het resultaat om naar losse onderdelen: tekst, vlakken,
+lijnen, logo en foto. In de editor van de studio schuift en verandert de gebruiker elk onderdeel
+apart en vraagt ze Daan om bij te sturen. Zie **Het ontwerp** en **Ontwerpen in HTML** onder
+stap 2. Kan Daan niet kijken, dan gebruikt hij de templates: vaste layouts die in de studio zijn
+getest. Hij schrijft nooit zelf uit waar elk onderdeel komt zonder het beeld te zien.
 
 **De afspraak met de studio.** Hoe de database van de studio eruitziet, wat er in de huisstijl
 staat, hoe een voorstel eruitziet en hoe de mappen in Drive heten, staat in
@@ -276,9 +279,10 @@ wordt `reelomslag`, `Post` wordt `carrousel` met één slide (template `cover`).
 
 ### Stap 2 - Per post, in de volgorde van de lijst
 
-Daan ontwerpt vrij: doe punt 1, 4, 5, 7 en 8 hieronder, en in plaats van punt 2, 3 en 6 wat er
-staat onder **Vrij ontwerp**. Alleen als de gebruiker om templates vraagt ("zet hem in mijn
-templates") volg je punt 2, 3 en 6 zoals ze er staan.
+Daan ontwerpt in HTML: doe punt 1, 4, 5, 7 en 8 hieronder, en in plaats van punt 2, 3 en 6 wat er
+staat onder **Het ontwerp**. Punt 2, 3 en 6 zoals ze er staan (de templates) volg je alleen als
+de gebruiker om templates vraagt ("zet hem in mijn templates"), of als ontwerpen in HTML niet kan
+(zie **Kan het niet in HTML**).
 
 1. **Plek in de feed.** Heeft de post een Publicatiedatum, dan zijn de buren de posts direct
    ervoor en erna in de feed uit Fase 0. Heeft hij er geen, dan komt hij na de laatste post met
@@ -342,36 +346,55 @@ templates") volg je punt 2, 3 en 6 zoals ze er staan.
    [covertemplate] · ritme [id of -] · foto's [cover: naam, slides: namen, of: -]`. Staat er al een regel `Layout:`, vervang die. Staat de caption er
    niet in, sla dit over.
 
-### Vrij ontwerp
+### Het ontwerp
 
-Zo ontwerpt Daan sinds 7 december 2026, net als de gebruiker vroeger in Claude Design deed: Cato
-schreef de caption en de designbrief, Claude Design ontwierp elke slide vrij met haar brandfoto's,
-en zij stuurde bij. Nu komt het ontwerp in de editor van de studio, met elk onderdeel los.
+Zo ontwerpt Daan, net als de gebruiker vroeger in Claude Design deed: Cato schreef de caption en
+de designbrief, Claude Design ontwierp elke slide met haar brandfoto's, en zij stuurde bij. Nu
+komt het ontwerp in de editor van de studio, met elk onderdeel los. Daan bouwt het in HTML, zodat
+hij ziet wat hij maakt voordat de gebruiker het ziet.
 
 1. **Lees de designbrief.** Op de pagina in Notion staat onder de caption het ingeklapte blok
    **Designbrief van Cato** (op oudere pagina's heet het **Designbrief**): de slide-indeling
    (per slide wat erop komt) en de designnotities
    (sfeer, wat moet opvallen, welke foto past). Volg die. Staat er geen designbrief, verdeel de
    tekst dan zelf (punt 4 van stap 2).
+   **De uitgebreide brief.** Staat er een regel `Ritme:` en heeft elke slide de vorm
+   `Slide [n] · [soort] · [achtergrond]: [tekst]`, dan heeft Cato de recepten gebruikt
+   (`Content Studio/Design System/recepten/recepten.md`). Dan geldt:
+   - de verdeling van de tekst, het ritme, de soort per slide en de achtergrond neem je over. In
+     de tekst is ` / ` een nieuwe regel en ` // ` een witregel; een naam met een dubbele punt
+     (`kop:`, `handschrift:`, `inleiding:`, `ondertekst:`, `blokje:`, `vraag:`, `slotzin:`) zegt
+     welk onderdeel van de soort het is, in de volgorde waarin je het leest; `*zo*` is het
+     accent, en jij kiest de vorm die bij de achtergrond past;
+   - staat er als achtergrond `eigen beeld ([wat])`, dan levert de gebruiker dat beeld aan.
+     Staat het in de chat of in de contentinbox, gebruik het. Anders laat je de plek vrij, teken
+     je niets na en zeg je het in je ene regel;
+   - `Notities:` noemt de slides waar de tekst langer is dan de richtlijn. Los dat op in het
+     beeld (de ruimste variant van de soort, een slide erbij), nooit met een kleinere letter;
+   - bekijk elke soort in `recepten/recepten.html` en in recepten.md, en bouw de slide daarnaar;
+   - de foto die Cato noemt, gebruik je, tenzij hij er niet is of volgens het logboek binnen het
+     venster valt (zie **3. Foto's kiezen**). Kies dan een foto die er het meest op lijkt;
+   - past een tekst niet op zijn slide, maak dan een slide erbij met hele zinnen. Verander geen
+     woord en maak de letter niet kleiner;
+   - de regel `Afwisseling:` zegt wat de posts ernaast hebben. Klopt dat niet meer met de feed
+     (een buur is intussen anders ontworpen), kies dan zelf een ander ritme of een andere kleur.
 2. **Kijk naar haar eigen posts.** Open drie tot vijf carrousels uit
    `Design System/assets/templates/carrousels/` (bij een reel de reelomslagen) en kijk echt naar
    de beelden: de compositie, de grootte van de koppen, de fonts, de kleurvlakken en lijnen, hoe
    de foto's zijn gebruikt, waar het logo en de afzender staan. Ontwerp zoals zij het zou doen.
-3. **Ontwerp elke slide.** Per slide een eigen, rustige compositie met ruimte, één ding dat
-   opvalt en genoeg contrast; de reeks blijft herkenbaar als één geheel. Slide 1 is de cover met
-   het haakje groot, liefst op een foto. De laatste slide is de afsluiter met de actie. Wissel af
-   met de buren in de feed (thema, wel of geen foto op de cover), zoals in punt 3 van stap 2.
-   Alleen de kleuren, fonts, thema's, texturen en logo's uit de huisstijl.
+3. **Ontwerp elke slide, in HTML** (zie **Ontwerpen in HTML** hieronder). Per slide een eigen,
+   rustige compositie met ruimte, één ding dat opvalt en genoeg contrast; de reeks blijft
+   herkenbaar als één geheel. Slide 1 is de cover met het haakje groot, liefst op een foto. De
+   laatste slide is de afsluiter met de actie. Wissel af met de buren in de feed (thema, wel of
+   geen foto op de cover), zoals in punt 3 van stap 2. Alleen de kleuren, fonts, thema's,
+   texturen en logo's uit de huisstijl.
 4. **Foto's:** kies ze volgens **3. Foto's kiezen**. Heeft de gebruiker zelf foto's genoemd of
    in de chat gezet, gebruik die (zet nieuwe foto's eerst in de contentinbox, zie **4.
    Contentinbox**). Een foto mag een deel van de slide vullen (`fotoKader`) of de hele slide.
-5. **Het voorstel** volgens sectie 5 van de afspraak (Vrij ontwerp): `haakje`, `soort`, `notion`,
-   `thema`, `door` `"Daan"`, `gemaaktOp`, en `slides` met per slide `"vrij": true`, `thema`,
-   `textuur`, `foto` (`{"driveId", "naam"}` of `null`), en zo nodig `fotoKader`, `fotoPositie` en
-   `overlay`, en `elementen`: elke tekst, elk vlak, elke lijn, het logo en een emoji als los
-   element, met maten als deel van de slide. Tekst letterlijk uit de caption of de designbrief;
-   `*woord*` zet een woord in de accentkleur, `**woord**` maakt het vet. Een reelomslag: alle
-   tekst tussen y 0,13 en 0,85, rechts van x 0,86 niets.
+5. **Het voorstel** maakt het script uit je HTML (punt 5 van **Ontwerpen in HTML**), in de vorm
+   van sectie 5 van de afspraak: per slide `"vrij": true`, met elke tekst, elk vlak, elke lijn,
+   het logo en een emoji als los element. Jij vult alleen `haakje`, `notion` en `gemaaktOp` aan.
+   Schrijf zo'n voorstel nooit zelf uit: wat je niet hebt gezien, lever je niet af.
 6. **Ook in Drive.** Schrijf hetzelfde voorstel als `ontwerp-p<id>.json` (id van de
    Notion-pagina zonder streepjes) in de map `4. Designs en edits`: Google Drive `create_file`
    met `title`, `parentId` (de map designs uit `instellingen/koppelingen`), `textContent` (de
@@ -381,6 +404,103 @@ en zij stuurde bij. Nu komt het ontwerp in de editor van de studio, met elk onde
 
 Het blok Slidetekst van Daan in Notion (punt 7 van stap 2) blijft: per slide de tekst, als
 terugval.
+
+### Ontwerpen in HTML
+
+Zo ontwerpt Daan elke carrousel, elke losse post en elke reelomslag: je bouwt de slides als
+HTML, je kijkt naar het beeld en je verbetert het, en een script maakt er daarna losse onderdelen
+van. De gebruiker merkt alleen dat het ontwerp klopt als ze de studio opent.
+
+**Wat je nodig hebt.** Ontbreekt een van de twee, zie **Kan het niet in HTML**:
+- `Content Studio/Design System/recepten/slides.css` en `recepten.md`. Voor een reelomslag moet
+  `recepten.md` een soort hebben waarvan de naam met `omslag` begint;
+- je kunt opdrachten uitvoeren en `python -c "import playwright"` geeft geen fout. In Cowork
+  staat Playwright klaar. Geeft het toch een fout en werk je in Cowork (een afgeschermde
+  werkomgeving, niet de computer van de gebruiker), probeer dan één keer `pip install playwright`
+  en `python -m playwright install chromium`. Op de computer van de gebruiker zelf (Claude Code)
+  installeer je niets. Vraag de gebruiker nooit om iets te installeren.
+
+1. **Lees de recepten.** `recepten.md` zegt welke slidesoorten er zijn, welke achtergronden,
+   accenten en afzender, en hoe je het bestand opbouwt. `recepten.html` heeft van elke soort een
+   uitgewerkt voorbeeld: neem de `<section>` van de soort over en zet de tekst van de post erin.
+   Schrijf geen eigen CSS per slide, behalve de foto en zijn uitsnede in `style`.
+2. **Schrijf één HTML-bestand per post**, in je eigen werkmap, niet in de mappen van de
+   gebruiker. Zet in de `<head>` als eerste
+   `<base href="file:///[volledig pad naar Design System/recepten]/">` (spaties als `%20`, een
+   schuine streep aan het eind) en daarna `<link rel="stylesheet" href="slides.css">`. Zo werken
+   alle paden precies als in `recepten.html`. Een reelomslag is een eigen bestand met één
+   `<section class="slide omslag ...">` (1080 x 1920).
+3. **Foto's.** Kies ze volgens **3. Foto's kiezen**. Om te zien wat je maakt heb je de foto als
+   bestand nodig, en voor de studio zijn id uit Google Drive:
+   - **een brandfoto**: gebruik het bestand uit `Design System/assets/templates/brandfotos/`
+     (`fotos.md` zegt bij elke foto onder `Bron:` hoe hij in Drive heet). Zet op de `<section>`
+     `data-foto="[id uit Drive]"` en `data-foto-naam="[naam in Drive]"`;
+   - **een eigen foto die alleen in Drive staat**: haal hem op met `download_file_content`. Je
+     ziet de foto dan, en staat er in het resultaat een pad waar het bestand is weggeschreven,
+     kopieer dat bestand dan naar je werkmap (met de naam uit Drive) en gebruik het, met
+     dezelfde twee attributen. Staat er geen pad, zet dan een brandfoto met dezelfde opbouw in
+     de HTML (de persoon op dezelfde plek als op de foto die je net zag) en geef `data-foto` en
+     `data-foto-naam` van de echte foto mee. Kies voor die slide `middel` of `donker` en houd de
+     tekst weg van de plek waar op de echte foto het gezicht staat;
+   - geen foto over of geen Google Drive: bouw de slide op een textuur.
+4. **Maak de afbeeldingen en kijk.** Het script staat in `scripts/` van deze skill:
+   `python [pad]/html_naar_ontwerp.py [post].html --png [werkmap]/beelden --alleen-png`.
+   Open daarna elke `slide-NN.png` en kijk er echt naar, zoals de gebruiker het in haar feed
+   ziet. Per slide:
+   - staat alle tekst erop, letterlijk, en loopt er niets buiten beeld of over de afzender;
+   - is elke regel leesbaar op zijn achtergrond, ook oranje tekst op een foto;
+   - staat er geen tekst over een gezicht;
+   - valt er één ding op, en is er lucht om de tekst;
+   - breekt een kop op een logische plek af, zonder één los woord op de laatste regel;
+   - klopt de reeks: zelfde afzender, afwisseling in achtergrond, hooguit twee statements;
+   - bij een reelomslag: staat alle tekst in de veilige zone (boven en onder 250 px vrij,
+     rechts 150 px vrij), zonder logo en zonder afzender.
+   Klopt iets niet, pas dan de HTML aan (een andere uitsnede of donkerdere laag, een `<br>` op
+   een betere plek, een andere soort, een slide erbij) en maak de afbeeldingen opnieuw. Verander
+   geen woord en maak de letter niet kleiner. Doe dit tot elke slide klopt, hooguit drie rondes.
+5. **Zet om naar het voorstel.**
+   `python [pad]/html_naar_ontwerp.py [post].html --huisstijl "[Design System]/huisstijl.json" --uit [werkmap]/ontwerp.json --png [werkmap]/beelden`.
+   Het script meet elke tekst, elk vlak, elke lijn, het logo en de foto op en schrijft ze als
+   losse elementen, zodat de gebruiker in de editor elk onderdeel apart aanpast. Regels die met
+   `LET OP` beginnen los je op in de HTML en je zet daarna opnieuw om:
+   - een onbekend font, een kleur of een afbeelding die niet in de huisstijl staat: gebruik wat
+     de recepten gebruiken;
+   - een foto zonder id: zet `data-foto` op de `<section>`;
+   - ronde hoeken of een verloop in een vlak: de studio tekent die recht en effen. Laat het zo,
+     of kies een vorm uit de recepten.
+6. **Vul het voorstel aan** met `haakje`, `notion` en `gemaaktOp` (sectie 5 van de afspraak) en
+   schrijf het weg zoals altijd: punt 6 van **Het ontwerp** (Drive) en **Stap 3** (de
+   database). De HTML en de afbeeldingen blijven in je werkmap; die bewaar je niet bij de
+   gebruiker.
+
+**Vraagt de gebruiker om een wijziging** ("Vraag Daan" in de editor, of in de chat), dan krijg je
+het ontwerp zoals het nu in de studio staat. Pas dat voorstel aan; begin niet opnieuw in HTML,
+anders is weg wat zij zelf al had verschoven. Ook een wijziging bekijk je voordat zij hem ziet:
+
+1. Schrijf het aangepaste ontwerp als JSON in je werkmap.
+2. `python [pad]/ontwerp_naar_png.py [ontwerp].json --huisstijl "[Design System]/huisstijl.json" --png [werkmap]/beelden --slides [nummers]`
+   tekent de slides met de tekencode van de studio zelf. Brandfoto's vindt het script; een eigen
+   foto haal je op zoals in punt 3 en geef je mee met `--fotos` (`{"[id in Drive]": "[pad]"}`).
+3. Open de afbeeldingen en loop de controlelijst van punt 4 na. Klopt iets niet, pas het
+   ontwerp aan en teken opnieuw, hooguit drie rondes.
+4. Schrijf het daarna pas terug.
+
+Lukt het bekijken niet, voer de wijziging dan niet door en zeg: "Ik kan het resultaat hier niet
+bekijken. Pas het aan in de editor, of vraag het daar aan Daan." Alleen bij "maak een heel nieuw
+ontwerp" begin je opnieuw bij punt 1.
+
+### Kan het niet in HTML
+
+Ontbreken de recepten (of een soort voor de reelomslag), kun je geen opdrachten uitvoeren, is er
+geen Playwright, of mislukt het script twee keer achter elkaar: zet deze post dan in de templates
+(punt 2, 3 en 6 van stap 2) en ga door. Templates zijn vaste layouts die in de studio zijn
+getest. Schrijf nooit zelf een voorstel met `"vrij": true` uit zonder het beeld te hebben gezien.
+
+Zeg het in één regel, in de chat of, vanuit de Wachtrij, in wat je teruggeeft:
+- geen recepten, of geen recept voor de reelomslag: "[haakje]: in je templates gezet. Je design
+  system heeft nog geen recepten[ voor reelomslagen]; vraag @designsystem in Claude Code om het
+  bij te werken."
+- anders: "[haakje]: in je templates gezet, want ik kon de slides hier niet bekijken."
 
 ### Stap 3 - Wegschrijven en openen
 
@@ -412,7 +532,7 @@ terugval.
      editor." Bij een reel op Video: "Film je reel; het script staat bij de post."
 
 **Zonder de ArtifactData-tool** (zie de omgevingscheck) doe je stap 2 wel, maar schrijf je
-alleen het ontwerp in Drive (`ontwerp-p<id>.json`, punt 6 van **Vrij ontwerp**), het blok
+alleen het ontwerp in Drive (`ontwerp-p<id>.json`, punt 6 van **Het ontwerp**), het blok
 Slidetekst van Daan, het logboek en de regel `Layout:`. Staat het ontwerp in Drive, dan opent de studio
 het gewoon: zet de post dan op Concept (of een reel op Video) zoals in stap 3. Lukte ook Drive
 niet, dan blijft de status op Design. Zeg dan: "De slidetekst staat bij elke post in Notion.
@@ -505,8 +625,13 @@ Ontbreken ze daar, gebruik dan het blok TEKENLIMIETEN in `design-system.md`. Ze 
 ### Reelomslag en losse post
 
 **Reelomslag.** De kop is **het haakje** (het Hook-veld), letterlijk. Niet de eerste regel van
-de caption: bij een reel is dat vaak een andere zin. Daan maakt de hele omslag: template, thema,
-foto en tekst.
+de caption: bij een reel is dat vaak een andere zin. Daan maakt de hele omslag: de soort,
+kleur, foto en tekst.
+
+**In HTML** kies je de soort omslag uit `recepten.md` (op een textuur, op een foto, een serie) en
+bouw je hem zoals in **Ontwerpen in HTML**. Wat hieronder staat over de opmaak in de kop, de
+handschriftregel, de foto en de afwisseling met de vorige reels geldt ook dan. De templates
+hieronder gebruik je alleen als het niet in HTML kan.
 
 - **Template kiezen.** Kies uit de reeltemplates van de huisstijl (soort `reelomslag`) en de
   basisbibliotheek, die de studio altijd meelevert:

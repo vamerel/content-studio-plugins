@@ -63,7 +63,12 @@ en zonder label bovenaan, zodat hij met één klik te kopiëren is.
 - **Designbrief van Cato:** de opvolger van de prompt voor Claude Design. Per slide één regel
   `Slide [n]: [tekst]` (bij een reel `Omslag: [tekst]`), daarna een regel `Notities:` met de sfeer,
   wat moet opvallen en welke soort foto past. Daan ontwerpt daarmee vrij, in Cowork en in de
-  studio.
+  studio. Heeft de gebruiker recepten in het design system (`Design System/recepten/`), dan is de
+  brief uitgebreid: bovenaan `Ritme: [ritme] · [kleur]` en `Afwisseling: [wat de posts ernaast
+  hebben en wat Cato daarom koos]`, en per slide `Slide [n] · [soort] · [achtergrond]: [tekst]`.
+  De achtergrond is een kleur, `foto [naam] ([wat erop staat])` of `eigen beeld ([wat])`. In de
+  tekst is ` / ` een nieuwe regel en ` // ` een witregel, een naam met een dubbele punt (`kop:`,
+  `handschrift:`, `ondertekst:`) markeert een onderdeel van de soort, `*zo*` is het accent.
 - **Slidetekst van Daan:** per slide één regel `Slide [n] · [layouttype]: [tekst]`. Terugval voor
   het voorstel van Daan in de Design Studio; Daan gebruikt het als hij het design opnieuw maakt.
 - **Rapport van Koen:** het laatste rapport, één regel per check en de uitslag.

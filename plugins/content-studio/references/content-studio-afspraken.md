@@ -172,7 +172,7 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
 - **Voorbeelden en ontwerpregels (7 dec 2026, optioneel):** `voorbeelden` is een lijst met
   hoogstens 9 beelden van de eigen posts van de gebruiker, als asset in de studio:
   `{"soort": "carrousel" | "reelomslag", "naam": "<map>/<bestand>", "asset": "<url>"}`. Daan in de
-  studio stuurt ze mee als voorbeeld als hij vrij ontwerpt. `ontwerpregels` is een korte tekst
+  studio stuurt ze mee als voorbeeld als Daan in de studio ontwerpt. `ontwerpregels` is een korte tekst
   (hoogstens 1200 tekens) over hoe de gebruiker ontwerpt: koppen, fonts, logo, foto's, vlakken.
 - **Ritmes (3 dec 2026, optioneel):** `ritmes` is een lijst met hoe de gebruiker de tussenslides
   van een carrousel opbouwt, uit haar eigen posts:
@@ -216,10 +216,12 @@ database (`huisstijl/basis`). Alle maten zijn een deel van de breedte of hoogte 
 of veranderde, per vak-id. Daan schrijft nooit `aanpassingen` (bij een vrije slide schrijft hij
 `fotoKader`; zie hieronder).
 
-### Vrij ontwerp (7 dec 2026)
+### Een ontwerp met losse onderdelen (7 dec 2026)
 
-Daan ontwerpt een slide ook vrij, zoals Claude Design: geen template met vaste vakken, maar alles
-als los element. Zo'n slide heeft `"vrij": true` (of al `"template": "basis-vrij"`):
+Daan ontwerpt een slide zoals Claude Design: geen template met vaste vakken, maar alles als los
+element. Zo'n slide heeft `"vrij": true` (of al `"template": "basis-vrij"`). `vrij` zegt alleen
+dat de slide geen vaste vakken heeft. Het zegt niet hoe hij gemaakt is: Daan levert geen slide af
+die hij niet zelf heeft gezien (zie **Eerst kijken** hieronder).
 
 ```json
 {"vrij": true, "thema": "donker", "textuur": "achtergrond-groen-1",
@@ -237,16 +239,40 @@ als los element. Zo'n slide heeft `"vrij": true` (of al `"template": "basis-vrij
 
 - `foto` is `null` als er geen foto op de slide staat. `fotoKader` is waar de foto staat (weglaten:
   de hele slide), `fotoPositie` welk deel van de foto je ziet, `overlay` verdonkert de foto.
+- **Een overlay met verloop (8 dec 2026):** `"overlay": {"kleur": "zwart", "donkerte": 0.75,
+  "verloop": {"hoek": 180}}` maakt alleen één kant donker, zodat de persoon licht blijft. `hoek`
+  werkt als in CSS: 180 is donker naar onder, 0 naar boven, 90 naar rechts, 270 naar links.
+  `donkerte` is dan het donkerste punt en mag tot 1. Optioneel `stops`: een lijst
+  `[[plek, sterkte], ...]` (beide 0 tot 1, plek oplopend) voor een eigen verloop; zonder `stops`
+  gebruikt de studio zijn eigen verloop. In de editor kiest de gebruiker Egaal, Donker onder,
+  boven, links of rechts.
 - `textuur` is een id uit `achtergronden` of `null`. `thema` een id uit `themas`.
-- `elementen` zoals hieronder bij Elementen, in tekenvolgorde. Een tekstelement kent ook
-  `gewicht`, `regelafstand`, `letterafstand`, `hoofdletters`, `hoek` en `dekking`; `*woord*` is de
-  accentkleur, `**woord**` vet. `kleur` is een themarol (`achtergrond`, `kop`, `tekst`, `accent`)
-  of een kleur-id.
+- `elementen` zoals hieronder bij Elementen, in tekenvolgorde, hoogstens 60 per slide. Een
+  tekstelement kent ook `gewicht`, `regelafstand`, `letterafstand`, `hoofdletters`, `hoek` en
+  `dekking`; `*woord*` is de accentkleur, `**woord**` vet, `==een zin==` een markeerbalk achter
+  die woorden (in `markeerKleur`, een kleur-id of rol; zonder dat veld de accentkleur). `kleur`
+  is een themarol (`achtergrond`, `kop`, `tekst`, `accent`) of een kleur-id.
+- Een `vorm` kan `"textuur": "<id uit achtergronden>"` hebben: het vlak is dan gevuld met die
+  textuur in plaats van een effen kleur. Een `lijn` of `vorm` mag 1 px dun zijn.
+- **Uit HTML (8 dec 2026):** Daan bouwt de slides als HTML met de recepten van het design system
+  (`Design System/recepten/`), ook een reelomslag, en `skills/cs-design/scripts/html_naar_ontwerp.py`
+  zet ze om naar precies deze vorm. De HTML zelf komt niet in de studio en niet in de database.
 - De studio zet zo'n slide op het template `basis-vrij` (`basis-vrij-reel` bij een reelomslag):
   alleen een fotovak over de hele slide. `fotoKader` wordt `aanpassingen.foto`; zonder foto wordt
   het `{"weg": true}`. Dat template staat niet in de templatekeuzes van de editor.
-- De studio ontwerpt zelf ook vrij als hij in Claude opent (Maak het design, Ontwerp opnieuw, en
-  Vraag Daan op een vrije slide), met dezelfde regels.
+- De studio laat Daan ook zelf ontwerpen als hij in Claude opent (Maak het design, Ontwerp
+  opnieuw, en Vraag Daan op een slide met losse onderdelen), met dezelfde regels.
+- **Eerst kijken (8 dec 2026, studioversie 41).** Nergens komt een ontwerp of wijziging van Daan
+  op het scherm die hij niet zelf als beeld heeft gezien:
+  - in Cowork en Claude Code: de afbeeldingen van zijn HTML (`html_naar_ontwerp.py`), en bij een
+    wijziging op een bestaand ontwerp de slides zoals de studio ze tekent
+    (`skills/cs-design/scripts/ontwerp_naar_png.py`);
+  - in de studio: de kijkronde. De studio tekent de slides, stuurt de beelden naar Daan en neemt
+    zijn verbeteringen over; wat hij verbeterde bekijkt hij nog één keer. Een verbetering die een
+    woord of de foto verandert, neemt de studio niet over;
+  - kan Daan niet kijken (geen recepten, geen browser, geen beelden, een fout), dan komt er geen
+    slide met losse onderdelen: een nieuw design gaat in de templates, een wijziging wordt niet
+    doorgevoerd.
 Een carrousel kan ook `"ritme": "<id uit ritmes>"` hebben (3 dec 2026): het ritme dat Daan
 koos. De slides staan dan al op de fotovarianten met hun foto's; `ritme` is alleen ter
 informatie en voor de volgende keuze.
