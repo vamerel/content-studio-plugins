@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="46">
+<meta name="content-studio-versie" content="47">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1742,6 +1742,26 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 .pr-badge{background:color-mix(in srgb, var(--fv-acc) 16%, #fff);color:var(--fv-acc-ink);border:1px solid var(--fv-acc)}
 .pr-format{flex-direction:column;align-items:center;gap:4px}
 .pr-formatlabel{font-size:11px;font-weight:700;color:var(--fv-muted);text-transform:uppercase;letter-spacing:.04em}
+
+/* Studioversie 47: Proefreels-resultaten in één raster. Elke rij gebruikt dezelfde kolommen (subgrid), zodat cijfers en knoppen onder elkaar staan.
+   Bovenste regel: icoontjes en Gebruik dit format; onderste regel: getallen, Kopieer en Wachtrij, Deel met je volgers. */
+.pr-reslijst{display:grid;grid-template-columns:minmax(220px,1fr) repeat(6,auto) auto auto auto;column-gap:18px;row-gap:8px}
+.pr-resrij{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:end;flex-wrap:nowrap;gap:0 18px}
+.pr-restekst{align-self:center}
+.pr-cijfer{flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.pr-cijfer:empty{visibility:hidden}
+.pr-cijfer b{font-size:15px;line-height:28px;height:28px}
+.pr-badgeplek{display:flex;align-items:center;height:28px}
+.pr-format{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pr-format:empty{display:block}
+.pr-formatlabel{font-size:10px;letter-spacing:.06em;line-height:15px}
+.pr-cijfer svg{height:15px;width:15px}
+.pr-acties{margin-left:0;flex-wrap:nowrap;justify-content:flex-end}
+@media (max-width:1100px){
+  .pr-reslijst{display:flex;flex-direction:column}
+  .pr-resrij{display:flex;flex-wrap:wrap;gap:10px 16px}
+  .pr-acties{margin-left:auto}
+}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
@@ -7028,7 +7048,8 @@ function tekenResultaten(S){
   const gewoon = Object.values((FV.data && FV.data.posts) || {}).filter(m => !m.proef && m.soort === 'REELS' && m.views != null && String(m.datum || '') >= g90).map(m => m.views).sort((a, b) => a - b);
   const gm = Math.floor(gewoon.length / 2), lat = gewoon.length >= 3 ? (gewoon.length % 2 ? gewoon[gm] : (gewoon[gm - 1] + gewoon[gm]) / 2) : null;
   const goed = lat != null ? (it => v(it) > lat) : (it => it === rij[0] ? v(it) > 0 && (rij.length < 3 || v(it) > mediaan) : rij.length >= 3 && v(it) >= mediaan * 1.5);
-  kop.append(mk('span', 'pr-maat', lat != null ? 'Doet het goed: meer weergaven dan je gewone reels (middelste: ' + nf.format(Math.round(lat)) + ')' : 'Doet het goed: vergeleken met je andere proefreels'));
+  // De maat staat in de tooltip van Doet het goed, niet meer als regel naast Resultaten (8 dec 2026)
+  const maat = lat != null ? 'Meer weergaven dan je gewone reels van de laatste drie maanden (middelste: ' + nf.format(Math.round(lat)) + ')' : 'Vergeleken met je andere proefreels';
   if (recent.length && recent.length < alleLive.length){
     const meer = mk('button', 'knop klein pr-meer', S.resAlles ? 'Alleen de laatste 30 dagen' : 'Toon ook oudere (' + (alleLive.length - recent.length) + ')'); meer.type = 'button';
     meer.addEventListener('click', () => { S.resAlles = !S.resAlles; tekenResultaten(S); });
@@ -7040,17 +7061,23 @@ function tekenResultaten(S){
     const tekst = mk('button', 'pr-restekst'); tekst.type = 'button';
     tekst.append(mk('b', '', it.hook || ''), mk('span', '', [itDatum(it) ? fmtShort(itDatum(it)) : null, it.post ? null : 'niet in Notion'].filter(Boolean).join(' · ')));
     tekst.addEventListener('click', () => kies(S, it, true));
-    const cijfers = mk('div', 'pr-cijfers');
-    // Kleine icoontjes in plaats van de woorden; het woord staat in de tooltip (8 dec 2026)
+    // Eén raster voor alle rijen (subgrid): de cijfers en knoppen staan in elke rij in dezelfde kolom.
+    // Icoontje boven het getal, op één lijn met Gebruik dit format; de knoppen op één lijn met Deel met je volgers (8 dec 2026)
+    r.append(tekst);
     [['weergaven', 'oog', it.views], ['bereik', 'bereik', it.reach], ['likes', 'hart', it.likes], ['gedeeld', 'delen', it.shares], ['opgeslagen', 'bewaard', it.saved], ['kijktijd', 'klok', it.watch != null ? String(it.watch).replace('.', ',') + ' s' : null]]
-      .forEach(([l, ic, x]) => { if (x == null) return; const getal = typeof x === 'number' ? nf.format(x) : x; const c = mk('span', 'pr-cijfer'); c.title = l === 'kijktijd' ? 'Kijktijd: ' + getal : getal + ' ' + l; c.setAttribute('aria-label', c.title); c.append(CS.icoon(ic), mk('b', '', getal)); cijfers.append(c); });
-    const acties = mk('div', 'pr-acties');
-    if (goed(it)) acties.append(mk('span', 'pr-badge', 'Doet het goed'));
+      .forEach(([l, ic, x]) => {
+        const c = mk('span', 'pr-cijfer'); r.append(c); if (x == null) return;
+        const getal = typeof x === 'number' ? nf.format(x) : x;
+        c.title = l === 'kijktijd' ? 'Kijktijd: ' + getal : getal + ' ' + l; c.setAttribute('aria-label', c.title); c.append(CS.icoon(ic), mk('b', '', getal));
+      });
+    const badge = mk('span', 'pr-badgeplek');
+    if (goed(it)){ const bd = mk('span', 'pr-badge', 'Doet het goed'); bd.title = maat; badge.append(bd); }
+    const g = mk('div', 'pr-format');
     if (goed(it)){
       const opdracht = `@haakjes, maak drie haakjes voor gewone reels in het format van deze proefreel, die het goed deed bij niet-volgers: "${it.hook}"${it.permalink ? ' (' + it.permalink + ')' : ''}.`;
-      const g = mk('div', 'pr-format'); g.append(mk('span', 'pr-formatlabel', 'Gebruik dit format'), CS.opdrachtKnoppen(opdracht, 'Hanna'));
-      acties.append(g);
+      g.append(mk('span', 'pr-formatlabel', 'Gebruik dit format'), CS.opdrachtKnoppen(opdracht, 'Hanna'));
     }
+    const acties = mk('div', 'pr-acties');
     if (it.permalink){
       const a = mk('a', 'knop klein', 'Deel met je volgers ↗'); a.href = it.permalink; a.target = '_blank'; a.rel = 'noopener';
       a.title = 'Open de reel in Instagram en kies daar Delen met volgers';
@@ -7060,7 +7087,7 @@ function tekenResultaten(S){
       const gedeeld = CS.knop('Gedeeld: zet in je planning', {soort: 'klein', titel: 'Je deelde hem met je volgers: de Soort in Notion gaat naar Reel, dan staat hij in je planning en je feed', klik: () => zetAlsReel(S, it, gedeeld)});
       acties.append(gedeeld);
     }
-    r.append(tekst, cijfers, acties);
+    r.append(badge, g, acties);
     lijst.append(r);
   });
   h.append(lijst);
