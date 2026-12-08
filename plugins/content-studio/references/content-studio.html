@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="37">
+<meta name="content-studio-versie" content="38">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -7023,6 +7023,13 @@ function tekenDetail(S){
     links.append(b);
   }
   // Bekijk op Instagram blijft bovenaan, even groot als de knop Kalender (7 dec 2026)
+  // Hergebruiken: een geplaatste post opnieuw, met een nieuw haakje, een iets andere caption en een nieuw design (studioversie 38)
+  if (isLive && FV.werkplek && FV.werkplek.hergebruik){
+    const b = mk('button', 'fv-maak'); b.type = 'button'; b.title = 'Gebruik deze post opnieuw: een nieuw haakje, de caption iets aangepast en een nieuw design';
+    b.append(mk('span', 'fv-lang', 'Hergebruiken'), mk('span', 'fv-kort', 'Opnieuw'));
+    b.addEventListener('click', () => { FV.hideTip(); FV.werkplek.hergebruik(it, captionTekst); });
+    links.append(b);
+  }
   if (isLive) link(it.permalink, 'Bekijk op Instagram', 'Instagram');
   top.append(meta);
   if (links.childNodes.length) top.append(links);
@@ -7590,7 +7597,59 @@ function nieuwePost(naKlaar){
   v = CS.venster('Nieuwe post', inhoud, [knop('Annuleren', {icoon: 'sluit', klik: () => v.sluit()}), ja]);
   setTimeout(() => { try{ haakje.focus(); }catch(e){} }, 30);
 }
-async function maakPost(haakje, soort, datum, briefing){
+/* ---------- Hergebruiken (studioversie 38) ----------
+   Een geplaatste post opnieuw gebruiken. Je kiest een datum; er komt een nieuwe post in je Content Calendar
+   op Idee met die datum (dus in Planning als Wordt gemaakt), met dezelfde soort, pillar en fase. In het blok
+   Briefing staan het origineel en wat er moet gebeuren. Cato schrijft een nieuw haakje en past de caption iets
+   aan; daarna maakt Daan een nieuw design, zoals bij elke post. Het origineel blijft staan. */
+const zonderOpmaak = r => r.replace(/^(\s*)([#>*+\-]|\d+[.)])/, '$1\\$2'); // een hashtag aan het begin wordt geen kop in Notion
+function hergebruik(it, captionTekst){
+  const p = it.post || {}, sch = CS.staat.schema || {};
+  const oud = String(it.hook || p.haakje || '').trim();
+  const soort = p.soort || (/^reel/i.test(it.soort || '') ? (sch.soortReel || 'Reel') : /^carr/i.test(it.soort || '') ? (sch.soortCarrousel || 'Carrousel') : 'Post');
+  // De soort mag anders: een carrousel als reel hergebruiken kan ook
+  const soortKeus = el('select', {'aria-label': 'Soort'});
+  [...new Set([soort, sch.soortCarrousel || 'Carrousel', sch.soortReel || 'Reel', 'Post'])].forEach(s => soortKeus.append(el('option', {value: s, text: s})));
+  soortKeus.value = soort;
+  const datum = el('input', {type: 'date', 'aria-label': 'Publicatiedatum'});
+  datum.value = W.eersteVrijeDag();
+  const anders = el('textarea', {rows: 3, placeholder: 'Een andere invalshoek, een nieuw voorbeeld, een ander publiek. Inspreken mag.', 'aria-label': 'Wat moet er anders'});
+  const fout = mk('p', 'fv-werkstatus');
+  const inhoud = el('div', {class: 'fv-nieuw'},
+    el('label', {class: 'veld'}, el('span', {text: 'Haakje van het origineel'}), el('input', {type: 'text', value: oud, readonly: 'readonly', 'aria-label': 'Haakje van het origineel'})),
+    el('div', {class: 'fv-twee'}, el('label', {class: 'veld'}, el('span', {text: 'Datum'}), datum), el('label', {class: 'veld'}, el('span', {text: 'Soort'}), soortKeus)),
+    el('label', {class: 'veld'}, el('span', {text: 'Wat moet er anders (mag leeg)'}), anders),
+    el('p', {class: 'zacht-tekst klein-tekst', text: 'Er komt een nieuwe post in je kalender op die datum. Cato schrijft een nieuw haakje en past de caption iets aan, daarna maakt Daan een nieuw design. Je oude post blijft staan.'}),
+    fout);
+  let v = null;
+  const ja = knop('Hergebruik', {soort: 'hoofd', icoon: 'plus', klik: async () => {
+    if (!datum.value){ fout.textContent = 'Kies een datum.'; datum.focus(); return; }
+    ja.disabled = true; fout.textContent = 'Bezig...';
+    const geplaatst = it.liveDate ? FV.iso(it.liveDate) : (p.datum || '').slice(0, 10);
+    const regels = [
+      `Hergebruik van een geplaatste post${geplaatst ? ' (geplaatst op ' + geplaatst + ')' : ''}: "${oud}".`,
+      it.permalink ? 'Op Instagram: ' + it.permalink : '',
+      p.url ? 'Het origineel in Notion: ' + p.url : '',
+      soortKeus.value !== soort ? `Het origineel was een ${soort.toLowerCase()}, de nieuwe wordt een ${soortKeus.value.toLowerCase()}.` : '',
+      anders.value.trim() ? 'Wat er anders moet: ' + anders.value.trim().replace(/\s+/g, ' ') : '',
+      'Opdracht: schrijf een nieuw haakje met dezelfde kern en zet het in Hook. Pas de caption iets aan: een andere opening, een ander voorbeeld, niet woord voor woord hetzelfde. Daarna maakt Daan een nieuw design.',
+      captionTekst ? 'De caption van het origineel:' : '',
+      ...String(captionTekst || '').split('\n').map(zonderOpmaak)
+    ].filter(r => r.trim()).join('\n');
+    try{
+      const url = await maakPost(oud, soortKeus.value, datum.value, regels, {Pillar: p.pillar || it.pillar, Fase: p.fase || it.fase});
+      v.sluit();
+      if (!CS.staat.demo){ try{ await CS.laadPosts(); FV.herteken(); }catch(e){ console.warn('planning bijwerken', e); } }
+      const opdracht = `@cato, hergebruik de post "${oud}": schrijf een nieuw haakje en pas de caption iets aan. Het origineel staat in de briefing.`;
+      W.opdrachtVenster('Hergebruik staat erin', [
+        el('p', {text: CS.staat.demo ? 'Voorbeeld: in Notion is niets toegevoegd.' : `Hij staat in je kalender op ${FV.fmtLong ? FV.fmtLong(FV.parseDay(datum.value)) : datum.value}, met het origineel in de briefing.`}),
+        el('p', {text: 'Kopieer de opdracht en plak hem in je project Content Studio in Claude, of zet hem in de wachtrij: dan pakt de ochtendtaak hem morgen om 7:00 op.'})], opdracht, url);
+    }catch(e){ ja.disabled = false; fout.textContent = 'Hergebruiken lukte niet. ' + CS.foutTekst(e, 'Notion'); }
+  }});
+  v = CS.venster('Hergebruiken', inhoud, [knop('Annuleren', {icoon: 'sluit', klik: () => v.sluit()}), ja]);
+}
+W.hergebruik = hergebruik;
+async function maakPost(haakje, soort, datum, briefing, extra){
   if (CS.staat.demo) return null;
   const k = CS.staat.koppelingen || {};
   if (!k.kalender) await CS.zorgVoorWeergave('kalender');
@@ -7602,6 +7661,7 @@ async function maakPost(haakje, soort, datum, briefing){
   if (heeft('Soort')) props.Soort = soort;
   if (heeft('Kanaal')) props.Kanaal = 'Instagram';
   if (datum && heeft('Publicatiedatum')){ props['date:Publicatiedatum:start'] = datum; props['date:Publicatiedatum:is_datetime'] = 0; }
+  for (const [k, w] of Object.entries(extra || {})) if (w && heeft(k)) props[k] = w; // bij Hergebruiken: pillar en fase van het origineel
   const content = briefing ? CS.briefToggle(briefing) : ''; // het ingeklapte blok Briefing van jou (studioversie 33)
   const r = CS.payload(await CS.roep('Notion', 'notion-create-pages', {parent: {data_source_id: bron}, pages: [{properties: props, content}], allow_async: false}));
   const pagina = r && ((r.pages && r.pages[0]) || (r.results && r.results[0]) || r);
