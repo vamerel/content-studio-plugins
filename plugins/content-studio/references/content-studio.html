@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="51">
+<meta name="content-studio-versie" content="52">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -6752,7 +6752,7 @@ FV.demoSlides = demoSlides;
 /* ---------- uitleg bij het scherm ---------- */
 const UITLEG_PROEF = [
   ['Wat je hier ziet', 'Je proefreels: reels met in Notion de Soort Proefreel. Instagram laat ze eerst alleen aan niet-volgers zien. Ze staan niet in je planning en niet in je feed. Bovenaan de resultaten, de beste eerst; daaronder al je proefreels op datum en rechts de proefreel die je koos.'],
-  ['Welke je ziet', 'Bij Resultaten staan de proefreels van de laatste 30 dagen, de beste eerst. Met Toon ook oudere zie je ze allemaal.'],
+  ['Welke je ziet', 'Bij Resultaten staan de beste 10 proefreels van de laatste 30 dagen, de beste eerst. Met Toon alle zie je ze allemaal, ook de oudere.'],
   ['Doet het goed', 'Een proefreel doet het goed als hij meer weergaven haalt dan je gewone reels van de laatste drie maanden (de middelste daarvan). Zo vergelijk je met wat je reels normaal halen, niet alleen met je andere proefreels. Heb je nog geen drie gewone reels met cijfers, dan vergelijkt de studio met je proefreels: de beste boven de middelste, een andere vanaf anderhalf keer de middelste.'],
   ['Wat je kunt doen', 'Gebruik dit format: een opdracht voor Hanna, om haakjes voor gewone reels in dit format te maken. Deel met je volgers opent de reel in Instagram; daar kies je Delen met volgers. Klik daarna op Gedeeld: zet in je planning, dan gaat de Soort in Notion naar Reel en staat hij in je planning en je feed.']
 ];
@@ -7043,7 +7043,7 @@ function tekenResultaten(S){
   kop.append(mk('h2', '', 'Resultaten'));
   h.append(kop);
   const alleLive = S.data.live.filter(it => it.views != null || it.reach != null);
-  // Alleen de laatste 30 dagen, tenzij je Toon ook oudere koos (8 dec 2026)
+  // Alleen de laatste 30 dagen, tenzij je Toon alle koos (8 dec 2026)
   const grens30 = new Date(today()); grens30.setDate(grens30.getDate() - 30);
   const recent = alleLive.filter(it => itDatum(it) && itDatum(it) >= grens30);
   const live = S.resAlles || !recent.length ? alleLive : recent;
@@ -7064,13 +7064,15 @@ function tekenResultaten(S){
   const goed = lat != null ? (it => v(it) > lat) : (it => it === rij[0] ? v(it) > 0 && (rij.length < 3 || v(it) > mediaan) : rij.length >= 3 && v(it) >= mediaan * 1.5);
   // De maat staat in de tooltip van Doet het goed, niet meer als regel naast Resultaten (8 dec 2026)
   const maat = lat != null ? 'Meer weergaven dan je gewone reels van de laatste drie maanden (middelste: ' + nf.format(Math.round(lat)) + ')' : 'Vergeleken met je andere proefreels';
-  if (recent.length && recent.length < alleLive.length){
-    const meer = mk('button', 'knop klein pr-meer', S.resAlles ? 'Alleen de laatste 30 dagen' : 'Toon ook oudere (' + (alleLive.length - recent.length) + ')'); meer.type = 'button';
+  // Hoogstens de beste 10 van de laatste 30 dagen; met Toon alle zie je ze allemaal, ook de oudere (8 dec 2026)
+  const MAX = 10, getoond = S.resAlles ? rij : rij.slice(0, MAX);
+  if (alleLive.length > getoond.length || S.resAlles && alleLive.length > MAX){
+    const meer = mk('button', 'knop klein pr-meer', S.resAlles ? 'Toon de beste ' + MAX : 'Toon alle (' + alleLive.length + ')'); meer.type = 'button';
     meer.addEventListener('click', () => { S.resAlles = !S.resAlles; tekenResultaten(S); });
     kop.append(meer);
   }
   const lijst = mk('div', 'pr-reslijst');
-  rij.forEach(it => {
+  getoond.forEach(it => {
     const r = mk('div', 'pr-resrij' + (goed(it) ? ' pr-goed' : '') + (S.sel === it ? ' pr-sel' : ''));
     const tekst = mk('button', 'pr-restekst'); tekst.type = 'button';
     // Alleen het haakje; de datum staat klein voor het eerste icoontje, 'niet in Notion' is weg (8 dec 2026)
