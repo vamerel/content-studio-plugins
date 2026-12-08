@@ -112,10 +112,25 @@ eerdere versie) laat je met rust: wat de gebruiker zelf in `Reviews` zet, blijft
    Ga daarna door met het volgende bestand. De Design Studio toont deze map bij Elementen, onder
    Reviews; de gebruiker zet een review daar met één klik op een slide. Twijfel je of het een
    review is, dan is het geen review.
-4. **Bruikbaar of niet.** Niet bruikbaar: een ander screenshot, een foto van een scherm of document,
-   onscherp, ogen dicht, of een bijna gelijke tweede versie van een foto die je net verwerkte.
-   Verplaats die naar `1. Contentinbox/Niet bruikbaar` (`parentId`), naam ongewijzigd. Twijfel je,
-   dan is hij bruikbaar.
+4. **Bruikbaar of niet.** Beoordeel wat je ziet, nooit de bestandsnaam. Niet bruikbaar:
+   - een screenshot van een app, website, chat of document (geen review: die ging in stap 3 naar
+     Reviews), of een foto van een scherm of document;
+   - onscherp, ogen dicht, of mislukt (een vinger voor de lens, per ongeluk genomen);
+   - **echt dubbel:** precies dezelfde foto staat al in de Bibliotheek foto's of is in deze ronde al
+     verwerkt (zelfde beeld, vaak een WhatsApp-kopie `IMG-...-WA...` van een camerafoto, of twee
+     bestanden met dezelfde grootte).
+   **Wel bruikbaar:**
+   - een screenshot van een foto uit de galerij (zwarte balken of een menubalk eromheen, naam
+     `Screenshot_..._Gallery`): beoordeel de foto zelf. Bijsnijden doet de Design Studio;
+   - een foto met andere mensen erop, of een persoonlijke foto (vakantie, sport, onderweg): die
+     gaat naar Met anderen of Onderweg;
+   - een foto zonder persoon (koffie, werkplek, uitzicht): Details of Werkplek.
+   **Een reeks** (meer foto's van hetzelfde moment, binnen een paar minuten): houd de beste en elke
+   foto die echt anders is (een andere houding, uitsnede of blik). Alleen een bijna gelijke kopie
+   van een foto uit de reeks gaat naar Niet bruikbaar. Uit een reeks blijft altijd minstens één
+   foto over.
+   Verplaats wat niet bruikbaar is naar `1. Contentinbox/Niet bruikbaar` (`parentId`), naam
+   ongewijzigd. Twijfel je, dan is hij bruikbaar.
 5. **Naam:** `wie-wat-waar-stemming-jjjj-mm-dd-nn.jpg`, kleine letters, koppeltekens, zonder
    accenten, zoals `merel-laptop-cafe-lachend-2026-11-14-01.jpg`.
    - **wie:** de voornaam van de gebruiker als zij in beeld is (zoals die al in de namen in de
