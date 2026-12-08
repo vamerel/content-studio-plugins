@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="41">
+<meta name="content-studio-versie" content="42">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1727,6 +1727,10 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 /* Studioversie 40: de knop Hergebruiken ziet eruit als Bekijk op Instagram */
 .fv-links .fv-dlink{display:inline-flex;align-items:center;gap:4px;height:35px;padding:0 12px;border:1px solid var(--fv-line);border-radius:8px;background:var(--fv-card,#fff);color:var(--fv-ink);font:inherit;font-weight:600;font-size:13px;line-height:normal;white-space:nowrap;cursor:pointer}
 .fv-links .fv-dlink:hover{border-color:var(--fv-muted)}
+
+/* Studioversie 42: in een paar blokken naast elkaar (Logo en Elementen) staan de knoppen onderin het blok, net als bij Kleuren en Fonts */
+.instel-paar>.instel-blok>.instel-lijf{flex:1 1 auto}
+.instel-paar>.instel-blok>.instel-lijf>.instel-voet{margin-top:auto}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
@@ -11758,10 +11762,42 @@ CS.registreer({id:'home', naam:'Home', kop:'Studio', icoon:'home', volgorde: 5, 
   if (CS.vragen) CS.vragen.laad(true);
   // Boven: Content deze week met Cijfers deze week ernaast. Onder twee helften: links Je team vraagt, rechts Te doen.
   // De teamupdates staan op Team (7 dec 2026)
-  w.appendChild(el('div', {class:'home-raster'}, dezeWeek(), cijferKaart(),
+  const raster = el('div', {class:'home-raster'}, dezeWeek(), cijferKaart(),
     el('div', {class:'home-stapel home-links'}, doelKaart(), CS.vragen ? CS.vragen.kaart(opties) : null),
-    teDoen()));
+    teDoen());
+  w.appendChild(raster);
+  opSchaal(w, raster);
 }});
+/* Home is beeldvullend: past hij niet in het scherm, dan schaalt de studio alles op Home samen kleiner,
+   tot hij past (niet kleiner dan 70%). Dat gebeurt opnieuw als het venster verandert of er iets bijkomt,
+   zoals een vraag van je team (studioversie 42). Op een smal scherm (telefoon) scrolt Home gewoon. */
+const MIN_SCHAAL = 0.7;
+let schaalWacht = 0, schaalKijker = null;
+function opSchaal(w, raster){
+  const pas = () => {
+    if (!raster.isConnected){ if (schaalKijker){ schaalKijker.disconnect(); schaalKijker = null; } window.removeEventListener('resize', later); return; }
+    raster.style.zoom = '';
+    if (window.innerWidth <= 900) return;
+    const past = () => w.scrollHeight <= w.clientHeight + 1;
+    if (past()) return;
+    let laag = MIN_SCHAAL, hoog = 1;
+    raster.style.zoom = String(laag);
+    if (!past()) return; // ook op 70% past het niet: dan scrolt de pagina
+    for (let i = 0; i < 7; i++){
+      const z = (laag + hoog) / 2;
+      raster.style.zoom = String(z);
+      if (past()) laag = z; else hoog = z;
+    }
+    raster.style.zoom = String(Math.floor(laag * 100) / 100);
+  };
+  function later(){ clearTimeout(schaalWacht); schaalWacht = setTimeout(pas, 60); }
+  if (schaalKijker) schaalKijker.disconnect();
+  schaalKijker = new MutationObserver(later);
+  schaalKijker.observe(raster, {childList: true, subtree: true});
+  window.addEventListener('resize', later);
+  requestAnimationFrame(pas);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+}
 })();
 
 CS.TEAMFOTOS = window.CS_TEAMFOTOS;
