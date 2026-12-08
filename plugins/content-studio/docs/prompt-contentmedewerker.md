@@ -201,7 +201,7 @@ De mail is kort: per teamlid één zin, soms een lijstje van hoogstens drie punt
 
 Opmaak: zet alle opmaak inline, met style="..." op elk element. Gebruik nooit een <style>-blok: Gmail haalt dat weg. Arial 15 pixels, regelhoogte 1,5, tekst #222222. Een gekleurd vlak maak je als tabelcel met bgcolor én background-color: de Gmail-koppeling haalt "background" uit de opmaak. Bouw de mail zo:
 
-<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">
+<div style="max-width:560px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">
 <p style="margin:0">Hoi [voornaam], dit is de update van je contentteam voor week [weeknummer].</p>
 [de blokken, in de volgorde hieronder]
 <p style="margin:28px 0 0;color:#757575;font-size:13px">Uitzetten kan in je Content Studio, onder Instellingen.</p>
@@ -209,15 +209,14 @@ Opmaak: zet alle opmaak inline, met style="..." op elk element. Gebruik nooit ee
 
 Een blok:
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 0;border-collapse:collapse"><tr>
-<td style="width:96px;padding:0 16px 0 0;vertical-align:top"><img src="https://tools.va-merel.nl/img/team/[naam in kleine letters].png" width="96" height="96" alt="[Naam]" style="display:block;width:96px;height:96px;border-radius:48px"></td>
-<td style="vertical-align:top">
-<div style="font-size:22px;font-weight:bold;letter-spacing:.5px;line-height:1.2">[NAAM]</div>
-<div style="font-size:13px;color:#757575;margin:2px 0 10px">[rol]</div>
-<p style="margin:0">[de zin]</p>
+<td style="width:56px;padding:0 14px 0 0;vertical-align:middle"><img src="https://tools.va-merel.nl/img/team/[naam in kleine letters].png" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:28px"></td>
+<td style="vertical-align:middle"><div style="font-size:22px;font-weight:bold;letter-spacing:.5px;line-height:1.2">[NAAM]</div><div style="font-size:13px;color:#757575;margin:2px 0 0">[rol]</div></td>
+</tr></table>
+<p style="margin:14px 0 0">[de zin]</p>
 [alleen als er een lijst is:] <ol style="margin:8px 0 0;padding-left:20px;color:[accentkleur]"><li style="margin:0 0 4px"><span style="color:#222222">[punt]</span></li></ol>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0;border-collapse:collapse"><tr><td bgcolor="[accentkleur]" style="background-color:[accentkleur];border-radius:8px;padding:10px 18px"><a href="[link naar de studio][deeplink]" style="color:#ffffff;font-weight:bold;text-decoration:none">[knoptekst]</a></td></tr></table>
-</td></tr></table>
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:20px auto 0;border-collapse:collapse"><tr><td align="center" bgcolor="[accentkleur]" style="background-color:[accentkleur];border-radius:8px;padding:12px 24px;text-align:center"><a href="[link naar de studio][deeplink]" style="color:#ffffff;font-weight:bold;text-decoration:none;white-space:nowrap">[knoptekst]</a></td></tr></table>
 
+- Houd deze opbouw precies aan: per blok de foto klein naast de naam, de zin, de lijst en de knop eronder over de hele breedte, de knop in het midden. Zet de tekst niet in een kolom naast de foto: dan ontstaat links een leeg vlak.
 - De foto: een gewone afbeelding met de link https://tools.va-merel.nl/img/team/[naam].png, met de naam in kleine letters (koen, viggo, hanna, puk, ruby, sam). Geen bijlage en geen inline-afbeelding: de link in de mail is genoeg.
 - De deeplink: zet #home, #feed, #analyses of #team achter de studiolink. Staat er in de link al een #, gebruik hem dan zoals hij is.
 - Is de accentkleur licht (zoals geel of lichtroze), maak de tekst op de knop dan #222222 in plaats van wit.
