@@ -10,13 +10,15 @@ Code een eigen lijst heeft. De cijfers van je posts haalt Ruby, en Content Studi
 Composio uit Instagram; ze staan niet in Notion.
 
 **Content Studio** is een artifact (`references/content-studio.html`, gebouwd uit
-`studio-bron/`) met een menu links en een werkvlak rechts: Design Studio, Feed View,
+`studio-bron/`) met een menu links en een werkvlak rechts: Design Studio, Feed View, Proefreels,
 Contentbrein, Analyses en Team, en onderaan Instellingen en Vernieuwen. Daan zet hem neer bij de gebruiker en werkt hem
 bij. In de Design Studio maak je carrousels en reelomslagen in je eigen huisstijl; met Klaar
 gaan de slides als JPEG naar Google Drive, komt de link in Notion en gaat de status naar Klaar.
 In Feed View, bij Planning, staat bovenaan de maandkalender met de voorkant van elke post, met
 je feed ernaast (aan en uit te zetten). Klik je op een post, dan zie je eronder links al je
-posts op datum en rechts de post zelf, bij een reel met het reelscript. Daar is de studio ook
+posts op datum en rechts de post zelf, bij een reel met het reelscript. Proefreels (Soort
+Proefreel) staan niet in de planning en de feed maar op een eigen scherm, met hun resultaten
+bij niet-volgers bovenaan, Gebruik dit format (een opdracht voor Hanna) en Deel met je volgers. Daar is de studio ook
 je werkplek: een caption lezen en bewerken (Cato helpt op verzoek), goedkeuren met Keur goed, om
 aanpassingen vragen, een post weghalen met een reden en een post toevoegen met een briefing. Met
 Maak mijn week klaar en Maak mijn maand klaar zet je het team aan het werk. Daar staan ook de
@@ -57,7 +59,7 @@ De afspraken tussen de skills en de studio staan in `references/content-studio-a
 | Cato | `cs-caption` | `@cato`, `@caption` | de caption volgens HVVA voor een gekozen idee, Koen controleert als laatste stap; daarna Status Design en door naar Daan, zonder tussenakkoord. Werkt ook vanuit de Wachtrij, zonder vragen |
 | Koen | `cs-controle` + agent `koen` | `@koen`, `@controle` | vijf checks (haakje, uniek, feiten, klank, klantreis), keurt feiten nooit af; controleert ook de slides in Drive en stelt aanvullingen voor het design system voor; loopt in de ochtendtaak na wat aandacht nodig heeft en mailt dat |
 | Daan | `cs-design` | `@daan`, `@design`, `@inbox` | zet Content Studio neer en vult de huisstijl, maakt voor posts op Design de slides (templates, tekst, foto's uit de Bibliotheek foto's) en zet ze op Concept, of bij een reel de reelomslag en zet hem op Video; verwerkt de contentinbox |
-| Puk | `cs-publiceren-metricool` | `@puk`, `@publiceren-metricool` | route A: in de ochtendtaak Klaar naar Gepland, alles op Gepland in Metricool (ook reels en proefreels, met de video en omslag.jpg uit de map van de reel), Metricool gelijk houden aan Notion, gisteren geplaatst op Live; zet op vraag een video in de map van een reel; mailt niet zelf |
+| Puk | `cs-publiceren-metricool` | `@puk`, `@publiceren-metricool` | route A: in de ochtendtaak Klaar naar Gepland, alles op Gepland in Metricool (ook reels en proefreels, met de video en omslag.jpg uit de map van de reel), Metricool gelijk houden aan Notion, gisteren geplaatst op Live, en wat je zelf in Instagram of Edits plaatste zonder rij in Notion als nieuwe rij (ook proefreels); zet op vraag een video in de map van een reel; mailt niet zelf |
 | Puk | `cs-publiceren` | `@puk`, `@publiceren` | route B: in de ochtendtaak Klaar naar Gepland, op je postmomenten de post van dat moment via Composio op Instagram, meteen op Live; mailt niet zelf |
 | | `cs-setup` | `@setup` | omgeving controleren, mappen maken (ook in Google Drive), verhalen-inbox en de subpagina's van het team, Tone of Voice - Social content (als die ontbreekt, de enige keer dat hij in Business DNA schrijft), de drie geplande taken, Content Studio laten neerzetten, Content Pillars vullen, projectinstructies |
 | | `cs-save` | `@save` | een idee of opgehaalde post bewaren als Idee; "zet dit in mijn contentbrein" bewaart het met een briefing |
@@ -135,8 +137,9 @@ Google Drive/
     ├── 2. Bibliotheek foto's/     Portret, Aan het werk, Werkplek, Onderweg, Met anderen, Details, Brandfoto's
     ├── 3. Bibliotheek video's/    video's uit de contentinbox, met naam en beschrijving
     └── 4. Designs en edits/
-        ├── Carrousels/            per post een map JJJJ-MM-DD - haakje met 01.jpg, 02.jpg ...
-        └── Reels/                 per post een map JJJJ-MM-DD - haakje met omslag.jpg en de video
+        ├── Carrousels/            per post een map met het haakje als naam, met 01.jpg, 02.jpg ...
+        ├── Reels/                 per post een map met het haakje als naam, met omslag.jpg en de video
+        └── Video's/               je reelvideo's; bij Keur goed kies je welke bij de reel hoort
 ```
 
 De twee setup-skills draaien in een gewoon gesprek met de map **CLAUDE** gekoppeld. Het

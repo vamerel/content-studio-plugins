@@ -36,9 +36,10 @@ nooit een post vanaf Idee, Concept, Design of Video verder; die wachten op het a
 gebruiker (de goedkeurroute in `references/notion-schema.md`).
 
 De slides maakt de gebruiker in de Design Studio, een scherm in Content Studio. Die zet ze als
-JPEG's in Google Drive (`Content Studio/4. Designs en edits/Carrousels/JJJJ-MM-DD - haakje/01.jpg`,
-`02.jpg` ..., of bij een reel `Content Studio/4. Designs en edits/Reels/JJJJ-MM-DD - haakje/omslag.jpg`,
-naast de video die de gebruiker erbij zet; in een oudere opbouw `Content Studio/Carrousels/...` en
+JPEG's in Google Drive (`Content Studio/4. Designs en edits/Carrousels/haakje/01.jpg`,
+`02.jpg` ..., of bij een reel `Content Studio/4. Designs en edits/Reels/haakje/omslag.jpg`,
+naast de video die de gebruiker erbij zet; sinds studioversie 39 zonder datum in de mapnaam,
+een oudere map heet nog `JJJJ-MM-DD - haakje`; in een oudere opbouw `Content Studio/Carrousels/...` en
 `Content Studio/Reelomslagen/JJJJ-MM-DD - haakje.jpg`), deelt ze, zet de link
 in het linkveld (Design, in oudere kalenders Drive of Canva) en de post op Klaar.
 
@@ -199,8 +200,8 @@ meldt het in de mail.
 Een rij in de Content Calendar is een **kandidaat** als:
 
 - Kanaal = `Instagram`
-- Soort = `Carrousel` (ook `Carroussel`), `Post` of `Reel`, of `Story` als die optie in de
-  database bestaat (zie Stories)
+- Soort = `Carrousel` (ook `Carroussel`), `Post`, `Reel` of `Proefreel`, of `Story` als die
+  optie in de database bestaat (zie Stories)
 - Status = `Gepland`
 - Publicatiedatum is ingevuld
 
@@ -219,13 +220,15 @@ plaatst ze dan vlak na elkaar. Plan ze allemaal in en zeg het in de mail onder A
 zodat de gebruiker kan kiezen.
 
 **Reels gaan ook automatisch** (sinds 0.51.14). De map van de reel
-(`.../Reels/JJJJ-MM-DD - haakje`, de link in het Drive-linkveld) bevat `omslag.jpg`, gemaakt
-in de Design Studio, en de video van de gebruiker. Die zet de gebruiker er zelf in, of Claude
-doet het (zie Een video in de map zetten). Staat het vinkje **Proefreel** aan in Notion (een
-checkbox-property `Proefreel`; heet hij bij een oudere Content Calendar `Trial reel`, dan telt
-die ook), dan wordt het een proefreel, in Metricool en Instagram een trial reel: Instagram laat
-hem eerst alleen aan niet-volgers zien. Heeft de Content Calendar dat vinkje niet, dan is elke
-reel een gewone reel. Je maakt het vinkje niet zelf aan.
+(`.../Reels/haakje`, de link in het Drive-linkveld) bevat `omslag.jpg`, gemaakt
+in de Design Studio, en de video van de gebruiker. Die kiest de gebruiker bij Keur goed uit de
+map `Video's` in `4. Designs en edits` (de studio verplaatst hem), zet hem er zelf in, of
+Claude doet het (zie Een video in de map zetten). Is de **Soort `Proefreel`** (sinds
+studioversie 39; bij een oudere Content Calendar telt ook het aangevinkte vinkje `Proefreel` of
+`Trial reel`), dan wordt het een proefreel, in Metricool en Instagram een trial reel: Instagram
+laat hem eerst alleen aan niet-volgers zien. Proefreels staan in de studio op een eigen scherm,
+niet in de planning en niet in de feed. Bestaat de optie `Proefreel` niet en is er geen
+vinkje, dan is elke reel een gewone reel. Je maakt de optie en het vinkje niet zelf aan.
 
 Een reel zonder video in de map wordt niet ingepland: noem hem onder **Video ontbreekt** (zie
 Mails). De gebruiker kan hem dan ook zelf plaatsen in Instagram of Edits; Zelf geplaatste
@@ -344,7 +347,7 @@ gebruiker hoeft de status van een zelf geplaatste post nooit zelf aan te passen.
    doen: `Koppeling · Log opnieuw in bij Instagram in Composio · van Puk`.
 2. Haal met `INSTAGRAM_GET_USER_INFO` het `ig_user_id` op en daarna de posts van de laatste
    drie dagen met `INSTAGRAM_GET_IG_USER_MEDIA` (velden
-   `id,caption,permalink,timestamp,media_product_type`).
+   `id,caption,permalink,timestamp,media_type,media_product_type,is_shared_to_feed`).
 3. Sla posts over waarvan de permalink al in het postlinkveld van een rij staat.
 4. Zoek voor elke overgebleven post een rij met Kanaal Instagram en Status Design, Video,
    Concept, Klaar, Gepland of Bezig waarvan de caption (de tekst in het codeblok) met dezelfde eerste
@@ -356,8 +359,24 @@ gebruiker hoeft de status van een zelf geplaatste post nooit zelf aan te passen.
    nog maken. Noem de post in de mail onder Live gegaan. Stond de rij op Bezig, dan was hij
    ook in Metricool ingepland: zeg in de mail dat de post al live staat en dat de gebruiker
    hem uit Metricool haalt, zodat hij niet twee keer geplaatst wordt.
-6. **Geen match of meer dan één:** niets wijzigen. Noem de post in de mail onder Aandacht
-   nodig, met de link, zodat de gebruiker hem zelf kan koppelen.
+6. **Meer dan één match:** niets wijzigen. Noem de post in de mail onder Aandacht nodig, met
+   de link, zodat de gebruiker hem zelf kan koppelen.
+7. **Geen match** (sinds studioversie 39): de gebruiker plaatste iets in Instagram of Edits dat
+   niet in Notion staat. Maak een nieuwe rij in de Content Calendar, zodat alles wat live staat
+   in Notion en in de studio staat:
+   - **Hook:** de eerste regel van de caption, zonder emoji's (hoogstens 120 tekens). Zonder
+     caption: `Zonder caption, [datum]`.
+   - **Status:** `Live`. **Kanaal:** `Instagram`. **Publicatiedatum:** de datum en tijd van de
+     post (`timestamp`). **Postlinkveld** (URL): de permalink.
+   - **Soort:** `Proefreel` als `media_product_type` `REELS` is en `is_shared_to_feed` `false`
+     (een trial reel), anders `Reel` bij `REELS`, `Carrousel` (de optie zoals die in de
+     database heet, ook `Carroussel`) bij `CAROUSEL_ALBUM`, en `Post` bij `IMAGE`. Bestaat de
+     optie `Proefreel` niet, zet dan `Reel` en het vinkje Proefreel aan als dat er is.
+   - **Pagina-inhoud:** de caption letterlijk in een codeblok, zoals bij elke post (zie
+     `references/notion-schema.md`).
+   - **Pillar en Fase** laat je leeg: je raadt ze niet. Noem de post in de mail onder Aandacht
+     nodig: `Nieuw in Notion: [haakje]. Kies een pillar en een fase.` met `Open in Notion`.
+   Je maakt geen opties of velden aan. Een story maak je niet aan als rij.
 
 ---
 
@@ -518,8 +537,8 @@ de afbeeldingen zelf op en bewaart ze.
 - **`videoThumbnailUrl`**: de omslag, met dezelfde regel als slides (`Slidelinks: drive` de
   Drive-link van omslag.jpg, `direct` `https://lh3.googleusercontent.com/d/<omslag-id>`).
 - **`instagramData`**: `{"type": "REEL", "showReelOnFeed": true}`, of `{"type": "TRIAL_REEL"}`
-  als het vinkje Proefreel aan staat. Een proefreel verschijnt eerst niet in je feed; laat
-  `showReelOnFeed` daar weg.
+  als de Soort `Proefreel` is (of het oude vinkje Proefreel aan staat). Een proefreel
+  verschijnt eerst niet in je feed; laat `showReelOnFeed` daar weg.
 - `text`: de caption, letterlijk. Controle 3 en 4 gelden ook voor een reel.
 
 ```json
@@ -752,7 +771,7 @@ Bij **Video ontbreekt** krijgt elke reel deze stappen:
 🪝 [haakje]
 Reel (of: Proefreel), [dag en datum, of: vandaag] om [tijd]
 Open de map van je reel | Open in Notion
-1. Zet je video in de map van je reel, naast omslag.jpg. Vanaf je telefoon kan dat in de Google Drive-app (+ > Uploaden). Of zeg in een gesprek met Claude: "zet deze video bij [haakje]".
+1. Zet je video in de map Video's in Designs en edits en kies hem in je Content Studio bij de reel (Kies je video). Of zet hem zelf in de map van je reel, naast omslag.jpg; vanaf je telefoon kan dat in de Google Drive-app (+ > Uploaden). Of zeg in een gesprek met Claude: "zet deze video bij [haakje]".
 2. Meer hoef je niet te doen: Puk plant hem de volgende ochtend in Metricool. Moet hij eerder, zeg dan in een gesprek "plan ze ook in Metricool".
 Liever zelf plaatsen (bijvoorbeeld met muziek uit Instagram)? Plaats hem in Instagram of Edits met de omslag uit de map; Puk zet hem daarna op Live.
 ```
@@ -800,12 +819,12 @@ In een gesprek, als de gebruiker zegt "zet deze video bij [haakje]" of een video
 een reel (bijvoorbeeld na de melding Video ontbreekt). Claude zet hem in Google Drive; de
 gebruiker hoeft niets te slepen.
 
-1. **De rij.** Zoek de reel in de Content Calendar (Soort Reel, op haakje). Meer dan één
+1. **De rij.** Zoek de reel in de Content Calendar (Soort Reel of Proefreel, op haakje). Meer dan één
    treffer of geen: vraag welke, met knoppen.
 2. **De map.** Staat er in het Drive-linkveld een link naar een map, gebruik die. Anders zoek
-   je onder `Content Studio/4. Designs en edits/Reels` de map met precies de naam
-   `JJJJ-MM-DD - haakje`: de Publicatiedatum (of vandaag, als die er niet is) en het haakje
-   zonder tekens die niet in een bestandsnaam mogen, zoals de Design Studio hem maakt. Is die
+   je onder `Content Studio/4. Designs en edits/Reels` de map met precies de naam van het
+   haakje, zonder tekens die niet in een bestandsnaam mogen, zoals de Design Studio hem maakt
+   (een oudere map heet `JJJJ-MM-DD - haakje`; die telt ook). Is die
    map er niet, maak hem dan met `create_file` (`contentMimeType`
    `application/vnd.google-apps.folder`, `parentId` de map Reels) en deel hem met iedereen met
    de link als lezer. Zet de link **niet** in het Drive-linkveld: dat doet de Design Studio
@@ -860,9 +879,9 @@ toegevoegd (de skill maakt hem niet aan).
 - Een post op Gepland zetten zonder Publicatiedatum, zonder slides in Drive of met een
   `[VUL AAN`-regel.
 - Een reel inplannen zonder video in de map, met meer dan één video, of zonder omslag.
-- Een reel als proefreel inplannen zonder dat het vinkje Proefreel in Notion aan staat, of
-  het vinkje negeren als het wel aan staat.
-- Het vinkje Proefreel zelf aanmaken in Notion.
+- Een reel als proefreel inplannen zonder dat de Soort `Proefreel` is (of het oude vinkje
+  aan staat), of een proefreel als gewone reel inplannen.
+- De Soort-optie `Proefreel` of het vinkje Proefreel zelf aanmaken in Notion.
 - In Modus vooruit een post inplannen zonder tijd in de Publicatiedatum, of een post die niet
   op `Gepland` staat.
 

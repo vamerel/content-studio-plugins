@@ -9,7 +9,7 @@ zelf: wat aandacht nodig heeft, geeft hij door aan Koen, en die zet het in zijn 
 taak draait in de cloud, dus ook als je laptop dicht is. Hij heeft de koppelingen Notion, Gmail,
 Google Drive en Metricool nodig. Is in Composio ook je Instagram gekoppeld, dan zet Puk ook de
 posts die je zelf plaatst op Live; zonder Composio doe je dat zelf. Reels plant Puk ook in, met
-je video en omslag.jpg uit de map van de reel (en als proefreel als je dat aanvinkt).
+je video en omslag.jpg uit de map van de reel (als proefreel als de Soort in Notion Proefreel is). Plaats je zelf iets in Instagram of Edits dat niet in Notion staat, dan maakt Puk er een rij van op Live; kies daarna een pillar en een fase.
 
 Deze prompt doet de controle en de proefrun van Puk, en zet daarna de ochtendtaak klaar met de
 instellingen van Puk erin. Een aparte taak "Puk: ochtendronde (Metricool)" is er niet meer.

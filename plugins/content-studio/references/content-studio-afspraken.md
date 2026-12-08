@@ -337,9 +337,10 @@ Content Studio/
 ├── 3. Bibliotheek video's/       video's uit de Contentinbox, met naam en beschrijving
 └── 4. Designs en edits/
     ├── Carrousels/
-    │   └── JJJJ-MM-DD - haakje/  01.jpg, 02.jpg ...
+    │   └── haakje/               01.jpg, 02.jpg ...
     ├── Reels/
-    │   └── JJJJ-MM-DD - haakje/  omslag.jpg en de video van de reel
+    │   └── haakje/               omslag.jpg en de video van de reel
+    ├── Video's/                  reelvideo's die nog bij geen reel horen
     └── ontwerp-p<id>.json        het vrije ontwerp van Daan, als de database niet bereikbaar was
 ```
 
@@ -354,7 +355,7 @@ Content Studio/
   oudere opbouw staan `Carrousels` en `Reelomslagen` direct in `Content Studio`; die blijven
   werken. Een nieuwe map maak je altijd met de nieuwe naam op de nieuwe plek.
 - **Koppelingen:** de id's staan in `instellingen/koppelingen` onder `drive`: `contentStudio`,
-  `contentinbox`, `fotobibliotheek`, `videobibliotheek`, `designs`, `carrousels`, `reels` (en in
+  `contentinbox`, `fotobibliotheek`, `videobibliotheek`, `designs`, `carrousels`, `reels`, `videos` (en in
   een oudere opbouw `reelomslagen`). Een map die hernoemd of verplaatst is, houdt zijn id.
 - **Een reel** krijgt een eigen map in `Reels`, net als een carrousel. Daarin zet de studio
   `omslag.jpg`; de gebruiker zet de video in dezelfde map. Maakt de studio de omslag opnieuw, dan
@@ -363,7 +364,14 @@ Content Studio/
   De studio kijkt of er een video in de map staat (`mimeType contains 'video/'`): pas dan kun je
   de reel goedkeuren, en `cs-publiceren-metricool` plant hem in met de video en omslag.jpg. Zet
   Claude de video erin, dan maakt hij de map met dezelfde naam als hij er nog niet is.
-- **Datum:** de Publicatiedatum, of vandaag als die er nog niet is.
+- **Video's (studioversie 39):** de gebruiker zet reelvideo's in `4. Designs en edits/Video's`
+  (oud `Videos`). Bij Keur goed of met Kies je video in het blok Video toont de studio de video's
+  daar, de beste naamovereenkomst met het haakje eerst en daarna de nieuwste. Na Dit is mijn
+  video verplaatst de studio hem (`update_file` met `parentId`) naar de map van de reel.
+- **Mapnaam (studioversie 39):** het haakje, zonder datum. Verschuif je een post, dan klopt de
+  naam nog. Bestaat er al een andere map met die naam, dan krijgt de nieuwe een nummer
+  (`haakje 2`). Oudere mappen heten `JJJJ-MM-DD - haakje`; die blijven zoals ze zijn en tellen
+  ook bij het zoeken.
 - **Haakje in een naam:** hoogstens 60 tekens, zonder emoji en zonder `/ \ : * ? " < > |`.
 - **Fotonamen:** `wie-wat-waar-stemming-jjjj-mm-dd-nn.jpg`, kleine letters, koppeltekens, zoals
   `merel-laptop-cafe-lachend-2026-11-14-01.jpg`. De beschrijving (vrij voor tekst, staand of

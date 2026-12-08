@@ -61,13 +61,13 @@ optie of property aan.
 | Hook | Title | het haakje, de eerste regel van de post |
 | Fase | Select | Unaware, Problemaware, Solutionaware, Productaware, Fullyaware, Persoonlijk |
 | Pillar | Select | Persoonlijk, Autoriteit, Expertise, Aanbod, Social Proof |
-| Soort | Select | Carrousel, Reel, Post, Email |
+| Soort | Select | Carrousel, Reel, Proefreel, Post, Email. `Proefreel` (sinds studioversie 39) is een reel die Instagram eerst alleen aan niet-volgers toont (trial reel); in de studio staat hij op het scherm Proefreels, niet in de planning en niet in de feed. Skills maken de optie niet zelf aan |
 | Kanaal | Select | Instagram, LinkedIn, Emailmarketing, Facebook |
 | Status | Status | Idee (to-do) → Concept → Design → Video → Klaar → Gepland → Bezig → Fout (in progress) → Live (complete). Sommige oudere kalenders hebben ook Designen |
 | Publicatiedatum | Date | met tijd (Tijd opnemen aan) als je een vrij tijdstip per post wilt; `cs-publiceren-metricool` plant op die tijd in |
 | Design | URL | de link naar de slides in Google Drive: de map van een carrousel, of het bestand van een reelomslag of losse post. Gezet door de Design Studio; blijft staan na publicatie. In oudere kopieën heet dit veld Drive of Canva |
 | URL | URL | in de API heet dit veld `userDefined:URL`. De link naar de post op Instagram, gezet zodra hij live staat |
-| Proefreel | Checkbox | optioneel, alleen voor reels (een oudere Content Calendar noemt hem `Trial reel`; die naam telt ook). Aangevinkt (in de studio bij de reel, of in Notion) plant `cs-publiceren-metricool` de reel in als proefreel, in Instagram een trial reel: Instagram laat hem eerst alleen aan niet-volgers zien. Zonder dit veld is elke reel een gewone reel. Skills maken het veld niet zelf aan |
+| Proefreel | Checkbox | vervallen sinds studioversie 39: gebruik de Soort `Proefreel`. Een oudere Content Calendar met dit vinkje (of `Trial reel`) blijft werken: aangevinkt telt de reel als proefreel. Skills maken het veld niet zelf aan |
 
 **Statussen Design, Video en Concept.** Een post op Design, Video of Concept staat in de Design
 Studio (een scherm in Content Studio): Design is een post waar Daan nog het design of de
@@ -97,7 +97,8 @@ goed.
 | Soort | Route |
 |---|---|
 | Carrousel of losse post | Idee + datum → Cato schrijft de caption, Koen controleert → **Design** → Daan maakt het design → **Concept** ("wacht op je akkoord": de complete post) → de gebruiker klikt **Keur goed** in Planning, of **Klaar** in de editor (Design Studio): de slides gaan naar Drive en de link naar Notion → **Gepland** (met een Publicatiedatum van vandaag of later) of **Klaar** (zonder datum; Puk zet hem op Gepland zodra er een datum is) → **Bezig** → **Live** |
-| Reel | Idee + datum → Cato schrijft caption en reelscript, Koen controleert → **Design** → Daan maakt de reelomslag; Keur goed zet hem in een eigen map in Drive (staat je video daar al, dan meteen naar Klaar of Gepland) → **Video** (de gebruiker filmt en zet de video in de map van de reel, of laat Claude dat doen) → **Keur goed** (kan pas als de video in de map staat) → **Gepland** (met een Publicatiedatum) of **Klaar** → Puk plant hem in Metricool, als reel of proefreel → **Bezig** → **Live** |
+| Reel | Idee + datum → Cato schrijft caption en reelscript, Koen controleert → **Design** → Daan maakt de reelomslag; Keur goed zet hem in een eigen map in Drive (staat je video daar al, dan meteen naar Klaar of Gepland) → **Video** (de gebruiker filmt en zet de video in de map Video's; bij Keur goed of met Kies je video kiest hij hem en de studio verplaatst hem naar de map van de reel. Zelf in de map zetten, of Claude laten doen, kan ook) → **Keur goed** (kan pas als de video in de map staat) → **Gepland** (met een Publicatiedatum) of **Klaar** → Puk plant hem in Metricool, als reel of proefreel → **Bezig** → **Live** |
+| Proefreel | Zoals een reel, op het scherm Proefreels in de studio. Puk plant hem in Metricool als trial reel (route A); bij route B plaatst de gebruiker hem zelf met Proefreel aan → **Live**. Doet hij het goed, dan deelt de gebruiker hem met volgers in Instagram (Deel met je volgers) en zet Gedeeld de Soort op Reel: dan staat hij in de planning en de feed |
 
 - **Wie de opdracht geeft:** de gebruiker, met Kopieer of Wachtrij bij een opdracht in de studio
   ("@cato, maak de caption voor ..."), of de wekelijkse update bij de stand Doe maar (zie Voor de

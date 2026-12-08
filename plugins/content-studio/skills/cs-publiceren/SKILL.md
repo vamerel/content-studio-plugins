@@ -22,8 +22,9 @@ alleen direct publiceren. Deze skill doet dat op het geplande moment: hij leest 
 moment, dus de laatste versie van de caption en van de slides in Drive gaat mee.
 
 De slides maakt de gebruiker in de Design Studio, een scherm in Content Studio. Die zet ze als
-JPEG's in Google Drive (`Content Studio/4. Designs en edits/Carrousels/JJJJ-MM-DD - haakje/01.jpg`,
-`02.jpg` ..., of bij een reel `Content Studio/4. Designs en edits/Reels/JJJJ-MM-DD - haakje/omslag.jpg`,
+JPEG's in Google Drive (`Content Studio/4. Designs en edits/Carrousels/haakje/01.jpg`,
+`02.jpg` ..., of bij een reel `Content Studio/4. Designs en edits/Reels/haakje/omslag.jpg`
+(sinds studioversie 39 zonder datum in de mapnaam; een oudere map heet nog `JJJJ-MM-DD - haakje`),
 naast de video die de gebruiker erbij zet; in een oudere opbouw `Content Studio/Carrousels/...` en
 `Content Studio/Reelomslagen/JJJJ-MM-DD - haakje.jpg`), deelt ze, zet de link
 in het linkveld (Design, in oudere kalenders Drive of Canva) en de post op Klaar.
@@ -195,7 +196,7 @@ Een rij in de Content Calendar is een **kandidaat** als:
 - Status = `Gepland`
 - Publicatiedatum is ingevuld
 
-**Alleen carrousels en posts gaan automatisch.** Een rij met Soort `Reel` is geen kandidaat:
+**Alleen carrousels en posts gaan automatisch.** Een rij met Soort `Reel` of `Proefreel` is geen kandidaat:
 die plaatst de gebruiker zelf (zie Reels hieronder). Een rij met Kanaal Instagram en Status
 Gepland waarvan Soort leeg is of een andere waarde heeft, gaat niet live; noem hem in de
 avondmail onder Gaat morgen niet live, met de vraag Soort in te vullen.
@@ -220,7 +221,10 @@ Edits, met de reelomslag en de video uit de map van de reel in Drive en eventuee
 skill publiceert niets, zet de status niet op Bezig en ziet het niet als fout. Hij herinnert
 eraan in de ochtendmail en de avondmail (zie
 Zelf plaatsen) en koppelt de reel aan Notion zodra hij live staat (zie Zelf geplaatste posts
-koppelen).
+koppelen). Is de Soort `Proefreel` (of staat bij een oudere Content Calendar het vinkje
+Proefreel aan), dan plaatst de gebruiker hem als proefreel: in Instagram zet je bij het delen
+**Proefreel** (Trial) aan, zodat hij eerst alleen aan niet-volgers wordt getoond. Noem dat in
+de stappen bij Zelf plaatsen.
 
 Een reel telt mee voor de regel van één post per postmoment: staat er op hetzelfde moment
 ook een carrousel of post, dan wordt de later aangemaakte tegengehouden. Is dat de reel, dan
@@ -279,7 +283,7 @@ in Notion, ook als de status nog niet op Gepland stond. De gebruiker hoeft de st
 zelf geplaatste post nooit zelf aan te passen.
 
 1. Haal de posts van de laatste drie dagen op met `INSTAGRAM_GET_IG_USER_MEDIA` (velden
-   `id,caption,permalink,timestamp,media_product_type`).
+   `id,caption,permalink,timestamp,media_type,media_product_type,is_shared_to_feed`).
 2. Sla posts over waarvan de permalink al in het postlinkveld van een rij staat.
 3. Zoek voor elke overgebleven post een rij met Kanaal Instagram en Status Design, Video,
    Concept, Klaar, Gepland of Bezig (een reel die nog op Video staat, telt dus ook mee) waarvan de caption (de tekst in het codeblok) met dezelfde eerste zestig tekens begint,
@@ -289,8 +293,24 @@ zelf geplaatste post nooit zelf aan te passen.
    datum van de post af van de Publicatiedatum, zet dan de datum van de post erin. Laat het
    Drive-linkveld staan zoals het is, ook als het leeg is: dan kan de gebruiker de reelomslag
    nog maken (zie hieronder). Noem de post in de mail onder Live gegaan.
-5. **Geen match of meer dan één:** niets wijzigen. Noem de post in de avondmail onder
-   Aandacht nodig, met de link, zodat de gebruiker hem zelf kan koppelen.
+5. **Meer dan één match:** niets wijzigen. Noem de post in de avondmail onder Aandacht
+   nodig, met de link, zodat de gebruiker hem zelf kan koppelen.
+6. **Geen match** (sinds studioversie 39): de gebruiker plaatste iets in Instagram of Edits dat
+   niet in Notion staat. Maak een nieuwe rij in de Content Calendar, zodat alles wat live staat
+   in Notion en in de studio staat:
+   - **Hook:** de eerste regel van de caption, zonder emoji's (hoogstens 120 tekens). Zonder
+     caption: `Zonder caption, [datum]`.
+   - **Status:** `Live`. **Kanaal:** `Instagram`. **Publicatiedatum:** de datum en tijd van de
+     post (`timestamp`). **Postlinkveld** (URL): de permalink.
+   - **Soort:** `Proefreel` als `media_product_type` `REELS` is en `is_shared_to_feed` `false`
+     (een trial reel), anders `Reel` bij `REELS`, `Carrousel` (de optie zoals die in de
+     database heet, ook `Carroussel`) bij `CAROUSEL_ALBUM`, en `Post` bij `IMAGE`. Bestaat de
+     optie `Proefreel` niet, zet dan `Reel` en het vinkje Proefreel aan als dat er is.
+   - **Pagina-inhoud:** de caption letterlijk in een codeblok, zoals bij elke post (zie
+     `references/notion-schema.md`).
+   - **Pillar en Fase** laat je leeg: je raadt ze niet. Noem de post in de mail onder Aandacht
+     nodig: `Nieuw in Notion: [haakje]. Kies een pillar en een fase.` met `Open in Notion`.
+   Je maakt geen opties of velden aan. Een story maak je niet aan als rij.
 
 ---
 
@@ -604,13 +624,14 @@ Bij **Zelf plaatsen** krijgt elke reel deze stappen:
 
 ```
 🪝 [haakje]
-Reel, morgen om [postmoment]
+Reel (of: Proefreel), morgen om [postmoment]
 Open in Notion
 1. Open de Notion-pagina en kopieer de caption.
 2. De map van je reel staat in Drive, met de omslag (omslag.jpg) en je video als je die erin zette: [link als klikbare tekst "Open de map van je reel"]. Zet ze op je telefoon. Wijst de link naar één JPEG (een oudere reel), noem het dan "Open de reelomslag".
 3. Plaats je video in Instagram of Edits.
 4. Voeg de reelomslag toe.
 5. Plak je caption.
+6. (alleen bij een proefreel) Zet Proefreel aan voordat je deelt.
 ```
 
 Staat er geen Drive-link, laat dan stap 2 weg en zeg dat de reelomslag nog niet in Drive
