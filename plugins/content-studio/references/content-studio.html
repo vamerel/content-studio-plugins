@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="43">
+<meta name="content-studio-versie" content="44">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -8999,25 +8999,26 @@ V.kaart = (opties) => {
       const kies = knop('Bekijk de haakjes', {soort: 'klein hoofd', klik: () => kiesHaakjes(v, () => { klaar(v); naVolgende(); })});
       return el('div', {class: 'vr-antwoord'}, el('p', {class: 'vr-klein', text: v.set.items.length + ' haakjes' + (v.set.gemaakt ? ', gemaakt op ' + CS.datumNL(v.set.gemaakt, true) : '')}), el('div', {class: 'vr-knoppen'}, st, later, kies));
     }
-    const ta = el('textarea', {rows: v.soort === 'viggo' ? 3 : 2, 'aria-label': 'Je antwoord', placeholder: v.soort === 'viggo' ? 'Vertel het zoals het in je opkomt en druk op Enter. Inspreken en plakken mag.' : v.soort === 'speciaal' ? 'Bijvoorbeeld: op 15 januari open ik de inschrijving voor mijn training' : 'Je antwoord'});
+    const ta = el('textarea', {rows: v.soort === 'viggo' ? 3 : 2, 'aria-label': 'Je antwoord', placeholder: v.soort === 'viggo' ? 'Vertel het zoals het in je opkomt. Inspreken en plakken mag.' : v.soort === 'speciaal' ? 'Bijvoorbeeld: op 15 januari open ik de inschrijving voor mijn training' : 'Je antwoord'});
     if (v.soort === 'speciaal' && v.huidig) ta.value = v.huidig;
     // Inspreken: een knopje met alleen de microfoon, naast Deze week niets (studioversie 21)
     const mic = CS.dicteerKnop(ta);
     const knoppen = el('div', {class: 'vr-knoppen'}, st, later);
-    let verstuur = null; // Viggo: Enter bewaart je verhaal, er is geen aparte knop
+    let verstuur = null; // Viggo: Enter of Opslaan bewaart je verhaal (Opslaan erbij, net als bij Hanna: 8 dec 2026)
     if (v.soort === 'viggo'){
       const niets = knop('Deze week niets', {soort: 'klein', klik: async () => { bezig(niets, ' '); staat.viggo = v.vrijdag; await bewaarStaat(); klaar(v); CS.melding('Viggo vraagt het volgende week weer.'); naVolgende(); }});
       verstuur = async () => {
         if (!ta.value.trim()){ st.textContent = 'Vertel eerst wat je meemaakte.'; ta.focus(); return; }
-        ta.disabled = true; st.textContent = 'Viggo luistert...';
+        ta.disabled = true; sla.disabled = true; st.textContent = 'Viggo luistert...';
         try{
           const r = await W().bewaarVerhaal(ta.value);
           staat.viggo = v.vrijdag; await bewaarStaat(); klaar(v);
           CS.melding(CS.staat.demo ? 'Voorbeeld: in Notion is niets opgeslagen.' : `Bewaard in je verhalen-inbox: ${r.titel}. Hanna maakt er maandag haakjes van.`);
           naVolgende();
-        }catch(e){ ta.disabled = false; st.textContent = CS.foutTekst(e, 'Notion'); }
+        }catch(e){ ta.disabled = false; sla.disabled = false; st.textContent = CS.foutTekst(e, 'Notion'); }
       };
-      knoppen.append(niets, mic);
+      const sla = knop('Opslaan', {soort: 'klein hoofd', klik: () => verstuur()});
+      knoppen.append(niets, mic, sla);
     } else if (v.soort === 'speciaal'){
       const niets = knop('Niets bijzonders', {soort: 'klein', klik: async () => {
         bezig(niets, ' ');
