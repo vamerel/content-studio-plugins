@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="45">
+<meta name="content-studio-versie" content="46">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1732,6 +1732,17 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 .instel-paar>.instel-blok>.instel-lijf{flex:1 1 auto}
 .instel-paar>.instel-blok>.instel-lijf>.instel-voet{margin-top:auto}
 
+/* Studioversie 46: Proefreels-resultaten met icoontjes, Gebruik dit format boven Kopieer en Wachtrij */
+.pr-reskop{flex-wrap:wrap;justify-content:flex-start}
+.pr-maat{font-size:12px;color:var(--fv-muted)}
+.pr-meer{margin-left:auto}
+.pr-cijfers{gap:6px 18px}
+.pr-cijfer{flex-direction:row;align-items:center;gap:5px}
+.pr-cijfer svg{width:15px;height:15px;flex:none;color:var(--fv-muted);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pr-badge{background:color-mix(in srgb, var(--fv-acc) 16%, #fff);color:var(--fv-acc-ink);border:1px solid var(--fv-acc)}
+.pr-format{flex-direction:column;align-items:center;gap:4px}
+.pr-formatlabel{font-size:11px;font-weight:700;color:var(--fv-muted);text-transform:uppercase;letter-spacing:.04em}
+
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
 .vd-groep{display:grid;gap:10px}
@@ -1876,6 +1887,12 @@ const ICONEN = {
   beheren: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
   link: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
   brein: '<path d="M9.5 3.5A3 3 0 0 0 6.6 6 3 3 0 0 0 4 9.5a3.2 3.2 0 0 0 .9 2.3A3.4 3.4 0 0 0 4.5 15a3 3 0 0 0 2.6 3 3 3 0 0 0 5 1.3V5.2a2.7 2.7 0 0 0-2.6-1.7Z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 6 3 3 0 0 1 20 9.5a3.2 3.2 0 0 1-.9 2.3 3.4 3.4 0 0 1 .4 3.2 3 3 0 0 1-2.6 3 3 3 0 0 1-5 1.3"/><path d="M12 8.5c1 .9 2.3 1.2 3.5 1M12 13.5c-1 .9-2.3 1.2-3.5 1"/>',
+  oog: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  bereik: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  hart: '<path d="M12 20s-7.5-4.4-9.2-9.1C1.7 7.7 3.9 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.3 0 5.5 3.2 4.4 6.4C19.5 15.6 12 20 12 20Z"/>',
+  delen: '<path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4Z"/>',
+  bewaard: '<path d="M6 3h12v18l-6-4.5L6 21Z"/>',
+  klok: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   microfoon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>'
 };
 function icoon(naam){ const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true'); s.innerHTML = ICONEN[naam] || ''; return s; }
@@ -4883,7 +4900,7 @@ function toonLijst(werk){
     .sort((a, b) => (a.datum || '9999').localeCompare(b.datum || '9999'));
   if (!posts.length){
     // Geen kaart en geen knop: gewoon een neutrale regel tekst (26 nov 2026)
-    werk.appendChild(el('p', {class:'zacht-tekst ds-leeg-tekst', text:'Alles is gedesignd. Er wacht nu geen post op een design.'}));
+    werk.appendChild(el('p', {class:'zacht-tekst ds-leeg-tekst', text:'Geen posts klaar voor Daan om te designen.'}));
     return;
   }
   const vandaag = CS.vandaag();
@@ -6701,7 +6718,8 @@ FV.demoSlides = demoSlides;
 /* ---------- uitleg bij het scherm ---------- */
 const UITLEG_PROEF = [
   ['Wat je hier ziet', 'Je proefreels: reels met in Notion de Soort Proefreel. Instagram laat ze eerst alleen aan niet-volgers zien. Ze staan niet in je planning en niet in je feed. Bovenaan de resultaten, de beste eerst; daaronder al je proefreels op datum en rechts de proefreel die je koos.'],
-  ['Doet het goed', 'Je beste proefreel doet het goed als hij meer weergaven haalt dan de middelste van je proefreels; met minder dan drie proefreels telt de beste altijd. Een andere proefreel doet het goed vanaf anderhalf keer zoveel weergaven als de middelste.'],
+  ['Welke je ziet', 'Bij Resultaten staan de proefreels van de laatste 30 dagen, de beste eerst. Met Toon ook oudere zie je ze allemaal.'],
+  ['Doet het goed', 'Een proefreel doet het goed als hij meer weergaven haalt dan je gewone reels van de laatste drie maanden (de middelste daarvan). Zo vergelijk je met wat je reels normaal halen, niet alleen met je andere proefreels. Heb je nog geen drie gewone reels met cijfers, dan vergelijkt de studio met je proefreels: de beste boven de middelste, een andere vanaf anderhalf keer de middelste.'],
   ['Wat je kunt doen', 'Gebruik dit format: een opdracht voor Hanna, om haakjes voor gewone reels in dit format te maken. Deel met je volgers opent de reel in Instagram; daar kies je Delen met volgers. Klik daarna op Gedeeld: zet in je planning, dan gaat de Soort in Notion naar Reel en staat hij in je planning en je feed.']
 ];
 const UITLEG = [
@@ -6990,7 +7008,11 @@ function tekenResultaten(S){
   const kop = mk('div', 'pr-reskop');
   kop.append(mk('h2', '', 'Resultaten'));
   h.append(kop);
-  const live = S.data.live.filter(it => it.views != null || it.reach != null);
+  const alleLive = S.data.live.filter(it => it.views != null || it.reach != null);
+  // Alleen de laatste 30 dagen, tenzij je Toon ook oudere koos (8 dec 2026)
+  const grens30 = new Date(today()); grens30.setDate(grens30.getDate() - 30);
+  const recent = alleLive.filter(it => itDatum(it) && itDatum(it) >= grens30);
+  const live = S.resAlles || !recent.length ? alleLive : recent;
   if (!live.length){
     h.append(mk('p', 'fv-placeholder', FV.bezig() ? 'Cijfers ophalen uit Instagram…' : S.data.live.length ? 'Nog geen cijfers van je proefreels.' : 'Nog geen proefreels live.'));
     return;
@@ -7000,7 +7022,18 @@ function tekenResultaten(S){
   const waarden = rij.map(v).sort((a, b) => a - b), mid = Math.floor(waarden.length / 2);
   const mediaan = waarden.length % 2 ? waarden[mid] : (waarden[mid - 1] + waarden[mid]) / 2;
   // De beste doet het goed als hij boven de mediaan zit (of als er minder dan drie zijn); de rest vanaf anderhalf keer de mediaan
-  const goed = it => it === rij[0] ? v(it) > 0 && (rij.length < 3 || v(it) > mediaan) : rij.length >= 3 && v(it) >= mediaan * 1.5;
+  // Doet het goed: meer weergaven dan de middelste van je gewone reels van de laatste drie maanden (8 dec 2026).
+  // Zonder drie gewone reels met cijfers: de oude regel, vergeleken met je eigen proefreels.
+  const grens90 = new Date(today()); grens90.setDate(grens90.getDate() - 90); const g90 = grens90.toISOString().slice(0, 10);
+  const gewoon = Object.values((FV.data && FV.data.posts) || {}).filter(m => !m.proef && m.soort === 'REELS' && m.views != null && String(m.datum || '') >= g90).map(m => m.views).sort((a, b) => a - b);
+  const gm = Math.floor(gewoon.length / 2), lat = gewoon.length >= 3 ? (gewoon.length % 2 ? gewoon[gm] : (gewoon[gm - 1] + gewoon[gm]) / 2) : null;
+  const goed = lat != null ? (it => v(it) > lat) : (it => it === rij[0] ? v(it) > 0 && (rij.length < 3 || v(it) > mediaan) : rij.length >= 3 && v(it) >= mediaan * 1.5);
+  kop.append(mk('span', 'pr-maat', lat != null ? 'Doet het goed: meer weergaven dan je gewone reels (middelste: ' + nf.format(Math.round(lat)) + ')' : 'Doet het goed: vergeleken met je andere proefreels'));
+  if (recent.length && recent.length < alleLive.length){
+    const meer = mk('button', 'knop klein pr-meer', S.resAlles ? 'Alleen de laatste 30 dagen' : 'Toon ook oudere (' + (alleLive.length - recent.length) + ')'); meer.type = 'button';
+    meer.addEventListener('click', () => { S.resAlles = !S.resAlles; tekenResultaten(S); });
+    kop.append(meer);
+  }
   const lijst = mk('div', 'pr-reslijst');
   rij.forEach(it => {
     const r = mk('div', 'pr-resrij' + (goed(it) ? ' pr-goed' : '') + (S.sel === it ? ' pr-sel' : ''));
@@ -7008,8 +7041,9 @@ function tekenResultaten(S){
     tekst.append(mk('b', '', it.hook || ''), mk('span', '', [itDatum(it) ? fmtShort(itDatum(it)) : null, it.post ? null : 'niet in Notion'].filter(Boolean).join(' · ')));
     tekst.addEventListener('click', () => kies(S, it, true));
     const cijfers = mk('div', 'pr-cijfers');
-    [['weergaven', it.views], ['bereik', it.reach], ['likes', it.likes], ['gedeeld', it.shares], ['opgeslagen', it.saved], ['kijktijd', it.watch != null ? String(it.watch).replace('.', ',') + ' s' : null]]
-      .forEach(([l, x]) => { if (x == null) return; const c = mk('span', 'pr-cijfer'); c.append(mk('b', '', typeof x === 'number' ? nf.format(x) : x), mk('small', '', l)); cijfers.append(c); });
+    // Kleine icoontjes in plaats van de woorden; het woord staat in de tooltip (8 dec 2026)
+    [['weergaven', 'oog', it.views], ['bereik', 'bereik', it.reach], ['likes', 'hart', it.likes], ['gedeeld', 'delen', it.shares], ['opgeslagen', 'bewaard', it.saved], ['kijktijd', 'klok', it.watch != null ? String(it.watch).replace('.', ',') + ' s' : null]]
+      .forEach(([l, ic, x]) => { if (x == null) return; const getal = typeof x === 'number' ? nf.format(x) : x; const c = mk('span', 'pr-cijfer'); c.title = l === 'kijktijd' ? 'Kijktijd: ' + getal : getal + ' ' + l; c.setAttribute('aria-label', c.title); c.append(CS.icoon(ic), mk('b', '', getal)); cijfers.append(c); });
     const acties = mk('div', 'pr-acties');
     if (goed(it)) acties.append(mk('span', 'pr-badge', 'Doet het goed'));
     if (goed(it)){
@@ -9454,7 +9488,7 @@ CS.registreer({id: 'video', naam: "Video's", kop: "Video's", icoon: 'video', vol
   const teken = () => {
     if (!actief()) return;
     host.textContent = '';
-    if (!reels.length){ host.append(el('p', {class: 'zacht-tekst vd-leeg', text: 'Nog geen reels om te filmen. Een reel komt hier zodra Daan de omslag maakte en je hem goedkeurde.'})); return; }
+    if (!reels.length){ host.append(el('p', {class: 'zacht-tekst vd-leeg', text: "Geen video's klaar voor Eline om te editten."})); return; }
     for (const f of FASEN){
       const lijst = groepen[f.id] || [];
       const rij = el('div', {class: 'vd-rij'});
