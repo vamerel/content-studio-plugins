@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="34">
+<meta name="content-studio-versie" content="35">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1670,6 +1670,10 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 
 /* Je team vraagt: alle vragen onder elkaar, met ruimte ertussen (studioversie 34) */
 .vr-vak > .vr-rij + .vr-rij{margin-top:16px}
+
+/* Feed: Toon meer en Toon minder naast elkaar (studioversie 35) */
+.fv-meerrij{grid-column:1/-1;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.fv-meerrij .fv-toonmeer{margin:0}
 
 </style>
 <script>/* Fabric.js 5.3.0, MIT-licentie, http://fabricjs.com */
@@ -6462,17 +6466,20 @@ function tekenGrid(S){
   metDatum.forEach(p => g.append(tegel(S, p)));
   if (metDatum.length && liveZien.length) g.append(mk('div', 'fv-divider', 'Nu live'));
   liveZien.forEach(p => g.append(tegel(S, p)));
+  // Toon meer en Toon minder staan naast elkaar op één regel (studioversie 35)
+  const meerRij = mk('div', 'fv-meerrij');
   if (live.length > liveZien.length){
     const meer = mk('button', 'fv-btn fv-toonmeer', 'Toon meer'); meer.type = 'button';
     meer.addEventListener('click', () => { S.ouder += 9; tekenGrid(S); });
-    g.append(meer);
+    meerRij.append(meer);
   }
   // Toon minder klapt de oudere posts weer in (studioversie 31)
   if (S.ouder > 0){
     const minder = mk('button', 'fv-btn fv-toonmeer fv-toonminder', 'Toon minder'); minder.type = 'button';
     minder.addEventListener('click', () => { S.ouder = 0; tekenGrid(S); });
-    g.append(minder);
+    meerRij.append(minder);
   }
+  if (meerRij.childElementCount) g.append(meerRij);
   if (!plans.length && !live.length){
     const leeg = mk('div', 'fv-more', CS.staat.postsGeladen ? 'Nog geen posts in je Content Calendar met een status vanaf Design.' : 'Je posts worden geladen uit Notion.');
     leeg.style.gridColumn = '1/-1'; g.append(leeg);
