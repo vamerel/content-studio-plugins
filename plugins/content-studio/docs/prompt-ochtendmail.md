@@ -95,7 +95,7 @@ STAP E: DE MAIL
 Stuur via de Gmail-koppeling één mail aan het adres bij "Mail naar", zonder eerst te vragen, als HTML met alle opmaak inline (style="..." op elk element, geen <style>-blok). Arial 15 pixels, regelhoogte 1,5, tekst #222222. Geen rood, geen emoticons.
 Onderwerp: Je Content Studio heeft aandacht nodig
 Opbouw:
-<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">
+<div style="max-width:560px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">
 <p style="margin:0">Hoi [voornaam], dit is je ochtendupdate van Koen.</p>
 [het blok van Koen]
 <p style="margin:24px 0 0;color:#757575;font-size:13px">Je krijgt deze mail alleen als er iets openstaat. Uitzetten kan in je Content Studio, onder Instellingen.</p>
@@ -103,21 +103,20 @@ Opbouw:
 
 Het blok van Koen:
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 0;border-collapse:collapse"><tr>
-<td style="width:96px;padding:0 16px 0 0;vertical-align:top"><img src="https://tools.va-merel.nl/img/team/koen.png" width="96" height="96" alt="Koen" style="display:block;width:96px;height:96px;border-radius:48px"></td>
-<td style="vertical-align:top">
-<div style="font-size:22px;font-weight:bold;letter-spacing:.5px;line-height:1.2">KOEN</div>
-<div style="font-size:13px;color:#757575;margin:2px 0 10px">controleur</div>
-<p style="margin:0">Er [staat / staan] [X] [punt / punten] open die aandacht nodig [heeft / hebben]. [Y] daarvan [is / zijn] dringend:</p>
+<td style="width:56px;padding:0 14px 0 0;vertical-align:middle"><img src="https://tools.va-merel.nl/img/team/koen.png" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:28px"></td>
+<td style="vertical-align:middle"><div style="font-size:22px;font-weight:bold;letter-spacing:.5px;line-height:1.2">KOEN</div><div style="font-size:13px;color:#757575;margin:2px 0 0">controleur</div></td>
+</tr></table>
+<p style="margin:14px 0 0">Er [staat / staan] [X] [punt / punten] open die aandacht nodig [heeft / hebben]. [Y] daarvan [is / zijn] dringend:</p>
 <ol style="margin:8px 0 0;padding-left:20px;color:[accentkleur]">
 <li style="margin:0 0 4px"><span style="color:#222222">[dag] · [haakje of vraag] · [wat er moet gebeuren, en wie helpt]</span></li>
 </ol>
 <p style="margin:6px 0 0;color:#757575;font-size:13px">En nog [n] in je studio.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0;border-collapse:collapse"><tr><td bgcolor="[accentkleur]" style="background-color:[accentkleur];border-radius:8px;padding:10px 18px"><a href="[link naar de studio]#home" style="color:#ffffff;font-weight:bold;text-decoration:none">Bekijk wat aandacht nodig heeft</a></td></tr></table>
-</td></tr></table>
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:20px auto 0;border-collapse:collapse"><tr><td align="center" bgcolor="[accentkleur]" style="background-color:[accentkleur];border-radius:8px;padding:12px 24px;text-align:center"><a href="[link naar de studio]#home" style="color:#ffffff;font-weight:bold;text-decoration:none;white-space:nowrap">Bekijk wat aandacht nodig heeft</a></td></tr></table>
 
 Zo vul je het blok:
 - De lijst heeft hoogstens drie punten: de dringende eerst, in de volgorde van stap C. Is niets dringend, laat dan de zin "[Y] daarvan ..." weg en zet de eerste drie punten eronder met een dubbele punt achter de eerste zin. Elk punt korter dan ongeveer 110 tekens. Zijn er meer dan drie punten, zet dan de regel "En nog [n] in je studio."; anders laat je die weg.
 - Wat er moet gebeuren in gewone taal, met wie helpt: "wacht op je akkoord", "Daan maakt het design", "Cato schrijft de caption", "log opnieuw in bij Metricool", "lukte niet in de Wachtrij". Geen @-opdrachten om te kopiëren: wat ik moet doen, zie ik in de studio.
+- Houd deze opbouw precies aan: de foto klein naast de naam, de tekst en de knop eronder over de hele breedte, de knop in het midden. Zet de tekst niet in een kolom naast de foto: dan ontstaat links een leeg vlak.
 - De foto: een gewone afbeelding met de link https://tools.va-merel.nl/img/team/koen.png. Geen bijlage en geen inline-afbeelding: de link in de mail is genoeg.
 - De link: zet #home achter de studiolink. Staat er in de link al een #, gebruik hem dan zoals hij is.
 - Is de accentkleur licht (zoals geel of lichtroze), maak de tekst op de knop dan #222222 in plaats van wit.
