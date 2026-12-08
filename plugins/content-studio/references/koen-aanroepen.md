@@ -24,8 +24,8 @@ Koen kan alleen bestanden lezen. Notion kan hij niet openen. Geef daarom mee, al
 - **Stijlvoorbeelden:** de tekst van Tone of Voice - Social content - voorbeelden.
 - **Feitenbronnen:** wat je las in Business DNA, Business Copybank (de map op de computer of
   de pagina in Notion), de stijlvoorbeelden en eerdere posts over het bedrijf, klanten,
-  resultaten en cijfers; wat de gebruiker in dit gesprek vertelde; het blok Verhaal als dat er
-  is. Kort, als opsomming.
+  resultaten en cijfers; wat de gebruiker in dit gesprek vertelde; het blok Verhaal van Viggo
+  (op oudere pagina's: Verhaal) als dat er is. Kort, als opsomming.
 - **Regels:** de regels uit MEMORY.md, secties Hookgenerator en Caption.
 
 En als pad, als ze er zijn (alleen in een gesprek met de map Content Studio):
@@ -70,7 +70,7 @@ Pas na ja gaat het volgende teamlid aan de slag of schrijf je iets weg.
 
 ## 5. Het rapport in Notion
 
-Alleen bij een caption. Onder het codeblok met de caption komt een ingeklapt blok
-**Rapport van Koen** met het rapport als gewone tekst, zonder codeblok. Zie
+Alleen bij een caption. Onder het codeblok met de caption komt, als laatste toggle, een
+ingeklapt blok **Rapport van Koen** met het rapport als gewone tekst, zonder codeblok. Zie
 `pagina-opbouw.md`. Het rapport van haakjes komt niet in Notion; dat staat in het gesprek of
 in de mail.

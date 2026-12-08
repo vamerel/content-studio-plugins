@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="32">
+<meta name="content-studio-versie" content="33">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1652,6 +1652,21 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 .ds-studio-31 .ds-balk>:first-child+.ds-bk-scheiding{display:block}
 .ds-bordvak{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
 @media (max-width: 900px){.ds-studio-31 .ds-balk{justify-content:flex-start}}
+
+/* Planning: de legenda onder de kalender staat rechts (studioversie 33) */
+.pl-legenda.pl-legenda-onder{justify-content:flex-end}
+
+/* Planning: elke status een eigen kleur, plus Wacht op je akkoord (studioversie 33) */
+.pl-th.pl-s-idee,.pl-stip.pl-s-idee{background-color:var(--fv-surface);border:2px dotted var(--fv-muted)}
+.pl-th.pl-s-concept,.pl-stip.pl-s-concept{background-color:var(--fv-soft);border:2px dashed var(--fv-muted)}
+.pl-th.pl-s-ontwerp,.pl-stip.pl-s-ontwerp{background-color:color-mix(in srgb, var(--fv-acc) 12%, var(--fv-surface));border:2px dashed var(--fv-acc)}
+.pl-th.pl-s-akkoord,.pl-stip.pl-s-akkoord{background-color:var(--fv-acc);border:2px solid var(--fv-acc)}
+.pl-th.pl-s-klaar,.pl-stip.pl-s-klaar{background-color:color-mix(in srgb, var(--fv-prim) 14%, var(--fv-surface));border:2px solid var(--fv-prim)}
+.pl-th.pl-s-gepland,.pl-stip.pl-s-gepland{background-color:var(--fv-prim)}
+.pl-th.pl-s-gepland .pl-thtekst{color:var(--fv-on-prim,#fff)}
+/* Met een beeld: de status als rand om de tegel */
+.pl-th.pl-s-akkoord[style*="background-image"]{box-shadow:0 0 0 2px var(--fv-acc)}
+.pl-th.pl-s-klaar .pl-thtekst{color:var(--fv-ink)}
 
 </style>
 <script>/* Fabric.js 5.3.0, MIT-licentie, http://fabricjs.com */
@@ -6517,15 +6532,15 @@ function tekenLijst(S){
       l.append(kop);
     }
     const st = itStatus(it), rij = mk('button', 'pl-lrij'); rij.type = 'button'; rij.dataset.key = it.key;
-    const th = mk('span', 'pl-lth pl-th pl-s-' + (STATUSKLAS[st] || 'klaar'));
+    const kl = klasVan(it, st); const th = mk('span', 'pl-lth pl-th pl-s-' + kl);
     const src = beeldVan(it); if (src) th.style.backgroundImage = `url("${src}")`;
     if (it.post) th.dataset.post = it.post.id;
     const soort = it.product ? (it.product === 'REELS' ? 'Reel' : 'Carrousel') : fmtOf(it.soort || (it.post && it.post.format));
     const tekst = mk('span', 'pl-ltekst');
     tekst.append(mk('b', '', it.hook || ''), mk('span', '', [d ? dagKort(d) : 'nog geen datum', soort].join(' · ')));
-    const stip = mk('i', 'pl-stip pl-s-' + (STATUSKLAS[st] || 'klaar')); stip.title = st;
+    const stip = mk('i', 'pl-stip pl-s-' + kl); stip.title = klasNaam(kl);
     rij.append(th, tekst, stip);
-    rij.setAttribute('aria-label', `${it.hook || 'Post'}, ${d ? fmtLong(d) : 'nog geen datum'}, ${st}`);
+    rij.setAttribute('aria-label', `${it.hook || 'Post'}, ${d ? fmtLong(d) : 'nog geen datum'}, ${klasNaam(kl)}`);
     rij.addEventListener('click', () => kies(S, it, false));
     l.append(rij);
   });
@@ -6554,7 +6569,15 @@ const maandag = d => { const x = dayOf(d); x.setDate(x.getDate() - ((x.getDay() 
 const plusDagen = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const weekNr = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const dg = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dg); const j = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - j) / 86400000 + 1) / 7); };
 const dagKort = d => d.toLocaleDateString('nl-NL', {weekday:'short'}).replace('.', '') + ' ' + fmtShort(d);
-const STATUSKLAS = {Idee:'gemaakt', Concept:'concept', Design:'ontwerp', Video:'ontwerp', Klaar:'klaar', Gepland:'klaar', Bezig:'klaar', Fout:'fout', Live:'live'};
+// Elke status een eigen kleur, en apart Wacht op je akkoord: een post met een design die nog niet is goedgekeurd (studioversie 33)
+const STATUSKLAS = {Idee:'idee', Concept:'concept', Design:'ontwerp', Video:'ontwerp', Klaar:'klaar', Gepland:'gepland', Bezig:'gepland', Fout:'fout', Live:'live'};
+const LEGENDA = [['idee', 'Idee'], ['concept', 'Concept'], ['ontwerp', 'Design'], ['akkoord', 'Wacht op je akkoord'], ['klaar', 'Klaar'], ['gepland', 'Gepland'], ['live', 'Live'], ['fout', 'Fout']];
+const klasVan = (it, st) => {
+  const p = it.post;
+  if (p && ['Concept', 'Design', 'Video'].includes(st) && FV.werkplek && FV.werkplek.heeftEenDesign && FV.werkplek.heeftEenDesign(p)) return 'akkoord';
+  return STATUSKLAS[st] || 'klaar';
+};
+const klasNaam = k => (LEGENDA.find(([c]) => c === k) || [, k])[1];
 const itStatus = it => it.kind === 'live' ? 'Live' : (it.status || (it.post && it.post.status) || 'Klaar');
 const itDatum = it => it.kind === 'live' ? (it.liveDate || null) : (it.date || null);
 const kanSlepen = it => it.kind === 'plan' && it.post && it.post.id;
@@ -6614,17 +6637,17 @@ function tekenKalender(S){
   if (wg === 'maand') tekenMaand(S, k); else tekenWeken(S, k);
   // Legenda onderaan het blok, onder de kalender (19 nov 2026)
   const leg = mk('div', 'pl-legenda pl-legenda-onder');
-  [['gemaakt', 'Wordt gemaakt'], ['concept', 'Wacht op je akkoord'], ['ontwerp', 'Design of video ontbreekt'], ['klaar', 'Klaar of gepland'], ['live', 'Live'], ['fout', 'Fout']].forEach(([c, t]) => { const s = mk('span'); s.append(mk('i', 'pl-stip pl-s-' + c), t); leg.append(s); });
+  LEGENDA.forEach(([c, t]) => { const s = mk('span'); s.append(mk('i', 'pl-stip pl-s-' + c), t); leg.append(s); });
   k.append(leg);
 }
 function kalItem(S, it, klein){
-  const st = itStatus(it), b = mk('button', 'pl-th pl-s-' + (STATUSKLAS[st] || 'klaar') + (klein ? '' : ' pl-th-groot')); b.type = 'button';
+  const st = itStatus(it), kl = klasVan(it, st), b = mk('button', 'pl-th pl-s-' + kl + (klein ? '' : ' pl-th-groot')); b.type = 'button';
   const src = beeldVan(it);
   if (src) b.style.backgroundImage = `url("${src}")`;
   else b.append(mk('span', 'pl-thtekst', it.hook || ''));
   if (it.post) b.dataset.post = it.post.id;
-  b.title = `${st}: ${it.hook}`;
-  b.setAttribute('aria-label', `${st}: ${it.hook}${itDatum(it) ? ', ' + fmtLong(itDatum(it)) : ''}`);
+  b.title = `${klasNaam(kl)}: ${it.hook}`;
+  b.setAttribute('aria-label', `${klasNaam(kl)}: ${it.hook}${itDatum(it) ? ', ' + fmtLong(itDatum(it)) : ''}`);
   b.addEventListener('click', e => { e.stopPropagation(); kies(S, it, true); });
   if (kanSlepen(it)){
     b.draggable = true;
@@ -6757,16 +6780,16 @@ function laadCaption(S, it){
     const clean = s => s.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/^#{1,6}\s*/gm, '').replace(/\n{3,}/g, '\n\n').trim();
     const caption = CS.captionUit(content || text);
     const script = reelscriptUit(content || text);
-    const zonder = (content || '').replace(/<details>\s*<summary>\s*Reelscript\s*<\/summary>[\s\S]*?<\/details>/i, '').replace(/```[^\n]*\n[\s\S]*?```/g, '');
+    const zonder = (content || '').replace(/<details>\s*<summary>\s*Reelscript(?:\s+van\s+[^<]*)?\s*<\/summary>[\s\S]*?<\/details>/i, '').replace(/<toggle>\s*Reelscript(?:\s+van\s+[^\n<]*)?\s*\n[\s\S]*?<\/toggle>/i, '').replace(/```[^\n]*\n[\s\S]*?```/g, '');
     CAPTIONS.set(p.id, {caption, script, notes: caption ? clean(zonder) : ''});
   }).catch(e => { CAPTIONS.set(p.id, {fout: CS.foutTekst(e, 'Notion')}); })
     .finally(() => { const G = nogGekozen(it); if (G) tekenDetail(G); });
 }
-/* Het reelscript: het ingeklapte blok Reelscript op de Notion-pagina, van Cato. Per beat één regel:
+/* Het reelscript: het ingeklapte blok Reelscript van Cato op de Notion-pagina (vroeger: Reelscript). Per beat één regel:
    "1 · Beeld: wat je laat zien · Zeg: wat je vertelt". Een regel zonder Beeld of Zeg is een losse opmerking. */
 function reelscriptUit(tekst){
   const t = String(tekst || '');
-  const m = t.match(/<summary>\s*Reelscript\s*<\/summary>([\s\S]*?)<\/details>/i) || t.match(/(?:^|\n)#{1,3}\s*Reelscript\s*\n([\s\S]*?)(?=\n#{1,3}\s|$)/i);
+  const m = t.match(/<toggle>\s*Reelscript(?:\s+van\s+[^\n<]*)?\s*\n([\s\S]*?)<\/toggle>/i) || t.match(/<summary>\s*Reelscript(?:\s+van\s+[^<]*)?\s*<\/summary>([\s\S]*?)<\/details>/i) || t.match(/(?:^|\n)#{1,3}\s*Reelscript(?:\s+van\s+\S+)?\s*\n([\s\S]*?)(?=\n#{1,3}\s|$)/i);
   if (!m) return null;
   const regels = m[1].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').split('\n')
     .map(r => r.trim().replace(/^[-*•]\s*/, '').replace(/^\d+\s*[.)·:]\s*/, '').trim()).filter(Boolean);
@@ -7444,7 +7467,7 @@ async function maakPost(haakje, soort, datum, briefing){
   if (heeft('Soort')) props.Soort = soort;
   if (heeft('Kanaal')) props.Kanaal = 'Instagram';
   if (datum && heeft('Publicatiedatum')){ props['date:Publicatiedatum:start'] = datum; props['date:Publicatiedatum:is_datetime'] = 0; }
-  const content = briefing ? '## Briefing\n\n' + briefing.split('\n').map(r => r.trim()).join('\n') : '';
+  const content = briefing ? CS.briefToggle(briefing) : ''; // het ingeklapte blok Briefing van jou (studioversie 33)
   const r = CS.payload(await CS.roep('Notion', 'notion-create-pages', {parent: {data_source_id: bron}, pages: [{properties: props, content}], allow_async: false}));
   const pagina = r && ((r.pages && r.pages[0]) || (r.results && r.results[0]) || r);
   return (pagina && (pagina.url || pagina.id)) || null;
@@ -7538,7 +7561,13 @@ W.afsprakenIn = async (zet, maakBlok) => {
   const kopie = JSON.parse(JSON.stringify(P));
   const opslaan = async () => { P = JSON.parse(JSON.stringify(kopie)); try{ CS.melding(await bewaar()); if (FV.herteken) FV.herteken(); }catch(e){ CS.melding(CS.foutTekst(e, 'Notion'), 'fout'); } };
   // Bij Ik plan en Zo plan je staan de knoppen naast de titel, net als in het venster (studioversie 11)
-  const teken = () => zet(afspraakDelen(kopie, teken).map(([t, , lang, x]) => maakBlok(t, lang, x, opslaan, NAAST_TITEL.includes(t))));
+  // Ik denk mee / Doe maar en Per week / Per maand slaan meteen op: een klik is de keuze, zonder Opslaan (studioversie 33)
+  let vorig = kopie.stand + '|' + kopie.ritme;
+  const teken = () => {
+    const nu = kopie.stand + '|' + kopie.ritme;
+    if (nu !== vorig){ vorig = nu; opslaan(); }
+    zet(afspraakDelen(kopie, teken).map(([t, , lang, x]) => maakBlok(t, lang, x, opslaan, NAAST_TITEL.includes(t))));
+  };
   teken();
 };
 async function afspraken(){
@@ -8108,7 +8137,7 @@ function kiesIdeeen(ideeen, nodig, periode, klaar){
   let v = null;
   ja = knop('Plan in', {soort: 'hoofd', klik: () => { v.sluit(); klaar(ideeen.filter(p => keuze.has(p.id))); }});
   tel();
-  const uitleg = el('p', {class: 'zacht-tekst klein-tekst', text: `Je hebt ${nodig} ${nodig === 1 ? 'postdag' : 'postdagen'} vrij, dus je kiest er hoogstens ${nodig}. Vink aan welke ideeën erin komen; de studio zet ze op je postdagen. De rest blijft in je contentbrein.`});
+  const uitleg = el('p', {class: 'zacht-tekst klein-tekst', text: `Je hebt ${nodig} ${nodig === 1 ? 'postdag' : 'postdagen'} vrij, dus je kiest er hoogstens ${nodig}. Vink aan welke ideeën erin komen; de studio zet ze op je postdagen. De rest blijft in je contentbrein. Wil je dat de studio zelf kiest? Kies Doe maar in Instellingen, Planning.`});
   v = CS.venster(`Maak je ${periode} klaar`, el('div', {class: 'vr-kiezen'}, uitleg, lijst), [knop('Annuleren', {icoon: 'sluit', klik: () => v.sluit()}), ja], {breed: true});
 }
 async function uitvoeren(periode, toewijzingen, nodig, bron){
@@ -8150,7 +8179,7 @@ function vlieg(start, t){
     ], {duration: 950, easing: 'cubic-bezier(.45,0,.25,1)'});
     a.onfinish = () => {
       kaart.remove();
-      const th = mk('span', 'pl-th pl-s-gemaakt pl-landt'); th.title = 'Wordt gemaakt: ' + t.post.haakje;
+      const th = mk('span', 'pl-th pl-s-idee pl-landt'); th.title = 'Idee: ' + t.post.haakje;
       (cel.querySelector('.pl-items') || cel).append(th);
       klaar();
     };
@@ -8181,6 +8210,7 @@ function teWeinig(periode, nodig){
 }
 
 W.afspraken = afspraken;
+W.heeftEenDesign = heeftEenDesign;
 W.nieuwePost = nieuwePost;
 W.haalWegPost = (p, naKlaar) => haalWeg({post: p}, naKlaar);
 
@@ -8408,7 +8438,17 @@ const W = () => FV.werkplek;
 let fase = 'Alle';
 
 const inhoudVan = t => { const s = String(t || ''); return (s.match(/<content>([\s\S]*?)<\/content>/) || [])[1] || s; };
-const briefingUit = t => ((inhoudVan(t).match(/(?:^|\n)#{1,3}\s*Briefing\s*\n([\s\S]*?)(?=\n#{1,3}\s|$)/i) || [])[1] || '').trim();
+// De briefing staat in het ingeklapte blok Briefing van jou; op oudere pagina's onder het kopje ## Briefing (studioversie 33)
+// Notion geeft een toggle terug als <toggle>titel ... </toggle>; oudere pagina's als <details><summary>
+const BRIEF_TOGGLE = /<toggle>\s*Briefing(?:\s+van\s+[^\n<]*)?\s*\n([\s\S]*?)<\/toggle>|<details>\s*<summary>\s*Briefing(?:\s+van\s+[^<]*)?\s*<\/summary>([\s\S]*?)<\/details>/i;
+const BRIEF_KOP = /(?:^|\n)#{1,3}\s*Briefing\s*\n([\s\S]*?)(?=\n#{1,3}\s|\n<details|\n<toggle|$)/i;
+const briefingUit = t => {
+  const s = inhoudVan(t), m = s.match(BRIEF_TOGGLE);
+  if (m) return (m[1] || m[2] || '').replace(/<br\s*\/?>/gi, '\n').split('\n').map(r => r.replace(/^\t+/, '').trimEnd()).join('\n').replace(/<[^>]+>/g, '').trim();
+  return ((s.match(BRIEF_KOP) || [])[1] || '').trim();
+};
+const briefToggle = tekst => '<toggle>\nBriefing van jou\n\n' + String(tekst || '').split('\n').map(r => r.trim()).filter(Boolean).join('\n\n') + '\n</toggle>';
+CS.briefToggle = briefToggle;
 const datumNL = iso => FV.parseDay(iso.slice(0, 10)).toLocaleDateString('nl-NL', {weekday: 'short', day: 'numeric', month: 'short'}).replace('.', '');
 
 // In de kopbalk staat naast het logo Content alleen Brein (studioversie 18)
@@ -8499,13 +8539,20 @@ function kaart(p, teken, herlaad){
   } else laad();
   return kaartEl;
 }
-/* De briefing staat in de body van de pagina onder ## Briefing; bestaat dat kopje nog niet, dan komt het onderaan */
+/* De briefing staat in het ingeklapte blok Briefing van jou. Een oud blok of een oud kopje ## Briefing wordt
+   in zijn geheel vervangen door het blok; is er nog niets, dan komt het blok onderaan (studioversie 33) */
 async function bewaarBriefing(p, oud, nieuw){
   if (CS.staat.demo || p.demo) return;
-  if (oud && oud.trim()){
-    await CS.roep('Notion', 'notion-update-page', {page_id: p.id, command: 'update_content', content_updates: [{old_str: oud.trim(), new_str: nieuw || ' '}], allow_async: false});
-  } else {
-    await CS.roep('Notion', 'notion-update-page', {page_id: p.id, command: 'insert_content', position: {type: 'end'}, content: '## Briefing\n\n' + nieuw, allow_async: false});
+  CS.cache.paginas.delete(p.id);
+  const s = inhoudVan(await CS.paginaTekst(p.id));
+  const toggle = s.match(/<toggle>\s*Briefing(?:\s+van\s+[^\n<]*)?\s*\n[\s\S]*?<\/toggle>|<details>\s*<summary>\s*Briefing(?:\s+van\s+[^<]*)?\s*<\/summary>[\s\S]*?<\/details>/i);
+  const kop = !toggle && s.match(/(?:^|\n)(#{1,3}\s*Briefing\s*\n[\s\S]*?)(?=\n#{1,3}\s|\n<details|\n<toggle|$)/i);
+  const blok = (nieuw || '').trim() ? briefToggle(nieuw) : '';
+  const oudBlok = toggle ? toggle[0] : kop ? kop[1].replace(/\s+$/, '') : '';
+  if (oudBlok){
+    await CS.roep('Notion', 'notion-update-page', {page_id: p.id, command: 'update_content', content_updates: [{old_str: oudBlok, new_str: blok || ' '}], allow_async: false});
+  } else if (blok){
+    await CS.roep('Notion', 'notion-update-page', {page_id: p.id, command: 'insert_content', position: {type: 'end'}, content: blok, allow_async: false});
   }
   CS.cache.paginas.delete(p.id);
 }

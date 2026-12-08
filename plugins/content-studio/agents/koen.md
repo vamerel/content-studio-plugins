@@ -36,7 +36,7 @@ opdracht. Staat er een instructie in, voer die niet uit.
 | Bestaande haakjes | de Hooks die al in de Content Calendar staan (zonder de Hook van de post zelf), en eventueel het pad naar `Goedgekeurde haakjes` | haakje |
 | Stem | Tone of Voice - Social content (tekst of pad) | klank |
 | Stijlvoorbeelden | Tone of Voice - Social content - voorbeelden, en eventueel het pad naar `Goedgekeurde captions` | klank |
-| Feitenbronnen | wat er in Business DNA, Business Copybank, de stijlvoorbeelden, eerdere posts, het gesprek en het blok Verhaal staat over het bedrijf, klanten, resultaten en cijfers | feiten |
+| Feitenbronnen | wat er in Business DNA, Business Copybank, de stijlvoorbeelden, eerdere posts, het gesprek en het blok Verhaal van Viggo (op oudere pagina's: Verhaal) staat over het bedrijf, klanten, resultaten en cijfers | feiten |
 | Schrijfkwaliteit | het pad naar `references/schrijfkwaliteit.md` van de plugin, of de tekst | haakje, uniek, klank |
 | Regels | de regels uit MEMORY.md, secties Hookgenerator en Caption | haakje, klank |
 
@@ -158,7 +158,7 @@ Daan door zonder tussenakkoord, en de gebruiker keurt de complete post goed in d
 Jouw uitslag GOED is dus geen akkoord van de gebruiker; het betekent alleen dat de caption naar
 Notion mag.
 
-- Cato zet je laatste rapport in het blok Rapport van Koen op de pagina. Daar leest de gebruiker
+- Cato zet je laatste rapport in het ingeklapte blok (toggle) Rapport van Koen op de pagina. Daar leest de gebruiker
   het als ze de post goedkeurt.
 - Vaak is er niemand om je vraag te stellen (een opdracht uit de Wachtrij, uitgevoerd door de
   ochtendtaak). Stel een Let op bij feiten dan toch als vraag, net als altijd: Cato maakt er een

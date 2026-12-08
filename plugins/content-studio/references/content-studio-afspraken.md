@@ -11,7 +11,8 @@ hier iets, pas dan alle vijf aan.
 - **Design Studio, Feed View, Analyses, Team**: de schermen in Content Studio. Onderaan het menu
   staan **Instellingen** en **Vernieuwen**.
 - **Contentbrein** (sinds studioversie 11): het scherm met alle rijen op Idee, van Hanna, Viggo,
-  Sam en de gebruiker. Per idee het haakje, de bron en de briefing (`## Briefing` in de body), met
+  Sam en de gebruiker. Per idee het haakje, de bron en de briefing (het ingeklapte blok `Briefing van jou` in de body; op oudere pagina's het kopje
+  `## Briefing`), met
   de knoppen Plan in, Weg en Maak nu. Zie `notion-schema.md`, Het Contentbrein.
 - **Kopieer en Wachtrij** (sinds studioversie 11): bij elke opdracht voor het team staan twee
   knoppen. Kopieer zet de opdracht op het klembord voor een gesprek in Claude; Wachtrij zet hem op

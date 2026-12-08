@@ -117,11 +117,13 @@ in het scherm **Contentbrein**: per idee het haakje en de bron, de briefing, en 
 in (geeft een Publicatiedatum, dan is het idee gekozen), Weg (vraagt een reden, die op Voor de
 planning onder Niet meer zo komt) en Maak nu (de opdracht voor Cato, met Kopieer of Wachtrij).
 
-- **Briefing:** de body van de pagina onder het kopje `## Briefing`: waar de post over gaat, met
-  het moment of het voorbeeld. `cs-save` schrijft hem bij "zet dit in mijn contentbrein"; de
-  studio schrijft hem bij Nieuwe post. Cato gebruikt hem als bron.
+- **Briefing:** het ingeklapte blok (toggle) **Briefing van jou** in de body: waar de post over
+  gaat, met het moment of het voorbeeld. Op oudere pagina's staat de briefing onder een kopje
+  `## Briefing`; lees beide (zie Oude namen in `pagina-opbouw.md`). `cs-save` schrijft hem bij
+  "zet dit in mijn contentbrein"; de studio schrijft hem bij Nieuwe post. Cato gebruikt hem als
+  bron.
 - Een idee van Hanna heeft in de body een regel `Invalshoek:`, een idee van Viggo het blok
-  Verhaal; die gelden ook als briefing.
+  Verhaal van Viggo (op oudere pagina's: Verhaal); die gelden ook als briefing.
 
 ### Welk veld is de Drive-link, welk de postlink?
 
@@ -163,10 +165,10 @@ carrousel. Schrijf altijd de optienaam zoals die in het live schema staat.
 
 | Skill | Schrijft | Status |
 |---|---|---|
-| cs-hookgenerator | Hook, Fase, Pillar; bij een verhaal van Viggo het blok Verhaal (in een geplande taak met de regel Brug naar); bij de stand Doe maar (wekelijkse update) ook de Publicatiedatum | Idee |
-| cs-save | Hook, Pillar, Fase als die genoemd is of onmiskenbaar; bij een post van `@scrape` de bron in de body; bij "zet dit in mijn contentbrein" de `## Briefing` in de body | Idee |
-| cs-caption | Soort, Kanaal, body (de caption en het Rapport van Koen); bij een nieuwe pagina ook Hook, Fase en Pillar | Design (zonder tussenakkoord, zie De goedkeurroute) |
-| cs-design | het blok Slidetekst in de body, en de status zodra het voorstel in de studio staat | Design → Concept (carrousel, losse post) of Design → Video (reel) |
+| cs-hookgenerator | Hook, Fase, Pillar; bij een verhaal van Viggo het blok Verhaal van Viggo (in een geplande taak met de regel Brug naar); bij de stand Doe maar (wekelijkse update) ook de Publicatiedatum | Idee |
+| cs-save | Hook, Pillar, Fase als die genoemd is of onmiskenbaar; bij een post van `@scrape` de bron in de body; bij "zet dit in mijn contentbrein" het blok Briefing van jou in de body | Idee |
+| cs-caption | Soort, Kanaal, body (de caption, bij een reel het Reelscript van Cato, de Designbrief van Cato en het Rapport van Koen); bij een nieuwe pagina ook Hook, Fase en Pillar | Design (zonder tussenakkoord, zie De goedkeurroute) |
+| cs-design | het blok Slidetekst van Daan in de body, en de status zodra het voorstel in de studio staat | Design → Concept (carrousel, losse post) of Design → Video (reel) |
 | Content Studio (Design Studio) | het Drive-linkveld | Klaar (vanaf Design, Video of Concept) |
 | Content Studio (Planning) | Keur goed; Plan in geeft een Idee een Publicatiedatum; verder alleen als de gebruiker het kiest | Concept of Video → Gepland (met een Publicatiedatum) of Klaar; ook Live als de gebruiker het kiest |
 | cs-controle | alleen na ja: het blok Rapport van Koen | (laat de status staan) |
@@ -190,7 +192,7 @@ gesprek vraagt hij ze in stap 1, vanuit de Wachtrij kiest hij zelf.
 
 **Body:** zie `pagina-opbouw.md`. Bij `cs-hookgenerator` en `cs-save` blijft hij leeg, tenzij
 de gebruiker specifiek zegt dat er iets in moet, het een opgehaalde post is of de gebruiker
-het in het contentbrein zet (dan `## Briefing`).
+het in het contentbrein zet (dan het blok Briefing van jou).
 
 **Fase-namen mappen** op de live opties door spaties weg te halen en hoofdletters te negeren:
 "Problem Aware" wordt `Problemaware`. Bestaat de optie niet, laat het veld leeg en meld het

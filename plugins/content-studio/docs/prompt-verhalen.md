@@ -44,7 +44,7 @@ Mail naar: [mailadres]
 Tijdzone: [tijdzone]
 
 STAP 1: HAAKJES UIT DE VERHALEN-INBOX
-Volg de sectie "In een geplande taak" van de skill. Lees de verhalen met Status Nieuw in de database Verhalen (op de pagina Viggo in Content Team), ook oudere. Kies alleen verhalen die deze week passen, met een bruggetje van het moment naar een onderwerp van deze week. Maak hoogstens 2 haakjes, zet ze als Idee in de Content Calendar (Fase Persoonlijk, met het blok Verhaal en de regel Brug naar) en zet alleen de gebruikte verhalen op Verwerkt. In Verhalen wijzig je alleen de Status. Verzin geen details.
+Volg de sectie "In een geplande taak" van de skill. Lees de verhalen met Status Nieuw in de database Verhalen (op de pagina Viggo in Content Team), ook oudere. Kies alleen verhalen die deze week passen, met een bruggetje van het moment naar een onderwerp van deze week. Maak hoogstens 2 haakjes, zet ze als Idee in de Content Calendar (Fase Persoonlijk, met het blok Verhaal van Viggo en de regel Brug naar) en zet alleen de gebruikte verhalen op Verwerkt. In Verhalen wijzig je alleen de Status. Verzin geen details.
 Is de skill niet beschikbaar, doe dan hetzelfde zonder de skill. Maak geen velden of opties aan.
 
 STAP 2: GEEN PASSENDE VERHALEN

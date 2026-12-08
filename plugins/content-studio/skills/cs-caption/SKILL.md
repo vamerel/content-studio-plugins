@@ -220,16 +220,17 @@ vul je bij het opslaan in), en stel één haakje voor. Zelfde regels als `cs-hoo
 aanbod (behalve Product Aware en Fully Aware), klanttaal, kort, geen clou verklappen.
 Eén haakje, geen drie.
 
-**Staat er op de pagina een blok Verhaal** (van Viggo, via Hanna), dan is dat de bron. Het
-moment daarin is wat de caption vertelt. Vraag dan alleen wat er nog ontbreekt (zie
-hieronder).
+**Staat er op de pagina een blok Verhaal van Viggo** (via Hanna; op oudere pagina's heet het
+blok Verhaal), dan is dat de bron. Het moment daarin is wat de caption vertelt. Vraag dan alleen
+wat er nog ontbreekt (zie hieronder).
 
-**Staat er op de pagina een kopje Briefing** (de gebruiker zette het idee in het Contentbrein,
-met Nieuwe post in de studio of met "zet dit in mijn contentbrein"), dan is dat de bron: waar de
+**Staat er op de pagina een blok Briefing van jou** (op oudere pagina's een kopje
+`## Briefing`; de gebruiker zette het idee in het Contentbrein, met Nieuwe post in de studio of
+met "zet dit in mijn contentbrein"), dan is dat de bron: waar de
 post over gaat, met het moment of het voorbeeld dat de gebruiker gaf. Een regel `Invalshoek:`
 van Hanna telt ook als briefing. Zijn Pillar en Fase nog leeg, kies ze dan met de gebruiker;
-vanuit de Wachtrij kies je ze zelf. Laat de briefing op de pagina staan, onder het codeblok met
-de caption.
+vanuit de Wachtrij kies je ze zelf. Laat de briefing op de pagina staan, in het blok Briefing
+van jou onder het codeblok met de caption (zie stap 7b).
 
 Anders vraag je waar de caption over gaat: welk verhaal, welk voorbeeld, welk inzicht. Eén
 vraag. Inspreken mag.
@@ -335,13 +336,13 @@ over.
 
 ## Stap 3c - Reelscript (alleen bij een reel)
 
-Bij een reel schrijf je onder de caption het **reelscript**: letterlijk de tekst die de
+Bij een reel schrijf je onder de caption het **reelscript** (het blok Reelscript van Cato): letterlijk de tekst die de
 gebruiker in de camera vertelt, per beat, met wat er in beeld komt. Zij filmt het zelf; jij
 monteert niets.
 
 - **Bron is de caption.** Het script vertelt hetzelfde verhaal in spreektaal: kortere zinnen,
   geen opsommingstekens, geen hashtags, geen emoji's. Geen feit of detail dat niet in de
-  caption, het Verhaal of de Briefing staat.
+  caption, het Verhaal van Viggo of de Briefing van jou staat.
 - **Vier tot zeven beats**, samen 20 tot 45 seconden (ongeveer 60 tot 110 woorden). Volgt de
   post een format met een Recept, dan volgen de beats dat recept.
 - **Beat 1 is het haakje**, letterlijk of bijna letterlijk: dat moet binnen drie seconden
@@ -363,7 +364,7 @@ Per beat één regel, in deze vorm; de studio leest hem zo:
 ## Stap 3e - Designbrief (bij een carrousel, een losse post en een reelomslag)
 
 Zoals de gebruiker vroeger een prompt voor Claude Design kreeg, schrijf je onder de caption de
-**designbrief** voor Daan. Daan ontwerpt elke slide vrij en volgt deze brief.
+**designbrief** voor Daan (het blok Designbrief van Cato). Daan ontwerpt elke slide vrij en volgt deze brief.
 
 - **Slide-indeling** (bij een carrousel): per slide één regel `Slide [n]: [wat erop komt]`, met
   de tekst letterlijk uit de caption (ingekort tot de kern, nooit nieuwe woorden). Slide 1 is
@@ -433,7 +434,8 @@ aangepast en waarom.
 Koen is de laatste stap voordat de gebruiker de caption ziet. Volg
 `references/koen-aanroepen.md`, modus `caption`, met het haakje uit de Hook, de Fase, de
 pillar, de Hooks uit de Content Calendar, de stem, de stijlvoorbeelden en de feitenbronnen
-(Business DNA, de Copybank, wat de gebruiker in dit gesprek vertelde en het blok Verhaal).
+(Business DNA, de Copybank, wat de gebruiker in dit gesprek vertelde en het blok Verhaal van
+Viggo).
 
 - **Uitslag AANPASSEN, haakje afgekeurd:** maak één nieuw haakje volgens de regels van
   `cs-hookgenerator` (Kwaliteit van een haakje), pas de eerste regel aan en laat Koen opnieuw
@@ -536,16 +538,41 @@ map niet zelf.
 
 De body begint altijd met **één codeblok** met daarin de caption, letterlijk:
 regelafbrekingen, witregels en emoji's precies zoals geschreven. Zo kopieert de gebruiker hem
-met één klik naar Instagram, zonder dat Notion de opmaak verandert. Daaronder, als ingeklapte
-blokken zonder codeblok (zie `references/pagina-opbouw.md`):
+met één klik naar Instagram, zonder dat Notion de opmaak verandert. Daaronder alleen
+ingeklapte blokken (toggles) zonder codeblok, in deze volgorde (zie
+`references/pagina-opbouw.md`):
 
-1. **Verhaal**, als dat er al stond (van Viggo). Laat het ongewijzigd staan.
-2. **Reelscript**, alleen bij een reel: de regels uit stap 3c, precies in die vorm.
-3. **Designbrief**, uit stap 3e, als gewone tekst (nooit in een codeblok, anders leest de studio
-   hem als de caption). Staat het blok er al, vervang de inhoud.
-4. **Rapport van Koen**, met het laatste rapport uit stap 4b als gewone tekst.
+1. **Verhaal van Viggo**, als dat er al stond. Laat de inhoud ongewijzigd staan.
+2. **Briefing van jou**, als die er al stond. Laat de tekst ongewijzigd staan.
+3. **Reelscript van Cato**, alleen bij een reel: de regels uit stap 3c, precies in die vorm.
+4. **Designbrief van Cato**, uit stap 3e, als gewone tekst (nooit in een codeblok, anders leest
+   de studio hem als de caption). Staat het blok er al, vervang de inhoud.
+5. **Rapport van Koen**, met het laatste rapport uit stap 4b als gewone tekst.
 
-Een kopje `## Briefing` of een regel `Invalshoek:` laat je staan, onder deze blokken.
+Het blok **Slidetekst van Daan** komt tussen Designbrief van Cato en Rapport van Koen; dat zet
+Daan erbij. Staat het er al, laat het staan.
+
+Een toggle schrijf je zo: de naam van het blok, een witregel, dan de inhoud.
+
+```
+<toggle>
+Designbrief van Cato
+
+Slide 1: ...
+Slide 2: ...
+</toggle>
+```
+
+Gebruik geen `<details><summary>`: dat slaat de Notion-koppeling op als losse tekst. Op oudere
+pagina's kan een blok nog als `<details><summary>Naam</summary>` staan; lees dat als hetzelfde
+blok en schrijf het terug als `<toggle>`.
+
+**Oude namen.** Op oudere pagina's heten de blokken nog Verhaal, Reelscript, Designbrief of
+Slidetekst, en staat de briefing onder een kopje `## Briefing`. Herken die, hernoem het blok
+naar de nieuwe naam en houd of vervang de inhoud zoals hierboven. Maak nooit een tweede blok
+ernaast. Een kopje `## Briefing` zet je om naar de toggle **Briefing van jou** met dezelfde
+tekst erin. Een losse regel `Invalshoek:` zet je in dezelfde toggle **Briefing van jou**,
+letterlijk. Geen losse tekst, kopjes of andere blokken buiten het codeblok en deze toggles.
 
 **To-do's uit stap 3d:** zet ze op de pagina **Te doen** onder Hanna (zie
 `references/notion-schema.md`), één per regel, onderaan de lijst, met `post:` en `voor`.
@@ -561,10 +588,11 @@ Het codeblok schrijf je precies zo, met `plain text` als taal:
 ````
 
 **Controle na het schrijven:** haal de pagina direct op en kijk of de body met een codeblok
-begint, de hele caption erin staat, en het blok Verhaal (als dat er was) en het blok Rapport
-van Koen eronder staan. Staat de caption als gewone tekst in de body, zet hem dan alsnog in
-het codeblok. Lever de link pas als dat klopt.
-Geen andere kopjes en geen slidetekst; het blok Slidetekst zet Daan erbij.
+begint, de hele caption erin staat, en de blokken Verhaal van Viggo en Briefing van jou (als
+die er waren) en het blok Rapport van Koen eronder staan, met de nieuwe namen. Staat de caption
+als gewone tekst in de body, zet hem dan alsnog in het codeblok. Lever de link pas als dat
+klopt.
+Geen andere kopjes en geen slidetekst; het blok Slidetekst van Daan zet Daan erbij.
 Database op naam zoeken, live schema ophalen, nooit een optie aanmaken. Bewaar de link uit de
 API-response.
 
@@ -622,15 +650,17 @@ Was er weinig feedback: overslaan.
 - Een vraag van Koen over feiten zelf beantwoorden of de bewering weglaten zonder het de
   gebruiker te vragen (in een gesprek de vraag stellen, vanuit de Wachtrij een to-do Check).
 - Meer dan twee rondes met Koen.
-- Het blok Slidetekst maken of de slides ontwerpen. Dat doet Daan; Cato geeft hem de
-  slide-indeling en de notities in de Designbrief.
+- Het blok Slidetekst van Daan maken of de slides ontwerpen. Dat doet Daan; Cato geeft hem de
+  slide-indeling en de notities in de Designbrief van Cato.
 - Een optie bij Soort of Status gebruiken die niet in het live schema staat, of een andere
   status zetten dan Design (of Video bij een reel als Design ontbreekt). Nooit Klaar.
 - Drie varianten leveren waar om één gevraagd is.
 - Een pillar of een fase overschrijven die al op de pagina staat.
 - Bij een persoonlijk verhaal (Fase Persoonlijk) afsluiten met een aanbod.
 - De caption als gewone tekst in de body zetten in plaats van in een codeblok, of het blok
-  Verhaal weghalen.
+  Verhaal van Viggo of Briefing van jou weghalen.
+- Een blok met een oude naam laten staan naast een nieuw blok, of losse tekst en kopjes buiten
+  het codeblok en de toggles.
 - Iets in MEMORY.md zetten zonder akkoord.
 - Een caption tonen die de toetsen uit stap 4 niet heeft doorlopen.
 - Een detail, ervaring of cijfer verzinnen om een caption specifieker te maken.

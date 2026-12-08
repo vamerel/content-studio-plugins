@@ -329,11 +329,13 @@ templates") volg je punt 2, 3 en 6 zoals ze er staan.
    Een vak dat niet uit de caption kan komen (bijvoorbeeld een handgeschreven regel op de
    cover), laat je leeg; dat vult de gebruiker in de studio.
 7. **De terugval in Notion:** zet onder de caption op de Notion-pagina een ingeklapt blok
-   **Slidetekst** met per slide één regel `Slide [n] · [naam van het template]: [tekst]`, als
-   gewone tekst, zonder codeblok. Elke slide is een eigen alinea in het blok: nooit twee slides
-   op één regel, geen emoji en geen hoofdletters ervoor. Staat het blok er al, vervang het. Zie
-   `references/pagina-opbouw.md`. Verander verder niets op de pagina: niet de Soort, niet de
-   Hook, niet de caption. De status zet je pas in stap 3.
+   (toggle) **Slidetekst van Daan**, tussen Designbrief van Cato en Rapport van Koen, met per
+   slide één regel `Slide [n] · [naam van het template]: [tekst]`, als gewone tekst, zonder
+   codeblok. Elke slide is een eigen alinea in het blok: nooit twee slides op één regel, geen
+   emoji en geen hoofdletters ervoor. Staat het blok er al, vervang de inhoud; heet het nog
+   **Slidetekst** (oude naam), hernoem het dan naar Slidetekst van Daan. Maak nooit een tweede
+   blok ernaast. Zie `references/pagina-opbouw.md`. Verander verder niets op de pagina: niet de
+   Soort, niet de Hook, niet de caption. De status zet je pas in stap 3.
 8. **Vastleggen:** werk het logboek bij (zie **3. Foto's kiezen**) vóór je de volgende post
    kiest, zodat die geen foto en geen ritme van deze post overneemt. Zet in
    `goedgekeurde-captions.md` onder het haakje van deze post de regel `Layout: [thema] ·
@@ -347,7 +349,8 @@ schreef de caption en de designbrief, Claude Design ontwierp elke slide vrij met
 en zij stuurde bij. Nu komt het ontwerp in de editor van de studio, met elk onderdeel los.
 
 1. **Lees de designbrief.** Op de pagina in Notion staat onder de caption het ingeklapte blok
-   **Designbrief** van Cato: de slide-indeling (per slide wat erop komt) en de designnotities
+   **Designbrief van Cato** (op oudere pagina's heet het **Designbrief**): de slide-indeling
+   (per slide wat erop komt) en de designnotities
    (sfeer, wat moet opvallen, welke foto past). Volg die. Staat er geen designbrief, verdeel de
    tekst dan zelf (punt 4 van stap 2).
 2. **Kijk naar haar eigen posts.** Open drie tot vijf carrousels uit
@@ -376,7 +379,8 @@ en zij stuurde bij. Nu komt het ontwerp in de editor van de studio, met elk onde
    het bestand al, werk het dan bij met `update_file`. Zo komt het ontwerp ook in de studio als
    de database niet bereikbaar was. Lukt Drive niet, ga dan door; de database is genoeg.
 
-De Slidetekst in Notion (punt 7 van stap 2) blijft: per slide de tekst, als terugval.
+Het blok Slidetekst van Daan in Notion (punt 7 van stap 2) blijft: per slide de tekst, als
+terugval.
 
 ### Stap 3 - Wegschrijven en openen
 
@@ -409,7 +413,7 @@ De Slidetekst in Notion (punt 7 van stap 2) blijft: per slide de tekst, als teru
 
 **Zonder de ArtifactData-tool** (zie de omgevingscheck) doe je stap 2 wel, maar schrijf je
 alleen het ontwerp in Drive (`ontwerp-p<id>.json`, punt 6 van **Vrij ontwerp**), het blok
-Slidetekst, het logboek en de regel `Layout:`. Staat het ontwerp in Drive, dan opent de studio
+Slidetekst van Daan, het logboek en de regel `Layout:`. Staat het ontwerp in Drive, dan opent de studio
 het gewoon: zet de post dan op Concept (of een reel op Video) zoals in stap 3. Lukte ook Drive
 niet, dan blijft de status op Design. Zeg dan: "De slidetekst staat bij elke post in Notion.
 Vraag het me in Cowork, dan zet ik hem ook in je Design Studio."
@@ -648,7 +652,7 @@ voor de sectie `## Design System` voor. Pas na ja wegschrijven.
 - Een design in bewerking (`designs/`) overschrijven, of `aanpassingen` schrijven in een
   voorstel.
 - De Soort, de Hook of de caption in Notion veranderen. In Notion komt alleen het blok
-  Slidetekst, en de status van Design naar Concept of Video (stap 3). Nooit Klaar.
+  Slidetekst van Daan, en de status van Design naar Concept of Video (stap 3). Nooit Klaar.
 - Per post of per keer een nieuwe Content Studio publiceren. Er is één studio per gebruiker, op
   één link.
 - Een voorstel maken voor een post met een regel `[VUL AAN` in de caption.

@@ -65,7 +65,8 @@ Bepaal uit het gesprek wat het item is:
 - **"Zet dit in mijn contentbrein"** (of "contentbrein"): het idee in één zin wordt de Hook
   (maximaal twaalf woorden, een werktitel, geen haakje in de stijl van `cs-hookgenerator`). De
   rest van wat de gebruiker erover zei (waar de post over gaat, het moment, het voorbeeld, wat
-  ze wil laten zien) komt in de body onder het kopje `## Briefing`, in haar eigen woorden,
+  ze wil laten zien) komt in de body in het ingeklapte blok (toggle) **Briefing van jou**, in
+  haar eigen woorden,
   hooguit 800 tekens. Vat samen waar het lang is, maar verzin niets. Cato gebruikt de briefing
   later als bron.
 
@@ -105,7 +106,7 @@ Soort:   [alleen als genoemd, anders leeg]
 Kanaal:  [alleen als genoemd, anders leeg]
 Body:    leeg [of, als de gebruiker erom vroeg: de eerste regel van wat erin komt]
          [bij een opgehaalde post: Bron: [platform] · [van wie] · [link]]
-         [bij het contentbrein: ## Briefing, met de tekst eronder]
+         [bij het contentbrein: ▸ Briefing van jou, met de tekst erin]
 ```
 
 Vraag: "Zal ik dit zo opslaan?" Wacht op ja. Bij een aanpassing: toon de rij opnieuw.
@@ -126,8 +127,19 @@ Vraag: "Zal ik dit zo opslaan?" Wacht op ja. Bij een aanpassing: toon de rij opn
    **Bij een opgehaalde post** zet je in de body één regel `Bron: [platform] · [van wie] ·
    [link]` en daaronder de opgehaalde tekst als citaat, ingekort tot hooguit 600 tekens. Geen
    codeblok: een codeblok is op deze pagina's alleen voor je eigen caption.
-   **Bij het contentbrein** zet je in de body het kopje `## Briefing` met de briefing eronder,
-   als gewone tekst. Geen Publicatiedatum: dan staat het idee in het Contentbrein.
+   **Bij het contentbrein** zet je in de body alleen de toggle **Briefing van jou** met de
+   briefing erin, als gewone tekst:
+
+   ```
+   <toggle>
+   Briefing van jou
+
+   [de briefing]
+   </toggle>
+   ```
+
+   Geen kopje en geen losse tekst ernaast (zie `references/pagina-opbouw.md`). Geen
+   Publicatiedatum: dan staat het idee in het Contentbrein.
 
 5. Deel de directe link uit de API-response. Construeer of gok geen URL's. Geeft de API geen
    url terug, gebruik dan het page-id: `https://www.notion.so/{id-zonder-streepjes}`.

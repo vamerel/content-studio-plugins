@@ -65,7 +65,8 @@ Volgens `references/omgevingscheck.md`, stap 1 tot en met 3. Voor de designcheck
 
 - **Een post in Notion** (de gebruiker noemt het haakje of plakt de link): haal de pagina op.
   De caption is de tekst in het laatste codeblok. Fase, Pillar en Hook komen uit de
-  properties. Een blok Verhaal lees je mee als feitenbron.
+  properties. Een blok Verhaal van Viggo (op oudere pagina's: Verhaal) lees je mee als
+  feitenbron.
 - **Een geplakte tekst:** vraag alleen wat je mist om te kunnen toetsen, in één bericht en
   met een voorstel: "Is dit een caption of een haakje? Ik denk een caption, Fase Problemaware,
   pillar Expertise. Klopt dat?"
@@ -90,8 +91,9 @@ caption aan te passen?"). Herschrijf niet zelf.
 ### Stap 5 - In Notion (alleen bij een post in Notion, alleen na ja)
 
 Vraag: "Zal ik dit rapport onder de caption in Notion zetten?" Na ja: vervang een bestaand
-ingeklapt blok Rapport van Koen, of voeg het toe onder het codeblok. Zie
-`references/pagina-opbouw.md`. Raak de caption niet aan.
+ingeklapt blok (toggle) Rapport van Koen, of voeg het toe als laatste toggle onder het
+codeblok. Maak nooit een tweede blok Rapport van Koen. Zie `references/pagina-opbouw.md`. Raak
+de caption en de andere blokken niet aan.
 
 ---
 

@@ -87,7 +87,9 @@ trigger in de beschrijvingen, zodat bestaande geplande taken de skills blijven v
   veld Design ook. Een post die je zelf plaatst, zet Puk vanzelf op Live, ook vanaf Video of
   Design.
 - **De pagina van een post** begint met de caption in één codeblok. Daaronder alleen
-  ingeklapte blokken: Verhaal, Slidetekst en Rapport van Koen. Puk en Content Studio lezen de
+  ingeklapte blokken met de naam van wie het maakte: Verhaal van Viggo, Briefing van jou,
+  Reelscript van Cato, Designbrief van Cato, Slidetekst van Daan en Rapport van Koen. Puk en
+  Content Studio lezen de
   caption uit het codeblok.
 - **Fase Persoonlijk** is een zesde optie naast de klantreisfases, voor persoonlijke
   verhalen. Een ander veld dan Pillar Persoonlijk.

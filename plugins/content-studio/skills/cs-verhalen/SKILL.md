@@ -116,7 +116,8 @@ Gewone route: volgens `references/omgevingscheck.md`, stap 1 tot en met 3.
 ## Fase 0 - Inlezen (stil, geen samenvatting)
 
 1. **Content Calendar:** van alle rijen alleen Hook, Fase, Pillar en Status. Van de rijen met
-   Fase `Persoonlijk` of Pillar `Persoonlijk` ook het blok Verhaal in de body, als dat er is.
+   Fase `Persoonlijk` of Pillar `Persoonlijk` ook het blok Verhaal van Viggo in de body (op oudere pagina's: Verhaal),
+   als dat er is.
 2. **Verhalen:** de titels en het blok Moment van de rijen met Status Nieuw.
 3. **`Content Studio/Goedgekeurde captions`:** de bestanden van de afgelopen zes maanden.
 4. **Business DNA:** Personal Brand (je verhaal, je waarden) en Ideal Client (wat je doelgroep

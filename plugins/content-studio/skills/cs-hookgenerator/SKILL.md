@@ -476,9 +476,9 @@ Regels:
    Andere velden ook leeg.
 5. **De body blijft leeg**, tenzij de gebruiker specifiek zegt: zet dit in de body. Dan zet
    je precies dat erin, niets meer.
-6. **Bij een verhaal van Viggo** zet je in de body een ingeklapt blok **Verhaal** met het
-   moment zoals Viggo het doorgaf, als gewone tekst, zonder codeblok (zie
-   `references/pagina-opbouw.md`). Bij twee of drie haakjes uit hetzelfde verhaal krijgt elke
+6. **Bij een verhaal van Viggo** zet je in de body een ingeklapt blok (toggle) **Verhaal van
+   Viggo** met het moment zoals Viggo het doorgaf, als gewone tekst, zonder codeblok en zonder
+   losse tekst ernaast (zie `references/pagina-opbouw.md`). Bij twee of drie haakjes uit hetzelfde verhaal krijgt elke
    pagina hetzelfde blok. Cato gebruikt het later als bron voor de caption.
    **Kwam het verhaal uit Verhalen**, zet het dan na het opslaan van de haakjes op
    `Verwerkt`: alleen het veld Status, verder niets in Verhalen. Een verhaal waar geen haakje
@@ -595,7 +595,7 @@ haalt ook dat het niet, dan laat je dat verhaal op Nieuw.
 
 **4. Opslaan.** Elk goedgekeurd haakje als Idee in de Content Calendar, volgens Fase 5:
 Hook, Status `Idee`, Fase `Persoonlijk` (of de klantreisfase die bij de brug past), Pillar. In
-de body het ingeklapte blok **Verhaal** met het Moment, met als laatste regel
+de body het ingeklapte blok (toggle) **Verhaal van Viggo** met het Moment, met als laatste regel
 `Brug naar: [het onderwerp, in één zin]`. Zet daarna de gebruikte verhalen op `Verwerkt`, alleen
 het veld Status. De andere verhalen blijven op Nieuw.
 
