@@ -82,7 +82,7 @@ b. Je planning: lees in de Content Calendar de posts die niet op Live staan (Hoo
 - Zeven dagen niets gepland: de laatste post met een Publicatiedatum ligt minder dan zeven dagen na vandaag, of er is er geen.
 Lege dagen noem je niet: niemand hoeft elke dag te posten.
 c. Meldingen op Te doen: open regels Aandachtspunt en Voorstel (van Ruby), Foto's, Koppeling en Update. Daarbij: minder ideeën zonder datum in de Content Calendar (Status Idee) dan postdagen in de komende veertien dagen (de postdagen staan op Voor de planning onder ## Postdagen; ontbreekt dat kopje, dan maandag, woensdag en vrijdag) is "Weinig haakjes".
-d. Uit deze run: de Meldingen van Puk uit stap A die iets van mij vragen (Blijft op Klaar, Ontwerp ontbreekt, Niet ingepland, Aandacht nodig, Zelf plaatsen, een Technische melding), en de regels in de Wachtrij met lukte niet. Wat Puk inplande of op Live zette, noem je niet: dat staat in mijn studio.
+d. Uit deze run: de Meldingen van Puk uit stap A die iets van mij vragen (Blijft op Klaar, Ontwerp ontbreekt, Video ontbreekt, Niet ingepland, Aandacht nodig, een Technische melding), en de regels in de Wachtrij met lukte niet. Wat Puk inplande of op Live zette, noem je niet: dat staat in mijn studio.
 e. Te doen: open to-do's met een voor-datum van morgen of eerder. Dringend als de datum vandaag of eerder is.
 Elk punt staat één keer: gaat het om dezelfde post, dan is het één punt.
 

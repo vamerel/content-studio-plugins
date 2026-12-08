@@ -360,6 +360,9 @@ Content Studio/
   `omslag.jpg`; de gebruiker zet de video in dezelfde map. Maakt de studio de omslag opnieuw, dan
   vervangt hij alleen `omslag.jpg` en laat hij de video staan. De link in Notion is de link naar
   de map. Een oudere reel heeft een link naar één JPEG in `Reelomslagen`; die blijft werken.
+  De studio kijkt of er een video in de map staat (`mimeType contains 'video/'`): pas dan kun je
+  de reel goedkeuren, en `cs-publiceren-metricool` plant hem in met de video en omslag.jpg. Zet
+  Claude de video erin, dan maakt hij de map met dezelfde naam als hij er nog niet is.
 - **Datum:** de Publicatiedatum, of vandaag als die er nog niet is.
 - **Haakje in een naam:** hoogstens 60 tekens, zonder emoji en zonder `/ \ : * ? " < > |`.
 - **Fotonamen:** `wie-wat-waar-stemming-jjjj-mm-dd-nn.jpg`, kleine letters, koppeltekens, zoals
