@@ -1,6 +1,6 @@
 ---
 name: cs-publiceren-metricool
-description: "Puk via Metricool (route A). Zet je geplande Instagram-posts en reels vanuit je Content Calendar in Notion in Metricool, op de minuut die jij in Notion kiest. Draait elke ochtend in de Ochtendtaak van Puk en Koen: wat gisteren live ging komt op Live met de Instagram-link, posts die je goedkeurde (Klaar) gaan naar Gepland, alles op Gepland gaat naar Metricool (caption uit Notion, slides uit je Drive-map), en verander je in Notion een tijdstip of caption, dan past hij het in Metricool aan. Reels gaan ook: je video en omslag.jpg uit de map van de reel, als gewone reel of, met het vinkje Trial reel, als trial reel. Zet je video in die map, of laat Claude hem erin zetten. Puk mailt niet zelf: zijn meldingen gaan naar Koen, die ze in de ochtendmail zet. Vier modi: inplannen, avondcheck, proefrun en vooruit. Zonder Metricool: cs-publiceren. TRIGGERS op @puk, @publiceren-metricool, @cs-publiceren-metricool, de oude naam @content-publiceren-metricool of content-publiceren-metricool, \"plan mijn posts in via Metricool\", \"plan ze ook in Metricool\", \"avondcheck Metricool\", \"proefrun Metricool\", \"pas aan in Metricool\", of een geplande taak die deze skill aanroept."
+description: "Puk via Metricool (route A). Zet je geplande Instagram-posts en reels vanuit je Content Calendar in Notion in Metricool, op de minuut die jij in Notion kiest. Draait elke ochtend in de Ochtendtaak van Puk en Koen: wat gisteren live ging komt op Live met de Instagram-link, posts die je goedkeurde (Klaar) gaan naar Gepland, alles op Gepland gaat naar Metricool (caption uit Notion, slides uit je Drive-map), en verander je in Notion een tijdstip of caption, dan past hij het in Metricool aan. Reels gaan ook: je video en omslag.jpg uit de map van de reel, als gewone reel of, met het vinkje Proefreel, als proefreel (trial reel). Zet je video in die map, of laat Claude hem erin zetten. Puk mailt niet zelf: zijn meldingen gaan naar Koen, die ze in de ochtendmail zet. Vier modi: inplannen, avondcheck, proefrun en vooruit. Zonder Metricool: cs-publiceren. TRIGGERS op @puk, @publiceren-metricool, @cs-publiceren-metricool, de oude naam @content-publiceren-metricool of content-publiceren-metricool, \"plan mijn posts in via Metricool\", \"plan ze ook in Metricool\", \"avondcheck Metricool\", \"proefrun Metricool\", \"pas aan in Metricool\", of een geplande taak die deze skill aanroept."
 ---
 
 # Puk via Metricool - Claude Content Studio
@@ -221,10 +221,11 @@ zodat de gebruiker kan kiezen.
 **Reels gaan ook automatisch** (sinds 0.51.14). De map van de reel
 (`.../Reels/JJJJ-MM-DD - haakje`, de link in het Drive-linkveld) bevat `omslag.jpg`, gemaakt
 in de Design Studio, en de video van de gebruiker. Die zet de gebruiker er zelf in, of Claude
-doet het (zie Een video in de map zetten). Staat het vinkje **Trial reel** aan in Notion (een
-checkbox-property `Trial reel`), dan wordt het een trial reel: Instagram laat hem eerst alleen
-aan niet-volgers zien. Heeft de Content Calendar dat vinkje niet, dan is elke reel een gewone
-reel. Je maakt het vinkje niet zelf aan.
+doet het (zie Een video in de map zetten). Staat het vinkje **Proefreel** aan in Notion (een
+checkbox-property `Proefreel`; heet hij bij een oudere Content Calendar `Trial reel`, dan telt
+die ook), dan wordt het een proefreel, in Metricool en Instagram een trial reel: Instagram laat
+hem eerst alleen aan niet-volgers zien. Heeft de Content Calendar dat vinkje niet, dan is elke
+reel een gewone reel. Je maakt het vinkje niet zelf aan.
 
 Een reel zonder video in de map wordt niet ingepland: noem hem onder **Video ontbreekt** (zie
 Mails). De gebruiker kan hem dan ook zelf plaatsen in Instagram of Edits; Zelf geplaatste
@@ -517,7 +518,7 @@ de afbeeldingen zelf op en bewaart ze.
 - **`videoThumbnailUrl`**: de omslag, met dezelfde regel als slides (`Slidelinks: drive` de
   Drive-link van omslag.jpg, `direct` `https://lh3.googleusercontent.com/d/<omslag-id>`).
 - **`instagramData`**: `{"type": "REEL", "showReelOnFeed": true}`, of `{"type": "TRIAL_REEL"}`
-  als het vinkje Trial reel aan staat. Een trial reel verschijnt eerst niet in je feed; laat
+  als het vinkje Proefreel aan staat. Een proefreel verschijnt eerst niet in je feed; laat
   `showReelOnFeed` daar weg.
 - `text`: de caption, letterlijk. Controle 3 en 4 gelden ook voor een reel.
 
@@ -749,7 +750,7 @@ Bij **Video ontbreekt** krijgt elke reel deze stappen:
 
 ```
 🪝 [haakje]
-Reel (of: Trial reel), [dag en datum, of: vandaag] om [tijd]
+Reel (of: Proefreel), [dag en datum, of: vandaag] om [tijd]
 Open de map van je reel | Open in Notion
 1. Zet je video in de map van je reel, naast omslag.jpg. Vanaf je telefoon kan dat in de Google Drive-app (+ > Uploaden). Of zeg in een gesprek met Claude: "zet deze video bij [haakje]".
 2. Meer hoef je niet te doen: Puk plant hem de volgende ochtend in Metricool. Moet hij eerder, zeg dan in een gesprek "plan ze ook in Metricool".
@@ -859,9 +860,9 @@ toegevoegd (de skill maakt hem niet aan).
 - Een post op Gepland zetten zonder Publicatiedatum, zonder slides in Drive of met een
   `[VUL AAN`-regel.
 - Een reel inplannen zonder video in de map, met meer dan één video, of zonder omslag.
-- Een reel als trial reel inplannen zonder dat het vinkje Trial reel in Notion aan staat, of
+- Een reel als proefreel inplannen zonder dat het vinkje Proefreel in Notion aan staat, of
   het vinkje negeren als het wel aan staat.
-- Het vinkje Trial reel zelf aanmaken in Notion.
+- Het vinkje Proefreel zelf aanmaken in Notion.
 - In Modus vooruit een post inplannen zonder tijd in de Publicatiedatum, of een post die niet
   op `Gepland` staat.
 

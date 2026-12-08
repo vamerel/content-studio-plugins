@@ -9,7 +9,7 @@ zelf: wat aandacht nodig heeft, geeft hij door aan Koen, en die zet het in zijn 
 taak draait in de cloud, dus ook als je laptop dicht is. Hij heeft de koppelingen Notion, Gmail,
 Google Drive en Metricool nodig. Is in Composio ook je Instagram gekoppeld, dan zet Puk ook de
 posts die je zelf plaatst op Live; zonder Composio doe je dat zelf. Reels plant Puk ook in, met
-je video en omslag.jpg uit de map van de reel (en als trial reel als je dat aanvinkt).
+je video en omslag.jpg uit de map van de reel (en als proefreel als je dat aanvinkt).
 
 Deze prompt doet de controle en de proefrun van Puk, en zet daarna de ochtendtaak klaar met de
 instellingen van Puk erin. Een aparte taak "Puk: ochtendronde (Metricool)" is er niet meer.
@@ -61,7 +61,7 @@ Leg daarna in maximaal zeven korte punten uit wat er gaat gebeuren:
 - Alles op Gepland gaat meteen naar Metricool, op de Publicatiedatum en de tijd die ik in Notion zet, ook als het pas volgende week is. Dan wordt de status Bezig. Metricool plaatst de post zelf. De ochtend erna wordt de status Live en komt de link naar de post in het veld URL.
 - Verander ik in Notion het tijdstip of de caption van een post die al in Metricool staat, dan past Puk het de volgende ochtend in Metricool aan. Maak ik nieuwe slides in de Design Studio, dan zeg ik in een gesprek met Claude: "pas aan in Metricool". Zet ik een post terug naar Concept, dan haal ik hem zelf uit Metricool; Koen zegt het in zijn ochtendmail.
 - Een post waarvan de tijd al voorbij is, wordt niet ingepland: de status wordt Fout en Koen meldt het.
-- Puk mailt niet zelf. Ik krijg alleen een ochtendmail van Koen als er iets aandacht nodig heeft, zoals een reel waarvan de video nog niet in de map staat of een koppeling die niet werkt. Reels plant Puk ook in, met mijn video en omslag.jpg uit de map van de reel; met het vinkje Trial reel als trial reel. Plaats ik een reel toch zelf, dan zet Puk hem de ochtend erna op Live, met de link, als Instagram in Composio gekoppeld is.
+- Puk mailt niet zelf. Ik krijg alleen een ochtendmail van Koen als er iets aandacht nodig heeft, zoals een reel waarvan de video nog niet in de map staat of een koppeling die niet werkt. Reels plant Puk ook in, met mijn video en omslag.jpg uit de map van de reel; met het vinkje Proefreel als proefreel. Plaats ik een reel toch zelf, dan zet Puk hem de ochtend erna op Live, met de link, als Instagram in Composio gekoppeld is.
 - Het gratis plan van Metricool plaatst 20 berichten per maand. Plan ik daarnaast ook met de hand in Instagram of Meta Business Suite, dan staat de post er twee keer. Muziek uit de Instagram-bibliotheek kan niet via de koppeling; bij een carrousel voeg ik die na publicatie toe via Bewerken.
 
 Draai dan de proefrun, hier in dit gesprek:
