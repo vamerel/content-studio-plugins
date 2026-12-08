@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="42">
+<meta name="content-studio-versie" content="43">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -5275,7 +5275,8 @@ function tabOntwerp(p){
   p.append(...[
     blok('Sterkte', sterkte),
     eigen.length ? blok('Template', raster(eigen)) : null,
-    basis.length ? blok('Basisbibliotheek', raster(basis)) : null,
+    // De basisbibliotheek alleen zolang je nog geen eigen templates hebt (8 dec 2026)
+    basis.length && !eigen.length ? blok('Basisbibliotheek', raster(basis)) : null,
     blok('Kleuren', themas),
     blok('Achtergrond', texturen)].filter(Boolean));
 }
@@ -11225,16 +11226,14 @@ function tekenHuisstijl(kolom){
   // Kleurthema's direct onder Kleuren (7 dec 2026)
   kleurenPaar.after(blok('Kleurthema’s', 'Een kleurthema bepaalt welke kleur de achtergrond, de kop, de tekst en het accent van een slide krijgen. Klik op een rondje om een kleur te kiezen. Het standaardthema gebruikt Daan als je niets anders kiest. In de Design Studio kies je per design een ander thema met Andere look.', [themaRaster], slaHuisstijlOp, null, themaToevoegen));
   // templates
-  // Eerst je eigen templates, elk in zijn eigen kleurthema en met een foto uit je bibliotheek; daarna apart de basisbibliotheek (8 dec 2026)
+  // Heb je eigen templates (uit je design system), dan staan alleen die er; anders de basisbibliotheek van de studio (8 dec 2026)
   const alleTpls = concept.templates || [];
-  const eigenTpls = alleTpls.filter(t => t.bron !== 'basis'), basisTpls = alleTpls.filter(t => t.bron === 'basis');
+  const eigenTpls = alleTpls.filter(t => t.bron !== 'basis'), basisTpls = eigenTpls.length ? [] : alleTpls.filter(t => t.bron === 'basis');
   const tplsEigen = el('div', {class:'templates-raster'}), tplsBasis = el('div', {class:'templates-raster'});
-  const inhoud = eigenTpls.length
-    ? [el('p', {class:'zacht-tekst', text:'Jouw templates, uit je design system'}), tplsEigen, el('p', {class:'zacht-tekst', text:'Basistemplates van de studio'}), tplsBasis]
-    : [tplsBasis];
+  const inhoud = eigenTpls.length ? [tplsEigen] : [tplsBasis];
   // Template maken rechtsonder, op de plek van Opslaan bij de andere blokken: opent een werkblad in de Design Studio (7 dec 2026)
   const templateMaken = knop('Template maken', {icoon:'plus', soort:'klein', klik: () => CS.toonScherm('design', {werkblad: 'carrousel'})});
-  kolom.appendChild(blok('Templates', 'Bovenaan staan je eigen templates uit je design system, elk in zijn eigen kleurthema en met een foto uit je bibliotheek. Laat je Daan je design system bijwerken, dan zie je de nieuwe templates hier meteen. Daaronder staan de basistemplates van de studio, in je standaardthema. Met Template maken zet je zelf een slide neer zoals je hem wilt en kies je Bewaar. Die template staat daarna bij je eigen templates.', inhoud, null, null, templateMaken));
+  kolom.appendChild(blok('Templates', 'Dit zijn je templates uit je design system, elk in zijn eigen kleurthema en met een foto uit je bibliotheek. Laat je Daan je design system bijwerken, dan zie je de nieuwe templates hier meteen. Heb je nog geen eigen templates, dan staan hier de basistemplates van de studio, in je standaardthema. Met Template maken zet je zelf een slide neer zoals je hem wilt en kies je Bewaar. Die template staat daarna bij je eigen templates.', inhoud, null, null, templateMaken));
   (async () => {
     const oud = CS.staat.huisstijlEigen; CS.staat.huisstijlEigen = concept; // tijdelijk tekenen met het concept
     try{
