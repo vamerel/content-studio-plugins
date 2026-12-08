@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="33">
+<meta name="content-studio-versie" content="34">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1667,6 +1667,9 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 /* Met een beeld: de status als rand om de tegel */
 .pl-th.pl-s-akkoord[style*="background-image"]{box-shadow:0 0 0 2px var(--fv-acc)}
 .pl-th.pl-s-klaar .pl-thtekst{color:var(--fv-ink)}
+
+/* Je team vraagt: alle vragen onder elkaar, met ruimte ertussen (studioversie 34) */
+.vr-vak > .vr-rij + .vr-rij{margin-top:16px}
 
 </style>
 <script>/* Fabric.js 5.3.0, MIT-licentie, http://fabricjs.com */
@@ -8303,13 +8306,15 @@ V.kaart = (opties) => {
     // Op de pagina van een teamlid alleen de vragen van dat teamlid (studioversie 11)
     const rij = volgorde().filter(v => !o.wie || v.wie === o.wie);
     if (voorkeur){ const i = rij.findIndex(v => v.id === voorkeur); if (i > 0) rij.unshift(rij.splice(i, 1)[0]); voorkeur = null; }
-    teller.textContent = rij.length > 1 ? '1 van ' + rij.length : '';
     if (!rij.length){
+      teller.textContent = '';
       vak.appendChild(wolk('Hanna', el('p', {class: 'vr-vraag rustig', text: 'We hebben nu geen vragen voor je. Zodra iemand iets wil weten, staat het hier.'}), null));
       return;
     }
-    const v = rij[0];
-    vak.appendChild(wolk(v.wie, el('p', {class: 'vr-vraag', text: v.tekst}), inhoud(v, rij.length > 1)));
+    // Alle vragen onder elkaar, hoogstens vier; de rest staat op Team (studioversie 34)
+    const MAX = 4, zichtbaar = rij.slice(0, MAX);
+    teller.textContent = rij.length > MAX ? `${MAX} van ${rij.length}` : '';
+    zichtbaar.forEach(v => vak.appendChild(wolk(v.wie, el('p', {class: 'vr-vraag', text: v.tekst}), inhoud(v, false))));
   };
   const naVolgende = () => { teken(); };
   /* Per soort vraag: het veld en de knoppen */
