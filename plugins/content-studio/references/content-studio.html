@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="31">
+<meta name="content-studio-versie" content="32">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -4621,16 +4621,20 @@ CS.registreer({id:'design', naam:'Design', icoon:'design', volgorde: 10, toon: a
 }});
 
 ED.exporteer = exporteerSlide; // ook handig om te testen
-CS.tekenSlideVoorbeeld = async (canvasEl, templateId, themaId, breedte) => { // voor Instellingen: een template laten zien
+CS.tekenSlideVoorbeeld = async (canvasEl, templateId, themaId, breedte, foto) => { // voor Instellingen: een template laten zien
   const hs = CS.huisstijl(); const tpl = CS.template(hs, templateId); const formaat = tpl && tpl.formaat === 'reel' ? 'reel' : 'carrousel';
   const {b: W, h: H} = MATEN[formaat]; const z = breedte / W;
   const c = new fabric.StaticCanvas(canvasEl, {width: W * z, height: H * z}); c.setZoom(z);
   const design = {soort: formaat === 'reel' ? 'reelomslag' : 'carrousel', thema: themaId, slides: []};
   const slide = {template: templateId, teksten: DS.VOORBEELDTEKST};
+  // Een template met een fotovak krijgt een echte foto uit je bibliotheek, zoals je posts (8 dec 2026)
+  if (foto && tpl && (tpl.vakken || []).some(v => v.rol === 'foto')){ slide.foto = fotoVoorSlide(foto); slide.fotoPositie = {px:0.5, py:0.5, zoom:1}; }
   design.slides.push(slide);
   await tekenSlide(c, slide, design, {export: true});
   return c;
 };
+/* Eén foto voor de templatevoorbeelden in Instellingen: bij voorkeur een brandfoto */
+CS.voorbeeldFoto = async () => { const alle = await haalFotoKeuzes(); return alle.find(f => f.soort === 'brand') || alle[0] || null; };
 DS.VOORBEELDTEKST = {kop:'Je kop staat hier', ondertitel:'een ondertitel', tekst:'Hier komt de lopende tekst van je slide.', quote:'Een zin die blijft hangen.', naam:'Naam', lijst:'• Eerste punt\n• Tweede punt\n• Derde punt', actie:'Bewaar deze post', nummer:'1'};
 })();
 
@@ -10011,17 +10015,28 @@ function tekenHuisstijl(kolom){
   // Kleurthema's direct onder Kleuren (7 dec 2026)
   kleurenPaar.after(blok('Kleurthema’s', 'Een kleurthema bepaalt welke kleur de achtergrond, de kop, de tekst en het accent van een slide krijgen. Klik op een rondje om een kleur te kiezen. Het standaardthema gebruikt Daan als je niets anders kiest. In de Design Studio kies je per design een ander thema met Andere look.', [themaRaster], slaHuisstijlOp, null, themaToevoegen));
   // templates
-  const tpls = el('div', {class:'templates-raster'});
+  // Eerst je eigen templates, elk in zijn eigen kleurthema en met een foto uit je bibliotheek; daarna apart de basisbibliotheek (8 dec 2026)
+  const alleTpls = concept.templates || [];
+  const eigenTpls = alleTpls.filter(t => t.bron !== 'basis'), basisTpls = alleTpls.filter(t => t.bron === 'basis');
+  const tplsEigen = el('div', {class:'templates-raster'}), tplsBasis = el('div', {class:'templates-raster'});
+  const inhoud = eigenTpls.length
+    ? [el('p', {class:'zacht-tekst', text:'Jouw templates, uit je design system'}), tplsEigen, el('p', {class:'zacht-tekst', text:'Basistemplates van de studio'}), tplsBasis]
+    : [tplsBasis];
   // Template maken rechtsonder, op de plek van Opslaan bij de andere blokken: opent een werkblad in de Design Studio (7 dec 2026)
   const templateMaken = knop('Template maken', {icoon:'plus', soort:'klein', klik: () => CS.toonScherm('design', {werkblad: 'carrousel'})});
-  kolom.appendChild(blok('Templates', 'Elk slidetype heeft een template, hier in je standaardthema. Je templates komen uit je design system: laat je Daan dat bijwerken, dan zie je de nieuwe templates hier meteen. Met Template maken zet je zelf een slide neer zoals je hem wilt en kies je Bewaar. Die template staat daarna tussen de andere.', [tpls], null, null, templateMaken));
+  kolom.appendChild(blok('Templates', 'Bovenaan staan je eigen templates uit je design system, elk in zijn eigen kleurthema en met een foto uit je bibliotheek. Laat je Daan je design system bijwerken, dan zie je de nieuwe templates hier meteen. Daaronder staan de basistemplates van de studio, in je standaardthema. Met Template maken zet je zelf een slide neer zoals je hem wilt en kies je Bewaar. Die template staat daarna bij je eigen templates.', inhoud, null, null, templateMaken));
   (async () => {
     const oud = CS.staat.huisstijlEigen; CS.staat.huisstijlEigen = concept; // tijdelijk tekenen met het concept
     try{
       await CS.laadFonts(concept);
-      for (const t of concept.templates || []){
-        const c = el('canvas'); tpls.appendChild(el('figure', {}, c, el('figcaption', {text: t.naam})));
-        try{ await CS.tekenSlideVoorbeeld(c, t.id, concept.standaardThema, t.formaat === 'reel' ? 110 : 150); }catch(e){ console.warn(e); }
+      let foto = null;
+      if (eigenTpls.some(t => (t.vakken || []).some(v => v.rol === 'foto')) && CS.voorbeeldFoto){
+        try{ foto = await CS.metTijd(CS.voorbeeldFoto(), 8000, 'De fotobibliotheek'); }catch(e){ foto = null; }
+      }
+      const themaVan = t => t.thema && (concept.themas || []).some(x => x.id === t.thema) ? t.thema : concept.standaardThema;
+      for (const [t, raster, eigen] of eigenTpls.map(t => [t, tplsEigen, true]).concat(basisTpls.map(t => [t, tplsBasis, false]))){
+        const c = el('canvas'); raster.appendChild(el('figure', {}, c, el('figcaption', {text: t.naam})));
+        try{ await CS.tekenSlideVoorbeeld(c, t.id, eigen ? themaVan(t) : concept.standaardThema, t.formaat === 'reel' ? 110 : 150, eigen ? foto : null); }catch(e){ console.warn(e); }
       }
     } finally { CS.staat.huisstijlEigen = oud; }
   })();
