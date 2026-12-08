@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="50">
+<meta name="content-studio-versie" content="51">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1772,6 +1772,10 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 .pr-cijfer b{line-height:28px;height:28px}
 .pr-format{align-items:center}
 .pr-formatlabel{text-align:center;align-self:center}
+
+/* Studioversie 51: de datum klein in een eigen kolom voor het eerste icoontje */
+.pr-reslijst{grid-template-columns:minmax(220px,1fr) auto repeat(6,auto) auto auto auto}
+.pr-datum{font-size:12px;color:var(--fv-muted);line-height:28px;white-space:nowrap}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
@@ -7069,11 +7073,12 @@ function tekenResultaten(S){
   rij.forEach(it => {
     const r = mk('div', 'pr-resrij' + (goed(it) ? ' pr-goed' : '') + (S.sel === it ? ' pr-sel' : ''));
     const tekst = mk('button', 'pr-restekst'); tekst.type = 'button';
-    tekst.append(mk('b', '', it.hook || ''), mk('span', '', [itDatum(it) ? fmtShort(itDatum(it)) : null, it.post ? null : 'niet in Notion'].filter(Boolean).join(' · ')));
+    // Alleen het haakje; de datum staat klein voor het eerste icoontje, 'niet in Notion' is weg (8 dec 2026)
+    tekst.append(mk('b', '', it.hook || ''));
     tekst.addEventListener('click', () => kies(S, it, true));
     // Eén raster voor alle rijen (subgrid): de cijfers en knoppen staan in elke rij in dezelfde kolom.
     // Icoontje boven het getal, op één lijn met Gebruik dit format; de knoppen op één lijn met Deel met je volgers (8 dec 2026)
-    r.append(tekst);
+    r.append(tekst, mk('span', 'pr-datum', itDatum(it) ? fmtShort(itDatum(it)) : ''));
     [['weergaven', 'oog', it.views], ['bereik', 'bereik', it.reach], ['likes', 'hart', it.likes], ['gedeeld', 'delen', it.shares], ['opgeslagen', 'bewaard', it.saved], ['kijktijd', 'klok', it.watch != null ? String(it.watch).replace('.', ',') + ' s' : null]]
       .forEach(([l, ic, x]) => {
         const c = mk('span', 'pr-cijfer'); r.append(c); if (x == null) return;
