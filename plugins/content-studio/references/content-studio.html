@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="48">
+<meta name="content-studio-versie" content="49">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1766,6 +1766,12 @@ body.ds-sleept .ds-slide .ds-doek{outline:2px dashed var(--lijn-sterk);outline-o
 /* Studioversie 48: designs in de maandplanning een tikje groter. De dagcel is iets hoger en één design vult de cel. */
 .pl-maand:not(.pl-week) .pl-dag{--pl-cel:clamp(96px, calc((100vh - 270px) / 6), 170px)}
 .pl-maand:not(.pl-week) .pl-items.pl-n1 .pl-th{height:100%}
+
+/* Studioversie 49: icoontjes weer naast de cijfers (op de regel van de knoppen); Gebruik dit format gecentreerd boven Kopieer en Wachtrij */
+.pr-cijfer{flex-direction:row;align-items:center;gap:5px;height:28px}
+.pr-cijfer b{line-height:28px;height:28px}
+.pr-format{align-items:center}
+.pr-formatlabel{text-align:center;align-self:center}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
