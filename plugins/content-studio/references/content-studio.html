@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="57">
+<meta name="content-studio-versie" content="58">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1915,6 +1915,9 @@ button.ds-lijst-haak:hover,button.ds-lijst-haak:focus-visible{text-decoration:un
 .cb-rijkop .cb-datum.cb-geen{color:var(--zacht);background:var(--vlak);border-color:var(--lijn)}
 /* Studioversie 54: Nieuw idee in de kopbalk even hoog als Aandacht nodig */
 #kop-rechts .knop.klein{height:34px}
+/* Content Brein: de keuzelijst met pillars naast Nieuw idee, zelfde hoogte en rand als de knop (studioversie 58) */
+.cb-kopknoppen{display:flex;gap:8px;align-items:center}
+#kop-rechts .cb-pillarkeuze{height:34px;max-width:220px}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
@@ -9410,10 +9413,20 @@ CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'b
   const herlaad = async () => { if (!CS.staat.demo){ try{ await CS.laadPosts(); }catch(e){ console.warn(e); } } teken(); };
   // Nieuw idee staat in de kopbalk, op de hoogte van Aandacht nodig; geen witruimte boven de lijst (studioversie 54)
   const nieuw = knop('Nieuw idee', {soort: 'klein', icoon: 'plus', klik: () => W().nieuwePost(herlaad)});
+  // Naast Nieuw idee: een keuzelijst met je content pillars, om de lijst op één pillar te tonen (studioversie 58)
+  const pillarKeuze = el('select', {class: 'cb-fasekeuze cb-pillarkeuze', 'aria-label': 'Toon ideeën per content pillar'});
+  pillarKeuze.addEventListener('change', () => { gekozenPillar = pillarKeuze.value; teken(); });
+  const vulPillars = alle => {
+    const namen = [...new Set(alle.map(p => p.pillar).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'nl'));
+    if (gekozenPillar && !namen.includes(gekozenPillar)) gekozenPillar = '';
+    pillarKeuze.textContent = '';
+    pillarKeuze.append(el('option', {value: '', text: 'Alle pillars'}), ...namen.map(n => el('option', {value: n, text: n})));
+    pillarKeuze.value = gekozenPillar;
+  };
   CS.schermKop(w, 'CONTENTBREIN', [
     ['Je contentbrein', 'Hier staan al je ideeën: de posts in je Content Calendar op Idee. Van Hanna, Viggo en Sam, en wat je zelf bewaarde. Zeg in Claude "zet dit in mijn contentbrein", dan staat het hier.'],
     ['Wat je hier doet', 'Geef een idee een briefing, plan het in of haal het weg. Plan in is je akkoord: het idee krijgt een datum, staat in Planning als Wordt gemaakt en je team maakt de post. Weg vraagt waarom; Hanna leest dat voordat ze nieuwe haakjes maakt. Met Maak nu geef je je team meteen de opdracht.']
-  ], nieuw);
+  ], el('div', {class: 'cb-kopknoppen'}, nieuw, el('span', {class: 'cb-keuzevak'}, pillarKeuze)));
   w.append(lijst);
   // Nieuw idee staat rechts boven het witte blok, niet tegen Aandacht nodig aan (studioversie 55)
   const kr = document.getElementById('kop-rechts');
@@ -9429,9 +9442,11 @@ CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'b
   function teken(){
     if (!actief()) return;
     const alle = W().ideeen();
+    vulPillars(alle);
     // Eerst de ideeën zonder datum; ingeplande ideeën staan onderaan
-    const zicht = alle.slice().sort((a, b) => (a.datum ? 1 : 0) - (b.datum ? 1 : 0) || String(a.datum || '').localeCompare(String(b.datum || '')));
+    const zicht = alle.filter(p => !gekozenPillar || p.pillar === gekozenPillar).sort((a, b) => (a.datum ? 1 : 0) - (b.datum ? 1 : 0) || String(a.datum || '').localeCompare(String(b.datum || '')));
     lijst.textContent = '';
+    if (!zicht.length && alle.length){ lijst.append(el('p', {class: 'zacht-tekst cb-leeg', text: 'Nog geen ideeën bij deze pillar.'})); return; }
     if (!zicht.length){
       lijst.append(el('p', {class: 'zacht-tekst cb-leeg', text: 'Je contentbrein is leeg. Klik op Nieuw idee, of laat Hanna nieuwe haakjes maken.'}));
       if (!alle.length) lijst.append(CS.opdrachtBlok('@hanna, maak nieuwe haakjes'));
@@ -9449,6 +9464,7 @@ CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'b
 /* Per idee één regel: het haakje en rechts de datum. Klik je erop, dan klapt het idee uit met de briefing en
    Maak nu, Plan in en Weg (studioversie 53). Wat openstond, blijft open als de lijst opnieuw tekent. */
 const open = new Set();
+let gekozenPillar = '';
 function kaart(p, teken, herlaad){
   const meta = [...new Set([p.soort, p.pillar].filter(Boolean))].join(' · ');
   const brief = el('textarea', {rows: 3, class: 'cb-brief', 'aria-label': 'Briefing voor ' + p.haakje, placeholder: 'Briefing voor Cato: wat wil je vertellen? Een moment, een voorbeeld, een klantvraag.'});
