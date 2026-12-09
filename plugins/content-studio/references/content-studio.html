@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="53">
+<meta name="content-studio-versie" content="54">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1905,6 +1905,8 @@ button.ds-lijst-haak:hover,button.ds-lijst-haak:focus-visible{text-decoration:un
 /* Content Brein: de datum als labeltje, zoals bij Te designen; zonder datum grijs, met datum groen */
 .cb-rijkop .cb-datum{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;color:var(--goed);background:var(--goed-bg);border:1px solid transparent}
 .cb-rijkop .cb-datum.cb-geen{color:var(--zacht);background:var(--vlak);border-color:var(--lijn)}
+/* Studioversie 54: Nieuw idee in de kopbalk even hoog als Aandacht nodig */
+#kop-rechts .knop.klein{height:34px}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
@@ -7770,11 +7772,7 @@ function tekenDetail(S){
   else if (cap && cap.laden) capBox.append(mk('p', 'fv-placeholder', 'Caption laden uit Notion…'));
   else if (!p) capBox.append(mk('p', 'fv-placeholder', 'Deze post heeft geen caption.'));
   else capBox.append(mk('p', 'fv-placeholder', 'Nog geen caption geschreven door Cato.'));
-  if (cap && cap.notes){
-    const det = mk('details', 'fv-notes');
-    det.append(mk('summary', '', 'Overige tekst op de Notion-pagina'), mk('div', '', cap.notes));
-    capBox.append(det);
-  }
+  // Overige tekst op de Notion-pagina staat hier niet meer: alleen Caption, Reelscript en Video (studioversie 54)
   body.append(capBox);
   { const sc = reelscriptBlok(it, cap); if (sc) capBox.append(sc); }
   if (FV.werkplek) FV.werkplek.detail(S, it, capBox, captionTekst);
@@ -9349,13 +9347,13 @@ const datumNL = iso => FV.parseDay(iso.slice(0, 10)).toLocaleDateString('nl-NL',
 CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'brein', volgorde: 9, toon: async w => {
   const lijst = el('div', {class: 'cb-lijst'});
   const herlaad = async () => { if (!CS.staat.demo){ try{ await CS.laadPosts(); }catch(e){ console.warn(e); } } teken(); };
+  // Nieuw idee staat in de kopbalk, op de hoogte van Aandacht nodig; geen witruimte boven de lijst (studioversie 54)
+  const nieuw = knop('Nieuw idee', {soort: 'klein', icoon: 'plus', klik: () => W().nieuwePost(herlaad)});
   CS.schermKop(w, 'CONTENTBREIN', [
     ['Je contentbrein', 'Hier staan al je ideeën: de posts in je Content Calendar op Idee. Van Hanna, Viggo en Sam, en wat je zelf bewaarde. Zeg in Claude "zet dit in mijn contentbrein", dan staat het hier.'],
     ['Wat je hier doet', 'Geef een idee een briefing, plan het in of haal het weg. Plan in is je akkoord: het idee krijgt een datum, staat in Planning als Wordt gemaakt en je team maakt de post. Weg vraagt waarom; Hanna leest dat voordat ze nieuwe haakjes maakt. Met Maak nu geef je je team meteen de opdracht.']
-  ]);
-  // Rechts alleen Nieuw idee; geen filter op fase meer (studioversie 53)
-  const nieuw = knop('Nieuw idee', {soort: 'klein', icoon: 'plus', klik: () => W().nieuwePost(herlaad)});
-  w.append(el('div', {class: 'cb-filterrij'}, nieuw), lijst);
+  ], nieuw);
+  w.append(lijst);
   const actief = () => CS.staat.scherm === 'contentbrein' && w.contains(lijst);
   function teken(){
     if (!actief()) return;
