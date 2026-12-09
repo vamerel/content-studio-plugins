@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="56">
+<meta name="content-studio-versie" content="57">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -517,6 +517,8 @@ button.info,.info-houder,.fv-info{display:none!important}
 .vr-knoppen{align-items:stretch}
 .vr-knoppen>.vr-status{align-self:center}
 .vr-knoppen>.knop.dicteer-knop{border-color:var(--lijn);background:var(--vlak);padding:4px 10px}
+/* Tijdens het inspreken blijft de microfoon zichtbaar: gekleurd vlak, wit icoon (studioversie 57) */
+.vr-knoppen>.knop.dicteer-knop.luistert{background:var(--merk-knop,var(--merk-accent));border-color:var(--merk-knop,var(--merk-accent))}
 .vr-klein{margin:0;font-size:12.5px;color:var(--zacht)}
 .vr-kiezen{display:grid;gap:12px}
 .vr-haakjes{display:grid;gap:6px;max-height:min(60vh,560px);overflow:auto;padding-right:2px}
@@ -1163,13 +1165,19 @@ button.info,.info-houder,.fv-info{display:none!important}
 .fv-toevoegen input[type=text]{flex:1;min-width:160px}
 .fv-check{display:inline-flex;align-items:center;gap:6px;font-size:13px}
 /* Momenten toevoegen: naam, datum, herhaling en knop op één lijn, even hoog (7 dec 2026) */
-.fv-moment-rij{display:grid;grid-template-columns:minmax(0,1fr) 150px 140px auto;gap:8px}
-.fv-moment-rij>input,.fv-moment-rij>select,.fv-serie-rij>input,.fv-serie-rij>select{min-width:0;width:100%;height:36px;box-sizing:border-box}
-.fv-moment-rij>.knop,.fv-serie-rij>.knop{height:36px;white-space:nowrap}
-/* Vaste series: naam smaller dan waar het over gaat, dan de drie keuzelijsten en de knop (7 dec 2026) */
-.fv-serie-rij{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 120px 145px 120px auto;gap:8px}
-@media (max-width: 900px){.fv-serie-rij{grid-template-columns:repeat(3,minmax(0,1fr))}.fv-serie-rij>input[type=text]{grid-column:1/-1}}
-@media (max-width: 700px){.fv-moment-rij{grid-template-columns:1fr 1fr}.fv-moment-rij>input[type=text]{grid-column:1/-1}}
+/* Momenten en Vaste series toevoegen: de velden staan naast elkaar en schuiven naar een volgende regel als het blok
+   te smal is, zodat niets over elkaar valt (studioversie 57). Bij Vaste series staan de twee tekstvelden boven en de
+   keuzelijsten met Voeg toe eronder. Alles even hoog; in Instellingen bepaalt .instel-licht die hoogte. */
+.fv-moment-rij,.fv-serie-rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fv-moment-rij>input,.fv-moment-rij>select,.fv-serie-rij>input,.fv-serie-rij>select{height:36px;box-sizing:border-box}
+.fv-moment-rij>.knop,.fv-serie-rij>.knop{height:36px;white-space:nowrap;flex:0 0 auto}
+.fv-toevoegen.fv-moment-rij>input,.fv-toevoegen.fv-moment-rij>select,.fv-toevoegen.fv-serie-rij>input,.fv-toevoegen.fv-serie-rij>select{min-width:0;width:auto}
+.fv-toevoegen.fv-moment-rij>input[type=text]{flex:1 1 220px}
+.fv-toevoegen.fv-moment-rij>input[type=date]{flex:0 1 150px}
+.fv-toevoegen.fv-moment-rij>select{flex:0 1 140px}
+.fv-toevoegen.fv-serie-rij>input[type=text]:first-child{flex:1 1 35%;min-width:150px}
+.fv-toevoegen.fv-serie-rij>input[type=text]:nth-child(2){flex:2 1 55%;min-width:200px}
+.fv-toevoegen.fv-serie-rij>select{flex:1 1 110px}
 
 /* ---------- Planning: kalender met feed, daaronder lijst en post (studioversie 9) ---------- */
 .pl-boven{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px clamp(16px,2.2vw,28px);align-items:start}
@@ -2665,19 +2673,39 @@ let dicteer = null, dicteerDoel = null, dicteerKnop = null, deelLengte = 0, dict
 // Kan de dicteerfunctie van Claude hier niet, dan blijft het knopje staan en zegt de klik hoe het wel kan (studioversie 18)
 const dicteerUitleg = () => melding('Inspreken van Claude werkt alleen in Chrome of Edge, of in het hoofdvenster van de Claude-app. Op Windows kun je ook dicteren met de Windows-toets + H.', 'fout');
 const dicteerZet = (veld, waarde) => { veld.value = waarde; veld.dispatchEvent(new Event('input', {bubbles: true})); };
+// Het veld groeit mee met wat je inspreekt en de laatste woorden blijven in beeld (studioversie 57)
+const dicteerToon = v => {
+  if (v.tagName !== 'TEXTAREA') return;
+  if (v.scrollHeight > v.clientHeight + 1) v.style.height = (v.scrollHeight + 4) + 'px';
+  v.scrollTop = v.scrollHeight;
+  v.style.scrollMarginBottom = '70px';
+  if (v.getBoundingClientRect().bottom > window.innerHeight - 60) v.scrollIntoView({block: 'end'});
+};
+// Stoppen zonder dat er nog woorden bijkomen: wat er staat blijft staan (studioversie 57)
+const dicteerSluit = () => {
+  const v = dicteerDoel; dicteerDoel = null; dicteerHervat = false;
+  if (v && deelLengte){ deelLengte = 0; if (v.isConnected) v.dispatchEvent(new Event('input', {bubbles: true})); }
+  if (dicteer) dicteer.stop().catch(() => {});
+};
+// Is het veld weg of op slot (na Opslaan), dan stopt het inspreken
+const dicteerVeld = () => {
+  const v = dicteerDoel; if (!v) return null;
+  if (!v.isConnected || v.disabled){ dicteerSluit(); return null; }
+  return v;
+};
 const dicteerKoppel = d => {
   d.onPartial(({text}) => {
-    const v = dicteerDoel; if (!v) return;
+    const v = dicteerVeld(); if (!v) return;
     const basis = v.value.slice(0, v.value.length - deelLengte);
     const t = text ? (basis && !/\s$/.test(basis) ? ' ' : '') + text : '';
-    v.value = basis + t; deelLengte = t.length;
+    v.value = basis + t; deelLengte = t.length; dicteerToon(v);
   });
   d.onFinal(({text}) => {
-    const v = dicteerDoel; if (!v) return;
+    const v = dicteerVeld(); if (!v) return;
     const basis = v.value.slice(0, v.value.length - deelLengte); deelLengte = 0;
     let t = text || '';
     if (!basis.trim()) t = t.replace(/^\s+/, ''); else if (!/^\s/.test(t) && !/\s$/.test(basis)) t = ' ' + t;
-    dicteerZet(v, basis + t);
+    dicteerZet(v, basis + t); dicteerToon(v);
   });
   d.onState(({state, reason}) => {
     const aan = state !== 'idle';
@@ -2709,6 +2737,12 @@ window.addEventListener('focus', () => dicteerVerder(false));
 const dicteerUitKlik = e => { if (dicteerHervat && !(e.target && e.target.closest && e.target.closest('.dicteer-knop'))) dicteerVerder(true); };
 document.addEventListener('pointerdown', dicteerUitKlik, true);
 document.addEventListener('keydown', dicteerUitKlik, true);
+// Klik je op een andere knop (Opslaan, Stuur antwoord, het menu), dan stopt het inspreken (studioversie 57)
+document.addEventListener('click', e => {
+  if (!dicteer || !dicteerDoel || !dicteer.active()) return;
+  const k = e.target && e.target.closest && e.target.closest('button, a, [role="button"]');
+  if (k && !k.classList.contains('dicteer-knop')) dicteerSluit();
+}, true);
 CS.dicteerKnop = veld => {
   const b = knop('', {soort: 'klein stil dicteer-knop', icoon: 'microfoon', label: 'Inspreken', titel: 'Inspreken'});
   b.setAttribute('aria-pressed', 'false');
@@ -8854,6 +8888,8 @@ W.opdrachtBlok = (opdracht, url) => {
 CS.opdrachtBlok = W.opdrachtBlok;
 /* Een venster met één opdracht: Kopieer en Wachtrij staan onderin. Pas als je een van de twee gebruikte,
    verandert de knop in Klaar, zodat je de opdracht niet vergeet (studioversie 31) */
+// Welke opdrachten je al gaf (gekopieerd of in de wachtrij), zodat de studio er niet nog eens om vraagt (studioversie 57)
+W.opdrachtGegeven = new Set();
 W.opdrachtVenster = (titel, delen, opdracht, url, opties = {}) => {
   const alleenKopieer = /^\s*@(daan|eline)\b/i.test(opdracht);
   let v = null;
@@ -8864,12 +8900,12 @@ W.opdrachtVenster = (titel, delen, opdracht, url, opties = {}) => {
     v.voet.append(knop('Klaar', {soort: 'hoofd', icoon: 'klaar', klik: () => v.sluit()}));
   };
   const kopieer = knop('Kopieer', {icoon: 'kopie', titel: 'Kopieer en plak in je project Content Studio in Claude', klik: async () => {
-    try{ await navigator.clipboard.writeText(opdracht); CS.melding('Gekopieerd. Plak hem in Claude, dan gaat je team meteen aan de slag.'); naarKlaar('Gekopieerd'); }
+    try{ await navigator.clipboard.writeText(opdracht); W.opdrachtGegeven.add(opdracht); CS.melding('Gekopieerd. Plak hem in Claude, dan gaat je team meteen aan de slag.'); naarKlaar('Gekopieerd'); }
     catch(e){ CS.melding('Kopiëren lukte niet; selecteer de tekst zelf.', 'fout'); }
   }});
   const wacht = alleenKopieer ? null : knop('Wachtrij', {soort: 'hoofd', icoon: 'plus', titel: 'Zet in de wachtrij: de ochtendtaak pakt hem morgen om 7:00 op', klik: async () => {
     wacht.disabled = true;
-    try{ await W.inWachtrij(opdracht, url); naarKlaar('In de wachtrij'); }
+    try{ await W.inWachtrij(opdracht, url); W.opdrachtGegeven.add(opdracht); naarKlaar('In de wachtrij'); }
     catch(e){ wacht.disabled = false; CS.melding('In de wachtrij zetten lukte niet. ' + CS.foutTekst(e, 'Notion'), 'fout'); }
   }});
   const inhoud = el('div', {class: 'fv-nieuw'}, ...[].concat(delen || []).filter(Boolean), el('div', {class: 'update-opdracht opdracht-alleen'}, el('code', {text: opdracht})));
@@ -9217,7 +9253,7 @@ V.kaart = (opties) => {
     if (voorkeur){ const i = rij.findIndex(v => v.id === voorkeur); if (i > 0) rij.unshift(rij.splice(i, 1)[0]); voorkeur = null; }
     if (!rij.length){
       teller.textContent = '';
-      vak.appendChild(wolk('Hanna', el('p', {class: 'vr-vraag rustig', text: 'We hebben nu geen vragen voor je. Zodra iemand iets wil weten, staat het hier.'}), null));
+      vak.appendChild(el('p', {class: 'home-leeg', text: 'We hebben nu geen vragen voor je.'})); // zonder foto en zonder wolk, zoals de lege regel bij Te doen (studioversie 57)
       return;
     }
     // Alle vragen onder elkaar, hoogstens vier; de rest staat op Team (studioversie 34)
@@ -9231,7 +9267,9 @@ V.kaart = (opties) => {
     const st = el('span', {class: 'vr-status'});
     const later = meer ? knop('Later', {soort: 'klein stil', klik: () => { overgeslagen.add(v.id); teken(); }}) : null;
     const bezig = (b, tekst) => { b.disabled = true; st.textContent = tekst || 'Opslaan...'; };
-    const fout = (b, e, bron) => { b.disabled = false; st.textContent = CS.foutTekst(e, bron || 'Notion'); };
+    // De melding van de koppeling zelf staat in de console en als tooltip op de foutregel (studioversie 57)
+    const reden = e => { console.warn('Je team vraagt:', e); st.title = String((e && (e.message || e.code)) || e || '').slice(0, 300); };
+    const fout = (b, e, bron) => { b.disabled = false; st.textContent = CS.foutTekst(e, bron || 'Notion'); reden(e); };
     if (v.soort === 'haakjes'){
       const kies = knop('Bekijk de haakjes', {soort: 'klein hoofd', klik: () => kiesHaakjes(v, () => { klaar(v); naVolgende(); })});
       return el('div', {class: 'vr-antwoord'}, el('p', {class: 'vr-klein', text: v.set.items.length + ' haakjes' + (v.set.gemaakt ? ', gemaakt op ' + CS.datumNL(v.set.gemaakt, true) : '')}), el('div', {class: 'vr-knoppen'}, st, later, kies));
@@ -9252,7 +9290,7 @@ V.kaart = (opties) => {
           staat.viggo = v.vrijdag; await bewaarStaat(); klaar(v);
           CS.melding(CS.staat.demo ? 'Voorbeeld: in Notion is niets opgeslagen.' : `Bewaard in je verhalen-inbox: ${r.titel}. Hanna maakt er maandag haakjes van.`);
           naVolgende();
-        }catch(e){ ta.disabled = false; sla.disabled = false; st.textContent = CS.foutTekst(e, 'Notion'); }
+        }catch(e){ ta.disabled = false; sla.disabled = false; st.textContent = CS.foutTekst(e, 'Notion'); reden(e); }
       };
       const sla = knop('Opslaan', {soort: 'klein hoofd', klik: () => verstuur()});
       knoppen.append(niets, mic, sla);
@@ -9518,21 +9556,23 @@ function planIn(p, teken){
       await W().planIn(p, datum.value);
       v.sluit(); teken();
       if (CS.aandacht) CS.aandacht.bijwerken();
-      maakNu(p, `Ingepland op ${datumNL(datum.value)}. Het staat in Planning als Wordt gemaakt.`);
+      // Gaf je de opdracht al met Maak nu, dan vraagt de studio er na het inplannen niet nog eens om (studioversie 57)
+      const zin = `Ingepland op ${datumNL(datum.value)}. Het staat in Planning als Wordt gemaakt.`;
+      if (W().opdrachtGegeven.has(opdrachtVoor(p))) CS.melding(zin); else maakNu(p, zin);
     }catch(e){ ja.disabled = false; fout.textContent = 'Inplannen lukte niet. ' + CS.foutTekst(e, 'Notion'); }
   }});
   const inhoud = el('div', {class: 'fv-nieuw'},
     el('p', {}, el('b', {text: p.haakje})),
-    el('label', {class: 'veld'}, el('span', {text: 'Wanneer komt hij online? De studio stelt je eerste vrije postdag voor.'}), datum),
-    el('p', {class: 'zacht-tekst klein-tekst', text: 'Inplannen is je akkoord. Cato schrijft de caption, Koen controleert en Daan maakt het design. Jij keurt daarna alleen de complete post goed.'}),
+    datum, // zonder uitlegzinnen (studioversie 57)
     fout);
   v = CS.venster(p.datum ? 'Idee verzetten' : 'Idee inplannen', inhoud, [knop('Annuleren', {icoon: 'sluit', klik: () => v.sluit()}), ja]);
 }
+const opdrachtVoor = p => `@cato, maak de caption voor "${p.haakje}"`;
 function maakNu(p, kop){
   CS.opdrachtVenster(kop ? 'Je team gaat aan de slag' : 'Maak nu', [
     el('p', {text: kop || 'Geef je team de opdracht. Cato schrijft de caption, Koen controleert en Daan maakt het design.'}),
     p.datum ? null : el('p', {class: 'zacht-tekst klein-tekst', text: 'Geef het idee ook een datum met Plan in, dan staat het in Planning.'})],
-    `@cato, maak de caption voor "${p.haakje}"`, p.url || p.id);
+    opdrachtVoor(p), p.url || p.id);
 }
 })();
 
