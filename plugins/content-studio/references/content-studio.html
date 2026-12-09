@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="55">
+<meta name="content-studio-versie" content="56">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -2687,8 +2687,28 @@ const dicteerKoppel = d => {
     if (reason === 'unavailable'){ dicteerStaat = 'nee'; dicteerUitleg(); }
     else if (reason === 'rate_limited') melding('Inspreken lukt even niet. Probeer het zo nog eens.', 'fout');
     else if (reason === 'upstream_error') melding('Inspreken lukte niet. Controleer je microfoon en probeer het opnieuw.', 'fout');
+    // Ander venster of tabblad: Claude stopt het inspreken. Onthoud dat het aan stond (studioversie 56)
+    else if (reason === 'hidden' && dicteerDoel && dicteerDoel.isConnected){ dicteerHervat = true; dicteerGemeld = false; }
   });
 };
+/* Verder na een ander venster (studioversie 56): kom je terug in de studio, dan gaat het inspreken vanzelf
+   verder in hetzelfde veld. Laat Claude dat niet toe zonder klik, dan gaat het verder bij je eerste klik of toets. */
+let dicteerHervat = false, dicteerBezig = false, dicteerGemeld = false;
+const dicteerVerder = uitKlik => {
+  if (!dicteerHervat || dicteerBezig || !dicteer || document.hidden) return;
+  if (!dicteerDoel || !dicteerDoel.isConnected || dicteer.active()){ dicteerHervat = false; return; }
+  dicteerBezig = true;
+  dicteer.start().then(() => { dicteerHervat = false; }).catch(e => {
+    const c = e && e.code;
+    if (uitKlik || c === 'not_granted' || c === 'unavailable') dicteerHervat = false;
+    else if (!dicteerGemeld){ dicteerGemeld = true; melding('Inspreken staat op pauze. Klik ergens in de studio om verder te gaan.'); }
+  }).finally(() => { dicteerBezig = false; });
+};
+document.addEventListener('visibilitychange', () => dicteerVerder(false));
+window.addEventListener('focus', () => dicteerVerder(false));
+const dicteerUitKlik = e => { if (dicteerHervat && !(e.target && e.target.closest && e.target.closest('.dicteer-knop'))) dicteerVerder(true); };
+document.addEventListener('pointerdown', dicteerUitKlik, true);
+document.addEventListener('keydown', dicteerUitKlik, true);
 CS.dicteerKnop = veld => {
   const b = knop('', {soort: 'klein stil dicteer-knop', icoon: 'microfoon', label: 'Inspreken', titel: 'Inspreken'});
   b.setAttribute('aria-pressed', 'false');
@@ -2698,6 +2718,7 @@ CS.dicteerKnop = veld => {
     dicteerStaat = 'ja';
   });
   b.addEventListener('click', () => {
+    dicteerHervat = false;
     if (!dicteer || dicteerStaat === 'nee'){
       veld.focus();
       if (dicteerStaat === 'laden') melding('Inspreken wordt nog klaargezet. Probeer het over een paar seconden nog eens.');
@@ -8274,6 +8295,7 @@ function nieuwePost(naKlaar){
     el('label', {class: 'veld'}, el('span', {text: 'Haakje of onderwerp'}), haakje),
     el('div', {class: 'fv-twee'}, el('label', {class: 'veld'}, el('span', {text: 'Soort'}), soort), el('label', {class: 'veld'}, el('span', {text: 'Datum (mag leeg)'}), datum)),
     el('label', {class: 'veld'}, el('span', {text: 'Briefing voor Cato'}), briefing),
+    el('div', {class: 'cb-briefvoet'}, CS.dicteerKnop(briefing)),
     el('p', {class: 'zacht-tekst klein-tekst', text: 'De post komt in je contentbrein: je Content Calendar op Idee, met je briefing op de pagina. Geef je een datum, dan staat hij in Planning en maakt je team hem.'}),
     fout);
   let v = null;
@@ -8313,6 +8335,7 @@ function hergebruik(it, captionTekst){
     el('label', {class: 'veld'}, el('span', {text: 'Haakje van het origineel'}), el('input', {type: 'text', value: oud, readonly: 'readonly', 'aria-label': 'Haakje van het origineel'})),
     el('div', {class: 'fv-twee'}, el('label', {class: 'veld'}, el('span', {text: 'Datum'}), datum), el('label', {class: 'veld'}, el('span', {text: 'Soort'}), soortKeus)),
     el('label', {class: 'veld'}, el('span', {text: 'Wat moet er anders (mag leeg)'}), anders),
+    el('div', {class: 'cb-briefvoet'}, CS.dicteerKnop(anders)),
     el('p', {class: 'zacht-tekst klein-tekst', text: 'Er komt een nieuwe post in je kalender op die datum. Cato schrijft een nieuw haakje en past de caption iets aan, daarna maakt Daan een nieuw design. Je oude post blijft staan.'}),
     fout);
   let v = null;
