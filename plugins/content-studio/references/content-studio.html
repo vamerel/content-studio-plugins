@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="59">
+<meta name="content-studio-versie" content="60">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -353,10 +353,7 @@ button.info:hover,button.info[aria-expanded="true"]{border-color:var(--tekst);co
 .aan-item span{font-size:12px;color:var(--zacht)}
 .aan-item.rood span{color:var(--fout)}
 .aan-leeg{font-size:13px;color:var(--zacht)}
-/* Design en Contentbrein: de witte blokken blijven even breed, of Aandacht nodig nu open is of dicht (studioversie 13) */
-@media (min-width: 901px){
-  .hoofd-lijf:is([data-scherm="contentbrein"]):has(> .aandacht[hidden]) > .werkvlak{padding-right:calc(24px + 314px)}
-}
+/* Contentbrein: het witte blok loopt door tot de rechterrand en springt alleen in als Aandacht nodig open staat (studioversie 60) */
 /* Inspreken: het microfoonknopje naast een tekstveld (studioversie 15) */
 .knop.dicteer-knop{padding:6px 8px}
 .knop.dicteer-knop.luistert{background:var(--merk-knop,var(--merk-accent));border-color:var(--merk-knop,var(--merk-accent));color:var(--merk-op-knop,#fff);animation:dicteer-puls 1.4s ease-in-out infinite}
@@ -2609,7 +2606,9 @@ CS.TE_DESIGNEN = ['Design', 'Video', 'Klaar', 'Gepland'];
 /* Een design telt alleen als het in Google Drive staat; een oude Canva-link telt niet meer (7 dec 2026).
    Bij Klaar in de Design Studio overschrijft de studio die link met de map in Drive. */
 CS.heeftDesignLink = l => CS.staat.demo ? !!l : (/drive\.google\.com|docs\.google\.com/.test(l || '') && !!CS.driveIdUitLink(l));
-CS.wachtOpDesign = p => !!p && (['Design', 'Video'].includes(p.status) || (CS.TE_DESIGNEN.includes(p.status) && !CS.heeftDesignLink(p.link)));
+/* Een reel blijft na Klaar in de Design Studio op Video staan, want je moet nog filmen. Staat de omslag in Drive, dan
+   wacht hij niet meer op een design; alleen Design wacht altijd (studioversie 60). */
+CS.wachtOpDesign = p => !!p && (p.status === 'Design' || (CS.TE_DESIGNEN.includes(p.status) && !CS.heeftDesignLink(p.link)));
 CS.paginaTekst = async id => {
   if (CS.cache.paginas.has(id)) return CS.cache.paginas.get(id);
   const p = await CS.notion.haal(id);
@@ -5989,24 +5988,46 @@ function koppelEvents(c){
   c.on('text:editing:entered', e => {
     const t = e.target, d = t.data || {};
     if (d.leeg){ t.set({text: '', opacity: 1}); d.leeg = false; }
-    else if (d.hoofdletters || d.opmaak) t.set({text: d.origineel || '', styles: {}}); // bij opmaak zie je tijdens het typen de *sterretjes*
+    else if (d.opmaak) t.set({text: d.origineel || '', styles: {}}); // bij opmaak zie je tijdens het typen de *sterretjes*
+    // Alleen hoofdletters: de tekst blijft in hoofdletters staan terwijl je typt, zodat hij niet verspringt (studioversie 60)
+    else if (d.hoofdletters){ d.__hl = true; d.__up = t.text; if (typeof d.origineel !== 'string' || d.origineel.toUpperCase() !== t.text) d.origineel = t.text; }
     if (t.hiddenTextarea) t.hiddenTextarea.value = t.text;
     t.selectionStart = Math.min(t.selectionStart, t.text.length); t.selectionEnd = Math.min(t.selectionEnd, t.text.length);
     t.initDimensions(); c.requestRenderAll();
   });
   c.on('text:changed', e => {
     const t = e.target, d = t.data || {}, slide = ED.design.slides[c.slideIndex];
-    d.origineel = t.text;
-    if (d.bron === 'vak'){ slide.teksten = slide.teksten || {}; slide.teksten[d.rol] = t.text; }
+    let bron = t.text;
+    if (d.__hl){
+      // Je ziet hoofdletters, de studio bewaart wat je typte: het stuk dat veranderde komt uit je invoer, de rest uit het origineel
+      const nieuw = t.text, nUp = nieuw.toUpperCase(), oudUp = d.__up || '', orig = d.origineel || '';
+      if (orig.length === oudUp.length && nUp.length === nieuw.length){
+        const max = Math.min(oudUp.length, nUp.length); let v = 0, a = 0;
+        while (v < max && oudUp[v] === nUp[v]) v++;
+        while (a < max - v && oudUp[oudUp.length - 1 - a] === nUp[nUp.length - 1 - a]) a++;
+        bron = orig.slice(0, v) + nieuw.slice(v, nieuw.length - a) + orig.slice(orig.length - a);
+      }
+      if (nieuw !== nUp && nUp.length === nieuw.length){
+        const s1 = t.selectionStart, s2 = t.selectionEnd;
+        t.set({text: nUp}); if (t.hiddenTextarea) t.hiddenTextarea.value = nUp;
+        t.selectionStart = s1; t.selectionEnd = s2;
+        if (t.hiddenTextarea){ try{ t.hiddenTextarea.setSelectionRange(s1, s2); }catch(x){} }
+        t.initDimensions(); c.requestRenderAll();
+      }
+      d.__up = t.text;
+    }
+    d.origineel = bron;
+    if (d.bron === 'vak'){ slide.teksten = slide.teksten || {}; slide.teksten[d.rol] = bron; }
     else if (d.bron === 'el'){
       const x = DS.vindEl(slide, d.elId);
-      if (x){ x.tekst = t.text; if (x.groep){ clearTimeout(groepTimer); groepTimer = setTimeout(() => { for (const i of DS.synchroon(x)) if (i !== c.slideIndex) DS.herteken(i, undefined, {zonderBalk: true}); }, 350); } }
+      if (x){ x.tekst = bron; if (x.groep){ clearTimeout(groepTimer); groepTimer = setTimeout(() => { for (const i of DS.synchroon(x)) if (i !== c.slideIndex) DS.herteken(i, undefined, {zonderBalk: true}); }, 350); } }
     }
     DS.onthoud(); werkVoetBij(c.slideIndex); werkTellerBij(t);
   });
   c.on('text:editing:exited', e => {
     const t = e.target, d = t.data || {}, slide = ED.design.slides[c.slideIndex];
     const leeg = !String(t.text || '').trim();
+    d.__hl = false;
     if (d.bron === 'vak' && leeg && slide.teksten) delete slide.teksten[d.rol];
     if (d.bron === 'el' && leeg){
       slide.elementen = (slide.elementen || []).filter(x => x.id !== d.elId);
@@ -6434,7 +6455,7 @@ const FV = CS.fv = CS.fv || {};
 const ZES_UUR = 6 * 3600 * 1000;
 const CAP_MAX = 2200;
 const PLAN = ['Idee', 'Concept', 'Design', 'Video', 'Klaar', 'Gepland', 'Bezig', 'Fout']; // Idee: alleen met een datum, wordt gemaakt (studioversie 11)
-const zonderDesign = it => !!it && it.kind !== 'live' && (it.post ? CS.wachtOpDesign(it.post) : ['Design', 'Video'].includes(it.status));
+const zonderDesign = it => !!it && it.kind !== 'live' && (it.post ? CS.wachtOpDesign(it.post) : it.status === 'Design' || (it.status === 'Video' && !CS.heeftDesignLink(it.link)));
 const WISSEL = ['Klaar', 'Gepland', 'Live'];
 
 /* ---------- kleine hulpjes ---------- */
