@@ -19,7 +19,8 @@ Deze taak vervangt de ochtendronde van Puk ("Puk: ochtendronde" en "Puk: ochtend
 (Metricool)") en de oude ochtendmail van Koen ("Koen: je Content Studio heeft aandacht nodig").
 `cs-setup` zet hem klaar (Fase 7B), en Daan biedt hem aan als hij je studio bijwerkt naar
 versie 11. De taak draait in de cloud, met de koppelingen Notion en Gmail, en voor Puk de
-koppelingen van je route (zie Instellen).
+koppelingen van je route (zie Instellen). Met Composio (met je Gmail gekoppeld) staat de foto
+van Koen in de mail; via alleen de Gmail-koppeling komt de mail zonder foto.
 
 ---
 
@@ -92,7 +93,8 @@ STAP D: MAG IK MAILEN?
 - Zoek in Gmail of er vandaag al een mail met onderwerp "Je Content Studio heeft aandacht nodig" naar het adres bij "Mail naar" is verstuurd. Zo ja, stop: hoogstens één mail per dag.
 
 STAP E: DE MAIL
-Stuur via de Gmail-koppeling één mail aan het adres bij "Mail naar", zonder eerst te vragen, als HTML met alle opmaak inline (style="..." op elk element, geen <style>-blok). Arial 15 pixels, regelhoogte 1,5, tekst #222222. Geen rood, geen emoticons.
+Stuur één mail aan het adres bij "Mail naar", zonder eerst te vragen, als HTML met alle opmaak inline (style="..." op elk element, geen <style>-blok). Arial 15 pixels, regelhoogte 1,5, tekst #222222. Geen rood, geen emoticons.
+Verstuur hem via Composio met GMAIL_SEND_EMAIL (is_html true, include_signature false), vanaf het standaard Gmail-account in Composio. Alleen zo blijft de foto van Koen staan. Is er geen Composio met een actieve Gmail-koppeling, of lukt het versturen daar niet, stuur hem dan via de Gmail-koppeling van Claude en laat de eerste cel van het blok van Koen (de <td> met de foto) helemaal weg: de Gmail-koppeling haalt afbeeldingen uit de mail en dan blijft er een leeg vak staan. Stuur hoe dan ook maar één mail.
 Onderwerp: Je Content Studio heeft aandacht nodig
 Opbouw:
 <div style="max-width:560px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">
@@ -117,7 +119,7 @@ Zo vul je het blok:
 - De lijst heeft hoogstens drie punten: de dringende eerst, in de volgorde van stap C. Is niets dringend, laat dan de zin "[Y] daarvan ..." weg en zet de eerste drie punten eronder met een dubbele punt achter de eerste zin. Elk punt korter dan ongeveer 110 tekens. Zijn er meer dan drie punten, zet dan de regel "En nog [n] in je studio."; anders laat je die weg.
 - Wat er moet gebeuren in gewone taal, met wie helpt: "wacht op je akkoord", "Daan maakt het design", "Cato schrijft de caption", "log opnieuw in bij Metricool", "lukte niet in de Wachtrij". Geen @-opdrachten om te kopiëren: wat ik moet doen, zie ik in de studio.
 - Houd deze opbouw precies aan: de foto klein naast de naam, de tekst en de knop eronder over de hele breedte, de knop in het midden. Zet de tekst niet in een kolom naast de foto: dan ontstaat links een leeg vlak.
-- De foto: een gewone afbeelding met de link https://tools.va-merel.nl/img/team/koen.png. Geen bijlage en geen inline-afbeelding: de link in de mail is genoeg.
+- De foto: een gewone afbeelding met de link https://tools.va-merel.nl/img/team/koen.png. Geen bijlage en geen inline-afbeelding: de link in de mail is genoeg. Gaat de mail via de Gmail-koppeling, dan zonder foto (zie hierboven).
 - De link: zet #home achter de studiolink. Staat er in de link al een #, gebruik hem dan zoals hij is.
 - Is de accentkleur licht (zoals geel of lichtroze), maak de tekst op de knop dan #222222 in plaats van wit.
 Leg niets uit wat niet nodig is.
