@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="58">
+<meta name="content-studio-versie" content="59">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -1913,11 +1913,23 @@ button.ds-lijst-haak:hover,button.ds-lijst-haak:focus-visible{text-decoration:un
 /* Content Brein: de datum als labeltje, zoals bij Te designen; zonder datum grijs, met datum groen */
 .cb-rijkop .cb-datum{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;color:var(--goed);background:var(--goed-bg);border:1px solid transparent}
 .cb-rijkop .cb-datum.cb-geen{color:var(--zacht);background:var(--vlak);border-color:var(--lijn)}
+/* Label Briefing: dit idee heeft al een briefing, maar nog geen datum (studioversie 59) */
+.cb-rijkop .cb-label{flex:none;font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap;color:var(--merk-accent);background:color-mix(in srgb, var(--merk-accent) 12%, var(--vlak));border:1px solid transparent}
+.cb-rijkop .cb-label[hidden]{display:none}
 /* Studioversie 54: Nieuw idee in de kopbalk even hoog als Aandacht nodig */
 #kop-rechts .knop.klein{height:34px}
 /* Content Brein: de keuzelijst met pillars naast Nieuw idee, zelfde hoogte en rand als de knop (studioversie 58) */
 .cb-kopknoppen{display:flex;gap:8px;align-items:center}
 #kop-rechts .cb-pillarkeuze{height:34px;max-width:220px}
+
+/* Planning, maand: het haakje in een tegel is kleiner, begint bovenaan, breekt niet midden in een woord en eindigt
+   met drie puntjes in plaats van halve regels boven en onder (studioversie 59) */
+.pl-maand:not(.pl-week) .pl-thtekst,.pl-maand:not(.pl-week) .pl-items.pl-n1 .pl-thtekst{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;inset:3px 3px auto 3px;padding:0;font-size:clamp(7.5px, calc(var(--pl-cel, 96px) * .08), 10px);line-height:1.2;font-weight:500;text-align:left;word-break:normal;overflow-wrap:break-word;hyphens:auto}
+/* Planning, lijst: Zonder datum klapt in en uit (studioversie 59) */
+.pl-lklap{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}
+.pl-lklap:focus-visible{outline:2px solid var(--fv-acc);outline-offset:2px;border-radius:4px}
+.pl-lpijl{flex:none;width:7px;height:7px;margin-right:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.pl-lklap.pl-open .pl-lpijl{transform:rotate(-135deg) translate(-1px,-1px)}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
@@ -7306,13 +7318,16 @@ async function zetAlsReel(S, it, b){
     if (actief(S)){ gekozenKey = null; bouwOpnieuw(S); tekenAlles(S); }
   }catch(e){ b.disabled = false; CS.melding('Opslaan lukte niet. ' + CS.foutTekst(e, 'Notion'), 'fout'); }
 }
-/* De lijst onder de kalender: alle posts op datum, per week. Live posts van de laatste drie weken staan erbij. */
+/* De lijst onder de kalender: de posts op datum, per week, vanaf deze week. */
 const FEED = 'cs:pl:feed';
+const ZONDER = 'cs:pl:zonder';
 function feedAan(){ return store.get(FEED) !== 'uit'; }
 function lijstItems(S){
-  const grens = plusDagen(today(), -21);
-  const live = S.proef ? S.data.live.filter(it => itDatum(it)) : S.data.live.filter(it => itDatum(it) && itDatum(it) >= grens);
-  const metDatum = [...live, ...S.data.plans.filter(it => itDatum(it))].sort((a, b) => itDatum(a) - itDatum(b));
+  // Weken die voorbij zijn staan niet meer in de lijst: hij begint bij maandag van deze week. Een oudere post open je
+  // nog wel vanuit de kalender of de feed (studioversie 59). Proefreels blijven allemaal staan.
+  const grens = maandag(today());
+  const vanaf = it => itDatum(it) && (S.proef || itDatum(it) >= grens);
+  const metDatum = [...S.data.live.filter(vanaf), ...S.data.plans.filter(vanaf)].sort((a, b) => itDatum(a) - itDatum(b));
   return [...metDatum, ...S.data.plans.filter(it => !itDatum(it))];
 }
 function tekenLijst(S){
@@ -7325,10 +7340,19 @@ function tekenLijst(S){
     const d = itDatum(it), w = d ? iso(maandag(d)) : 'zonder';
     if (w !== week){
       week = w;
-      const kop = mk('h3', 'pl-lkop', d ? 'Week van ' + fmtShort(maandag(d)) : 'Zonder datum');
+      const kop = mk('h3', 'pl-lkop', d ? 'Week van ' + fmtShort(maandag(d)) : '');
       if (d && w === iso(maandag(today()))) kop.append(mk('span', 'pl-deze', 'deze week'));
+      // Zonder datum klap je in en uit; de studio onthoudt je keuze (studioversie 59)
+      if (!d){
+        const dicht = store.get(ZONDER) === 'dicht', aantal = items.filter(x => !itDatum(x)).length;
+        const b = mk('button', 'pl-lklap' + (dicht ? '' : ' pl-open'), `Zonder datum (${aantal})`); b.type = 'button';
+        b.setAttribute('aria-expanded', String(!dicht)); b.append(mk('span', 'pl-lpijl'));
+        b.addEventListener('click', () => { store.set(ZONDER, dicht ? 'open' : 'dicht'); tekenLijst(S); markeer(S); });
+        kop.append(b);
+      }
       l.append(kop);
     }
+    if (!d && store.get(ZONDER) === 'dicht') return;
     const st = itStatus(it), rij = mk('button', 'pl-lrij'); rij.type = 'button'; rij.dataset.key = it.key;
     const kl = klasVan(it, st); const th = mk('span', 'pl-lth pl-th pl-s-' + kl);
     const src = beeldVan(it); if (src) th.style.backgroundImage = `url("${src}")`;
@@ -8900,6 +8924,8 @@ W.opdrachtVenster = (titel, delen, opdracht, url, opties = {}) => {
     if (!v || !v.voet) return;
     v.voet.textContent = '';
     if (zin) v.voet.append(el('span', {class: 'venster-voetzin', text: zin}));
+    // Heeft het idee nog geen datum, dan staat Plan in naast Klaar (studioversie 59)
+    if (opties.planIn) v.voet.append(knop('Plan in', {icoon: 'kalender', titel: 'Geef het idee een datum', klik: () => { v.sluit(); opties.planIn(); }}));
     v.voet.append(knop('Klaar', {soort: 'hoofd', icoon: 'klaar', klik: () => v.sluit()}));
   };
   const kopieer = knop('Kopieer', {icoon: 'kopie', titel: 'Kopieer en plak in je project Content Studio in Claude', klik: async () => {
@@ -9464,6 +9490,28 @@ CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'b
 /* Per idee één regel: het haakje en rechts de datum. Klik je erop, dan klapt het idee uit met de briefing en
    Maak nu, Plan in en Weg (studioversie 53). Wat openstond, blijft open als de lijst opnieuw tekent. */
 const open = new Set();
+/* Welke ideeën al een briefing hebben: dat staat op de pagina in Notion, niet in de kalender. De studio onthoudt het
+   en kijkt op de achtergrond de ideeën zonder datum na, twee tegelijk. Het label Briefing staat alleen bij een idee
+   zonder datum (studioversie 59). */
+const BRIEF_SLEUTEL = 'cs:cb:briefing';
+const briefBekend = (() => { try{ return FV.store.get(BRIEF_SLEUTEL) || {}; }catch(e){ return {}; } })();
+const briefGekeken = new Set(), briefLabels = new Map(), briefRij = [];
+let briefLopend = 0;
+const zetBrief = (p, heeft) => {
+  const id = p.id || p.haakje; heeft = !!heeft;
+  if (!!briefBekend[id] !== heeft){ if (heeft) briefBekend[id] = 1; else delete briefBekend[id]; if (!p.demo && !CS.staat.demo){ try{ FV.store.set(BRIEF_SLEUTEL, briefBekend); }catch(e){} } }
+  const l = briefLabels.get(id); if (l) l.hidden = !(heeft && !p.datum);
+};
+const briefVolgende = () => {
+  while (briefLopend < 2 && briefRij.length){
+    const p = briefRij.shift(); briefLopend++;
+    CS.paginaTekst(p.id).then(t => zetBrief(p, briefingUit(t))).catch(() => {}).finally(() => { briefLopend--; briefVolgende(); });
+  }
+};
+const kijkBrief = p => {
+  if (p.demo || CS.staat.demo || p.datum || !p.id || briefGekeken.has(p.id)) return;
+  briefGekeken.add(p.id); briefRij.push(p); briefVolgende();
+};
 let gekozenPillar = '';
 function kaart(p, teken, herlaad){
   const meta = [...new Set([p.soort, p.pillar].filter(Boolean))].join(' · ');
@@ -9476,7 +9524,7 @@ function kaart(p, teken, herlaad){
     if (oud !== null) return;
     if (p.demo || CS.staat.demo){ oud = p.briefing || ''; brief.value = oud; if (oud) brief.classList.add('cb-voorbeeld'); return; }
     status.textContent = 'Briefing laden...';
-    try{ oud = briefingUit(await CS.paginaTekst(p.id)); brief.value = oud; status.textContent = ''; }
+    try{ oud = briefingUit(await CS.paginaTekst(p.id)); brief.value = oud; status.textContent = ''; zetBrief(p, oud); }
     catch(e){ oud = ''; status.textContent = 'Briefing laden lukte niet.'; }
   };
   const bewaar = knop('Bewaar', {soort: 'klein', icoon: 'opslaan', titel: 'Bewaar de briefing', klik: async () => {
@@ -9487,19 +9535,24 @@ function kaart(p, teken, herlaad){
     try{
       await bewaarBriefing(p, oud, nieuw);
       oud = nieuw; if (p.demo) p.briefing = nieuw;
+      zetBrief(p, nieuw);
       status.textContent = CS.staat.demo ? 'Voorbeeld: in Notion is niets veranderd.' : 'Opgeslagen in Notion.';
     }catch(e){ status.textContent = 'Opslaan lukte niet. ' + CS.foutTekst(e, 'Notion'); }
     finally{ bewaar.disabled = false; }
   }});
   const plan = knop(p.datum ? 'Verzet' : 'Plan in', {soort: 'klein', icoon: 'klaar', titel: 'Geef het idee een datum: dat is je akkoord, je team maakt de post', klik: () => planIn(p, teken)});
-  const maak = knop('Maak nu', {soort: 'klein', icoon: 'stuur', titel: 'Geef je team nu de opdracht', klik: () => maakNu(p)});
+  const maak = knop('Maak nu', {soort: 'klein', icoon: 'stuur', titel: 'Geef je team nu de opdracht', klik: () => maakNu(p, null, teken)});
   const weg = knop('', {soort: 'klein fv-weg', icoon: 'weg', label: 'Weg', titel: 'Haal dit idee weg, met een reden', klik: () => W().haalWegPost(p, () => { if (p.demo) p.status = 'Weg'; open.delete(p.id); teken(); })});
   // Microfoon als gewone knop met rand, net als de andere knoppen in de rij
   const dicteer = CS.dicteerKnop(brief); dicteer.classList.remove('stil');
   const sleutel = p.id || p.haakje;
+  const briefLabel = el('span', {class: 'cb-label', text: 'Briefing', title: 'Dit idee heeft al een briefing', hidden: !(briefBekend[sleutel] && !p.datum)});
+  briefLabels.set(sleutel, briefLabel);
+  kijkBrief(p);
   const kop = el('button', {type: 'button', class: 'cb-rijkop', 'aria-expanded': 'false'},
     el('span', {class: 'cb-haak', text: p.haakje || '(zonder haakje)'}),
     meta ? el('span', {class: 'cb-meta', text: meta}) : null,
+    briefLabel,
     el('span', {class: 'cb-datum' + (p.datum ? '' : ' cb-geen'), text: p.datum ? datumNL(p.datum) : 'Nog geen datum'}),
     el('span', {class: 'cb-pijl', 'aria-hidden': 'true'}));
   const lijf = el('div', {class: 'cb-lijf'},
@@ -9584,11 +9637,11 @@ function planIn(p, teken){
   v = CS.venster(p.datum ? 'Idee verzetten' : 'Idee inplannen', inhoud, [knop('Annuleren', {icoon: 'sluit', klik: () => v.sluit()}), ja]);
 }
 const opdrachtVoor = p => `@cato, maak de caption voor "${p.haakje}"`;
-function maakNu(p, kop){
+function maakNu(p, kop, teken){
   CS.opdrachtVenster(kop ? 'Je team gaat aan de slag' : 'Maak nu', [
     el('p', {text: kop || 'Geef je team de opdracht. Cato schrijft de caption, Koen controleert en Daan maakt het design.'}),
     p.datum ? null : el('p', {class: 'zacht-tekst klein-tekst', text: 'Geef het idee ook een datum met Plan in, dan staat het in Planning.'})],
-    opdrachtVoor(p), p.url || p.id);
+    opdrachtVoor(p), p.url || p.id, !kop && !p.datum && teken ? {planIn: () => planIn(p, teken)} : {});
 }
 })();
 
