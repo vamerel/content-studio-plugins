@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="54">
+<meta name="content-studio-versie" content="55">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -2607,7 +2607,7 @@ CS.toonScherm = async (id, opties) => {
   if (CS.staat.scherm === 'instellingen' && s.id !== 'instellingen') CS.pasUIaan(CS.huisstijl()); // niet-opgeslagen kleuren uit Instellingen terugzetten
   CS.staat.scherm = s.id; CS.staat.nietVerversen = false;
   const kt = document.getElementById('kop-titel'); if (kt) kt.textContent = s.kop || s.naam;
-  const kr = document.getElementById('kop-rechts'); if (kr) kr.innerHTML = '';
+  const kr = document.getElementById('kop-rechts'); if (kr){ kr.innerHTML = ''; kr.style.marginRight = ''; } // Content Brein schuift de kopknop boven het witte blok (studioversie 55)
   const ke = document.getElementById('kop-extra'); if (ke){ ke.textContent = ''; ke.style.marginLeft = ''; }
   for (const b of document.querySelectorAll('#nav button, #nav-onder button')) b.setAttribute('aria-current', b.dataset.id === s.id ? 'page' : 'false');
   const w = document.getElementById('werkvlak');
@@ -9354,6 +9354,16 @@ CS.registreer({id: 'contentbrein', naam: 'Contentbrein', kop: 'Brein', icoon: 'b
     ['Wat je hier doet', 'Geef een idee een briefing, plan het in of haal het weg. Plan in is je akkoord: het idee krijgt een datum, staat in Planning als Wordt gemaakt en je team maakt de post. Weg vraagt waarom; Hanna leest dat voordat ze nieuwe haakjes maakt. Met Maak nu geef je je team meteen de opdracht.']
   ], nieuw);
   w.append(lijst);
+  // Nieuw idee staat rechts boven het witte blok, niet tegen Aandacht nodig aan (studioversie 55)
+  const kr = document.getElementById('kop-rechts');
+  const plaatsKnop = () => {
+    if (!kr || !kr.contains(nieuw) || !w.contains(lijst)) return;
+    kr.style.marginRight = '';
+    const verschil = Math.round(kr.getBoundingClientRect().right - lijst.getBoundingClientRect().right);
+    if (verschil > 0 && window.innerWidth > 900) kr.style.marginRight = verschil + 'px';
+  };
+  if (window.ResizeObserver) new ResizeObserver(plaatsKnop).observe(lijst);
+  requestAnimationFrame(plaatsKnop);
   const actief = () => CS.staat.scherm === 'contentbrein' && w.contains(lijst);
   function teken(){
     if (!actief()) return;
