@@ -1,5 +1,5 @@
 <title>Content Studio</title>
-<meta name="content-studio-versie" content="60">
+<meta name="content-studio-versie" content="61">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap">
@@ -467,7 +467,7 @@ button.info,.info-houder,.fv-info{display:none!important}
 .home-weekkaart .home-week{gap:8px}
 .home-weekkaart .home-dag{grid-template-columns:minmax(0,1fr);gap:3px}
 .home-weekkaart .home-dag{justify-items:center}
-.home-weekkaart .home-tegel{aspect-ratio:4/5;height:150px;width:auto;max-width:100%;background-size:cover;background-position:center top}
+.home-weekkaart .home-tegel{aspect-ratio:4/5;height:150px;width:auto;max-width:100%;background-size:cover;background-position:center}
 .home-weekkaart .home-tegel.met-beeld{box-shadow:0 1px 3px rgba(0,0,0,.18)}
 @media (max-width: 900px){.home-raster{grid-template-areas:none}.home-raster>*{grid-area:auto !important}}
 @media (max-width: 600px){.home-weekkaart .home-week{gap:4px}.home-weekkaart .home-tegel{height:90px}}
@@ -1927,6 +1927,14 @@ button.ds-lijst-haak:hover,button.ds-lijst-haak:focus-visible{text-decoration:un
 .pl-lklap:focus-visible{outline:2px solid var(--fv-acc);outline-offset:2px;border-radius:4px}
 .pl-lpijl{flex:none;width:7px;height:7px;margin-right:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
 .pl-lklap.pl-open .pl-lpijl{transform:rotate(-135deg) translate(-1px,-1px)}
+/* Planning, maand: grotere vakjes (studioversie 61). Een dag is minstens 128 hoog, dus een design is groter; past de
+   maand dan niet op je scherm, dan scrolt de pagina. Een post zonder design vult de breedte van de dag, zodat het
+   haakje op een paar regels past. */
+.pl-maand:not(.pl-week) .pl-dag{--pl-cel:clamp(128px, calc((100vh - 270px) / 6), 190px)}
+.pl-maand:not(.pl-week) .pl-th:not([style*="background-image"]),.pl-maand:not(.pl-week) .pl-items.pl-n1 .pl-th:not([style*="background-image"]){aspect-ratio:auto;width:100%;max-width:100%;justify-self:stretch}
+.pl-maand:not(.pl-week) .pl-thtekst,.pl-maand:not(.pl-week) .pl-items.pl-n1 .pl-thtekst{inset:5px 6px auto 6px;font-size:11px;line-height:1.3;-webkit-line-clamp:5;hyphens:manual}
+.pl-maand:not(.pl-week) .pl-items:not(.pl-n1) .pl-thtekst{font-size:10px;-webkit-line-clamp:5}
+@container fv (max-width: 560px){.pl-maand:not(.pl-week) .pl-dag{--pl-cel:70px}}
 
 /* Video's en Reels in Instellingen (studioversie 41, 8 december 2026). Hoort bij js/4e-video.js. */
 .vd-overzicht{display:grid;gap:22px}
@@ -7548,7 +7556,7 @@ function vulKal(S){
   const sc = k.closest('.werkvlak'), extra = rb.bottom - (k.getBoundingClientRect().bottom + (sc ? sc.scrollTop : 0));
   if (Math.abs(extra) < 2) return;
   const rijen = Math.round(m.querySelectorAll('.pl-dag').length / 7) || 5;
-  k.style.setProperty('--pl-kal-cel', Math.max(84, dag.offsetHeight + extra / rijen) + 'px');
+  k.style.setProperty('--pl-kal-cel', Math.max(128, dag.offsetHeight + extra / rijen) + 'px'); // minstens 128: de vakjes blijven leesbaar (studioversie 61)
   k.classList.add('pl-vul');
 }
 addEventListener('resize', () => { const S = huidig; if (S && actief(S) && S.kal) vulKal(S); });
